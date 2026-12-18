@@ -49,7 +49,7 @@ export const PlacePropertySchema = z.strictObject({
 /** The carrier's Ward, sent to its own client when it changes (the Ward bar). */
 export const WardChanged = defineEvent({
   name: 'curses:ward',
-  schema: z.strictObject({ current: z.number(), max: z.number(), thin: z.boolean(), weight: z.number() }),
+  schema: z.strictObject({ current: z.number(), max: z.number(), thin: z.boolean(), weight: z.number(), claimed: z.boolean() }),
   broadcast: false,
 });
 

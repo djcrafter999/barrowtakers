@@ -86,7 +86,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
     slot.title = '';
   });
   document.addEventListener('dragstart', leave);
-  let ward: { current: number; max: number; thin: boolean; weight: number } | null = null;
+  let ward: { current: number; max: number; thin: boolean; weight: number; claimed: boolean } | null = null;
   ctx.on(WardChanged, (e) => {
     ward = e;
   });
@@ -125,6 +125,17 @@ export const curses = defineClient(cursesModule, (ctx) => {
       });
       return undefined;
     },
+  });
+  // ---- #83: while a Claimant is after you, the screen's edges pulse dark red ----
+  const hunted = document.createElement('div');
+  hunted.dataset.widget = 'claimed';
+  hunted.className = 'bt-claimed';
+  hunted.hidden = true;
+  document.body.append(hunted);
+  ctx.onFrame(() => {
+    const on = ward?.claimed === true;
+    if (hunted.hidden === !on) return;
+    hunted.hidden = !on;
   });
   // ---- R27: Hessel's cleansing panel, and the rite's progress under the Ward bar ----
   type Offer = { slot: number; item: string; name: string; weight: number; fee: number; needs: number };

@@ -293,7 +293,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const sendWard = (id: EntityId, force = false) => {
     const ward = stats.resource(id, 'ward');
     if (ward === undefined) return;
-    const data = { current: ward.current, max: ward.max, thin: ward.current <= config.wardThin, weight: weight(id) };
+    const data = { current: ward.current, max: ward.max, thin: ward.current <= config.wardThin, weight: weight(id), claimed: claimantOf(id) !== undefined };
     const key = JSON.stringify(data);
     if (!force && lastSent.get(id) === key) return;
     lastSent.set(id, key);
