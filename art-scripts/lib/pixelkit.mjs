@@ -2,10 +2,12 @@
  * pixelkit: draw pixel art in code and write it as PNG. No dependencies,
  * Node 22.2 or later. Taken from Cinderwatch's art-scripts/ash.mjs.
  *
- *   import { Canvas, noise, mirror, tileSheet, frameSheet } from './pixelkit.mjs';
+ *   import { Canvas, noise, mirror, tileSheet, frameSheet, scaleFor } from './pixelkit.mjs';
  *
- * Draw on a small grid and save at a scale (default 2), so one drawn pixel
- * is scale x scale in the PNG. Output is the same bytes on every run.
+ * Draw on a grid and save at a whole-number scale, so one drawn pixel is
+ * scale x scale in the PNG: scale 1 keeps every drawn pixel as it is,
+ * scale 2 (the default) doubles it. `scaleFor(tileSize, grid)` gives the
+ * scale for a grid. Output is the same bytes on every run.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -67,6 +69,7 @@ export class Canvas {
   }
   /** The PNG bytes, each pixel scaled up to scale x scale. */
   png(scale = 2) {
+    if (!Number.isInteger(scale) || scale < 1) throw new Error(`scale must be a whole number, 1 or more (got ${scale})`);
     const w = this.width * scale;
     const h = this.height * scale;
     const raw = Buffer.alloc((w * 4 + 1) * h);
@@ -97,6 +100,20 @@ export class Canvas {
     console.log(`${file}: ${this.width * scale}x${this.height * scale}`);
   }
 }
+
+/**
+ * The save scale for art drawn on a `grid`-pixel grid in a game whose tiles
+ * are `tileSize` pixels: scaleFor(128, 128) is 1, scaleFor(128, 32) is 4.
+ * Throws when the grid doesn't divide the tile evenly.
+ */
+export const scaleFor = (tileSize, grid) => {
+  const scale = tileSize / grid;
+  if (!Number.isInteger(scale) || scale < 1)
+    throw new Error(`a ${grid} px grid doesn't fit a ${tileSize} px tile a whole number of times; pick a grid that divides it (${divisors(tileSize).join(', ')})`);
+  return scale;
+};
+
+const divisors = (n) => Array.from({ length: n }, (_, i) => i + 1).filter((d) => n % d === 0 && d >= Math.min(8, n));
 
 /** Repeatable noise in [0, 1): the same x, y and seed give the same value on every run. */
 export const noise = (x, y, seed) => {
