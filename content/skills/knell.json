@@ -1,0 +1,27 @@
+{
+  "name": "Knell",
+  "description": "A dead note at your target: 6 + 0.5 x attack to it and those beside it, and they stand stunned for 1.5 s.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "knell"
+  },
+  "cost": {
+    "focus": 14
+  },
+  "cooldownMs": 14000,
+  "range": 5,
+  "targeting": "entity",
+  "shape": {
+    "type": "circle",
+    "radius": 1
+  },
+  "effects": [
+    {
+      "damage": 6,
+      "scale": 0.5
+    },
+    {
+      "status": "barrowtakers:knelled"
+    }
+  ]
+}

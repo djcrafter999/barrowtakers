@@ -1,0 +1,13 @@
+{
+  "name": "Knelled",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "knelled"
+  },
+  "durationMs": 1500,
+  "stacking": "refresh",
+  "prevents": [
+    "move",
+    "cast"
+  ]
+}

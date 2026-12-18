@@ -77,6 +77,8 @@ export interface CursesApi {
   weight(entity: EntityId): number;
   /** Re-reads the bag and sets curse statuses and walking time now (R6). */
   evaluate(entity: EntityId): void;
+  /** Whether a Claimant is after this character now (R19; nothing lifts their Ward while it lives). */
+  claimed(entity: EntityId): boolean;
   /** The player's rite in progress, if any (R27). */
   rite(entity: EntityId): { item: string; slot: number; fee: number; circle: { x: number; y: number; floor: number } | null } | undefined;
 }

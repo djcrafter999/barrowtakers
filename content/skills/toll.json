@@ -1,0 +1,25 @@
+{
+  "name": "Toll",
+  "description": "A steadying note: heals you and allies within 2 tiles for 10 + 0.6 x attack.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "toll"
+  },
+  "cost": {
+    "focus": 12
+  },
+  "cooldownMs": 6000,
+  "range": 0,
+  "targeting": "self",
+  "shape": {
+    "type": "circle",
+    "radius": 2
+  },
+  "affects": "allies",
+  "effects": [
+    {
+      "heal": 10,
+      "scale": 0.6
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Passing Bell",
+  "description": "The bell for the dying, rung for the living: +10 Ward to you and allies within 3 tiles. Not while a Claimant has you.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "passing_bell"
+  },
+  "cost": {
+    "focus": 30
+  },
+  "cooldownMs": 90000,
+  "castMs": 2000,
+  "range": 0,
+  "targeting": "self",
+  "shape": {
+    "type": "circle",
+    "radius": 3
+  },
+  "affects": "allies",
+  "effects": [
+    {
+      "script": "barrowtakers:passing_bell"
+    }
+  ]
+}

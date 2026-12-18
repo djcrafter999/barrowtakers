@@ -208,6 +208,26 @@ each overridden module's full config.
   reason code) would do it without a give-back trick. Passing the
   intent's data to module guards would do it too.
 
+### A skill that may fail before it costs anything
+
+- **Needed for:** Hush (R36), M2: outside a barrow it fails with "There
+  is nothing here to hush." and its cooldown is not spent.
+- **Finding (1.2.0):** the skills module pays a skill's cost and starts
+  its cooldown before its effects (and so its `script`) run, and a
+  module guard (`ctx.guard`) sees only the intent's name, not which
+  skill is used. Nothing can refuse one skill early.
+- **Workaround in the game:** `barrowtakers:hush` has no cost or
+  cooldown in content; its script checks the barrow, its own 120 s
+  cooldown and 20 focus, spends them only on success, and sends the
+  caster a `skills:used` event with the real cooldown so the hotbar
+  shows it.
+- **Engine issue draft:** "skills: let a skill refuse before it costs
+  anything". Location-bound or state-bound skills (only in a dungeon,
+  only near water, only with a pet) need a check before costs. A
+  `requires` script on the skill (returns a refusal code and line) run
+  in `use` before `affordable`, or the intent's data passed to module
+  guards, would do it.
+
 ### No per-item data
 
 - **Needed for:** nothing blocking. The design keeps every copy of a
