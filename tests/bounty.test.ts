@@ -78,4 +78,4 @@ scenario("a bystander who helps kill another taker's Claimant earns the bounty, 
   await world.advance({ ms: 3_600_000 });
   await talkTo(world, bob, R('reeve_hasket'), REEVE);
   expect(offered()).toBe(true);
-});
+}, 120_000); // simulates an hour of server time: under 30 s alone, past it on a busy CI runner
