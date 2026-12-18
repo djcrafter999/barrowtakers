@@ -232,3 +232,34 @@ each overridden module's full config.
   the Claimant), not hidden information, so the engine sending every
   nearby entity regardless of darkness does not matter.
 - **Engine issue draft:** none.
+
+### Arriving onto a portal tile
+
+- **Found in:** M1 end-to-end test (#17), engine 1.2.0.
+- **What happens:** a transfer or teleport whose tile is taken lands on
+  the nearest free tile (`MapInstance.findFreeTile`, breadth-first,
+  north first). A portal tile counts as free, so a second party member
+  leaving Brinebarrow landed on the Downs' mouth tile (40,30) without
+  going through it. Standing there, they block the mouth for everyone,
+  and walking to it does nothing because they are already on it.
+- **In the game:** the mouth's arrival tile is two tiles out (40,32), so
+  a party of five spills north onto (40,31) and around it, never onto
+  the mouth. This is a placement choice, not a workaround: a portal's
+  arrival tile should not sit next to another portal anyway.
+- **Engine issue draft:** "sim: findFreeTile can place an arrival on a
+  portal tile". Repro: a map with a portal at (5,4) and an arrival
+  point at (5,5); stand bot A on (5,5), bring bot B through a portal to
+  (5,5). B lands on (5,4) and is not sent on. Expected: arrivals skip
+  portal and trigger tiles (or fire them), like they skip blocked ones.
+  Engine 1.2.0 (`@flagstone-engine/sim`), `src/instance.ts`
+  `findFreeTile`.
+
+### Putting an item in a given bag slot
+
+- **Needed for:** R27, the clean twin in the same bag slot.
+- **In the game:** the curses module takes the relic, gives the twin,
+  and if it landed elsewhere runs the public `inventory:move` intent
+  through `world.intents.handle` to put it in the old slot.
+- **Engine issue draft:** "inventory: an API to replace an item in a
+  slot" (`inventory.replace(entity, slot, item)`), so swaps such as
+  upgrades and cleansing keep the slot without going through an intent.
