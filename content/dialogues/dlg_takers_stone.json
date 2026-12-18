@@ -1,0 +1,38 @@
+{
+  "npc": "barrowtakers:takers_stone",
+  "start": "stone",
+  "nodes": {
+    "stone": {
+      "text": "A grey stone at the fork of the chalk road, cut deep and filled with salt. THE TAKERS' CHARTER OF MARROWBY. What lies under the Downs is the Reeve's to license and no man's to keep.",
+      "choices": [
+        {
+          "text": "Read on.",
+          "to": "rules"
+        },
+        {
+          "text": "Leave it."
+        }
+      ]
+    },
+    "rules": {
+      "text": "I. No taker goes under without the Reeve's charter, and none deeper than it runs. II. What a taker lifts, a taker carries out or loses. III. Cursed goods go to the fence or to the Saltwell, and nowhere else in town. IV. The dead keep what they keep. Wake them and they will come for it.",
+      "choices": [
+        {
+          "text": "Read the bottom of the stone.",
+          "to": "mouths"
+        },
+        {
+          "text": "Leave it."
+        }
+      ]
+    },
+    "mouths": {
+      "text": "Below, newer and shallower: six mouths are marked, and a tally beside each. Brinebarrow and Reedbarrow, by the road and in the marsh. Houndbarrow and Ashbarrow, further out. Twinbarrow and the Long Barrow, furthest of all. Someone has scratched beside the last two: NOT YET.",
+      "choices": [
+        {
+          "text": "Leave it."
+        }
+      ]
+    }
+  }
+}

@@ -46,8 +46,8 @@ objects `objects` (hostile to nobody, attackable).
 | `barrowtakers:ilberd_quennell` | Ilberd Quennell | town | Stands, not attackable | - | - | Quennell's Antiquities | M1 |
 | `barrowtakers:nan_gessop` | Nan Gessop | town | Stands, not attackable | - | - | Market Cross stall | M2 |
 | `barrowtakers:tobin_cray` | Tobin Cray | town | Stands, not attackable | - | - | Smithy | M2 |
-| `barrowtakers:brother_amis` | Brother Amis | town | Patrols the Lychgate yard, not attackable | - | - | Lychgate | M2 |
-| `barrowtakers:old_pell` | Old Pell | town | Wanders 3 on the Cross, not attackable | - | - | Market Cross | M2 |
+| `barrowtakers:brother_amis` | Brother Amis | town | Patrols the Lychgate yard (wander 2), not attackable | - | - | Lychgate | M2 |
+| `barrowtakers:old_pell` | Old Pell | town | Wanders 2 on the Cross, not attackable | - | - | Market Cross | M2 |
 | `barrowtakers:wenna` | Wenna, the barrow-wife | town | Stands, not attackable; appears in Ashbarrow at the shrine and in the Long Barrow at the Lid | - | - | Ashbarrow -1, Long Barrow -2 | M4 |
 | `barrowtakers:the_lid` | The Lid | objects | Not attackable; dialogue only (the Laying) | - | - | Long Barrow -2 | M5 |
 

@@ -1,0 +1,13 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:tonic_small",
+      "chance": 0.1
+    }
+  ],
+  "currency": {
+    "min": 2,
+    "max": 5
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Brother Amis",
+  "sprite": "barrowtakers:bt-amis",
+  "faction": "town",
+  "attackable": false,
+  "level": 1,
+  "speedMs": 600,
+  "behaviour": {
+    "wander": 2,
+    "wanderChance": 0.15,
+    "fightsBack": false
+  }
+}

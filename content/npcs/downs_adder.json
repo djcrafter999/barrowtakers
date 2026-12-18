@@ -1,0 +1,24 @@
+{
+  "name": "Downs Adder",
+  "sprite": "barrowtakers:bt-adder",
+  "faction": "wild",
+  "level": 2,
+  "attributes": {
+    "might": 2,
+    "nerve": 2,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -31
+  },
+  "speedMs": 350,
+  "xp": 10,
+  "loot": "barrowtakers:loot_downs",
+  "behaviour": {
+    "aggroRadius": 2,
+    "wander": 4,
+    "wanderChance": 0.15,
+    "leash": 8,
+    "fightsBack": true
+  }
+}
