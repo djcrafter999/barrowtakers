@@ -1,0 +1,81 @@
+import type { MapBuilder } from '@flagstone-engine/schema';
+
+/**
+ * Builds Marrowby (docs/content.md, Maps): the M1 part. The Lychgate yard
+ * (spawn and respawn) in the west, the Market Cross in the middle, the
+ * Drowned Lamb north of it, Quennell's Antiquities north-east, the Saltwell
+ * chapel south-west with its four cleansing circles, the Reeve's Hall
+ * south-east and the east gate to the Downs. Gessop's stall, Cray's smithy
+ * and Amis's yard come in M2 (lots left open). No hostile spawners (R41).
+ *
+ * Rebuild: rm -r content/maps/marrowby && npx flagstone map script map-scripts/marrowby.ts
+ */
+
+const T = (i: number) => `bt-tiles/${i}`;
+const COBBLES = T(0);
+const WALL = T(1);
+const CHAPEL = T(3);
+const CIRCLE = T(4);
+const GRASS = T(6);
+const SCRUB = T(7);
+const CROSS = T(13);
+const GATE = T(19);
+const PATH = T(20);
+
+/** Where takers wake (spawn and respawn, R4). Keep in step with flagstone.config.ts. */
+export const LYCHGATE = { x: 7, y: 27 };
+/** The east gate: its portal leads to the Downs. */
+export const EAST_GATE = { x: 63, y: 27 };
+/** The four cleansing circles (R27). */
+export const CIRCLES = [
+  { x: 12, y: 40 },
+  { x: 18, y: 40 },
+  { x: 12, y: 44 },
+  { x: 18, y: 44 },
+];
+
+export default (b: MapBuilder): string => {
+  const m = b.newMap('marrowby', {
+    width: 64,
+    height: 56,
+    tilesets: ['barrowtakers:bt-tiles'],
+    layers: [{ id: 'ground', pass: 'ground' }],
+  });
+  m.fill(GRASS).rect(0, 0, 64, 56, WALL, { outline: true });
+  m.scatter(SCRUB, { count: 90, seed: 7, onTile: GRASS });
+
+  // Streets: the high street west to east, and the way south past the Cross.
+  m.rect(13, 26, 50, 3, COBBLES);
+  m.rect(30, 19, 3, 36, COBBLES);
+  // The Market Cross: an open square for trading, the cross at its heart.
+  m.rect(24, 21, 16, 13, COBBLES);
+  m.set(31, 24, CROSS);
+
+  // The Lychgate yard, where takers wake; its gate opens east onto the high street.
+  m.rect(2, 21, 11, 13, GRASS);
+  m.rect(2, 21, 11, 13, WALL, { outline: true });
+  m.rect(12, 26, 1, 3, GATE);
+  m.rect(3, 26, 9, 3, PATH);
+
+  // The Drowned Lamb (Tallow), door south onto the square.
+  m.room(25, 10, 12, 9, { floor: COBBLES, wall: WALL, doors: [{ x: 31, y: 18, tile: COBBLES }] });
+  // Quennell's Antiquities, door south onto the high street.
+  m.room(42, 14, 10, 8, { floor: COBBLES, wall: WALL, doors: [{ x: 46, y: 21, tile: COBBLES }] });
+  m.rect(46, 22, 1, 4, COBBLES);
+  // The Saltwell chapel (Hessel): its floor is saltwell (R17), with four circles (R27).
+  m.room(8, 36, 15, 13, { floor: CHAPEL, wall: WALL, doors: [{ x: 15, y: 36, tile: CHAPEL }] });
+  for (const c of CIRCLES) m.set(c.x, c.y, CIRCLE);
+  m.rect(15, 29, 1, 7, COBBLES);
+  // The Reeve's Hall.
+  m.room(40, 36, 15, 11, { floor: COBBLES, wall: WALL, doors: [{ x: 47, y: 36, tile: COBBLES }] });
+  m.rect(47, 29, 1, 7, COBBLES);
+
+  // Lots for M2: Gessop's stall on the Cross, Cray's smithy here (north-east), Amis's yard at the Lychgate.
+  m.rect(52, 4, 8, 7, PATH);
+
+  // The east gate to the Downs.
+  m.rect(63, 26, 1, 3, GATE);
+  m.place({ id: 'lychgate', type: 'spawn_point', x: LYCHGATE.x, y: LYCHGATE.y });
+  // The portal to the Downs is placed with the Downs (#3).
+  return 'Built Marrowby (M1 part).';
+};
