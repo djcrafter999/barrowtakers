@@ -127,11 +127,12 @@ export default (b: MapBuilder): string => {
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
   const NEVER = 86_400_000;
+  // The throne room's cist holds Wenna's comb for whoever seeks it, and the Hasket vault's seal the ledger (scripts/quest-drop.ts).
   CISTS.forEach((c, i) =>
-    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_ash', respawnMs: NEVER } }),
+    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: c === HEARTH_CIST ? 'barrowtakers:cist_hearth' : 'barrowtakers:cist_ash', respawnMs: NEVER } }),
   );
   SEALS.forEach((c, i) =>
-    m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }),
+    m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: c === HASKET_SEAL ? 'barrowtakers:hasket_seal' : 'barrowtakers:seal_stone', respawnMs: NEVER } }),
   );
 
   // The barrow at Sleeping: moths in the ash of the Burned Hall, husks standing where they burned.

@@ -31,5 +31,40 @@
     "maxStack": 10,
     "onUse": "barrowtakers:drink_strong_tonic",
     "value": 35
+  },
+  {
+    "id": "hound_tooth",
+    "name": "Barrow Hound Tooth",
+    "description": "A long yellow tooth from a barrow hound. Tobin Cray wants eight; he says they temper well.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hound_tooth",
+    "tags": [
+      "quest"
+    ],
+    "stackable": true,
+    "maxStack": 20,
+    "value": 0
+  },
+  {
+    "id": "wenna_comb",
+    "name": "Wenna's Comb",
+    "description": "A bone comb, blackened by Eadric's hearth, with a few pale hairs still caught in its teeth. Wenna wants it back.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "wenna_comb",
+    "tags": [
+      "quest"
+    ],
+    "value": 0
+  },
+  {
+    "id": "hasket_ledger",
+    "name": "The Hasket Ledger",
+    "description": "A ledger in a steward's hand, its boards scorched. The first Haskets kept their accounts here: what was buried, what was taken, and when.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hasket_ledger",
+    "tags": [
+      "quest"
+    ],
+    "value": 0
   }
 ]

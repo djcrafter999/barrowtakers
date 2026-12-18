@@ -1,0 +1,19 @@
+{
+  "name": "Hasket Seal",
+  "sprite": "barrowtakers:bt-seal_stone",
+  "faction": "objects",
+  "level": 1,
+  "attributes": {
+    "might": 0,
+    "nerve": 0,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 0
+  },
+  "xp": 0,
+  "behaviour": {
+    "fightsBack": false
+  },
+  "onDeath": "barrowtakers:hasket_seal_broken"
+}

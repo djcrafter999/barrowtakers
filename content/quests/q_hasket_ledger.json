@@ -1,0 +1,38 @@
+{
+  "name": "The Hasket Ledger",
+  "description": "Quennell believes the first Haskets hid their own ledger in Ashbarrow's sealed vault. Break the seal and bring it to him.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_downs_remember"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Find the Hasket ledger in Ashbarrow's sealed vault.",
+      "objectives": [
+        {
+          "collect": "barrowtakers:hasket_ledger",
+          "count": 1,
+          "text": "The Hasket ledger",
+          "take": false
+        }
+      ]
+    },
+    {
+      "text": "Bring it to Quennell.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:ilberd_quennell",
+          "text": "Talk to Ilberd Quennell"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 200,
+    "xp": 700,
+    "flags": {
+      "read_ledger": 1
+    }
+  }
+}

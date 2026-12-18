@@ -97,9 +97,11 @@ objects `objects` (hostile to nobody, attackable).
 | `barrowtakers:cist_reed` | Grave-Goods Cist | objects | As above | health 25 | `barrowtakers:loot_cist_reed` | Reedbarrow | M2 |
 | `barrowtakers:cist_hound` | Grave-Goods Cist | objects | As above | health 40 | `barrowtakers:loot_cist_hound` | Houndbarrow | M4 |
 | `barrowtakers:cist_ash` | Grave-Goods Cist | objects | As above | health 40 | `barrowtakers:loot_cist_ash` | Ashbarrow | M4 |
+| `barrowtakers:cist_hearth` | Grave-Goods Cist | objects | As `cist_ash`; on death `quest_drop` (Wenna's comb) | health 40 | `barrowtakers:loot_cist_ash` | Ashbarrow, the Hearth Throne room | M4 |
 | `barrowtakers:cist_twin` | Grave-Goods Cist | objects | As above | health 60 | `barrowtakers:loot_cist_twin` | Twinbarrow | M5 |
 | `barrowtakers:cist_long` | Grave-Goods Cist | objects | As above | health 60 | `barrowtakers:loot_cist_long` | Long Barrow | M5 |
 | `barrowtakers:seal_stone` | Seal-Stone | objects | Does not move or attack; attackable; blocks its tile; on death `seal_broken` (Wake +4) | health 60 (x tier) | none (the vault behind holds cists) | Every barrow | M1 |
+| `barrowtakers:hasket_seal` | Hasket Seal | objects | As `seal_stone`; on death `hasket_seal_broken` (Wake +4 and `quest_drop`: the Hasket ledger) | health 60 | none | Ashbarrow, the Hasket vault's door | M4 |
 
 ## Items
 
@@ -264,7 +266,12 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 
 Quest drops (hound_tooth, wenna_comb, hasket_ledger) are given by the
 `quest_drop` script to players with the quest active, not through loot
-tables, so every party member gets their own.
+tables, so every party member gets their own: each player in the barrow's
+copy with the quest active gets one when a barrow hound dies (up to 8
+teeth), when the Hearth Throne room's cist (`cist_hearth`) breaks, or when
+the Hasket vault's seal (`hasket_seal`) breaks, with the line "You find
+<item>." Quests whose item must stay in the bag until turn-in collect it
+with `take: false`, and the giver's dialogue takes it.
 
 ## Skills and status effects
 
@@ -453,6 +460,6 @@ Listed in `docs/art-and-audio.md`, Audio, with their events.
 | `twin_swap` | twin_swap skill | Swaps the caster with the nearest twin or guardian | content |
 | `lay_saelred` | dlg_lid action | Checks the five names and the kneel window, lays Saelred, flags, quest progress, loot | R46 |
 | `wenna_shrine` | trigger `wenna_shrine` (Ashbarrow -1) | Counts `reach_wenna_shrine`; the first time in an instance, spawns Wenna by her altar with the line "The ash on the altar stirs, and a woman is sitting there who was not there before." | story |
-| `quest_drop` | `npc:killed` of hounds; cists and vault in Ashbarrow | Gives quest items to party members with the quest | story |
+| `quest_drop`, `hasket_seal_broken` | onDeath of barrow hounds, `cist_hearth` and `hasket_seal` | Gives quest items to the party members in the barrow with the quest | story |
 | `ward_test` | dlg_hessel action in q_the_claim | Sets Ward to 0 if the player carries a cursed relic, so the Claim comes within a second (at 10 a weight-1 carrier would wait 20 minutes) | story |
 | Respawn config | combat | Lychgate, 5 s, full | R4 |
