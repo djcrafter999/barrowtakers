@@ -1,0 +1,36 @@
+{
+  "name": "Risen and Back",
+  "description": "The Hall pays for proof a barrow can be woken to Risen and still give up its goods: carry a relic out of a barrow whose Wake reached Risen. Once an hour.",
+  "repeatable": true,
+  "requires": {
+    "quests": [
+      "barrowtakers:q_reed_queen"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Carry a relic out by the mouth of a barrow that reached Risen.",
+      "objectives": [
+        {
+          "custom": "carry_out_risen",
+          "count": 1,
+          "text": "Relic carried out of a Risen barrow"
+        }
+      ]
+    },
+    {
+      "text": "Tell the Reeve.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:reeve_hasket",
+          "text": "Talk to Reeve Hasket"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 50,
+    "xp": 150
+  },
+  "onComplete": "barrowtakers:contract_done"
+}

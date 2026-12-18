@@ -72,7 +72,14 @@ export const Earthfall = defineEvent({
 /** A taker came out of a barrow by its mouth carrying relics (for quests: `carry_out`). */
 export const CarriedOut = defineEvent({
   name: 'barrows:carriedOut',
-  schema: z.strictObject({ barrow: z.string(), player: z.number(), relics: z.number().int(), items: z.array(z.string()) }),
+  schema: z.strictObject({
+    barrow: z.string(),
+    player: z.number(),
+    relics: z.number().int(),
+    items: z.array(z.string()),
+    /** The highest stage the run's barrow reached (index into STAGES; it only rises). */
+    stage: z.number().int(),
+  }),
   broadcast: false,
 });
 

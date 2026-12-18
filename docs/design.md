@@ -302,8 +302,13 @@ Each rule is enforced by config or a script and has a scenario test (see
   `charter_tier` and quest prerequisites as `docs/story.md` lists.
   Custom objectives are reported by the game's modules:
   `carry_out_<barrow>` (barrows: each relic carried out by the mouth),
-  `sold_to_fence` (curses: each cursed relic sold to Tallow) and
-  `cleansed` (curses: each finished rite).
+  `carry_out_risen` (barrows: once per taker leaving by the mouth with
+  relics from a run whose barrow reached Risen), `sold_to_fence`
+  (curses: each cursed relic sold to Tallow), `cleansed` (curses: each
+  finished rite), `cleansed_commissioned` (curses: each finished rite on
+  a relic of a commissioned family) and `claimant_helped` (curses: R21).
+  Repeatable contracts wait an hour of server time, or a market day,
+  between hand-ins; the curses module keeps that time.
 - **R46** The Laying: in the Long Barrow at Wrath, when Saelred's
   health falls below 25% he kneels at the Lid, cannot be attacked and
   does not attack for 30 s. If, in that time, a player in the instance
