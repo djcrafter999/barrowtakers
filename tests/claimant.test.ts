@@ -161,3 +161,19 @@ scenario('logging out takes the Claimant away; entering again at Ward 0 brings a
   await world.advance({ seconds: 2 });
   expect(curses.claimed(id)).toBe(true);
 });
+
+scenario('while a Claimant is after a carrier their Ward bar says so (the screen-edge pulse), and it stops when the Claimant fades (#83)', async (t) => {
+  const world = await t.startGame(game);
+  const inventory = world.server.modules.use('inventory');
+  const { ann, a } = await setUp(world, ['gull_brooch']);
+  const claimed = () => (ann.events().filter((e) => e.name === 'curses:ward').at(-1)?.data as { claimed: boolean } | undefined)?.claimed;
+  expect(claimed()).toBe(false);
+  world.command('stats:set ann ward 0');
+  await world.advance({ seconds: 2.1 });
+  expect(world.server.modules.use('curses').claimant(a)).toBeDefined();
+  expect(claimed()).toBe(true);
+  inventory.take(a, R('gull_brooch'), 1);
+  await world.advance({ seconds: 5 });
+  expect(world.server.modules.use('curses').claimant(a)).toBeUndefined();
+  expect(claimed()).toBe(false);
+});

@@ -78,4 +78,16 @@ export const THEME_CSS = `
 .bt-tip-grid span:nth-child(odd) { color: var(--bt-faded); }
 .bt-tip-grid span:nth-child(even) { color: var(--bt-ink); }
 .bt-tip-value { color: var(--bt-gold) !important; }
+@keyframes bt-claimed-pulse {
+  0%, 100% { box-shadow: inset 0 0 60px 10px #5a0a0a99; }
+  50% { box-shadow: inset 0 0 110px 34px #8a1010dd; }
+}
+.bt-claimed {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  animation: bt-claimed-pulse 1.4s ease-in-out infinite;
+}
+.bt-claimed[hidden] { display: none; }
 `;
