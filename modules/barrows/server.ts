@@ -1,6 +1,7 @@
 import type {} from '@flagstone-engine/quests/shared';
 import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/particles/shared';
+import type {} from '@flagstone-engine/audio/shared';
 import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shared';
 import { Died, Hit } from '@flagstone-engine/combat/shared';
 import { Bag, ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
@@ -54,6 +55,12 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   const skills = ctx.use('skills');
   const flags = ctx.use('flags');
   const particles = ctx.has('particles') ? ctx.use('particles') : undefined;
+  const audio = ctx.has('audio') ? ctx.use('audio') : undefined;
+  /** M6: a sound to the takers inside this instance, at a spot (positional) or everywhere in it. */
+  const sound = (instance: MapInstance, id: string, at: { x: number; y: number; floor: number } | null = null) => {
+    const to = players(instance);
+    if (to.length > 0) audio?.play(`barrowtakers:${id}`, at === null ? null : { ...at, map: instance.mapId }, to);
+  };
 
   const barrowOf = (instance: MapInstance): BarrowProperty | undefined => {
     const raw = instance.map.meta.properties?.barrow;
@@ -111,6 +118,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
       if (stage === undefined) continue;
       chat.system(stage.line, players(instance));
       instance.events.emit(StageRisen, { stage: st, name: stage.name });
+      if (st > 0) sound(instance, `stinger_${stage.name.toLowerCase()}`); // R33: once per stage
       onStage(instance, st);
     }
     if (next.wake !== s.wake || next.stage !== s.stage) send(instance, next);
@@ -150,6 +158,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
       if (id === null) continue;
       risen.push(id);
       particles?.burst('barrowtakers:fx_grave_rise', { x: g.x, y: g.y, floor: g.floor, map: instance.mapId, instance: instance.instanceKey });
+      sound(instance, 'wight_rise', g);
     }
     write(instance, { ...(read(instance) as WakeState), risen, lastRise: instance.tick });
   };
@@ -192,6 +201,8 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     instance.evictFromBlocked(barrow.earthfall);
     const mid = barrow.earthfall[Math.floor(barrow.earthfall.length / 2)] ?? barrow.earthfall[0];
     if (mid !== undefined) instance.events.emit(Earthfall, { sealed: true, ...mid });
+    if (mid !== undefined) sound(instance, 'earthfall', mid);
+    sound(instance, 'king_rising', barrow.throneSpot);
     write(instance, { ...(read(instance) as WakeState), king: king === null ? 'sleeping' : 'risen', sealedUntil: instance.tick + instance.ticksFor(config.earthfallMs) });
   };
 
@@ -207,7 +218,28 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
         for (const t of barrow.earthfall) instance.clearTile(t.x, t.y, t.floor, layer);
         const mid = barrow.earthfall[Math.floor(barrow.earthfall.length / 2)] ?? barrow.earthfall[0];
         if (mid !== undefined) instance.events.emit(Earthfall, { sealed: false, ...mid });
+        if (mid !== undefined) sound(instance, 'earthfall', mid);
         write(instance, { ...s, sealedUntil: -1 });
+      },
+    }),
+  );
+
+  // Grave-goods cists break with a crack of wood and stone.
+  ctx.on(NpcKilled, (instance, { npc: which, entity }) => {
+    if (!which.startsWith('barrowtakers:cist_')) return;
+    const at = instance.entities.get(entity as EntityId, Position);
+    if (at !== undefined) sound(instance, 'cist_break', { x: at.x, y: at.y, floor: at.floor ?? 0 });
+  });
+
+  // Knocking under the Lid: three slow knocks every 20 s until the king is laid (Long Barrow, -2).
+  ctx.system(
+    defineSystem({
+      id: 'barrows:lid_knock',
+      run: (instance: MapInstance) => {
+        const barrow = barrowOf(instance);
+        if (barrow?.lid === undefined || instance.tick % instance.ticksFor(20_000) !== 0) return;
+        if (read(instance)?.king === 'dead') return;
+        sound(instance, 'lid_knock', barrow.lid);
       },
     }),
   );
