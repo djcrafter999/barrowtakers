@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import type { Bot } from '@flagstone-engine/bots';
 import { Bag } from '@flagstone-engine/inventory/shared';
+import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { type MapInstance, Position } from '@flagstone-engine/sim';
 import { scenario } from '@flagstone-engine/testkit';
@@ -79,7 +80,19 @@ async function leave(world: TestWorld, bots: Bot[], barrow: Barrow) {
         await world.advance({ ticks: 2 });
       }
       const r = await b.moveTo(m.x, m.y); // the mouth portal ends the walk
-      if (r.ok === false && r.code !== 'stopped') await world.advance({ seconds: 1 });
+      if (b.mapId() === R(barrow)) {
+        // A critter that wandered into the mouth's throat stands in the way: clear it, as a player would.
+        const npc = world.server.modules.use('npc');
+        const blocker = inside === undefined ? undefined : npc.list(inside).find((e) => {
+          const p = inside.entities.get(e, Position);
+          return p !== undefined && p.floor === m.floor && Math.abs(p.x - m.x) <= 1 && Math.abs(p.y - m.y) <= 2 && npc.npc(npc.npcOf(e) ?? '')?.faction === 'barrow';
+        });
+        if (blocker !== undefined) {
+          await b.intent('combat:target', { entity: blocker });
+          await world.advance({ seconds: 4 });
+          await b.intent('combat:target', { entity: null });
+        } else if (r.ok === false && r.code !== 'stopped') await world.advance({ seconds: 1 });
+      }
     }
     await b.waitFor(() => b.mapId() === R('downs'), { what: 'the Downs', timeoutTicks: 600 });
   }

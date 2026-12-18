@@ -580,7 +580,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     }
     return namesPerKing.get(king) ?? 0;
   };
-  const title = (king: string) => king.charAt(0).toUpperCase() + king.slice(1);
+  /** "Hrothmund's", or for the two kings of Twinbarrow (tag `twins`), "the Twin Kings'". */
+  const possessive = (king: string) => (king === 'twins' ? "the Twin Kings'" : `${king.charAt(0).toUpperCase() + king.slice(1)}'s`);
 
   /**
    * On the first cleanse of a relic that holds a name: the flag, the rank, the king's own
@@ -595,7 +596,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const king = kingOf(item);
     if (king === undefined) return;
     const known = flags.add(id, `names_${king}`);
-    chat.system(`You have learned one of ${title(king)}'s names (${known} of ${namesOf(king)}).`, [id]);
+    chat.system(`You have learned one of ${possessive(king)} names (${known} of ${namesOf(king)}).`, [id]);
   };
 
   /** The relics a player can put down: cursed, with a clean twin; `needs` > 0 when their name-rank is too low (R28). */

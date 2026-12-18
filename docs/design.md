@@ -250,7 +250,10 @@ Each rule is enforced by config or a script and has a scenario test (see
   earthfall tiles listed in the map's properties become walls for 90 s,
   sealing the way to the mouth; then they clear. If the king dies, Wake
   is set to 60, the king's loot drops (its regalia among it), and the
-  king does not rise again in that instance.
+  king does not rise again in that instance. Twinbarrow has two kings,
+  Osred and Oswy, who rise together at their two thrones; Wake goes to
+  60 and their loot (the Twin Circlets) drops only when the second of
+  them dies.
 - **R36** Hush (the Bell skill `barrowtakers:hush`) lowers the Wake of
   the caster's instance by 8, at least to 0. Outside a barrow it fails
   with "There is nothing here to hush." and its cooldown is not spent.

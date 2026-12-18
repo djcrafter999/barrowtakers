@@ -81,11 +81,11 @@ objects `objects` (hostile to nobody, attackable).
 | `barrowtakers:twin_shade` | Twin Shade | barrow | Aggro 6, leash 14; on spawn a second twin shade spawns beside it (`shade_pair`) | L12, health x0.6, xp 40 | `barrowtakers:loot_critter` | Twinbarrow | M5 |
 | `barrowtakers:mirror_wight` | Mirror-Wight | barrow | Aggro 6, leash 14; skill wight_grasp | L13, xp 70 | `barrowtakers:loot_dead_t3` | Twinbarrow | M5 |
 | `barrowtakers:twin_guardian` | Twin Guardian | barrow | Aggro 8, leash 20; skill twin_swap | L15, health x3, xp 400 | `barrowtakers:loot_guardian_t3` | Twinbarrow guardian spot | M5 |
-| `barrowtakers:osred_risen` | Osred, the Elder Twin | barrow | Aggro 12, no leash; `twins_think` (swaps places with Oswy every 15 s; heals to match Oswy if more than 20% apart) | L16, health x5, xp 700 | `barrowtakers:loot_twins` | Twin Thrones (Wrath) | M5 |
-| `barrowtakers:oswy_risen` | Oswy, the Younger Twin | barrow | As Osred | L16, health x5, xp 700 | `barrowtakers:loot_twins` | Twin Thrones (Wrath) | M5 |
+| `barrowtakers:osred_risen` | Osred, the Elder Twin | barrow | Aggro 12, no leash; `twins_think` (swaps places with Oswy every 15 s; heals to match Oswy if more than 20% apart) | L16, health x5, xp 700 | `barrowtakers:loot_twins` (on the second twin's death) | Twin Thrones (Wrath) | M5 |
+| `barrowtakers:oswy_risen` | Oswy, the Younger Twin | barrow | As Osred | L16, health x5, xp 700 | `barrowtakers:loot_twins` (on the second twin's death) | Twin Thrones (Wrath) | M5 |
 | `barrowtakers:lid_crawler` | Lid-Crawler | barrow | Aggro 4, leash 12, speed 350 ms; skill hound_bite | L13, health x0.6, xp 45 | `barrowtakers:loot_critter` | Long Barrow | M5 |
-| `barrowtakers:unburied_courtier` | Unburied Courtier | barrow | Aggro 6, leash 14; skill wight_grasp | L15, xp 90 | `barrowtakers:loot_dead_t3` | Long Barrow | M5 |
-| `barrowtakers:steward_shade` | The Steward's Shade | barrow | Aggro 8, leash 20; skills wight_grasp, saelred_knock | L16, health x3, xp 500 | `barrowtakers:loot_guardian_t3` | Long Barrow guardian spot | M5 |
+| `barrowtakers:unburied_courtier` | Unburied Courtier | barrow | Aggro 6, leash 14; skill wight_grasp | L15, xp 90 | `barrowtakers:loot_dead_long` | Long Barrow | M5 |
+| `barrowtakers:steward_shade` | The Steward's Shade | barrow | Aggro 8, leash 20; skills wight_grasp, saelred_knock | L16, health x3, xp 500 | `barrowtakers:loot_guardian_long` | Long Barrow guardian spot | M5 |
 | `barrowtakers:saelred_unburied` | Saelred the Unburied | barrow | Aggro 14, no leash; `saelred_think` (saelred_knock every 10 s, summons 2 courtiers at 75% and 50%, kneels at 25% per R46) | L18, health x8, xp 1500 | `barrowtakers:loot_saelred` | The Lid chamber (Wrath) | M5 |
 | `barrowtakers:claimant` | The Claimant | barrow | No aggro radius; `claimant_think` chases its carrier only; walks at 1.25x a player's tile time; skill claimant_touch | Level carrier + 2, health x3 (set at spawn), xp 0 | `barrowtakers:loot_claimant` | Wherever a carrier's Ward hits 0 | M2 |
 
@@ -244,7 +244,8 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 | `barrowtakers:loot_dead_reed` | As `loot_dead_t1`, with Reedbarrow's relics | Reed drowners |
 | `barrowtakers:loot_dead_t2` | groats 8-16; tonic_small 20%; one Houndbarrow relic 4% | Hound-wights |
 | `barrowtakers:loot_dead_ash` | As `loot_dead_t2`, with Ashbarrow's relics | Ash husks |
-| `barrowtakers:loot_dead_t3` | groats 15-30; tonic_large 15%; one tier 3 relic of the map 4% | Mirror-wights, courtiers |
+| `barrowtakers:loot_dead_t3` | groats 15-30; tonic_large 15%; one Twinbarrow relic 4% (non-grasping 0.8% each, the Brother-Blade 0.8%) | Mirror-wights |
+| `barrowtakers:loot_dead_long` | As `loot_dead_t3`, with the Long Barrow's relics | Unburied courtiers |
 | `barrowtakers:loot_cist_brine` | 1 roll: brine_torc 22, gull_brooch 22, whalebone_comb 22, drowned_cup 20, sea_glass_eye 14; groats 2-6 | Brinebarrow cists |
 | `barrowtakers:loot_cist_reed` | 1 roll: reed_circlet 18, otter_pin 22, eel_bangle 22, heron_quill 22, silt_mirror 16; groats 2-6 | Reedbarrow cists |
 | `barrowtakers:loot_cist_hound` | 1 roll: hound_collar 18, fang_necklace 22, bone_whistle 20, iron_leash 22, hunt_horn 18; groats 5-12 | Houndbarrow cists |
@@ -255,12 +256,13 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 | `barrowtakers:loot_guardian_reed` | As `loot_guardian_t1` (always the silt_mirror) | Reed Guardian |
 | `barrowtakers:loot_guardian_t2` | always: hunt_horn (Houndbarrow's highest-value relic); 1 roll: barrow_mattock 20, lych_bell 20, gutstring_sling 20, coffin_lid_buckler 15, iron_cap 13, hobnail_boots 12; groats 40-80 | Kennel Guardian |
 | `barrowtakers:loot_guardian_ash` | always: smoke_glass (Ashbarrow's highest-value relic); 1 roll: barrow_mattock 20, lych_bell 20, gutstring_sling 20, coffin_lid_buckler 15, iron_cap 13, hobnail_boots 12; groats 40-80 | Hearth Guardian |
-| `barrowtakers:loot_guardian_t3` | always: the map's grasping tier 3 relic; 1 roll: barrowmail 30, gravewarden_helm 35, wightwalker_boots 35; groats 80-150 | Twin Guardian, Steward's Shade |
+| `barrowtakers:loot_guardian_t3` | always: brother_blade (Twinbarrow's grasping relic); 1 roll: barrowmail 30, gravewarden_helm 35, wightwalker_boots 35 (with tier 3 gear, #66); groats 80-150 | Twin Guardian |
+| `barrowtakers:loot_guardian_long` | As `loot_guardian_t3`, always the burial_chain | The Steward's Shade |
 | `barrowtakers:loot_hrothmund` | always: hrothmund_helm; takers_coat 50%; groats 60-100 | Hrothmund |
 | `barrowtakers:loot_aelfrun` | always: aelfrun_veil; takers_coat 50%; groats 60-100 | Aelfrun |
 | `barrowtakers:loot_cyneward` | always: cyneward_spear; barrowmail 25%; groats 120-200 | Cyneward |
 | `barrowtakers:loot_eadric` | always: eadric_gauntlet; barrowmail 25%; groats 120-200 | Eadric |
-| `barrowtakers:loot_twins` | always (Osred only, the second twin to die): twin_circlets; 1 roll: kingsbane_spade, tenor_bell, bone_sling equal; groats 200-300 | Osred and Oswy |
+| `barrowtakers:loot_twins` | dropped once, where the second twin dies (script `twin_fell`; neither twin has a `loot` of his own): twin_circlets; 1 roll: kingsbane_spade, tenor_bell, bone_sling equal; groats 200-300 | Osred and Oswy |
 | `barrowtakers:loot_saelred` | always: one of crown_half_sun or crown_half_moon (50/50); 1 roll: kingsbane_spade, tenor_bell, bone_sling, barrowmail equal; groats 300-400 | Saelred, when laid |
 | `barrowtakers:loot_claimant` | always: grave_salt 1 | The Claimant |
 

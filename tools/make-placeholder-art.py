@@ -240,6 +240,14 @@ ICONS = [
     ("hound_tooth", "tooth", "#f0e8d8"),
     ("wenna_comb", "comb", "#c8c4d8"),
     ("hasket_ledger", "book", "#5a3a7a"),
+    # Twinbarrow relics and monster skill (M5)
+    ("twin_rings", "ring", FAMILY["whispering"]),
+    ("split_coin", "coin", FAMILY["feeble"]),
+    ("brother_blade", "blade", FAMILY["wightsworn"]),
+    ("shared_cup", "cup", FAMILY["brine"]),
+    ("two_faced_mask", "mask", FAMILY["leaden"]),
+    ("twin_circlets", "circlet", FAMILY["whispering"]),
+    ("twin_swap", "mirror", "#8c96a0"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [
@@ -247,6 +255,7 @@ RELICS = [
     "reed_circlet", "otter_pin", "eel_bangle", "heron_quill", "silt_mirror", "aelfrun_veil",
     "hound_collar", "fang_necklace", "bone_whistle", "iron_leash", "hunt_horn", "cyneward_spear",
     "ash_ring", "ember_bowl", "char_knife", "cinder_beads", "smoke_glass", "eadric_gauntlet",
+    "twin_rings", "split_coin", "brother_blade", "shared_cup", "two_faced_mask", "twin_circlets",
 ]
 
 
@@ -456,6 +465,15 @@ def icon(d, x0, y0, kind, colour, ground=None):
         d.ellipse([x0 + 13, y0 + 13, x0 + 19, y0 + 19], fill="#9a9aa0", outline=k)
     elif kind == "tooth":
         d.polygon([(x0 + 10, y0 + 5), (x0 + 22, y0 + 5), (x0 + 19, y0 + 18), (x0 + 16, y0 + 29), (x0 + 13, y0 + 18)], fill=c, outline=k)
+    elif kind == "coin":
+        d.pieslice([x0 + 4, y0 + 4, x0 + 28, y0 + 28], 90, 270, fill=c, outline=k)
+        d.pieslice([x0 + 7, y0 + 4, x0 + 31, y0 + 28], 270, 90, fill=shade(c, 0.7), outline=k)
+    elif kind == "mask":
+        d.ellipse([x0 + 5, y0 + 4, x0 + 27, y0 + 28], fill=c, outline=k)
+        d.rectangle([x0 + 16, y0 + 5, x0 + 26, y0 + 27], fill=shade(c, 0.6))
+        d.ellipse([x0 + 9, y0 + 11, x0 + 13, y0 + 15], fill=k)
+        d.ellipse([x0 + 19, y0 + 11, x0 + 23, y0 + 15], fill=k)
+        d.arc([x0 + 10, y0 + 16, x0 + 22, y0 + 24], 20, 160, fill=k, width=2)
     elif kind == "book":
         d.rectangle([x0 + 6, y0 + 5, x0 + 26, y0 + 27], fill=c, outline=k)
         d.rectangle([x0 + 8, y0 + 7, x0 + 24, y0 + 25], outline="#c9a54a")
@@ -499,6 +517,11 @@ CREATURES = [
     ("husk", "figure", "#5a504a"),
     ("hearth_guardian", "figure", "#7a3a22"),
     ("eadric", "king", "#4a4038"),
+    ("twin_shade", "shade", "#6a7480"),
+    ("mirror_wight", "figure", "#b8c4d0"),
+    ("twin_guardian", "figure", "#5a6a7a"),
+    ("osred", "king", "#9aa8b8"),
+    ("oswy", "king", "#c8b8a0"),
 ]
 
 

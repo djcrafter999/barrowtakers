@@ -6,7 +6,7 @@ R31-R41). It grows issue by issue; what it has now:
 
 - The `grave` entity type: a spot wights rise from (no props).
 - The `barrow` map property: `tier`, `king`, `guardian`, `guardianSpot`,
-  `throneSpot`, `entry`, `wight` and `earthfall` (a list of `{ x, y, floor }`).
+  `throneSpot`, an optional `twin`, `entry`, `wight` and `earthfall` (a list of `{ x, y, floor }`).
 - **R31 Wake:** per barrow instance, in the module's store under
   `wake:<instance key>`, from `instances:opened` until the instance is
   closed or released (a new copy starts at 0).
@@ -41,7 +41,10 @@ R31-R41). It grows issue by issue; what it has now:
   override for 90 s, then clears them; `barrows:earthfall` `{ sealed, x,
   y, floor }` fires both times. The king's death sets Wake to 60 and he
   never rises again in that instance. Kings fight with `king_think`
-  (`scripts/kings.ts`).
+  (`scripts/kings.ts`). A barrow with a `twin` (`{ king, throneSpot }`,
+  Twinbarrow) raises both kings at Wrath, and all of this happens only
+  when the second of them dies (the twins fight with `twins_think` and
+  drop their loot by `twin_fell`, `scripts/twins.ts`).
 - **R38 death drops:** when a player dies in a barrow, every relic in
   their bag goes to the ground on the death tile, owned by their party
   (or them alone) for the ownership window; ground items decay after 10

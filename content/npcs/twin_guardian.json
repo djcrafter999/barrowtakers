@@ -1,0 +1,25 @@
+{
+  "name": "Twin Guardian",
+  "sprite": "barrowtakers:bt-twin_guardian",
+  "faction": "barrow",
+  "level": 15,
+  "attributes": {
+    "might": 11,
+    "nerve": 13,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 488
+  },
+  "speedMs": 500,
+  "xp": 400,
+  "loot": "barrowtakers:loot_guardian_t3",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 8,
+    "leash": 20
+  },
+  "onThink": "barrowtakers:monster_think"
+}

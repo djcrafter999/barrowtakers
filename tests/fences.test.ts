@@ -3,6 +3,7 @@ import { Bag } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/shops/shared';
+import type {} from '../modules/curses/shared.ts';
 import type { EntityId } from '@flagstone-engine/schema';
 import type { Bot } from '@flagstone-engine/bots';
 import { scenario } from '@flagstone-engine/testkit';
@@ -33,7 +34,9 @@ scenario('Tallow buys cursed relics at 35% and refuses clean ones; Quennell buys
 
   inventory.give(id, R('gull_brooch'), 1);
   await openShopOf(world, ann, R('ilberd_quennell'), QUENNELL);
-  expect(await sell(world, ann, R('gull_brooch_clean'))).toEqual({ paid: 35 });
+  // Full value, and half again on a day Quennell's patrons commission Leaden (R26; the seeded roll decides).
+  const bonus = world.server.modules.use('curses').commissioned('leaden') ? 17 : 0;
+  expect(await sell(world, ann, R('gull_brooch_clean'))).toEqual({ paid: 35 + bonus });
   expect(await sell(world, ann, R('gull_brooch'))).toEqual({ refused: true, kept: 1 });
   expect(await sell(world, ann, R('hrothmund_helm'))).toEqual({ refused: true, kept: 1 });
   expect(shops.shop(R('shop_quennell'))?.stock ?? []).toEqual([]);

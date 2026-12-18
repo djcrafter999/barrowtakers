@@ -132,11 +132,16 @@ scenario('a marsh-hound runs at a taker who comes within 5 tiles and gives up th
   for (const e of hounds) if (e !== hound) npc.despawn(e);
   const home = { ...(downs.entities.get(hound, Position) as { x: number; y: number }) };
 
-  // Six tiles off it has not noticed her; at five it runs at her.
-  world.command(`teleport ann ${home.x} ${home.y - 6} 0`);
-  await world.advance({ ms: 600 });
-  expect(combat.target(hound)).toBeNull();
-  world.command(`teleport ann ${home.x} ${home.y - 5} 0`);
+  // Six tiles off it has not noticed her; at five it runs at her. It still wanders, so she keeps
+  // six tiles from wherever it stands now, over two of its thinks.
+  for (let i = 0; i < 12; i++) {
+    const p = downs.entities.get(hound, Position) as { x: number; y: number };
+    world.command(`teleport ann ${p.x} ${p.y - 6} 0`);
+    await world.advance({ ms: 100 });
+    expect(combat.target(hound)).toBeNull();
+  }
+  const now = downs.entities.get(hound, Position) as { x: number; y: number };
+  world.command(`teleport ann ${now.x} ${now.y - 5} 0`);
   await world.advance({ seconds: 2 });
   expect(combat.target(hound)).toBe(id);
 

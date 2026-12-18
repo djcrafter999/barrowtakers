@@ -688,5 +688,181 @@
       "eadric"
     ],
     "value": 420
+  },
+  {
+    "id": "twin_rings",
+    "name": "Twinned Rings",
+    "description": "Two silver rings grown into one another, so that neither can be worn without the other. From the barrow of the Twin Kings. Whispering: inside a barrow, the barrow wakes faster. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "twin_rings",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight3",
+      "rank18",
+      "whispers:Os"
+    ],
+    "value": 260
+  },
+  {
+    "id": "twin_rings_clean",
+    "name": "Twinned Rings (cleansed)",
+    "description": "Two silver rings grown into one another, so that neither can be worn without the other. Cleansed at the Saltwell; it was the Twin Kings'. It whispered the name Os.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "twin_rings_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "twins"
+    ],
+    "value": 260
+  },
+  {
+    "id": "split_coin",
+    "name": "Split Coin",
+    "description": "Half a gold coin, cut clean; the other half was buried in the other wing. From the barrow of the Twin Kings. Feeble: your blows are weaker. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "split_coin",
+    "tags": [
+      "relic",
+      "cursed",
+      "feeble",
+      "weight3",
+      "rank18",
+      "whispers:the Halves"
+    ],
+    "value": 220
+  },
+  {
+    "id": "split_coin_clean",
+    "name": "Split Coin (cleansed)",
+    "description": "Half a gold coin, cut clean; the other half was buried in the other wing. Cleansed at the Saltwell; it was the Twin Kings'. It whispered the name the Halves.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "split_coin_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "twins"
+    ],
+    "value": 220
+  },
+  {
+    "id": "brother_blade",
+    "name": "Brother-Blade",
+    "description": "A short sword with a hilt at both ends. Whoever holds it, the other end wants a hand. From the barrow of the Twin Kings. Wightsworn: the dead come for you, and you hit harder. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "brother_blade",
+    "tags": [
+      "relic",
+      "cursed",
+      "wightsworn",
+      "weight3",
+      "rank18",
+      "grasping",
+      "whispers:Born Together"
+    ],
+    "value": 320
+  },
+  {
+    "id": "brother_blade_clean",
+    "name": "Brother-Blade (cleansed)",
+    "description": "A short sword with a hilt at both ends. Whoever holds it, the other end wants a hand. Cleansed at the Saltwell; it was the Twin Kings'. It whispered the name Born Together.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "brother_blade_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "twins"
+    ],
+    "value": 320
+  },
+  {
+    "id": "shared_cup",
+    "name": "Shared Cup",
+    "description": "A two-handled cup with a lip on each side, so two could drink at once and neither first. From the barrow of the Twin Kings. Brine: your health is lower. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "shared_cup",
+    "tags": [
+      "relic",
+      "cursed",
+      "brine",
+      "weight3",
+      "rank18",
+      "whispers:Osred-and-Oswy"
+    ],
+    "value": 240
+  },
+  {
+    "id": "shared_cup_clean",
+    "name": "Shared Cup (cleansed)",
+    "description": "A two-handled cup with a lip on each side, so two could drink at once and neither first. Cleansed at the Saltwell; it was the Twin Kings'. It whispered the name Osred-and-Oswy.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "shared_cup_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "twins"
+    ],
+    "value": 240
+  },
+  {
+    "id": "two_faced_mask",
+    "name": "Two-Faced Mask",
+    "description": "A bronze mask with a face on the inside as well as out. Both are smiling. From the barrow of the Twin Kings. Leaden: you walk slower. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "two_faced_mask",
+    "tags": [
+      "relic",
+      "cursed",
+      "leaden",
+      "weight3",
+      "rank18",
+      "whispers:Who Buried Whom"
+    ],
+    "value": 280
+  },
+  {
+    "id": "two_faced_mask_clean",
+    "name": "Two-Faced Mask (cleansed)",
+    "description": "A bronze mask with a face on the inside as well as out. Both are smiling. Cleansed at the Saltwell; it was the Twin Kings'. It whispered the name Who Buried Whom.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "two_faced_mask_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "twins"
+    ],
+    "value": 280
+  },
+  {
+    "id": "twin_circlets",
+    "name": "Twin Circlets",
+    "description": "Two thin gold circlets on one chain, the crowns of two kings who would not reign apart. From the barrow of the Twin Kings. Whispering: inside a barrow, the barrow wakes faster. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "twin_circlets",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight3",
+      "rank18",
+      "grasping",
+      "regalia"
+    ],
+    "value": 450
+  },
+  {
+    "id": "twin_circlets_clean",
+    "name": "Twin Circlets (cleansed)",
+    "description": "Two thin gold circlets on one chain, the crowns of two kings who would not reign apart. Cleansed at the Saltwell; it was the Twin Kings'. It held no name.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "twin_circlets_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "twins"
+    ],
+    "value": 450
   }
 ]

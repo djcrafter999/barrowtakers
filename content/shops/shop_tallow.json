@@ -22,7 +22,11 @@
       "barrowtakers:ember_bowl",
       "barrowtakers:char_knife",
       "barrowtakers:cinder_beads",
-      "barrowtakers:smoke_glass"
+      "barrowtakers:smoke_glass",
+      "barrowtakers:twin_rings",
+      "barrowtakers:split_coin",
+      "barrowtakers:shared_cup",
+      "barrowtakers:two_faced_mask"
     ]
   },
   "sellRate": 0.35

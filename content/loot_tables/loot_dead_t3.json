@@ -1,0 +1,33 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:tonic_large",
+      "chance": 0.15
+    },
+    {
+      "item": "barrowtakers:twin_rings",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:split_coin",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:shared_cup",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:two_faced_mask",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:brother_blade",
+      "chance": 0.008
+    }
+  ],
+  "currency": {
+    "min": 15,
+    "max": 30
+  }
+}
