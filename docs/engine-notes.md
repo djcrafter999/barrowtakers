@@ -1,0 +1,191 @@
+# Barrowtakers: engine notes
+
+How this game sits on the engine. Config is described in words and
+tables; the game project writes it.
+
+- **Targets:** Flagstone v1.2.0 (the packet was written for v1.1.1; see
+  "Engine changes since the packet" below)
+- **Packet made:** 2026-12-16, Game Studio round 2026-12-v1.1.1-r5
+  (engine brief rebuilt from repository commit `03eac82`)
+
+## Engine changes since the packet
+
+Checked against the engine CHANGELOG and the published 1.2.0 packages on
+2026-12-18. Nothing in 1.1.2, 1.1.3 or 1.2.0 breaks the plan.
+
+- **1.1.3, `npc`:** an NPC's `onThink` now runs every think, also while
+  chasing, returning or fleeing. `king_think`, `twins_think`,
+  `saelred_think` and `claimant_think` rely on this and need no
+  workaround.
+- **1.1.3, `npc`:** NPCs never step onto portal tiles. Wights and
+  Claimants cannot follow a player out through a barrow mouth or a town
+  gate. That suits the design (a Claimant spawns again near its carrier
+  on the next map, R19).
+- **1.1.3, `combat`:** walking away from a selected target no longer
+  snaps back to it, which matters for fleeing a Claimant.
+- **1.2.0:** `flagstone capture <script>` drives the real browser client
+  plus bots and saves PNGs, GIFs and videos, failing on a failed check.
+  Use it for playtest evidence on map, UI and M6 PRs.
+- **1.2.0, `building` and `guilds`:** guild plots. Both modules stay off.
+
+Upgrade at the start of each milestone: read the CHANGELOG since the
+version in `package-lock.json`, bump every `@flagstone-engine/*` package
+together, then validate and test.
+
+## Modules
+
+| Module | On? | Config that matters (in words) | Why |
+|--------|-----|--------------------------------|-----|
+| stats | Yes | Attributes might, nerve, wit (start 5, +1 per level). Resources: health (base 60, +10 per level, +4 per might, regen 1/s, public), focus (base 40, +3 per level, +3 per wit, regen 3/s), ward (base 100, +0 per level, +2 per nerve, regen 0, not public). Derived attack (base 4, +1.5 per level, +1 per might, +0.5 per wit) and defense (base 2, +1 per level, +0.5 per nerve). Max level 15. Default XP curve until M7. | R3; Ward is a resource so `stats:depleted` and the HUD bar come free. |
+| flags | Yes | Defaults. | calling, charter_tier, name flags and name_rank, cat_ flags, ending flags, laid_saelred. |
+| inventory | Yes | Currency named groats. Bag 20. Equip slots head, chest, feet, main_hand, off_hand, neck. Ownership 30 s; decay 10 minutes (so relics dropped on death last, R38). Pickup range 1. | Relics, charms, gear. |
+| combat | Yes | Swing 1.5 s; range 1 (Sling players re-armed at 5 by the callings module); no regen in combat; respawn at the Lychgate (Marrowby) after 5 s, full restore. | R4; the curses module adds the Claimant's combat rule. |
+| npc | Yes | Factions: `barrow` and `wild` hostile to players; `town` and `objects` hostile to nobody (objects attackable). Think every 500 ms. Corpses 3 s (cists 1 s). | Creatures, cists, seal-stones, town. |
+| chat | Yes | Defaults (local 12, global on, whisper on). | Market talk, `/hawk`, system lines. |
+| quests | Yes | Defaults. | Three acts, side quests, contracts. |
+| shops | Yes | Range 2, buy-back 6; per-shop sell rates in content (Tallow 0.35, Quennell 1.0, Cray 0.5). | Fence, antiquarian, charms, tonics, smith. |
+| dialogue | Yes | Defaults, with conditions and actions registered by the game-local modules. | Callings, cleansing, the Laying. |
+| skills | Yes | No starting skills (callings teach them). Hotbar 9. Global cooldown 500 ms. Power stat attack. Default skill damage formula. | Calling and monster skills; curse statuses. |
+| trade | Yes | Defaults (range 3, 12 slots). | The cursed-goods market (R42). |
+| parties | Yes | Max 5; share range 12; XP full; loot round robin. | Barrow parties. |
+| guilds | No | Off in the kit's overrides. | A party-and-market game. |
+| pvp | No | Off. | Co-op only. |
+| instances | Yes | Empty lifetime 5 minutes; max 30 instances per map. | perParty barrows (R31). |
+| building | No | Off. | Nothing is built. |
+| lighting | No (decided in M6) | Not added. | Visual only; would hide curse auras. |
+| particles | Yes | Max 2,000. Added after the kit. | Curse auras, grave dust, earthfall. |
+| weather | No | Not added. | Barrows are underground; the Downs are fine without. |
+| audio | Yes | Music volume 0.4; default cross-fade. Added after the kit. | Wake ambience and stingers. |
+
+Start from **kit-rpg** with guilds, pvp and building turned off in its
+overrides, then add particles and audio after the kit, then the three
+game-local modules. Overrides replace a module's config whole, so write
+each overridden module's full config.
+
+## Game-local modules
+
+| Id | What it does | Depends on | Milestone |
+|----|--------------|------------|-----------|
+| `callings` | Calling choice (dialogue action `choose_calling`, condition `has_calling`), the `calling` flag, starting kits, stat bonuses re-applied on entry, Sling range, skills learned at levels 1, 3, 6, 10. | stats, flags, inventory, combat, skills, dialogue | M2 |
+| `curses` | Curse evaluation and statuses; Leaden walking time; Wightsworn retargeting; Ward drain, regen and warning; the Claimant (spawn, combat rule, fade, outcomes, logout); grave-salt; Grasping return; cleansing panel and rite; names and name-rank; market days, commissions and the sale bonus; `/hawk` and `/commissions`; custom quest objectives (`sold_to_fence`, `cleansed`, `cleansed_item`, `cleansed_commissioned`, `sold_family_clean`, `claim_survived`, `claimant_helped`); the Ward HUD widget and the cleansing panel; key-value store for commissions. | stats, flags, inventory, combat, npc, skills, shops, trade, dialogue, quests, chat, particles | M1 (core), M2, M3 |
+| `barrows` | Wake per instance and its sources; stages; rising from graves; guardians; Wrath with king and earthfall (tile override layer); king death; party scaling; death drops; run summary and the `carried_out` event; charter check at mouths; Hush; the Laying window for Saelred (with `lay_saelred`); custom objectives `carry_out`, `carry_out_risen`, `laid_saelred`; the Wake HUD widget; key-value store keyed by instance. | stats, npc, combat, inventory, instances, parties, flags, quests, chat, audio, particles | M1 (core), M2, M3, M5 |
+
+## Hooks and scripts
+
+- **Formula hooks:** none replaced at launch. The XP curve may be
+  replaced in M7 if pacing misses its targets.
+- **Combat rules:** the curses module adds one rule: a Claimant may
+  attack only its own carrier. Players still cannot attack players.
+- **Skill script effects:** `hush`, `passing_bell`, `claim_touch`,
+  `twin_swap`.
+- **NPC scripts:** `king_think`, `twins_think`, `saelred_think`,
+  `claimant_think`, `shade_pair` (on spawn), `seal_broken` (on death).
+- **Item scripts:** `use_grave_salt`.
+- **Dialogue actions and conditions:** `choose_calling`, `has_calling`,
+  `begin_cleansing`, `ward_test`, `lay_saelred`, `name_rank_at_least`,
+  `knows_saelred`.
+- **Instance policies:** the engine's `perParty` on every barrow map,
+  `shared` on Marrowby and the Downs. No custom policy.
+- **Map properties:** `barrow` on each barrow map (tier, king,
+  guardian, guardian spot, throne spot, earthfall tiles, rising wight),
+  claimed by the barrows module. `music` per map.
+- **Tile properties:** `saltwell` and `saltwell_circle` tags in Marrowby;
+  `marsh` (move cost 1.5), `water` (2), `ash` (1.25) tags.
+- **Triggers:** `pell_mark`, `wenna_shrine`, `lid_reached`,
+  `throne_<barrow>`.
+- **Events used:** inventory `itemAdded`, `itemRemoved`,
+  `equipmentChanged`, `pickedUp`; trade `trade:completed`; shops
+  `shops:sold`; combat `combat:died`; npc `npc:spawned`, `npc:killed`;
+  stats `stats:depleted`; instances `instances:opened`,
+  `instances:closed`.
+- **Admin commands relied on:** `instances:list`, `instances:close`,
+  `quests:start|complete|reset`, `flags:set`, `stats:set` (Ward for
+  tests), `inventory:give`, and the game's own: `barrows:wake <instance>
+  <value>`, `curses:market roll` (new market day), `curses:claim
+  <player>` (testing).
+
+## Performance budget
+
+- **Players:** 20-60 online. Measured engine budget: 100 players and
+  1,000 NPCs on 2 cores (tick p99 26-44 ms against 50 ms).
+- **NPCs:** a barrow instance at Sleeping holds 15-25 NPCs (critters,
+  wights, cists, seal-stones); at Risen up to 24 risen wights more, plus
+  guardian and king: about 50 at worst. With 60 players in 15-20
+  parties, if a third of instances are at Risen at once, that is about
+  15 x 25 + 6 x 25 = 525, plus about 30 in town and on the Downs:
+  under the measured 1,000. Rising caps (R34) are the lever if not.
+- **Instances:** at most 30 per barrow map; released 5 minutes after
+  empty.
+- **Per-second work:** Ward drain for each online player and Wake for
+  each barrow instance are one small update each per second; Wightsworn
+  retargeting runs every 500 ms only in instances with a Wightsworn
+  carrier.
+- **Particles:** curse auras are 2-4 motes per family per carrier; under
+  2,000 in a five-player Wrath fight (checked in M6).
+- **Check:** the M7 load test (60 bots, 15 parties, 30 simulated
+  minutes).
+
+## Engine gaps
+
+### Changing a player's walking time
+
+- **Needed for:** Leaden (R7), M1.
+- **Finding (1.2.0):** a module's server part gets `world`, and the sim
+  reads `Movement.speedMs` at every step (`ticksFor(speedMs x moveCost)`).
+  The server sets it from `player.speedMs` when a character is spawned,
+  so the curses module sets it from that base and the Leaden stacks, and
+  sets it again in `onPlayerArrive` (each map change spawns the
+  character anew). This is writing a core component rather than a
+  documented API, so the engine issue below is still worth filing.
+- **Fallback if that misbehaves:** Leaden applies a short
+  `prevents move` pulse (0.2 s every 1 s per stack) for a similar feel,
+  and the R7 test checks average tiles per second instead.
+- **Engine issue draft:** "core: let modules change an entity's walking
+  speed". Movement time per tile (`speedMs`) is set for NPCs in content,
+  but games want slows, hastes and encumbrance for players too. A
+  documented way for a module or a status modifier to change an
+  entity's walking time (for example a `moveSpeed` stat that movement
+  reads) would cover snares, curses and mounts.
+
+### Refusing an item drop
+
+- **Needed for:** Grasping relics (R13), M3.
+- **Finding (1.2.0):** `ServerContext.guard(check)` can refuse any
+  intent, but the check gets only the instance, the entity and the
+  intent's name, not its data, so it cannot tell which item is being
+  dropped. Refusing every drop while a grasping relic is carried would
+  be wrong. The give-back workaround stays.
+- **Workaround in the game:** on `itemRemoved` followed by a ground item
+  of a grasping relic belonging to that character, the curses module
+  despawns the ground item and gives the relic back in the same tick.
+  The player sees it leave and return, which suits "it crawls back".
+- **Engine issue draft:** "inventory: let modules refuse a drop". Games
+  with soulbound, quest or cursed items need some items never to reach
+  the ground. A hook that may refuse `inventory:drop` per item (with a
+  reason code) would do it without a give-back trick. Passing the
+  intent's data to module guards would do it too.
+
+### No per-item data
+
+- **Needed for:** nothing blocking. The design keeps every copy of a
+  relic identical (design.md, Out of scope), and cleansing swaps the
+  item id for its clean twin.
+- **Workaround in the game:** cursed and clean twins as separate item
+  ids.
+- **Engine issue draft:** none needed now (the brief lists "no random
+  affixes" as a known limit).
+
+### Shared party state
+
+- **Needed for:** Wake per instance and run summaries.
+- **Workaround in the game:** the barrows module keeps them in its
+  key-value store keyed by instance. Quests stay per character.
+- **Engine issue draft:** none needed now (already in the brief's known
+  gaps).
+
+### Server knows what the client sees
+
+- **Needed for:** nothing. The game's horror is pressure (Wake, Ward,
+  the Claimant), not hidden information, so the engine sending every
+  nearby entity regardless of darkness does not matter.
+- **Engine issue draft:** none.

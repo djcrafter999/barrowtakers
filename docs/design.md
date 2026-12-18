@@ -1,0 +1,460 @@
+# Barrowtakers: design
+
+What the game is. Read this before changing the game, and keep it
+current: when a rule, map or system changes, change it here in the same
+commit. Plans and bugs are issues in this repository, not notes here.
+
+Content ids are `barrowtakers:<name>` and are listed in
+`docs/content.md`. The world and quests are in `docs/story.md`.
+
+## Pitch
+
+Barrowtakers is a co-op dungeon extraction game about grave goods that
+fight back. Parties of one to five licensed grave-robbers ("takers")
+walk out of the market town of Marrowby onto the Saltmarsh Downs, break
+into the barrow of a forgotten king, and grab what they can while the
+barrow slowly wakes around them. Every relic they carry out is worth a
+lot and carries a curse: it slows them, bleeds them, weakens them, draws
+the dead to them, or makes the barrow wake faster. Worse, every cursed
+relic drains the carrier's Ward, and when Ward runs out a Claimant comes
+for them, even in the middle of town. Back in Marrowby a taker decides
+what to do with each relic: sell it cheap to the fence, pay to cleanse
+it in a rite only experienced takers may perform, or hand it to another
+player who can bear that curse better. The market is a game of hot
+potato with strings attached. It is for groups of friends who like
+extraction tension and for players who enjoy haggling; it is fun because
+every relic is a small decision with a clock on it, and because other
+players are the best way out of a bad bargain.
+
+## Pillars
+
+1. **The loot fights back.** A relic's value always comes with a cost
+   that ticks while you hold it. No relic is just a number.
+2. **Get out before it wakes.** Inside a barrow, staying longer always
+   pays more and always gets more dangerous, and the party can read
+   exactly how dangerous from one bar.
+3. **Other takers are the way out.** Trading a curse to someone who can
+   bear it, helping a stranger kill their Claimant, buying a relic you
+   can cleanse and they can't: the town is where multiplayer pays.
+4. **Readable curses.** Each curse family has one colour, one icon and
+   one line of effect. A player should know what a relic will do to
+   them before they pick it up.
+
+## Players and sessions
+
+- **Players per world:** 20-60 online. Everyone shares Marrowby and the
+  Saltmarsh Downs; each party has its own copy of a barrow.
+- **How players relate:** co-op inside barrows (parties up to 5);
+  cooperative and mercantile in town (trade, Claimant bounties, hawking
+  relics in global chat). No player can hurt another player.
+- **First 10 minutes:** a new taker wakes at the Lychgate, is pointed by
+  Old Pell to Reeve Hasket, chooses a calling (Spade, Bell or Sling),
+  gets a takers' charter, meets the fence, the cleanser, the
+  antiquarian and the charm-wife in one short walk, then crosses the
+  Downs to Brinebarrow, lifts a relic, feels its curse at once (a grey
+  anvil icon and slower steps), and gets out.
+- **A typical session (45-90 minutes):** buy salt and a charm in town;
+  form or join a party; do two or three barrow runs of 10-15 minutes
+  each; between runs sell to the fence, queue at the Saltwell for a
+  cleansing, trade relics with other takers, collect a commission bonus
+  from the antiquarian; log off with nothing cursed in the bag.
+- **Long-term goals:** learn the names of the kings (name-rank unlocks
+  cleansing of better relics), reach the deeper barrows, finish the
+  three acts and lay King Saelred, complete Quennell's Catalogue of all
+  37 clean relics, and farm Wrath runs for regalia and crown halves.
+
+## Core loop
+
+- **Minute to minute (in a barrow):** move room to room, break cists and
+  seal-stones for relics, fight wights as they rise, watch the Wake bar
+  and each other's Ward, and decide when to turn back to the mouth.
+- **Session loop (barrow to town and back):** run a barrow, carry relics
+  out, then for each relic choose: fence it (fast, 35%), cleanse it
+  (40% fee, a wait at the Saltwell, full price from Quennell and a
+  king's name), or trade it to another player. Spend on charms, salt and
+  gear. Go again.
+- **Long loop:** names raise name-rank, which opens cleansing of tier 2
+  and tier 3 relics and gates the story; the charter opens deeper
+  barrows act by act; the Laying of Saelred ends the story; Wrath runs
+  and the Catalogue carry the endgame.
+
+## Rules
+
+Each rule is enforced by config or a script and has a scenario test (see
+`docs/backlog.md`, last section, for which issue tests which rule).
+
+### Characters
+
+- **R1** A new character chooses one calling, Spade, Bell or Sling, by
+  talking to Reeve Hasket. The choice is stored in the `calling` flag
+  and can never be changed; the Reeve refuses a second choice.
+- **R2** A calling learns its four skills at levels 1, 3, 6 and 10, and
+  never another calling's skills.
+- **R3** Stats: health = 60 + 10 per level above 1 + 4 per might;
+  focus = 40 + 3 per level above 1 + 3 per wit; ward = 100 + 2 per
+  nerve; attack = 4 + 1.5 per level above 1 + 1 per might + 0.5 per
+  wit; defense = 2 + 1 per level above 1 + 0.5 per nerve. Attributes
+  might, nerve and wit start at 5 and gain 1 per level. Callings add +2
+  might (Spade), +2 nerve (Bell) or +2 wit (Sling), re-applied on every
+  entry. Maximum level 15.
+- **R4** A player who dies respawns at the Lychgate in Marrowby after
+  5 s with full health and focus. Ward is not changed by death.
+
+### Relics and curses
+
+- **R5** Every cursed relic is an item tagged `relic`, `cursed`, one
+  family tag (`leaden`, `brine`, `gnawing`, `feeble`, `wightsworn`,
+  `whispering`), one weight tag (`weight1` to `weight4`), and
+  `grasping` if it grasps. Its family, weight, king, value and cleanse
+  rank are listed in `docs/content.md` and never change. Two copies of
+  the same relic are always identical.
+- **R6** While a character has one or more cursed relics of a family
+  in their bag, they have that family's curse status, with stacks equal
+  to the number of such relics, at most 3. The curses module
+  re-evaluates within 1 tick of any bag change (pickup, trade, sale,
+  cleansing, use, drop, loss) and when a character enters the world.
+- **R7** **Leaden** (grey anvil): the carrier's time to walk one tile is
+  20% longer per stack.
+- **R8** **Brine** (blue drop): the carrier's maximum health is 10%
+  lower per stack.
+- **R9** **Gnawing** (red teeth): the carrier takes 1 damage every 4 s
+  per stack. It can kill.
+- **R10** **Feeble** (cracked blade): the carrier's attack is 15% lower
+  per stack.
+- **R11** **Wightsworn** (pale eye): every barrow creature within 8
+  tiles that has line of sight to a Wightsworn carrier switches its
+  target to that carrier on its next think (most stacks first, then
+  nearest). The carrier's attack is 10% higher per stack. It is the one
+  curse some players want.
+- **R12** **Whispering** (open mouth): while the carrier is inside a
+  barrow, the barrow's Wake rises by 1 every 15 s per stack. Outside
+  barrows it does nothing but weigh.
+- **R13** **Grasping** (a hand, drawn on top of the family icon): the
+  relic cannot be sold to the fence or dropped. If it leaves the bag in
+  any way other than trade, cleansing, death or the Claim, it returns to
+  the same character's bag within 1 tick, with the system line "The
+  <relic> crawls back into your pack."
+- **R14** A charm in the `neck` equipment slot wards its family: the
+  wearer gets no status from that family, and that family's relics
+  count half weight towards Ward drain (R16). One charm at a time.
+- **R15** Each cursed relic has a clean twin (`<relic>_clean`) made only
+  by cleansing. A clean relic has no curse, no weight and the tags
+  `relic`, `clean` and its king, and its description names the king and
+  the name it whispered.
+
+### Ward and the Claim
+
+- **R16** Ward drains each second by W / 120, where W is the summed
+  weight of the cursed relics in the bag, warded families counted half.
+  It drains only while the character is in the world.
+- **R17** With W = 0, Ward regenerates 1 every 6 s; while standing on a
+  Saltwell chapel tile, 1 per second. Ward never regenerates while
+  W > 0.
+- **R18** When Ward falls to 30 or below, the player gets the system
+  line "Your Ward is thin. Something has noticed." once per crossing,
+  and the Ward widget pulses until Ward is above 30 again.
+- **R19** When Ward reaches 0, a Claimant spawns on the nearest free
+  tile within 4 tiles of the carrier, in the carrier's instance. It is
+  hostile, it attacks only its carrier (a combat rule forbids any other
+  target), and anyone may attack it. It walks a tile in 1.25 times a
+  player's normal walking time, so an unburdened player can outpace it
+  and a Leaden one cannot. Its level is the carrier's level + 2 and its
+  health three times a normal NPC of that level. A carrier has at most
+  one Claimant.
+- **R20** If the Claimant kills its carrier, the carrier's heaviest
+  cursed relic (ties: highest value, then first in the bag) is destroyed
+  ("returned to the barrow"), the Claimant despawns, and the carrier's
+  Ward is set to 50 when they respawn.
+- **R21** If the carrier has no cursed relic for 3 s, the Claimant fades
+  with no loot. If the Claimant is killed, it drops one grave-salt
+  owned by everyone who damaged it, the carrier's Ward is set to 40,
+  and every player who damaged it and is not its carrier gets one count
+  of the Claimant bounty (the repeatable `barrowtakers:q_claimant_bounty`)
+  if they have it.
+- **R22** Logging out despawns the carrier's Claimant. If Ward is 0 when
+  they enter the world again, a new Claimant spawns after 10 s.
+- **R23** Grave-salt (`barrowtakers:grave_salt`) restores 25 Ward and
+  applies the `salted` status for 10 minutes. While salted, using
+  grave-salt is refused with "The salt has no more to give you yet."
+  and the salt is not used up.
+
+### Selling and cleansing
+
+- **R24** Corvin Tallow, the fence, buys every non-grasping cursed relic
+  at 35% of its value, and nothing else. He sells nothing.
+- **R25** Ilberd Quennell, the antiquarian, buys clean relics at 100% of
+  their value, and nothing else. He sells nothing.
+- **R26** A market day is 2 hours of server time. At the start of each
+  market day two different curse families are commissioned, rolled with
+  the seeded RNG and kept across restarts. Selling a clean relic of a
+  commissioned family to Quennell pays a bonus of 50% of its value on
+  top. The new commissions are announced on the global channel as a
+  system line, and Quennell's dialogue names them.
+- **R27** Cleansing: a player asks Mother Hessel, chooses a cursed relic
+  from their bag in the cleansing panel, and pays 40% of its value
+  (rounded down). They then have 60 s to step onto a free Saltwell
+  circle (there are 4) and must stand on it for 10 s per weight point.
+  Stepping off, dying, logging out, the relic leaving the bag, or the
+  60 s running out cancels the rite and refunds the fee in full. On
+  completion the cursed relic is replaced in the same bag slot by its
+  clean twin. One rite per player at a time; one player per circle.
+- **R28** A relic can be cleansed only if the player's name-rank is at
+  least the relic's cleanse rank: 0 for tier 1, 8 for tier 2, 18 for
+  tier 3 and regalia, 28 for crown halves. Hessel's panel shows
+  ineligible relics greyed, with the rank needed.
+- **R29** The first time a character cleanses a given barrow relic,
+  they learn the king's name it holds (flag `name_<relic>` set to 1) and
+  see it as a whisper line. Name-rank is the number of such flags
+  (0-30), kept in the flag `name_rank` for dialogue and quests. Cleansing the same relic again gives no name. Regalia and
+  crown halves hold no names.
+- **R30** Cleansing a relic gives 15 XP per weight point.
+
+### Barrows and Wake
+
+- **R31** Each barrow map is `perParty`. Wake (0-100) belongs to the
+  instance and starts at 0 when the instance opens. A party member who
+  re-enters a running instance finds its Wake unchanged. Instances are
+  released 5 minutes after they empty, and their Wake with them.
+- **R32** Wake rises by 1 every 9 s while at least one player is inside;
+  by 2 for each relic picked up from the ground in the barrow (each
+  ground item counts once, however many times it changes hands); by 4
+  for each seal-stone broken; and by Whispering (R12). It never passes
+  100.
+- **R33** Stages: Sleeping 0-24, Stirring 25-49, Waking 50-74, Risen
+  75-99, Wrath 100. Stages only rise: lowering Wake (Hush, a king's
+  death) delays the next stage but never returns to an earlier one.
+  Entering a stage shows a system line and plays its stinger to everyone
+  inside.
+- **R34** Rising dead: in Stirring, every 45 s one wight rises from each
+  of the 2 graves nearest to any player (at most 12 risen alive); in
+  Waking, every 30 s from 3 graves (at most 18); in Risen and Wrath,
+  every 20 s from 4 graves (at most 24). On reaching Risen the barrow's
+  guardian spawns once at its guardian spot.
+- **R35** Wrath: the barrow's king rises in the throne room, and the
+  earthfall tiles listed in the map's properties become walls for 90 s,
+  sealing the way to the mouth; then they clear. If the king dies, Wake
+  is set to 60, the king's loot drops (its regalia among it), and the
+  king does not rise again in that instance.
+- **R36** Hush (the Bell skill `barrowtakers:hush`) lowers the Wake of
+  the caster's instance by 8, at least to 0. Outside a barrow it fails
+  with "There is nothing here to hush." and its cooldown is not spent.
+- **R37** Every barrow creature spawned in a barrow instance (spawner,
+  rising or king) gets +25% maximum health for each player in the
+  instance beyond the first, counted when it spawns.
+- **R38** When a player dies inside a barrow, every relic in their bag
+  drops on their death tile, owned by their party (or by them alone)
+  for the ownership window, and stays 10 minutes. Nothing else drops.
+- **R39** When a player leaves a barrow by its mouth carrying relics,
+  everyone in the party who is in that instance gets a run summary as
+  system lines: relics carried out by each member, their total value,
+  the highest Wake reached and the run's length.
+- **R40** A barrow mouth refuses a player whose charter tier (flag
+  `charter_tier`) is below the barrow's tier, with "Your charter does not
+  run that far, taker." Each party member is checked alone. Tier 1 comes
+  with the charter (`barrowtakers:q_charter`), tier 2 at the end of
+  Act 1, tier 3 at the end of Act 2.
+- **R41** Barrow creatures are faction `barrow`, hostile to players.
+  Marrowby has no hostile creatures. On the Downs only adders and
+  marsh-hounds are hostile.
+
+### Market and chat
+
+- **R42** Trade moves cursed and clean relics like any other item.
+  After a completed trade, both players' curse statuses and Ward drain
+  match their new bags within 1 tick (R6, R16).
+- **R43** `/hawk <bag slot> <price>` posts one global system line:
+  "<player> hawks <relic> (<family>, weight <w>, rank <r>) for <price>
+  groats at <place>." It is refused for empty slots and non-relic
+  items, and allowed once per 60 s per player.
+- **R44** Gaining or losing a curse family shows a system line to the
+  carrier ("The Gull Brooch's curse settles on you: Leaden." /
+  "Leaden lifts.").
+
+### Story and progression
+
+- **R45** Quests start only from dialogue. Acts are gated by
+  `charter_tier` and quest prerequisites as `docs/story.md` lists.
+- **R46** The Laying: in the Long Barrow at Wrath, when Saelred's
+  health falls below 25% he kneels at the Lid, cannot be attacked and
+  does not attack for 30 s. If, in that time, a player in the instance
+  who knows all five of Saelred's names (flags `name_nail_bracelet`,
+  `name_lid_tablet`, `name_last_breath_flask`, `name_unrung_bell`,
+  `name_burial_chain`) talks to the Lid and speaks them, Saelred is laid:
+  he despawns, his loot drops (one crown half), every player in the
+  instance gets the flag `laid_saelred` and progress on
+  `barrowtakers:q_the_laying`. If nobody does, he rises again at 50%
+  health. He cannot be killed outright.
+- **R47** XP comes from kills (each NPC's `xp`, to everyone who damaged
+  it), cleansing (R30) and quests. Lifting, selling and trading give
+  none.
+
+## Systems
+
+### Stats (stats module)
+
+Attributes might, nerve, wit. Resources health (public bar, regen 1/s
+out of combat), focus (regen 3/s) and ward (no engine regen; the curses
+module drains and restores it). Derived attack and defense. Formulas in
+R3. Max level 15; default XP curve (`100 x level^1.5` to next) unless the
+M7 balance pass changes it.
+
+### Callings (game-local `callings`)
+
+| Calling | Role | Bonus | Skills (levels 1, 3, 6, 10) |
+|---------|------|-------|-----------------------------|
+| Spade | Front line, digger | +2 might | Spadework, Shore Up, Bury, Earthbreaker |
+| Bell | Support, Wake control | +2 nerve | Toll, Knell, Hush, Passing Bell |
+| Sling | Ranged, control | +2 wit | Sling Stone, Pepper Shot, Tripline, Volley |
+
+Bell's Passing Bell restores 10 Ward to allies within 3 tiles; it is the
+only Ward healing besides salt and the Saltwell. Skill numbers are in
+`docs/content.md`.
+
+### Curses (game-local `curses`)
+
+Owns R5-R30, R42-R44. Watches bag and equipment changes; keeps one
+status per family (`barrowtakers:curse_<family>`) with stacks equal to
+the carried count; changes walking time for Leaden; retargets barrow
+creatures for Wightsworn; tells the barrows module about Whispering
+carriers; drains and restores Ward each second; spawns and drives the
+Claimant; runs the cleansing panel and rite; keeps commissions and
+market days in its key-value store; adds the `/hawk` command; pays the
+commission bonus on `shops:sold`.
+
+### Barrows (game-local `barrows`)
+
+Owns R31-R41. Keeps Wake per barrow instance in its store, raises it
+from time, pickups, seal-stones and Whispering; changes stages; rises
+wights from graves; spawns the guardian and the king; seals and clears
+earthfall with the tile override layer; scales creature health by party
+size; drops relics on death; posts run summaries; checks the charter at
+each mouth. HUD widget: Wake bar with stage name.
+
+### Fights
+
+Combat is the engine's swing timer (1.5 s) plus calling skills. Barrow
+creatures are slow and hit hard; wights rise in numbers rather than
+being strong one by one. Kings have two or three skills each, run by
+their think scripts. Players cannot fight players.
+
+### Shops and economy
+
+Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
+(charms and salt), Hessel (tonics), Cray (weapons and armour). Prices in
+`docs/content.md`.
+
+## Progression and economy
+
+- **Levels:** cap 15. Pacing targets: level 5 in about 1.5 hours,
+  level 10 in about 5 hours, level 15 in about 12 hours.
+- **Acts:** Act 1 in about 2 hours (Brinebarrow, Reedbarrow), Act 2 by
+  about 6 hours (Houndbarrow, Ashbarrow), Act 3 by about
+  10-12 hours (Twinbarrow, the Long Barrow and the Laying).
+- **Relic tiers and values:**
+
+| Tier | Weight | Value | Cleanse rank | Fence pays | Cleanse fee | Net after cleansing |
+|------|--------|-------|--------------|------------|-------------|---------------------|
+| 1 | 1 | 30-50 | 0 | 35% | 40% | 60% (+50% if commissioned) |
+| 2 | 2 | 100-140 | 8 | 35% | 40% | 60% |
+| 3 | 3 | 220-320 | 18 | 35% | 40% | 60% |
+| Regalia | 3 | 400-450 | 18 | never (grasping) | 40% | 60% |
+| Crown half | 4 | 600 | 28 | never (grasping) | 40% | 60% |
+
+  This spread is the market: a taker who cannot cleanse a tier 2 relic
+  gets 35% from the fence, a taker who can cleanse it makes 60%, so
+  trades settle somewhere around 45-55% of value, and higher when the
+  family is commissioned or the buyer wears the right charm.
+- **Income targets:** a tier 1 run of 6-8 relics earns about 100 groats
+  fenced or 200 cleansed; a tier 3 run of 5 relics earns about 450
+  fenced or 800 cleansed.
+- **Sinks:** cleansing fees, charms (60-90), grave-salt (40), tonics,
+  gear (tier 1 15-40, tier 2 120-200, tier 3 400-600), relics lost to
+  Claimants and deaths.
+- **Ward pacing:** a tier 1 haul (weight 6) drains 110 Ward in about 37
+  minutes; a tier 2 haul (weight 10) in about 22; a tier 3 haul (weight
+  15) in about 15. Heavy hauls must be sold, traded or cleansed fast.
+
+## Multiplayer
+
+- **Parties:** up to 5, round-robin loot, full XP to members within 12
+  tiles. Barrows are per party; a player without a party gets a copy of
+  their own.
+- **Trade:** the engine trade window (3 tiles, ready and confirm). Relics
+  are the main goods. `/hawk` posts offers to global chat.
+- **Cooperation in town:** anyone can fight anyone's Claimant, and the
+  Reeve pays a bounty for it. The Saltwell has 4 circles, so cleansing
+  is a short, friendly queue.
+- **No PvP.** No player can damage another. A Claimant's combat rule
+  stops it hitting bystanders, so helping is safe.
+- **Griefing protections:** drops in barrows belong to the party; trades
+  need both confirms; `/hawk` is rate-limited; Grasping relics cannot be
+  dumped on the ground for others.
+- **Logging out mid-barrow:** the player leaves the party (engine), the
+  instance keeps running for 5 minutes after it empties. Logging back in
+  inside 5 minutes returns them to the same instance; later, to a fresh
+  copy at the mouth (engine behaviour). Ward does not drain offline.
+
+## Maps
+
+| Map | Floors | What it is | Instance policy | Connects to |
+|-----|--------|------------|-----------------|-------------|
+| Marrowby (`barrowtakers:marrowby`) | 0 | Market town: Market Cross, Drowned Lamb, Saltwell chapel, Quennell's, Gessop's, Cray's smithy, Reeve's Hall, Lychgate | shared | Downs (east gate) |
+| Saltmarsh Downs (`barrowtakers:downs`) | 0 | Open downland and salt marsh with six barrow mouths | shared | Marrowby, every barrow |
+| Brinebarrow (`barrowtakers:brinebarrow`) | 0, -1 | Tier 1 barrow of the Salt-King | perParty | Downs |
+| Reedbarrow (`barrowtakers:reedbarrow`) | 0, -1 | Tier 1 drowned barrow of the Reed Queen | perParty | Downs |
+| Houndbarrow (`barrowtakers:houndbarrow`) | 0, -1 | Tier 2 kennel barrow of the Hound-Lord | perParty | Downs |
+| Ashbarrow (`barrowtakers:ashbarrow`) | 0, -1 | Tier 2 burned barrow of Eadric Ashhand, with Wenna's shrine | perParty | Downs |
+| Twinbarrow (`barrowtakers:twinbarrow`) | 0, -1 | Tier 3 mirrored barrow of the Twin Kings | perParty | Downs |
+| The Long Barrow (`barrowtakers:long_barrow`) | 0, -1, -2 | Tier 3 barrow of Saelred the Unburied | perParty | Downs |
+
+Every barrow has the same grammar so players learn it once: the mouth
+and an entry hall on floor 0, side vaults behind seal-stones, graves in
+every room (where wights rise), cists with relics, stairs down, a
+guardian spot, and the throne room at the deepest point. The earthfall
+tiles are a 3-tile-wide band across the passage between the entry hall
+and the rest of the barrow.
+
+## Modules
+
+Engine modules on: stats, flags, inventory, combat, npc, chat, quests,
+shops, dialogue, skills, trade, parties, instances (from kit-rpg), plus
+particles and audio. Off: guilds, pvp, building (turned off in the kit's
+overrides), lighting and weather (not added). Game-local modules:
+`callings`, `curses`, `barrows`. Config is in `docs/engine-notes.md`.
+
+## UI and controls
+
+- Engine panels: bag (I), equipment (C), skill book (K), hotbar 1-9,
+  chat, quest log and tracker, shop window, trade window (T), party
+  frames.
+- Game widgets: **Ward bar** under the health bar (pulses at 30 or
+  less); **Wake bar** at the top centre inside barrows, with the stage
+  name and its colour; **curse icons** come from the engine's status
+  icons, one per family with its stack count.
+- **Cleansing panel**, opened from Hessel's dialogue: each cursed relic
+  in the bag with fee, time, rank needed, and a Begin button; then a
+  countdown while the rite runs.
+- **Item tooltips** for relics show family icon, one-line effect,
+  weight, king, cleanse rank and value.
+- Commands: `/hawk <slot> <price>`, `/commissions` (prints today's two
+  families and time left).
+
+## Out of scope
+
+- Player stalls, auction house, mail or offline trade (the market is
+  face-to-face on purpose; see the README's note on Gloam Market).
+- PvP, guilds, building, crafting.
+- Lighting and weather. Barrows read as dark through their tiles and
+  sound, not a lighting system (see Open questions).
+- Random affixes or per-item state: two copies of a relic are always
+  identical (the engine has no per-item data).
+- Mobile, touch and gamepad.
+
+## Open questions
+
+- Should lighting be added at M6 for darker barrows? It was left out at
+  selection; it is visual only and would cost little. Decide in M6.
+- Is 35% / 40% the right fence-to-cleansing spread once real players
+  trade? The M7 balance pass checks average trade prices against it.
+- Does Wightsworn make Spade players hoard Wightsworn relics so much
+  that the curse stops feeling like a curse? Watch in M3 playtests.

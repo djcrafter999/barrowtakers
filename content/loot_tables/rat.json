@@ -1,0 +1,6 @@
+{
+  "rolls": 1,
+  "entries": [{ "item": "barrowtakers:potion", "weight": 3 }, { "item": "barrowtakers:short_sword", "weight": 1 }],
+  "always": [{ "item": "barrowtakers:rat_tail", "chance": 1 }],
+  "currency": { "min": 1, "max": 3 }
+}
