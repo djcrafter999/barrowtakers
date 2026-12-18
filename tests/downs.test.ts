@@ -47,6 +47,7 @@ scenario('a Downs adder attacks a taker who comes within 2 tiles; nothing in Mar
 scenario('the mouths of barrows not built yet say "This barrow is not open."', async (t) => {
   const world = await t.startGame(game);
   const ann = await world.bot('ann');
+  world.server.modules.use('flags').set(ann.self().id as EntityId, 'charter_tier', 3);
   const mouth = MOUTHS.twinbarrow;
   world.command(`teleport ann ${mouth.x} ${mouth.y + 1} 0 barrowtakers:downs`);
   await ann.waitFor(() => ann.mapId() === R('downs'), { what: 'the Downs' });
@@ -76,4 +77,25 @@ scenario('a taker without a charter is refused at the Brinebarrow mouth with the
   await bob.waitFor(() => bob.mapId() === R('brinebarrow'), { what: 'Brinebarrow', timeoutTicks: 40 });
   expect(bob.heard().some((l) => l.text.includes('charter'))).toBe(false);
   expect(world.server.modules.use('barrows').config.charterRefused).toBe('Your charter does not run that far, taker.');
+});
+
+scenario('a tier-1 taker is refused at the Houndbarrow mouth with the R40 line; a tier-2 taker hears it is not open yet (R40)', async (t) => {
+  const world = await t.startGame(game);
+  const flags = world.server.modules.use('flags');
+  const [ann, bob] = await world.bots('ann', 'bob');
+  flags.set(ann.self().id as EntityId, 'charter_tier', 1);
+  flags.set(bob.self().id as EntityId, 'charter_tier', 2);
+  const mouth = MOUTHS.houndbarrow;
+  for (const b of [ann, bob]) {
+    world.command(`teleport ${b.self().name} ${mouth.x} ${mouth.y + 1} 0 barrowtakers:downs`);
+    await b.waitFor(() => b.mapId() === R('downs'), { what: 'the Downs' });
+    await world.advance({ ticks: 2 });
+    await b.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });
+    await b.waitFor(() => b.heard().length > 0, { what: 'the mouth to answer', timeoutTicks: 40 });
+    await b.intent('core:moveTo', { x: mouth.x + 1, y: mouth.y + 2, floor: 0 });
+    await world.advance({ seconds: 1 });
+  }
+  expect(ann.heard().map((l) => l.text)).toContain('Your charter does not run that far, taker.');
+  expect(bob.heard().map((l) => l.text)).toContain('This barrow is not open.');
+  expect(bob.heard().map((l) => l.text)).not.toContain('Your charter does not run that far, taker.');
 });
