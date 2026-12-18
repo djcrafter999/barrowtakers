@@ -484,6 +484,7 @@ CREATURES = [
     ("cyneward", "king", "#b09070"),
     ("moth", "moth", "#a09a90"),
     ("marsh_hound", "hound", "#5a6a4a"),
+    ("wenna", "shade", "#c8c4d8"),
     ("husk", "figure", "#5a504a"),
     ("hearth_guardian", "figure", "#7a3a22"),
     ("eadric", "king", "#4a4038"),

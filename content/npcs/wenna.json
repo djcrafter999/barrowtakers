@@ -1,0 +1,8 @@
+{
+  "name": "Wenna, the barrow-wife",
+  "sprite": "barrowtakers:bt-wenna",
+  "faction": "town",
+  "attackable": false,
+  "level": 1,
+  "behaviour": { "fightsBack": false }
+}

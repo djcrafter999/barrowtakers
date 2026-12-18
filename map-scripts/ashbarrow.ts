@@ -43,7 +43,7 @@ export const GUARDIAN_SPOT = at(28, 19, -1);
 export const THRONE_SPOT = at(28, 39, -1);
 /** The door of the Hearth Throne room. */
 export const THRONE_DOOR = at(28, 29, -1);
-/** Wenna's shrine: the trigger before her altar, and where she stands (#54). */
+/** Wenna's shrine: the trigger before her altar, and where she appears when a taker first reaches it. */
 export const SHRINE = at(6, 20, -1);
 export const WENNA_SPOT = at(6, 17, -1);
 /** The seal-stone in the doorway of the Hasket vault, and the vault itself (the ledger, #55). */
@@ -149,7 +149,8 @@ export default (b: MapBuilder): string => {
   for (const [id, npc, c, count] of SLEEPING)
     m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
-  m.place({ id: 'wenna_shrine', type: 'trigger', x: SHRINE.x, y: SHRINE.y, floor: SHRINE.floor, props: { onEnter: 'barrowtakers:reached' } });
+  // Wenna appears on her altar when a taker first steps before it (scripts/wenna.ts).
+  m.place({ id: 'wenna_shrine', type: 'trigger', x: SHRINE.x, y: SHRINE.y, floor: SHRINE.floor, props: { onEnter: 'barrowtakers:wenna_shrine' } });
   m.place({ id: 'throne_ashbarrow', type: 'trigger', x: THRONE_DOOR.x, y: THRONE_DOOR.y, floor: THRONE_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({
     id: 'mouth',
