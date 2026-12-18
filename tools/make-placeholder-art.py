@@ -140,6 +140,13 @@ ICONS = [
     ("handbell", "bell", "#c9a54a"),
     ("leather_sling", "sling", "#8a5a34"),
     ("waxed_jerkin", "jerkin", "#7a6a48"),
+    # Spade skills and statuses (M2)
+    ("spadework", "spade", "#d0b070"),
+    ("shore_up", "shield", "#8a7a5a"),
+    ("bury", "mound", "#6a5638"),
+    ("earthbreaker", "crack", "#a07040"),
+    ("shored", "shield", "#c8b890"),
+    ("buried", "mound", "#4a3a2a"),
 ]
 
 
@@ -211,6 +218,40 @@ def icon(d, x0, y0, kind, colour, ground=None):
     elif kind == "jerkin":
         d.polygon([(x0 + 6, y0 + 8), (x0 + 12, y0 + 5), (x0 + 16, y0 + 9), (x0 + 20, y0 + 5), (x0 + 26, y0 + 8), (x0 + 24, y0 + 14), (x0 + 23, y0 + 28), (x0 + 9, y0 + 28), (x0 + 8, y0 + 14)], fill=c, outline=k)
         d.line([x0 + 16, y0 + 9, x0 + 16, y0 + 28], fill=k)
+    elif kind == "shield":
+        d.polygon([(x0 + 7, y0 + 5), (x0 + 25, y0 + 5), (x0 + 25, y0 + 17), (x0 + 16, y0 + 28), (x0 + 7, y0 + 17)], fill=c, outline=k)
+        d.line([x0 + 16, y0 + 7, x0 + 16, y0 + 25], fill=k)
+    elif kind == "mound":
+        d.pieslice([x0 + 3, y0 + 10, x0 + 29, y0 + 38], 180, 360, fill=c, outline=k)
+        d.rectangle([x0 + 14, y0 + 6, x0 + 18, y0 + 14], fill="#d8d4c8", outline=k)
+    elif kind == "crack":
+        d.rectangle([x0 + 3, y0 + 18, x0 + 29, y0 + 28], fill=c, outline=k)
+        d.line([x0 + 6, y0 + 28, x0 + 12, y0 + 20, x0 + 17, y0 + 25, x0 + 22, y0 + 16, x0 + 26, y0 + 22], fill=k, width=2)
+        for x, y in ((8, 10), (16, 6), (24, 9)):
+            d.rectangle([x0 + x, y0 + y, x0 + x + 3, y0 + y + 3], fill=c, outline=k)
+    elif kind == "rings":
+        for r in (4, 8, 12):
+            d.arc([x0 + 16 - r, y0 + 16 - r, x0 + 16 + r, y0 + 16 + r], 0, 360, fill=c, width=2)
+        d.ellipse([x0 + 14, y0 + 14, x0 + 18, y0 + 18], fill=c)
+    elif kind == "hush":
+        d.ellipse([x0 + 5, y0 + 5, x0 + 27, y0 + 27], fill=c, outline=k)
+        d.line([x0 + 10, y0 + 18, x0 + 22, y0 + 18], fill=k, width=2)
+        d.rectangle([x0 + 15, y0 + 8, x0 + 17, y0 + 24], fill="#f0ece0")
+    elif kind == "stone":
+        d.ellipse([x0 + 9, y0 + 9, x0 + 23, y0 + 22], fill=c, outline=k)
+        for i in range(3):
+            d.line([x0 + 2 + i * 2, y0 + 12 + i * 3, x0 + 8, y0 + 12 + i * 3], fill=c)
+    elif kind == "pepper":
+        for x, y in ((8, 8), (18, 6), (12, 16), (22, 15), (7, 23), (17, 24)):
+            d.ellipse([x0 + x, y0 + y, x0 + x + 5, y0 + y + 5], fill=c, outline=k)
+    elif kind == "rope":
+        d.line([x0 + 3, y0 + 20, x0 + 29, y0 + 20], fill=c, width=3)
+        d.rectangle([x0 + 3, y0 + 14, x0 + 6, y0 + 28], fill="#7a5a3a", outline=k)
+        d.rectangle([x0 + 26, y0 + 14, x0 + 29, y0 + 28], fill="#7a5a3a", outline=k)
+        d.arc([x0 + 10, y0 + 6, x0 + 22, y0 + 18], 180, 360, fill=k, width=2)
+    elif kind == "volley":
+        for x, y in ((6, 6), (16, 4), (24, 10), (8, 16), (18, 14), (12, 24), (22, 22)):
+            d.ellipse([x0 + x, y0 + y, x0 + x + 5, y0 + y + 5], fill=c, outline=k)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)

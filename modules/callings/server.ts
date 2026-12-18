@@ -27,8 +27,7 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
   };
 
   /** R2: every skill of the calling up to the character's level, and none of another calling's. */
-  const teach = (id: EntityId, mine: CallingId) => {
-    const level = stats.level(id);
+  const teach = (id: EntityId, mine: CallingId, level = stats.level(id)) => {
     for (const c of CALLINGS) {
       for (const { level: at, skill } of config.callings[c].skills) {
         if (c !== mine) {
@@ -85,9 +84,10 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
     const range = mine === undefined ? undefined : config.callings[mine].range;
     if (range !== undefined) combat.arm(id, { range });
   });
-  ctx.on(LeveledUp, (_i, { entity }) => {
+  // The event comes before the stats component holds the new level, so take the level from it.
+  ctx.on(LeveledUp, (_i, { entity, level }) => {
     const mine = calling(entity as EntityId);
-    if (mine !== undefined) teach(entity as EntityId, mine);
+    if (mine !== undefined) teach(entity as EntityId, mine, level);
   });
 
   const dialogue = ctx.use('dialogue');

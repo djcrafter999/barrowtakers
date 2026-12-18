@@ -1,0 +1,24 @@
+{
+  "name": "Earthbreaker",
+  "description": "Break the floor in a cone 3 long: 12 + 0.9 x attack.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "earthbreaker"
+  },
+  "cost": {
+    "focus": 25
+  },
+  "cooldownMs": 12000,
+  "range": 3,
+  "targeting": "direction",
+  "shape": {
+    "type": "cone",
+    "length": 3
+  },
+  "effects": [
+    {
+      "damage": 12,
+      "scale": 0.9
+    }
+  ]
+}

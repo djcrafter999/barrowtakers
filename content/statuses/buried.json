@@ -1,0 +1,13 @@
+{
+  "name": "Buried",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "buried"
+  },
+  "durationMs": 2000,
+  "stacking": "refresh",
+  "prevents": [
+    "move",
+    "cast"
+  ]
+}
