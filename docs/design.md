@@ -244,10 +244,13 @@ Each rule is enforced by config or a script and has a scenario test (see
 - **R38** When a player dies inside a barrow, every relic in their bag
   drops on their death tile, owned by their party (or by them alone)
   for the ownership window, and stays 10 minutes. Nothing else drops.
-- **R39** When a player leaves a barrow by its mouth carrying relics,
-  everyone in the party who is in that instance gets a run summary as
-  system lines: relics carried out by each member, their total value,
-  the highest Wake reached and the run's length.
+- **R39** A run ends when the last taker leaves the barrow instance.
+  If anyone carried relics out by the mouth, everyone who took part in
+  the run gets one run summary as system lines: relics carried out by
+  each member, their total value, the highest Wake reached and the run's
+  length. Each taker who leaves by the mouth with relics fires
+  `barrows:carriedOut` (quests count it). A taker who died carries
+  nothing out.
 - **R40** A barrow mouth refuses a player whose charter tier (flag
   `charter_tier`) is below the barrow's tier, with "Your charter does not
   run that far, taker." Each party member is checked alone. Tier 1 comes

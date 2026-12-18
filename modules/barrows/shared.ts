@@ -65,6 +65,13 @@ export const Earthfall = defineEvent({
   broadcast: true,
 });
 
+/** A taker came out of a barrow by its mouth carrying relics (for quests: `carry_out`). */
+export const CarriedOut = defineEvent({
+  name: 'barrows:carriedOut',
+  schema: z.strictObject({ barrow: z.string(), player: z.number(), relics: z.number().int(), items: z.array(z.string()) }),
+  broadcast: false,
+});
+
 /** A barrow entered a new stage: the stinger (M6 sound) for everyone inside. */
 export const StageRisen = defineEvent({
   name: 'barrows:stage',
@@ -83,7 +90,7 @@ export const barrowsModule = defineModule({
     grave: z.strictObject({}),
   },
   mapProperties: { barrow: BarrowPropertySchema },
-  events: { WakeChanged, StageRisen, Earthfall },
+  events: { WakeChanged, StageRisen, Earthfall, CarriedOut },
 });
 
 /** What other modules and scripts get from ctx.use('barrows'). */

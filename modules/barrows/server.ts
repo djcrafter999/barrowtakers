@@ -8,7 +8,7 @@ import { NpcKilled } from '@flagstone-engine/npc/shared';
 import { type EntityId, firstGids } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
-import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, Earthfall, STAGES, StageRisen, WakeChanged } from './shared.ts';
+import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, CarriedOut, Earthfall, STAGES, StageRisen, WakeChanged } from './shared.ts';
 
 interface WakeState {
   wake: number;
@@ -26,9 +26,14 @@ interface WakeState {
   king: 'sleeping' | 'risen' | 'dead';
   /** Tick when earthfall clears, while it seals the way out. */
   sealedUntil: number;
+  /** Tick the instance opened (the run's length, R39). */
+  openedAt: number;
+  /** Takers who were inside during the run, and what each carried out by the mouth. */
+  members: string[];
+  carried: Record<string, string[]>;
 }
 
-const fresh = (): WakeState => ({ wake: 0, stage: 0, highest: 0, dropped: {}, lastRise: -1, risen: [], guardian: false, king: 'sleeping', sealedUntil: -1 });
+const fresh = (): WakeState => ({ wake: 0, stage: 0, highest: 0, dropped: {}, lastRise: -1, risen: [], guardian: false, king: 'sleeping', sealedUntil: -1, openedAt: -1, members: [], carried: {} });
 
 export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   const { config, world } = ctx;
@@ -50,7 +55,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     if (barrowOf(instance) === undefined) return undefined;
     const s = ctx.store.get(key(instance)) as WakeState | undefined;
     if (s !== undefined) return s;
-    const made = fresh();
+    const made = { ...fresh(), openedAt: instance.tick };
     ctx.store.set(key(instance), made);
     return made;
   };
@@ -211,7 +216,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   };
 
   ctx.on(InstanceOpened, (instance) => {
-    if (barrowOf(instance) !== undefined) write(instance, fresh());
+    if (barrowOf(instance) !== undefined) write(instance, { ...fresh(), openedAt: instance.tick });
   });
   ctx.on(InstanceClosed, (instance) => ctx.store.delete(key(instance)));
   ctx.onInstanceReleased((instance) => ctx.store.delete(key(instance)));
@@ -263,8 +268,81 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     }
   });
 
-  // The Wake bar: tell a player what they walked into (or that they left).
-  ctx.onPlayerArrive((instance, id) => send(instance, read(instance), [id]));
+  // ---- R39: the run summary, and the carried_out event ----
+
+  /** Where each taker (by name) last was: a barrow instance, or nowhere. */
+  const inBarrow = new Map<string, { instance: MapInstance; died: boolean }>();
+  const nameOf = (id: EntityId) => ctx.players().find((p) => p.entity === id)?.name;
+  const mapName = (instance: MapInstance) => {
+    const short = instance.mapId.split(':')[1] ?? instance.mapId;
+    return short.charAt(0).toUpperCase() + short.slice(1).replace(/_/g, ' ');
+  };
+  const clock = (ms: number) => `${Math.floor(ms / 60_000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+
+  const summary = (instance: MapInstance, s: WakeState): string[] => {
+    const value = (items: readonly string[]) => items.reduce((sum, i) => sum + (inventory.item(i)?.value ?? 0), 0);
+    const ms = (instance.tick - s.openedAt) * (1000 / world.tickRate);
+    const lines = [`Run summary, ${mapName(instance)}: ${clock(ms)} long, highest Wake ${s.highest}.`];
+    let total = 0;
+    for (const name of s.members) {
+      const items = s.carried[name] ?? [];
+      total += value(items);
+      const names = items.map((i) => inventory.item(i)?.name ?? i);
+      lines.push(`  ${name}: ${names.length === 0 ? 'nothing' : `${names.join(', ')} (${value(items)} groats)`}`);
+    }
+    lines.push(`  Carried out: ${total} groats in relics.`);
+    return lines;
+  };
+
+  /** The run ends when its last taker is out: everyone who took part gets the summary, if anything came out. */
+  const maybeEndRun = (instance: MapInstance) => {
+    const s = read(instance);
+    if (s === undefined || players(instance).length > 0) return;
+    if (Object.values(s.carried).some((c) => c.length > 0)) {
+      const lines = summary(instance, s);
+      const to = s.members.map((n) => ctx.findPlayer(n)?.entity).filter((e): e is EntityId => e !== undefined);
+      for (const line of lines) chat.system(line, to);
+    }
+    write(instance, { ...s, members: [], carried: {} });
+  };
+
+  ctx.on(Died, (instance, { entity }) => {
+    const name = nameOf(entity as EntityId);
+    const was = name === undefined ? undefined : inBarrow.get(name);
+    if (was !== undefined && was.instance === instance) was.died = true;
+  });
+
+  ctx.onPlayerArrive((instance, id) => {
+    send(instance, read(instance), [id]); // the Wake bar: what they walked into, or that they left
+    const name = nameOf(id);
+    if (name === undefined) return;
+    const was = inBarrow.get(name);
+    if (was !== undefined && was.instance !== instance) {
+      inBarrow.delete(name);
+      const s = read(was.instance);
+      if (s !== undefined && !was.died) {
+        // Out by the mouth (a death sends them to the Lychgate instead).
+        const items: string[] = [];
+        for (const slot of instance.entities.get(id, Bag)?.slots ?? [])
+          if (slot !== null && isRelic(slot.item)) for (let i = 0; i < slot.count; i++) items.push(slot.item);
+        if (items.length > 0) {
+          write(was.instance, { ...s, carried: { ...s.carried, [name]: [...(s.carried[name] ?? []), ...items] } });
+          instance.events.emit(CarriedOut, { barrow: was.instance.mapId, player: id, relics: items.length, items });
+        }
+      }
+      maybeEndRun(was.instance);
+    }
+    const s = read(instance);
+    if (s !== undefined) {
+      inBarrow.set(name, { instance, died: false });
+      if (!s.members.includes(name)) write(instance, { ...s, members: [...s.members, name] });
+    }
+  });
+  ctx.onPlayerLeave((instance, id) => {
+    const name = nameOf(id);
+    if (name !== undefined) inBarrow.delete(name);
+    if (read(instance) !== undefined) instance.scheduler.after(50, () => maybeEndRun(instance));
+  });
 
   ctx.command({
     name: 'barrows:wake',
