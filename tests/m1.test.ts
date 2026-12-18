@@ -198,7 +198,10 @@ scenario('M1 end to end: charter, a run left at Waking, fence, rite and antiquar
   const cleanSlot = world.server.world.instanceOf(idOf(cleanser))?.entities.get(idOf(cleanser), Bag)?.slots.findIndex((s) => s?.item === clean) ?? -1;
   const beforeClean = inventory.currency(idOf(cleanser));
   expect((await cleanser.intent('shops:sell', { slot: cleanSlot })).ok).toBe(true);
-  expect(inventory.currency(idOf(cleanser))).toBe(beforeClean + (inventory.item(clean)?.value ?? 0));
+  // Full value, and half again if today's market commissions its family (R26).
+  const worth = inventory.item(clean)?.value ?? 0;
+  const family = world.server.modules.use('curses').market().families.find((f) => inventory.item(cup.item)?.tags.includes(f));
+  expect(inventory.currency(idOf(cleanser))).toBe(beforeClean + worth + (family === undefined ? 0 : Math.floor(worth * 0.5)));
 
   // ---- Run 2: back in, wait for Wrath, sealed in for 90 s ----
   // Whoever is still on the Downs goes first, so the tile before the mouth is free for the other.
