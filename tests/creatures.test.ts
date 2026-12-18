@@ -53,7 +53,8 @@ scenario("breaking a cist drops one Brinebarrow relic owned by the breaker's par
   if (instance === undefined) throw new Error('no instance');
   const cist = npc.spawn(instance, 'barrowtakers:cist_brine', { x: 21, y: 35, floor: 0 });
   if (cist === null) throw new Error('no room for the cist');
-  expect(await ann.moveTo(22, 35)).toEqual({ ok: true });
+  world.command('teleport ann 22 35 0'); // a walk can be cut short by a crab
+  await world.advance({ ticks: 2 });
   await ann.intent('combat:target', { entity: cist });
   await ann.waitFor(() => npc.state(cist) === 'dead' || npc.state(cist) === undefined, { what: 'the cist to break', timeoutTicks: 200 });
   await world.advance({ ticks: 2 });

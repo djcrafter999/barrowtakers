@@ -1,3 +1,4 @@
+import type {} from '@flagstone-engine/quests/shared';
 import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/particles/shared';
 import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shared';
@@ -328,6 +329,8 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
         if (items.length > 0) {
           write(was.instance, { ...s, carried: { ...s.carried, [name]: [...(s.carried[name] ?? []), ...items] } });
           instance.events.emit(CarriedOut, { barrow: was.instance.mapId, player: id, relics: items.length, items });
+          // Quests count it as `carry_out_<barrow>` (q_first_lift: carry_out_brinebarrow).
+          if (ctx.has('quests')) ctx.use('quests').progress(id, 'custom', `carry_out_${was.instance.mapId.split(':')[1] ?? was.instance.mapId}`, items.length);
         }
       }
       maybeEndRun(was.instance);

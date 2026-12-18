@@ -1,6 +1,19 @@
 {
   "npc": "barrowtakers:mother_hessel",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_two_ways",
+          "is": "ready"
+        }
+      ],
+      "to": "two_ways_done"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "Something to put down, {player}? Salt, bell, and patience. You've brought one of the three. Pay me for the other two.",
@@ -12,6 +25,15 @@
         {
           "text": "I need tonics.",
           "to": "tonics"
+        },
+        {
+          "text": "Is there anything you need?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_two_ways"
+            }
+          ],
+          "to": "two_ways_offer"
         },
         {
           "text": "How does the rite go?",
@@ -41,6 +63,23 @@
           "openShop": "barrowtakers:shop_hessel"
         }
       ]
+    },
+    "two_ways_offer": {
+      "text": "There are two ways to be rid of a piece. Sell it to Tallow and it's someone else's trouble, cheap. Or put it down here, and it's no one's, dear. Do each once, so you know the difference. Then come and tell me which you liked.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_two_ways"
+        }
+      ]
+    },
+    "two_ways_done": {
+      "text": "Both ways, then. One's quick and one's right. Take these: salt and something worse. You'll want them.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_two_ways"
+        }
+      ],
+      "next": "hello"
     }
   }
 }

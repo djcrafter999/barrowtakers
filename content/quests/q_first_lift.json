@@ -1,0 +1,16 @@
+{
+  "name": "First Lift",
+  "description": "Brinebarrow, the Salt-King's mound on the Downs. Bring three relics out by the mouth, alive.",
+  "requires": { "quests": ["barrowtakers:q_charter"] },
+  "stages": [
+    {
+      "text": "Carry relics out of Brinebarrow by its mouth.",
+      "objectives": [{ "custom": "carry_out_brinebarrow", "count": 3, "text": "Relics carried out of Brinebarrow" }]
+    },
+    {
+      "text": "Tell the Reeve.",
+      "objectives": [{ "talk": "barrowtakers:reeve_hasket", "text": "Talk to Reeve Hasket" }]
+    }
+  ],
+  "rewards": { "currency": 30, "xp": 80 }
+}

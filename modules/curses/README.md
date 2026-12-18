@@ -39,6 +39,9 @@ R42-R44). It grows issue by issue; what it does now:
   becomes its clean twin in the same slot. `curses:rite` `{ state, item,
   leftMs }` drives the Rite line under the Ward bar.
 - **R30:** a finished rite gives 15 XP per weight point.
+- **Quests:** a finished rite counts the custom objective `cleansed`; a
+  cursed relic sold to the fence (`fence`, default `shop_tallow`) counts
+  `sold_to_fence`.
 - R28 (rank gate) and R29 (names) come with M2.
 - Admin: `curses:cleansing <player>` opens the panel anywhere (captures).
 
@@ -64,3 +67,4 @@ R42-R44). It grows issue by issue; what it does now:
 | `riteReachMs` | 60000 | Time to reach a circle. |
 | `riteMsPerWeight` | 10000 | Time on the circle per weight. |
 | `cleanseXpPerWeight` | 15 | XP per weight (R30). |
+| `fence` | `barrowtakers:shop_tallow` | Sales here count `sold_to_fence`. |
