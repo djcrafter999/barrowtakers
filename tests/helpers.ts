@@ -19,8 +19,11 @@ export async function party(world: TestWorld, leader: Bot, ...others: Bot[]): Pr
 
 /** Teleports a bot to the tile in front of the Brinebarrow mouth and walks it in. */
 export async function enterBrinebarrow(world: TestWorld, bot: Bot): Promise<void> {
-  world.command(`teleport ${bot.self().name} 40 31 0 barrowtakers:downs`);
+  const here = bot.self();
+  if (bot.mapId() !== 'barrowtakers:downs' || here.x !== 40 || here.y !== 31)
+    world.command(`teleport ${bot.self().name} 40 31 0 barrowtakers:downs`);
   await bot.waitFor(() => bot.mapId() === 'barrowtakers:downs', { what: 'the Downs' });
+  await world.advance({ ticks: 2 }); // let the teleport land before walking
   await bot.intent('core:moveTo', { x: 40, y: 30, floor: 0 });
   await bot.waitFor(() => bot.mapId() === 'barrowtakers:brinebarrow', { what: 'Brinebarrow', timeoutTicks: 200 });
 }
