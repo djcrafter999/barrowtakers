@@ -9,7 +9,8 @@
   ```
 
   Then put back the tags in `content/tilesets/bt-tiles.tileset.json`:
-  3 `saltwell`; 4 `saltwell`, `saltwell_circle`; 15 `marsh` (moveCost 1.5).
+  3 `saltwell`; 4 `saltwell`, `saltwell_circle`; 15 `marsh` (moveCost 1.5);
+  24 `water` (moveCost 2).
 
   The same script draws `art-source/bt-icons.png` (curse, relic and
   status icons; it prints the `--anims` list) and one sheet per figure
