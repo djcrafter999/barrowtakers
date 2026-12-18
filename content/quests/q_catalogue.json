@@ -1,0 +1,59 @@
+{
+  "name": "Quennell's Catalogue",
+  "description": "Ilberd Quennell is writing the catalogue of the barrow kings' goods. Sell him one cleansed relic of every curse family, and he starts a page for you.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_two_ways"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Sell Quennell one cleansed relic of each family.",
+      "objectives": [
+        {
+          "custom": "sold_family_clean_leaden",
+          "count": 1,
+          "text": "Cleansed Leaden relic sold"
+        },
+        {
+          "custom": "sold_family_clean_brine",
+          "count": 1,
+          "text": "Cleansed Brine relic sold"
+        },
+        {
+          "custom": "sold_family_clean_gnawing",
+          "count": 1,
+          "text": "Cleansed Gnawing relic sold"
+        },
+        {
+          "custom": "sold_family_clean_feeble",
+          "count": 1,
+          "text": "Cleansed Feeble relic sold"
+        },
+        {
+          "custom": "sold_family_clean_wightsworn",
+          "count": 1,
+          "text": "Cleansed Wightsworn relic sold"
+        },
+        {
+          "custom": "sold_family_clean_whispering",
+          "count": 1,
+          "text": "Cleansed Whispering relic sold"
+        }
+      ]
+    },
+    {
+      "text": "Tell Quennell.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:ilberd_quennell",
+          "text": "Talk to Ilberd Quennell"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 300,
+    "xp": 800
+  }
+}

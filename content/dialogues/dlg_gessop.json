@@ -1,6 +1,19 @@
 {
   "npc": "barrowtakers:nan_gessop",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_gessops_salt",
+          "is": "ready"
+        }
+      ],
+      "to": "salt_done"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "A charm for everything, dear, and everything wants a charm. What's hanging on you?",
@@ -16,6 +29,25 @@
         {
           "text": "What's grave-salt for?",
           "to": "salt"
+        },
+        {
+          "text": "You look like you want something.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_gessops_salt"
+            }
+          ],
+          "to": "salt_offer"
+        },
+        {
+          "text": "About the grave-salt.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_gessops_salt",
+              "is": "active"
+            }
+          ],
+          "to": "salt_wait"
         },
         {
           "text": "Nothing, thank you."
@@ -90,6 +122,26 @@
           "openShop": "barrowtakers:shop_gessop"
         }
       ]
+    },
+    "salt_offer": {
+      "text": "Grave-salt. Not the bagged stuff: the salt a Claimant leaves when it comes apart. Three twists of it and I'll make you a Blind Eye, the charm that keeps the wights from seeing you as their own.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_gessops_salt"
+        }
+      ]
+    },
+    "salt_wait": {
+      "text": "Three twists, from Claimants. Yours or anybody's, I'm not proud."
+    },
+    "salt_done": {
+      "text": "That's the stuff. Smell it: the sea, and under it something older. Here, your Blind Eye. Wear it in good health.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_gessops_salt"
+        }
+      ],
+      "next": "hello"
     }
   }
 }
