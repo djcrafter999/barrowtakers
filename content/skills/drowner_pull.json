@@ -1,0 +1,23 @@
+{
+  "name": "Drowner's Pull",
+  "description": "Reeds wrap you and drag you under, to its side.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "drowner_pull"
+  },
+  "cooldownMs": 10000,
+  "range": 3,
+  "targeting": "entity",
+  "effects": [
+    {
+      "damage": 3,
+      "scale": 0.3
+    },
+    {
+      "status": "barrowtakers:drowned"
+    },
+    {
+      "script": "barrowtakers:pull_in"
+    }
+  ]
+}

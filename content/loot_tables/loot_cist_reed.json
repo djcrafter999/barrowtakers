@@ -1,0 +1,29 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:reed_circlet",
+      "weight": 18
+    },
+    {
+      "item": "barrowtakers:otter_pin",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:eel_bangle",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:heron_quill",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:silt_mirror",
+      "weight": 16
+    }
+  ],
+  "currency": {
+    "min": 2,
+    "max": 6
+  }
+}

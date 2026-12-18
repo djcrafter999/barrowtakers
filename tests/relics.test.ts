@@ -13,12 +13,21 @@ const RELICS = [
   { id: 'drowned_cup', family: 'feeble', weight: 1, value: 45, grasping: false, rank: 0, name: 'Wavebreaker' },
   { id: 'sea_glass_eye', family: 'wightsworn', weight: 1, value: 50, grasping: false, rank: 0, name: 'First of the Shore' },
   { id: 'hrothmund_helm', family: 'brine', weight: 3, value: 400, grasping: true, rank: 18, name: undefined },
-];
+].map((r) => ({ ...r, king: 'Hrothmund' }));
+// docs/content.md, Cursed relics (Reedbarrow, M2).
+const REED = [
+  { id: 'reed_circlet', family: 'whispering', weight: 1, value: 45, grasping: false, rank: 0, name: 'Aelf' },
+  { id: 'otter_pin', family: 'gnawing', weight: 1, value: 35, grasping: false, rank: 0, name: 'Reed-Mother' },
+  { id: 'eel_bangle', family: 'brine', weight: 1, value: 30, grasping: false, rank: 0, name: 'She Under Water' },
+  { id: 'heron_quill', family: 'feeble', weight: 1, value: 40, grasping: false, rank: 0, name: 'the Quiet Queen' },
+  { id: 'silt_mirror', family: 'leaden', weight: 1, value: 50, grasping: false, rank: 0, name: 'Aelfrun Who Waited' },
+  { id: 'aelfrun_veil', family: 'whispering', weight: 3, value: 400, grasping: true, rank: 18, name: undefined },
+].map((r) => ({ ...r, king: 'Aelfrun' }));
 
-scenario('Brinebarrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
+scenario('Brinebarrow and Reedbarrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
   const world = await t.startGame(game);
   const inventory = world.server.modules.use('inventory');
-  for (const r of RELICS) {
+  for (const r of [...RELICS, ...REED]) {
     const cursed = inventory.item(`barrowtakers:${r.id}`);
     expect(cursed, r.id).toBeDefined();
     const tags = [
@@ -32,12 +41,12 @@ scenario('Brinebarrow relics carry exactly R5 tags; clean twins carry R15 tags',
     ];
     expect([...(cursed?.tags ?? [])].sort()).toEqual(tags.sort());
     expect(cursed?.value).toBe(r.value);
-    expect(cursed?.description).toContain('Hrothmund');
+    expect(cursed?.description).toContain(r.king);
     const clean = inventory.item(`barrowtakers:${r.id}_clean`);
     expect(clean, `${r.id}_clean`).toBeDefined();
-    expect([...(clean?.tags ?? [])].sort()).toEqual(['clean', 'hrothmund', 'relic']);
+    expect([...(clean?.tags ?? [])].sort()).toEqual(['clean', r.king.toLowerCase(), 'relic'].sort());
     expect(clean?.value).toBe(r.value);
     expect(clean?.name).toBe(`${cursed?.name} (cleansed)`);
-    expect(clean?.description).toContain('Hrothmund');
+    expect(clean?.description).toContain(r.king);
   }
 });

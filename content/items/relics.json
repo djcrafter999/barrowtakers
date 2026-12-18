@@ -196,5 +196,147 @@
       "aelfrun"
     ],
     "value": 45
+  },
+  {
+    "id": "otter_pin",
+    "name": "Otter Pin",
+    "description": "A bone cloak-pin carved as an otter, its teeth bared. From the barrow of Aelfrun the Reed Queen. Gnawing: it gnaws at your health. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "otter_pin",
+    "tags": [
+      "relic",
+      "cursed",
+      "gnawing",
+      "weight1",
+      "whispers:Reed-Mother"
+    ],
+    "value": 35
+  },
+  {
+    "id": "otter_pin_clean",
+    "name": "Otter Pin (cleansed)",
+    "description": "A bone cloak-pin carved as an otter, its teeth bared. Cleansed at the Saltwell; it was Aelfrun the Reed Queen's. It whispered the name Reed-Mother.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "otter_pin_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "aelfrun"
+    ],
+    "value": 35
+  },
+  {
+    "id": "eel_bangle",
+    "name": "Eel Bangle",
+    "description": "A bangle of black silver shaped like an eel biting its tail. It is always wet. From the barrow of Aelfrun the Reed Queen. Brine: your health is lower. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "eel_bangle",
+    "tags": [
+      "relic",
+      "cursed",
+      "brine",
+      "weight1",
+      "whispers:She Under Water"
+    ],
+    "value": 30
+  },
+  {
+    "id": "eel_bangle_clean",
+    "name": "Eel Bangle (cleansed)",
+    "description": "A bangle of black silver shaped like an eel biting its tail. It is always wet. Cleansed at the Saltwell; it was Aelfrun the Reed Queen's. It whispered the name She Under Water.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "eel_bangle_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "aelfrun"
+    ],
+    "value": 30
+  },
+  {
+    "id": "heron_quill",
+    "name": "Heron Quill",
+    "description": "A heron's quill bound in gold, its nib stained with something that is not ink. From the barrow of Aelfrun the Reed Queen. Feeble: your blows are weaker. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "heron_quill",
+    "tags": [
+      "relic",
+      "cursed",
+      "feeble",
+      "weight1",
+      "whispers:the Quiet Queen"
+    ],
+    "value": 40
+  },
+  {
+    "id": "heron_quill_clean",
+    "name": "Heron Quill (cleansed)",
+    "description": "A heron's quill bound in gold, its nib stained with something that is not ink. Cleansed at the Saltwell; it was Aelfrun the Reed Queen's. It whispered the name the Quiet Queen.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "heron_quill_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "aelfrun"
+    ],
+    "value": 40
+  },
+  {
+    "id": "silt_mirror",
+    "name": "Silt Mirror",
+    "description": "A bronze hand-mirror under a skin of silt; wiped clean, it shows the water closing overhead. From the barrow of Aelfrun the Reed Queen. Leaden: you walk slower. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "silt_mirror",
+    "tags": [
+      "relic",
+      "cursed",
+      "leaden",
+      "weight1",
+      "whispers:Aelfrun Who Waited"
+    ],
+    "value": 50
+  },
+  {
+    "id": "silt_mirror_clean",
+    "name": "Silt Mirror (cleansed)",
+    "description": "A bronze hand-mirror under a skin of silt; wiped clean, it shows the water closing overhead. Cleansed at the Saltwell; it was Aelfrun the Reed Queen's. It whispered the name Aelfrun Who Waited.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "silt_mirror_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "aelfrun"
+    ],
+    "value": 50
+  },
+  {
+    "id": "aelfrun_veil",
+    "name": "Drowned Veil",
+    "description": "The Reed Queen's veil of green gauze, heavy with river-water that never dries. It wants to go back to her face. From the barrow of Aelfrun the Reed Queen. Whispering: inside a barrow, the barrow wakes faster. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "aelfrun_veil",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight3",
+      "rank18",
+      "grasping",
+      "regalia"
+    ],
+    "value": 400
+  },
+  {
+    "id": "aelfrun_veil_clean",
+    "name": "Drowned Veil (cleansed)",
+    "description": "The Reed Queen's veil of green gauze, heavy with river-water that never dries. It wants to go back to her face. Cleansed at the Saltwell; it was Aelfrun the Reed Queen's. It held no name.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "aelfrun_veil_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "aelfrun"
+    ],
+    "value": 400
   }
 ]

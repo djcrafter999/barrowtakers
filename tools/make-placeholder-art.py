@@ -178,9 +178,21 @@ ICONS = [
     ("claim", "hand", "#3a2a3a"),
     # Reedbarrow relics (M2)
     ("reed_circlet", "circlet", FAMILY["whispering"]),
+    ("otter_pin", "pin", FAMILY["gnawing"]),
+    ("eel_bangle", "bangle", FAMILY["brine"]),
+    ("heron_quill", "quill", FAMILY["feeble"]),
+    ("silt_mirror", "mirror", FAMILY["leaden"]),
+    ("aelfrun_veil", "veil", FAMILY["whispering"]),
+    # Reedbarrow monster skills and status (M2)
+    ("drowner_pull", "hand", "#4f7a7a"),
+    ("reed_drown", "drop", "#4f7a7a"),
+    ("drowned", "drop", "#2a4a6a"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
-RELICS = ["brine_torc", "gull_brooch", "whalebone_comb", "drowned_cup", "sea_glass_eye", "hrothmund_helm", "reed_circlet"]
+RELICS = [
+    "brine_torc", "gull_brooch", "whalebone_comb", "drowned_cup", "sea_glass_eye", "hrothmund_helm",
+    "reed_circlet", "otter_pin", "eel_bangle", "heron_quill", "silt_mirror", "aelfrun_veil",
+]
 
 
 def icon(d, x0, y0, kind, colour, ground=None):
@@ -319,6 +331,22 @@ def icon(d, x0, y0, kind, colour, ground=None):
         d.ellipse([x0 + 4, y0 + 10, x0 + 28, y0 + 24], outline=c, width=3)
         for x in (8, 14, 20, 25):
             d.line([x0 + x, y0 + 12, x0 + x - 1, y0 + 4], fill="#7a9a5a", width=2)
+    elif kind == "pin":
+        d.line([x0 + 8, y0 + 26, x0 + 24, y0 + 6], fill="#c0c0b0", width=2)
+        d.ellipse([x0 + 18, y0 + 3, x0 + 28, y0 + 13], fill=c, outline=k)
+    elif kind == "bangle":
+        d.ellipse([x0 + 5, y0 + 8, x0 + 27, y0 + 26], outline=c, width=4)
+        d.ellipse([x0 + 22, y0 + 12, x0 + 27, y0 + 17], fill=k)
+    elif kind == "quill":
+        d.polygon([(x0 + 6, y0 + 28), (x0 + 22, y0 + 4), (x0 + 27, y0 + 8), (x0 + 10, y0 + 28)], fill="#e8e4d8", outline=k)
+        d.line([x0 + 6, y0 + 28, x0 + 24, y0 + 6], fill=c, width=2)
+    elif kind == "mirror":
+        d.ellipse([x0 + 7, y0 + 3, x0 + 25, y0 + 21], fill="#8a9a8a", outline=c, width=3)
+        d.rectangle([x0 + 14, y0 + 21, x0 + 18, y0 + 29], fill=c, outline=k)
+    elif kind == "veil":
+        d.polygon([(x0 + 16, y0 + 3), (x0 + 27, y0 + 28), (x0 + 5, y0 + 28)], fill=c, outline=k)
+        for x in (10, 16, 22):
+            d.line([x0 + x, y0 + 14, x0 + x, y0 + 28], fill="#4f7a7a", width=1)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)
@@ -344,6 +372,10 @@ CREATURES = [
     ("pell", "figure", "#8a8460"),
     ("adder", "snake", "#6a6232"),
     ("takers_stone", "standing", "#b8b2a0"),
+    ("rat", "rat", "#6a5a4a"),
+    ("drowner", "figure", "#5a8a7a"),
+    ("reed_guardian", "figure", "#3a6a5a"),
+    ("aelfrun", "king", "#8ac0a0"),
 ]
 
 
@@ -372,6 +404,11 @@ def creature(d, x0, y0, kind, colour, frame):
         for i in range(3):
             x = 8 + i * 7 + (frame * 2)
             d.line([x0 + x, y0 + 26, x0 + x - 2, y0 + 31], fill="#5a4a5a")
+    elif kind == "rat":
+        d.ellipse([x0 + 7, y0 + 16 + bob, x0 + 23, y0 + 26 + bob], fill=colour, outline=k)
+        d.ellipse([x0 + 19, y0 + 14 + bob, x0 + 28, y0 + 22 + bob], fill=colour, outline=k)
+        d.line([x0 + 7, y0 + 22, x0 + 1, y0 + 18 + (frame - 1) * 2], fill="#c09080", width=2)
+        d.point((x0 + 25, y0 + 17 + bob), fill=k)
     elif kind == "snake":
         wig = (0, 2, -2)[frame]
         pts = [(x0 + 4, y0 + 24), (x0 + 10, y0 + 20 + wig), (x0 + 16, y0 + 24), (x0 + 22, y0 + 20 - wig), (x0 + 26, y0 + 16)]

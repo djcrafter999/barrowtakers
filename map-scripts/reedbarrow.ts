@@ -12,8 +12,8 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * flooded west gallery with Pell's mark (trigger `pell_mark`); the east
  * vault behind the third seal-stone; the guardian's hall; the Reed Bower
  * (trigger `throne_reedbarrow` at its door).
- * 16 graves, 10 cists, 3 seal-stones. Creatures and cists come with
- * issue #27 (their spots are exported here).
+ * 16 graves, 10 cists, 3 seal-stones; mound rats and reed drowners at
+ * Sleeping.
  *
  * Rebuild: rm -r content/maps/reedbarrow && npx flagstone map script map-scripts/reedbarrow.ts
  */
@@ -120,9 +120,27 @@ export default (b: MapBuilder): string => {
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
   const NEVER = 86_400_000;
+  CISTS.forEach((c, i) =>
+    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_reed', respawnMs: NEVER } }),
+  );
   SEALS.forEach((c, i) =>
     m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }),
   );
+
+  // The barrow at Sleeping: rats in the dry halls, drowners in the water.
+  const SLEEPING: [string, string, Spot, number][] = [
+    ['rats_entry', 'mound_rat', at(24, 41), 2],
+    ['rats_hall', 'mound_rat', at(16, 24), 2],
+    ['rats_landing', 'mound_rat', at(22, 4, -1), 2],
+    ['drowners_pool', 'reed_drowner', at(24, 28), 1],
+    ['drowner_west', 'reed_drowner', at(6, 27), 1],
+    ['drowner_east', 'reed_drowner', at(42, 27), 1],
+    ['drowners_gallery', 'reed_drowner', at(6, 14, -1), 2],
+    ['drowners_guardian_hall', 'reed_drowner', at(15, 22, -1), 2],
+    ['drowner_bower', 'reed_drowner', at(30, 40, -1), 1],
+  ];
+  for (const [id, npc, c, count] of SLEEPING)
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
   m.place({ id: 'pell_mark', type: 'trigger', x: PELL_MARK.x, y: PELL_MARK.y, floor: PELL_MARK.floor });
   m.place({ id: 'throne_reedbarrow', type: 'trigger', x: BOWER_DOOR.x, y: BOWER_DOOR.y, floor: BOWER_DOOR.floor });

@@ -1,0 +1,19 @@
+{
+  "name": "Grave-Goods Cist",
+  "sprite": "barrowtakers:bt-cist",
+  "faction": "objects",
+  "level": 1,
+  "attributes": {
+    "might": 0,
+    "nerve": 0,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -35
+  },
+  "xp": 0,
+  "loot": "barrowtakers:loot_cist_reed",
+  "behaviour": {
+    "fightsBack": false
+  }
+}
