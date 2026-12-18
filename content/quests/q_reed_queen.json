@@ -1,0 +1,43 @@
+{
+  "name": "The Reed Queen's Bower",
+  "description": "Reedbarrow, in the salt marsh: Aelfrun the Reed Queen's half-drowned mound. Find her Bower, and bring three pieces out by the mouth.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_first_lift"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Find the Reed Bower, deep in Reedbarrow.",
+      "objectives": [
+        {
+          "custom": "reach_throne_reedbarrow",
+          "text": "Stand at the door of the Reed Bower"
+        }
+      ]
+    },
+    {
+      "text": "Carry relics out of Reedbarrow by its mouth.",
+      "objectives": [
+        {
+          "custom": "carry_out_reedbarrow",
+          "count": 3,
+          "text": "Relics carried out of Reedbarrow"
+        }
+      ]
+    },
+    {
+      "text": "Tell the Reeve.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:reeve_hasket",
+          "text": "Talk to Reeve Hasket"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 60,
+    "xp": 200
+  }
+}

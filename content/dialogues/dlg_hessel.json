@@ -11,6 +11,24 @@
       "to": "two_ways_done"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_the_claim",
+          "is": "ready"
+        }
+      ],
+      "to": "claim_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_salt_names",
+          "is": "ready"
+        }
+      ],
+      "to": "salt_done"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -52,6 +70,34 @@
         {
           "text": "What are the names the relics whisper?",
           "to": "names"
+        },
+        {
+          "text": "You said the greedy have something to learn.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_the_claim"
+            }
+          ],
+          "to": "claim_offer"
+        },
+        {
+          "text": "Test my Ward again.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_the_claim",
+              "is": "active"
+            }
+          ],
+          "to": "claim_again"
+        },
+        {
+          "text": "Whose names are these?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_salt_names"
+            }
+          ],
+          "to": "salt_offer"
         },
         {
           "text": "Not today."
@@ -101,6 +147,94 @@
     },
     "names": {
       "text": "Every king hid his names in his grave-goods, so no one could call him up. When the salt takes the strings off a piece, the name comes loose and you hear it. Keep them. The more of a king's names you know, the deeper the Reeve will let you dig, and the heavier the pieces I'll dare to put down for you.",
+      "next": "hello"
+    },
+    "claim_offer": {
+      "text": "Every taker who keeps too much too long meets it once. Better here, with me watching, than down a hole with nobody. I'll thin your Ward to nothing. This will hurt your nerve, not your skin. Stand somewhere open. You'll need something cursed on you for it to come.",
+      "choices": [
+        {
+          "text": "I'm carrying something. Do it.",
+          "if": [
+            {
+              "check": "carries_cursed"
+            }
+          ],
+          "to": "claim_start"
+        },
+        {
+          "text": "I'll come back with something cursed.",
+          "if": [
+            {
+              "check": "carries_cursed",
+              "not": true
+            }
+          ]
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    },
+    "claim_start": {
+      "text": "Breathe out. There. Now: it comes for what you carry. Kill it, or drop the piece and let it lose your scent. Either way, live.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_the_claim"
+        },
+        {
+          "run": "ward_test"
+        }
+      ]
+    },
+    "claim_again": {
+      "text": "Again? Something cursed on you, and somewhere open.",
+      "choices": [
+        {
+          "text": "Ready.",
+          "if": [
+            {
+              "check": "carries_cursed"
+            }
+          ],
+          "to": "claim_rerun"
+        },
+        {
+          "text": "Later."
+        }
+      ]
+    },
+    "claim_rerun": {
+      "text": "There. Here it comes.",
+      "do": [
+        {
+          "run": "ward_test"
+        }
+      ]
+    },
+    "claim_done": {
+      "text": "You're still pink. Good. That's what comes when your Ward runs out down there, only there I'm not watching. Take the salt. Keep it for the day you need it.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_the_claim"
+        }
+      ],
+      "next": "hello"
+    },
+    "salt_offer": {
+      "text": "The Salt-King hid his names in his grave-goods, so no one could call him up. Bring me his pieces and put them down, one by one. When you've heard three of his names, come and tell me what they were.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_salt_names"
+        }
+      ]
+    },
+    "salt_done": {
+      "text": "Three of Hrothmund's names. Say them quietly. And here: a salt-knot, for the Brine pieces. Every name I free, I hear something knock. I'd like to know what.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_salt_names"
+        }
+      ],
       "next": "hello"
     }
   }

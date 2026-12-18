@@ -518,13 +518,37 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   /** Name-rank: how many kings' names the character has learned (R29). */
   const nameRank = (id: EntityId) => Object.keys(flags.all(id, 'name_')).filter((f) => f !== 'name_rank').length;
 
-  /** On the first cleanse of a relic that holds a name: the flag, the rank and the whisper (R29). */
+  /** The king a relic belonged to: its clean twin's tag besides `relic` and `clean` (R15). */
+  const kingOf = (item: string) => inventory.item(twinOf(item))?.tags.find((t) => t !== 'relic' && t !== 'clean');
+  /** How many names each king hid in his grave-goods (relics with `whispers:`), counted once from content. */
+  let namesPerKing: Map<string, number> | undefined;
+  const namesOf = (king: string) => {
+    if (namesPerKing === undefined) {
+      namesPerKing = new Map();
+      for (const id of world.project.content.get('items')?.keys() ?? []) {
+        const info = relicInfo(inventory.item(id)?.tags);
+        const k = info?.cursed === true && info.whispers !== undefined ? kingOf(id) : undefined;
+        if (k !== undefined) namesPerKing.set(k, (namesPerKing.get(k) ?? 0) + 1);
+      }
+    }
+    return namesPerKing.get(king) ?? 0;
+  };
+  const title = (king: string) => king.charAt(0).toUpperCase() + king.slice(1);
+
+  /**
+   * On the first cleanse of a relic that holds a name: the flag, the rank, the king's own
+   * count (`names_<king>`, for quests) and the whisper (R29).
+   */
   const learnName = (id: EntityId, item: string) => {
     const whispers = relicInfo(inventory.item(item)?.tags)?.whispers;
     if (whispers === undefined || flags.is(id, nameFlag(item))) return;
     flags.set(id, nameFlag(item), 1);
     flags.set(id, 'name_rank', nameRank(id));
     chat.system(`As the strings leave it, the ${nameOfItem(item)} whispers a name: ${whispers}.`, [id]);
+    const king = kingOf(item);
+    if (king === undefined) return;
+    const known = flags.add(id, `names_${king}`);
+    chat.system(`You have learned one of ${title(king)}'s names (${known} of ${namesOf(king)}).`, [id]);
   };
 
   /** The relics a player can put down: cursed, with a clean twin; `needs` > 0 when their name-rank is too low (R28). */
@@ -547,6 +571,12 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
       return p !== undefined && p.floor === me.floor && Math.max(Math.abs(p.x - me.x), Math.abs(p.y - me.y)) <= config.cleanserRange;
     });
   };
+
+  // q_the_claim: Hessel thins the Ward of a carrier to nothing, and the Claim follows within a second (R19).
+  dialogue.condition('carries_cursed', ({ player }) => weight(player) > 0);
+  dialogue.action('ward_test', ({ player }) => {
+    if (weight(player) > 0) stats.set(player, 'ward', 0);
+  });
 
   // Hessel's dialogue runs this to open the panel.
   dialogue.action('curses:cleansing', ({ player }) => {

@@ -214,7 +214,9 @@ Each rule is enforced by config or a script and has a scenario test (see
   they learn the king's name it holds (flag `name_<relic>` set to 1) and
   see it as a whisper line ("As the strings leave it, the Tide-Torc
   whispers a name: Saltfather."). Name-rank is the number of such flags
-  (0-30), kept in the flag `name_rank` for dialogue and quests. Cleansing the same relic again gives no name. Regalia and
+  (0-30), kept in the flag `name_rank` for dialogue and quests; each
+  king's own count is kept in `names_<king>` with the line "You have
+  learned one of Hrothmund's names (3 of 5)." Cleansing the same relic again gives no name. Regalia and
   crown halves hold no names.
 - **R30** Cleansing a relic gives 15 XP per weight point.
 

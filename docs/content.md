@@ -449,5 +449,5 @@ Listed in `docs/art-and-audio.md`, Audio, with their events.
 | `twin_swap` | twin_swap skill | Swaps the caster with the nearest twin or guardian | content |
 | `lay_saelred` | dlg_lid action | Checks the five names and the kneel window, lays Saelred, flags, quest progress, loot | R46 |
 | `quest_drop` | `npc:killed` of hounds; cists and vault in Ashbarrow | Gives quest items to party members with the quest | story |
-| `ward_test` | dlg_hessel action in q_the_claim | Sets Ward to 10 if the player carries a cursed relic, so a Claim comes soon | story |
+| `ward_test` | dlg_hessel action in q_the_claim | Sets Ward to 0 if the player carries a cursed relic, so the Claim comes within a second (at 10 a weight-1 carrier would wait 20 minutes) | story |
 | Respawn config | combat | Lychgate, 5 s, full | R4 |

@@ -47,6 +47,24 @@
       "to": "lift_wait"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_reed_queen",
+          "is": "ready"
+        }
+      ],
+      "to": "reed_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_downs_remember",
+          "is": "ready"
+        }
+      ],
+      "to": "downs_done"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -93,6 +111,44 @@
             }
           ],
           "to": "trade"
+        },
+        {
+          "text": "Is there another barrow for me?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_reed_queen"
+            }
+          ],
+          "to": "reed_offer"
+        },
+        {
+          "text": "How do I go deeper?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_downs_remember"
+            }
+          ],
+          "to": "downs_offer"
+        },
+        {
+          "text": "About the Reed Queen.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_reed_queen",
+              "is": "active"
+            }
+          ],
+          "to": "reed_wait"
+        },
+        {
+          "text": "About the deeper barrows.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_downs_remember",
+              "is": "active"
+            }
+          ],
+          "to": "downs_wait"
         },
         {
           "text": "Good day, Reeve."
@@ -230,6 +286,50 @@
     },
     "trade": {
       "text": "Tithes are up. You're doing well. Don't do too well.",
+      "next": "hello"
+    },
+    "reed_offer": {
+      "text": "Reedbarrow, south over the marsh on the causeway. Aelfrun the Reed Queen's, half under water these four hundred years. Old Pell lost a partner in there. Find her Bower, so the Hall knows it's still where the map says, and bring three pieces out.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_reed_queen"
+        }
+      ]
+    },
+    "reed_wait": {
+      "text": "Her Bower, and three pieces out by the mouth. Mind the water: it holds on."
+    },
+    "reed_done": {
+      "text": "Wet to the knee and still breathing. The Hall thanks you, and takes its share.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_reed_queen"
+        }
+      ],
+      "next": "hello"
+    },
+    "downs_offer": {
+      "text": "Houndbarrow and Ashbarrow are a different trade. The pieces down there are heavier, and Hessel won't put them down for anyone who doesn't know the kings. Learn five names, any five, and I'll put more ink on your charter.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_downs_remember"
+        }
+      ]
+    },
+    "downs_wait": {
+      "text": "Five names. Hessel's salt, and your ears. Then me."
+    },
+    "downs_done": {
+      "text": "Five names. The Downs remember, and so does the Hall. Tier two: Houndbarrow and Ashbarrow. Tithes are up. You're doing well. Don't do too well.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_downs_remember"
+        },
+        {
+          "setFlag": "charter_tier",
+          "value": 2
+        }
+      ],
       "next": "hello"
     }
   }
