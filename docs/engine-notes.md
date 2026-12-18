@@ -320,3 +320,23 @@ each overridden module's full config.
 - **Engine issue draft:** "inventory: an API to replace an item in a
   slot" (`inventory.replace(entity, slot, item)`), so swaps such as
   upgrades and cleansing keep the slot without going through an intent.
+
+### A trade request that stays up after T accepts it
+
+- **Found in:** M3, the trade capture (#36), engine 1.2.0.
+- **What happens:** when bob asks to trade and the player accepts by
+  pressing `T` next to him (the README: "asking someone who already
+  asked you counts as accepting"), the trade window opens, but the
+  "Trade requests" panel keeps "bob wants to trade. Accept / Decline"
+  for up to 30 s. Its Accept then sends `trade:answer` for a request
+  that no longer exists (`no_request`). The client deletes a request
+  from `asks` only on its own buttons, a cancel, or the 30 s timer, not
+  when a trade opens. See `docs/shots/trade-window.png`.
+- **In the game:** nothing to do; it is cosmetic.
+- **Engine issue draft:** "trade client: the request line stays after
+  accepting with T". Repro: two players 1 tile apart; B sends
+  `trade:request {entity: A}`; A presses `T`. Expected: the requests
+  panel closes when the trade window opens (clear `asks` for the other
+  player whenever `trade:window` appears). Engine 1.2.0
+  (`@flagstone-engine/trade`, `src/client.ts`, the `trade:requests`
+  panel).
