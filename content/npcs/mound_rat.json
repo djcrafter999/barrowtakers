@@ -1,0 +1,23 @@
+{
+  "name": "Mound Rat",
+  "sprite": "barrowtakers:bt-rat",
+  "faction": "barrow",
+  "level": 2,
+  "attributes": {
+    "might": 1,
+    "nerve": 3,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -37
+  },
+  "speedMs": 450,
+  "xp": 8,
+  "loot": "barrowtakers:loot_critter",
+  "behaviour": {
+    "wander": 3,
+    "wanderChance": 0.2,
+    "leash": 6,
+    "fightsBack": true
+  }
+}

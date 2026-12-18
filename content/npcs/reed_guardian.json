@@ -1,0 +1,25 @@
+{
+  "name": "Reed Guardian",
+  "sprite": "barrowtakers:bt-reed_guardian",
+  "faction": "barrow",
+  "level": 6,
+  "attributes": {
+    "might": 4,
+    "nerve": 6,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 252
+  },
+  "speedMs": 500,
+  "xp": 110,
+  "loot": "barrowtakers:loot_guardian_reed",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 20
+  },
+  "onThink": "barrowtakers:monster_think"
+}

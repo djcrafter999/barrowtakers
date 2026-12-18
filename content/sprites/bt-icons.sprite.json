@@ -215,32 +215,84 @@
       "frames": [51],
       "ms": 1000
     },
-    "brine_torc_clean": {
+    "otter_pin": {
       "frames": [52],
       "ms": 1000
     },
-    "gull_brooch_clean": {
+    "eel_bangle": {
       "frames": [53],
       "ms": 1000
     },
-    "whalebone_comb_clean": {
+    "heron_quill": {
       "frames": [54],
       "ms": 1000
     },
-    "drowned_cup_clean": {
+    "silt_mirror": {
       "frames": [55],
       "ms": 1000
     },
-    "sea_glass_eye_clean": {
+    "aelfrun_veil": {
       "frames": [56],
       "ms": 1000
     },
-    "hrothmund_helm_clean": {
+    "drowner_pull": {
       "frames": [57],
       "ms": 1000
     },
-    "reed_circlet_clean": {
+    "reed_drown": {
       "frames": [58],
+      "ms": 1000
+    },
+    "drowned": {
+      "frames": [59],
+      "ms": 1000
+    },
+    "brine_torc_clean": {
+      "frames": [60],
+      "ms": 1000
+    },
+    "gull_brooch_clean": {
+      "frames": [61],
+      "ms": 1000
+    },
+    "whalebone_comb_clean": {
+      "frames": [62],
+      "ms": 1000
+    },
+    "drowned_cup_clean": {
+      "frames": [63],
+      "ms": 1000
+    },
+    "sea_glass_eye_clean": {
+      "frames": [64],
+      "ms": 1000
+    },
+    "hrothmund_helm_clean": {
+      "frames": [65],
+      "ms": 1000
+    },
+    "reed_circlet_clean": {
+      "frames": [66],
+      "ms": 1000
+    },
+    "otter_pin_clean": {
+      "frames": [67],
+      "ms": 1000
+    },
+    "eel_bangle_clean": {
+      "frames": [68],
+      "ms": 1000
+    },
+    "heron_quill_clean": {
+      "frames": [69],
+      "ms": 1000
+    },
+    "silt_mirror_clean": {
+      "frames": [70],
+      "ms": 1000
+    },
+    "aelfrun_veil_clean": {
+      "frames": [71],
       "ms": 1000
     }
   }

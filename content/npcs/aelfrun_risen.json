@@ -1,0 +1,25 @@
+{
+  "name": "Aelfrun the Reed Queen",
+  "sprite": "barrowtakers:bt-aelfrun",
+  "faction": "barrow",
+  "level": 8,
+  "attributes": {
+    "might": 6,
+    "nerve": 8,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 770
+  },
+  "speedMs": 500,
+  "xp": 360,
+  "loot": "barrowtakers:loot_aelfrun",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 10,
+    "leash": 100
+  },
+  "onThink": "barrowtakers:king_think"
+}

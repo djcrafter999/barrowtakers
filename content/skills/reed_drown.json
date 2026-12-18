@@ -1,0 +1,24 @@
+{
+  "name": "Reed Drown",
+  "description": "The water rises in a ring and holds you down.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "reed_drown"
+  },
+  "cooldownMs": 10000,
+  "range": 6,
+  "targeting": "tile",
+  "shape": {
+    "type": "circle",
+    "radius": 2
+  },
+  "effects": [
+    {
+      "damage": 8,
+      "scale": 0.6
+    },
+    {
+      "status": "barrowtakers:drowned"
+    }
+  ]
+}

@@ -3,6 +3,10 @@
   "always": [
     {
       "item": "barrowtakers:hrothmund_helm"
+    },
+    {
+      "item": "barrowtakers:takers_coat",
+      "chance": 0.5
     }
   ],
   "currency": {

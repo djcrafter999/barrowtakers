@@ -1,0 +1,26 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:takers_coat",
+      "weight": 30
+    },
+    {
+      "item": "barrowtakers:leather_cap",
+      "weight": 35
+    },
+    {
+      "item": "barrowtakers:marsh_boots",
+      "weight": 35
+    }
+  ],
+  "always": [
+    {
+      "item": "barrowtakers:silt_mirror"
+    }
+  ],
+  "currency": {
+    "min": 20,
+    "max": 40
+  }
+}

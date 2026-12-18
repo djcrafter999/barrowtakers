@@ -1,0 +1,33 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:tonic_small",
+      "chance": 0.15
+    },
+    {
+      "item": "barrowtakers:reed_circlet",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:otter_pin",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:eel_bangle",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:heron_quill",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:silt_mirror",
+      "chance": 0.008
+    }
+  ],
+  "currency": {
+    "min": 3,
+    "max": 8
+  }
+}

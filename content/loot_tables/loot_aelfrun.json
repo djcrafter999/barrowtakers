@@ -1,0 +1,16 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:aelfrun_veil"
+    },
+    {
+      "item": "barrowtakers:takers_coat",
+      "chance": 0.5
+    }
+  ],
+  "currency": {
+    "min": 60,
+    "max": 100
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Drowning",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "drowned"
+  },
+  "durationMs": 2000,
+  "stacking": "refresh",
+  "prevents": [
+    "move"
+  ]
+}

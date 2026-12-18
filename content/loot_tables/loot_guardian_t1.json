@@ -1,5 +1,5 @@
 {
-  "rolls": 0,
+  "rolls": 1,
   "always": [
     {
       "item": "barrowtakers:sea_glass_eye"
@@ -8,5 +8,19 @@
   "currency": {
     "min": 20,
     "max": 40
-  }
+  },
+  "entries": [
+    {
+      "item": "barrowtakers:takers_coat",
+      "weight": 30
+    },
+    {
+      "item": "barrowtakers:leather_cap",
+      "weight": 35
+    },
+    {
+      "item": "barrowtakers:marsh_boots",
+      "weight": 35
+    }
+  ]
 }

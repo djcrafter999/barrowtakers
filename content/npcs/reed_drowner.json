@@ -1,0 +1,23 @@
+{
+  "name": "Reed Drowner",
+  "sprite": "barrowtakers:bt-drowner",
+  "faction": "barrow",
+  "level": 4,
+  "attributes": {
+    "might": 2,
+    "nerve": 4,
+    "wit": 0
+  },
+  "speedMs": 550,
+  "xp": 24,
+  "loot": "barrowtakers:loot_dead_reed",
+  "attack": {
+    "range": 3,
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 14
+  },
+  "onThink": "barrowtakers:monster_think"
+}

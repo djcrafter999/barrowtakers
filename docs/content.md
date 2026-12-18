@@ -67,9 +67,9 @@ objects `objects` (hostile to nobody, attackable).
 | `barrowtakers:salt_guardian` | Salt Guardian | barrow | Aggro 6, leash 20, speed 500 ms; skills wight_grasp, king_salt_spray | L5, health x3, xp 90 | `barrowtakers:loot_guardian_t1` | Brinebarrow guardian spot | M1 |
 | `barrowtakers:hrothmund_risen` | Hrothmund the Salt-King | barrow | Aggro 10, no leash, speed 500 ms; think script `king_think` (salt spray every 8 s, summons 2 brine-wights at 50%) | L7, health x6, xp 300 | `barrowtakers:loot_hrothmund` | Salt Throne (Wrath) | M1 |
 | `barrowtakers:mound_rat` | Mound Rat | barrow | Wander 3, fights back | L2, health x0.5, xp 8 | `barrowtakers:loot_critter` | Reedbarrow | M2 |
-| `barrowtakers:reed_drowner` | Reed Drowner | barrow | Aggro 6, leash 14, speed 550 ms, attack range 3; skill drowner_pull | L4, xp 24 | `barrowtakers:loot_dead_t1` | Reedbarrow | M2 |
-| `barrowtakers:reed_guardian` | Reed Guardian | barrow | Aggro 6, leash 20; skills drowner_pull, wight_grasp | L6, health x3, xp 110 | `barrowtakers:loot_guardian_t1` | Reedbarrow guardian spot | M2 |
-| `barrowtakers:aelfrun_risen` | Aelfrun the Reed Queen | barrow | Aggro 10, no leash; `king_think` (reed_drown every 10 s; pulls the farthest player) | L8, health x6, xp 360 | `barrowtakers:loot_aelfrun` | Reed Bower (Wrath) | M2 |
+| `barrowtakers:reed_drowner` | Reed Drowner | barrow | Aggro 6, leash 14, speed 550 ms, attack range 3; skill drowner_pull | L4, xp 24 | `barrowtakers:loot_dead_reed` | Reedbarrow | M2 |
+| `barrowtakers:reed_guardian` | Reed Guardian | barrow | Aggro 6, leash 20; skills drowner_pull, wight_grasp | L6, health x3, xp 110 | `barrowtakers:loot_guardian_reed` | Reedbarrow guardian spot | M2 |
+| `barrowtakers:aelfrun_risen` | Aelfrun the Reed Queen | barrow | Aggro 10, no leash; `king_think` (reed_drown every 10 s: first pulls the farthest player within 10 tiles to her side, then drowns the circle around them) | L8, health x6, xp 360 | `barrowtakers:loot_aelfrun` | Reed Bower (Wrath) | M2 |
 | `barrowtakers:barrow_hound` | Barrow Hound | barrow | Aggro 6, leash 16, speed 300 ms; skill hound_bite | L7, health x0.7, xp 30 | `barrowtakers:loot_critter` | Houndbarrow | M4 |
 | `barrowtakers:hound_wight` | Hound-Wight | barrow | Aggro 6, leash 14, speed 500 ms; skill wight_grasp | L8, xp 45 | `barrowtakers:loot_dead_t2` | Houndbarrow | M4 |
 | `barrowtakers:kennel_guardian` | Kennel Guardian | barrow | Aggro 8, leash 20; skills hound_howl, hound_bite | L10, health x3, xp 220 | `barrowtakers:loot_guardian_t2` | Houndbarrow guardian spot | M4 |
@@ -238,7 +238,8 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 |----|----------------|---------|
 | `barrowtakers:loot_critter` | groats 1-3; nothing else | Shore crabs, mound rats, hounds, moths, shades, crawlers |
 | `barrowtakers:loot_downs` | groats 2-5; tonic_small 10% | Adders, marsh-hounds |
-| `barrowtakers:loot_dead_t1` | groats 3-8; tonic_small 15%; one Brinebarrow or Reedbarrow relic matching the map 4% | Brine-wights, reed drowners |
+| `barrowtakers:loot_dead_t1` | groats 3-8; tonic_small 15%; one Brinebarrow or Reedbarrow relic matching the map 4% | Brine-wights |
+| `barrowtakers:loot_dead_reed` | As `loot_dead_t1`, with Reedbarrow's relics | Reed drowners |
 | `barrowtakers:loot_dead_t2` | groats 8-16; tonic_small 20%; one tier 2 relic of the map 4% | Hound-wights, ash husks |
 | `barrowtakers:loot_dead_t3` | groats 15-30; tonic_large 15%; one tier 3 relic of the map 4% | Mirror-wights, courtiers |
 | `barrowtakers:loot_cist_brine` | 1 roll: brine_torc 22, gull_brooch 22, whalebone_comb 22, drowned_cup 20, sea_glass_eye 14; groats 2-6 | Brinebarrow cists |
@@ -247,7 +248,8 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 | `barrowtakers:loot_cist_ash` | 1 roll: ash_ring 22, ember_bowl 22, char_knife 20, cinder_beads 18, smoke_glass 18; groats 5-12 | Ashbarrow cists |
 | `barrowtakers:loot_cist_twin` | 1 roll: twin_rings 20, split_coin 24, brother_blade 12, shared_cup 24, two_faced_mask 20; groats 10-20 | Twinbarrow cists |
 | `barrowtakers:loot_cist_long` | 1 roll: nail_bracelet 22, lid_tablet 18, last_breath_flask 24, unrung_bell 22, burial_chain 14; groats 10-20 | Long Barrow cists |
-| `barrowtakers:loot_guardian_t1` | always: the map's highest-value tier 1 relic; 1 roll: takers_coat 30, leather_cap 35, marsh_boots 35; groats 20-40 | Salt and Reed guardians |
+| `barrowtakers:loot_guardian_t1` | always: the map's highest-value tier 1 relic; 1 roll: takers_coat 30, leather_cap 35, marsh_boots 35; groats 20-40 | Salt Guardian |
+| `barrowtakers:loot_guardian_reed` | As `loot_guardian_t1` (always the silt_mirror) | Reed Guardian |
 | `barrowtakers:loot_guardian_t2` | always: the map's highest-value tier 2 relic; 1 roll: barrow_mattock 20, lych_bell 20, gutstring_sling 20, coffin_lid_buckler 15, iron_cap 13, hobnail_boots 12; groats 40-80 | Kennel and Hearth guardians |
 | `barrowtakers:loot_guardian_t3` | always: the map's grasping tier 3 relic; 1 roll: barrowmail 30, gravewarden_helm 35, wightwalker_boots 35; groats 80-150 | Twin Guardian, Steward's Shade |
 | `barrowtakers:loot_hrothmund` | always: hrothmund_helm; takers_coat 50%; groats 60-100 | Hrothmund |
@@ -290,7 +292,7 @@ formula.
 |----|------|-----------------|---------------------|--------|--------------|-----------|
 | `barrowtakers:wight_grasp` | Grasp of the Dead | - / 8 s | entity, range 1 | 4 + 0.4 x attack, `chilled` 4 s | Wights, guardians | M1 |
 | `barrowtakers:king_salt_spray` | Salt Spray | - / 8 s | direction, cone length 3 | 10 + 0.8 x attack | Salt Guardian, Hrothmund | M1 |
-| `barrowtakers:drowner_pull` | Drowner's Pull | - / 10 s | entity, range 3 | 3 + 0.3 x attack, `drowned` 2 s | Reed drowners, Reed Guardian | M2 |
+| `barrowtakers:drowner_pull` | Drowner's Pull | - / 10 s | entity, range 3 | 3 + 0.3 x attack, `drowned` 2 s, script `pull_in` drags the target to the caster's side | Reed drowners, Reed Guardian | M2 |
 | `barrowtakers:reed_drown` | Reed Drown | - / 10 s | tile, range 6, circle radius 2 | 8 + 0.6 x attack, `drowned` 2 s | Aelfrun | M2 |
 | `barrowtakers:hound_bite` | Hound Bite | - / 6 s | entity, range 1 | 5 + 0.5 x attack, `bleeding` 6 s | Hounds, kennel guardian, lid-crawlers | M4 |
 | `barrowtakers:hound_howl` | Howl of the Pack | - / 12 s, cast 1 s | self | summon 2 `barrowtakers:barrow_hound` | Kennel Guardian, Cyneward | M4 |
