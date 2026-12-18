@@ -746,6 +746,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     day: number;
     families: Family[];
     elapsedMs: number;
+    /** All server time counted so far, across restarts (contracts' cooldowns). */
+    clockMs?: number;
   }
   let market = ctx.store.get('market') as Market | undefined;
   const saveMarket = () => ctx.store.set('market', market);
@@ -763,7 +765,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const first = FAMILIES[rng.int(0, FAMILIES.length - 1)] as Family;
     const rest = FAMILIES.filter((f) => f !== first);
     const second = rest[rng.int(0, rest.length - 1)] as Family;
-    market = { day, families: [first, second], elapsedMs: 0 };
+    market = { day, families: [first, second], elapsedMs: 0, clockMs: market?.clockMs ?? 0 };
     saveMarket();
     chat.system(
       `A new market day. Ilberd Quennell's patrons want ${familiesText(market.families)} relics: he pays half again for them cleansed.`,
@@ -781,6 +783,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
         if (market === undefined) return rollMarket();
         if (instance.tick % instance.ticksFor(1000) !== 0) return;
         market.elapsedMs += 1000;
+        market.clockMs = (market.clockMs ?? 0) + 1000;
         if (market.elapsedMs >= config.marketDayMs) rollMarket();
         else if (market.elapsedMs % 10_000 === 0) saveMarket();
       },
@@ -825,6 +828,29 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
       return { ok: true, output: commissionsLine() };
     },
   });
+
+  // ---- Repeatable contracts (story.md, Repeatable contracts) ----
+  // A contract may be taken again once its wait has passed since it was last handed in: an hour of server
+  // time (`everyMs`), or a new market day (`perMarketDay`). The hand-in time is kept in the character's
+  // flags (`contract_<quest>`: server seconds; `contract_day_<quest>`: the market day), set by `contractDone`.
+  const clockMs = () => market?.clockMs ?? 0;
+  const questName = (quest: string) => quest.split(':')[1] ?? quest;
+  const contractOpen = (id: EntityId, quest: string, everyMs: number | undefined, perMarketDay: boolean) => {
+    const name = questName(quest);
+    if (perMarketDay) return flags.get(id, `contract_day_${name}`) !== (market?.day ?? 0);
+    if (!flags.is(id, `contract_${name}`)) return true;
+    return clockMs() >= (flags.get(id, `contract_${name}`) - 1) * 1000 + (everyMs ?? 0);
+  };
+  dialogue.condition('contract_open', ({ player, args }) => {
+    const a = args as { quest?: string; everyMs?: number; perMarketDay?: boolean };
+    return a.quest !== undefined && contractOpen(player, a.quest, a.everyMs, a.perMarketDay === true);
+  });
+  const contractDone = (id: EntityId, quest: string) => {
+    const name = questName(quest);
+    // Stored +1 s so a hand-in at server time 0 still counts as handed in (a flag of 0 is unset).
+    flags.set(id, `contract_${name}`, Math.floor(clockMs() / 1000) + 1);
+    flags.set(id, `contract_day_${name}`, market?.day ?? 0);
+  };
 
   // ---- R43: /hawk <bag slot> <price> ----
   /** Where a player stands, for the hawk line: a named area of the map, else the map's name. */
@@ -879,6 +905,9 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     evaluate: (id) => evaluate(id),
     claimed: (id) => claimantOf(id) !== undefined,
     claimant: (id) => claimantOf(id),
+    clockMs: () => clockMs(),
+    contractOpen: (id, quest, opts) => contractOpen(id, quest, opts.everyMs, opts.perMarketDay === true),
+    contractDone: (id, quest) => contractDone(id, quest),
     market: () => ({ day: market?.day ?? 0, families: market?.families ?? [], leftMs: leftOfDay() }),
     commissioned: (family) => commissioned(family),
     rite: (id) => {

@@ -1,0 +1,23 @@
+{
+  "name": "Claimant Bounty",
+  "description": "The Hall pays takers who help put down a Claimant that came for somebody else. Once an hour.",
+  "repeatable": true,
+  "requires": {
+    "quests": ["barrowtakers:q_the_claim"]
+  },
+  "stages": [
+    {
+      "text": "Help kill a Claimant that came for another taker.",
+      "objectives": [{ "custom": "claimant_helped", "count": 1, "text": "Another taker's Claimant put down" }]
+    },
+    {
+      "text": "Tell the Reeve.",
+      "objectives": [{ "talk": "barrowtakers:reeve_hasket", "text": "Talk to Reeve Hasket" }]
+    }
+  ],
+  "rewards": {
+    "currency": 40,
+    "items": [{ "item": "barrowtakers:grave_salt", "count": 1 }]
+  },
+  "onComplete": "barrowtakers:contract_done"
+}

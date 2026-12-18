@@ -33,6 +33,13 @@ R42-R44). It grows issue by issue; what it does now:
   slots, non-relics and a missing price are refused without spending
   the minute. The place is the first area of the map property `place`
   the player stands in, else its `name`, else the map id in words.
+- **Contracts:** the repeatable quests wait an hour of server time or a
+  market day between hand-ins. The module counts server time across
+  restarts (`clockMs`, kept with the market day). Dialogue condition
+  `contract_open {quest, everyMs | perMarketDay}`; the quests'
+  `onComplete` script `barrowtakers:contract_done` records the hand-in
+  (flags `contract_<quest>`, `contract_day_<quest>`) and pays the
+  rewards that scale (Claimant Bounty: 100 XP x level).
 - **R42 trade:** relics trade like any item (the kit's trade module with
   defaults). The swap's own bag changes re-evaluate both sides, and
   `trade:completed` evaluates both again, so statuses, Leaden walking
