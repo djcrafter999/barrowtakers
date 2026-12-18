@@ -8,6 +8,10 @@
     {
       "item": "barrowtakers:focus_draught",
       "price": 15
+    },
+    {
+      "item": "barrowtakers:tonic_large",
+      "price": 35
     }
   ],
   "buys": "none"

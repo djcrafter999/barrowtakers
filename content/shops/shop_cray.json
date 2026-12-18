@@ -9,6 +9,24 @@
     },
     {
       "item": "barrowtakers:takers_coat"
+    },
+    {
+      "item": "barrowtakers:barrow_mattock"
+    },
+    {
+      "item": "barrowtakers:lych_bell"
+    },
+    {
+      "item": "barrowtakers:gutstring_sling"
+    },
+    {
+      "item": "barrowtakers:coffin_lid_buckler"
+    },
+    {
+      "item": "barrowtakers:iron_cap"
+    },
+    {
+      "item": "barrowtakers:hobnail_boots"
     }
   ],
   "buys": {
