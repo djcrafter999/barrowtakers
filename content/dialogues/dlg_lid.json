@@ -1,0 +1,55 @@
+{
+  "npc": "barrowtakers:the_lid",
+  "start": [
+    {
+      "if": [
+        {
+          "script": "barrowtakers:saelred_kneeling"
+        },
+        {
+          "script": "barrowtakers:knows_saelred"
+        }
+      ],
+      "to": "names"
+    },
+    {
+      "if": [
+        {
+          "script": "barrowtakers:saelred_kneeling"
+        }
+      ],
+      "to": "kneeling"
+    },
+    {
+      "to": "knocking"
+    }
+  ],
+  "nodes": {
+    "knocking": {
+      "text": "A slab of black oak, chained at the corners. From underneath, slow and patient, something knocks. Then it scratches. Then it knocks again."
+    },
+    "kneeling": {
+      "text": "The knocking has stopped. The king kneels at the Lid with his head bowed, waiting, but you do not know all of his names. Whatever you say to him, he does not hear."
+    },
+    "names": {
+      "text": "The king kneels at the Lid with his head bowed. The five names are in your mouth, the ones the relics whispered as the strings came off them.",
+      "choices": [
+        {
+          "text": "\"Sael. Still Breathing. The Steward's King. Saelred Who Knocked. King Under the Lid. Lie down.\"",
+          "do": [
+            {
+              "script": "barrowtakers:lay_saelred"
+            }
+          ],
+          "to": "laid"
+        },
+        {
+          "text": "Say nothing."
+        }
+      ]
+    },
+    "laid": {
+      "text": "He lies down. The chains on the Lid draw tight on their own, and for the first time in four hundred years there is no knocking at all."
+    }
+  }
+}

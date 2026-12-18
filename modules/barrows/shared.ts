@@ -14,6 +14,18 @@ export const BarrowsConfigSchema = z.strictObject({
   wakePerSeal: z.number().int().min(0).default(4).describe('Wake per seal-stone broken (R32).'),
   earthfallMs: z.number().int().min(1000).default(90_000).describe('How long earthfall seals the way out (R35).'),
   wakeAfterKing: z.number().int().min(0).max(100).default(60).describe('Wake when the king dies (R35).'),
+  laying: z
+    .strictObject({
+      kneelBelow: z.number().min(0).max(1).default(0.25),
+      kneelMs: z.number().int().min(1000).default(30_000),
+      riseAt: z.number().min(0).max(1).default(0.5),
+      names: z.array(z.string()).default(['name_nail_bracelet', 'name_lid_tablet', 'name_last_breath_flask', 'name_unrung_bell', 'name_burial_chain']),
+      flag: z.string().default('laid_saelred'),
+      status: z.string().default('barrowtakers:kneeling'),
+      loot: z.string().default('barrowtakers:loot_saelred'),
+    })
+    .prefault({})
+    .describe('R46, the Laying: a barrow with a `lid` has a king who kneels below `kneelBelow` of his health for `kneelMs`, is laid by a taker with every flag in `names`, and otherwise rises at `riseAt`.'),
   rising: z
     .array(z.strictObject({ everyMs: z.number().int().min(1000), graves: z.number().int().min(1), cap: z.number().int().min(1) }))
     .length(5)
@@ -37,6 +49,7 @@ export const BarrowPropertySchema = z.strictObject({
   guardian: z.string().describe('The guardian NPC that spawns once on reaching Risen (R34).'),
   guardianSpot: Spot.describe('Where the guardian spawns.'),
   throneSpot: Spot.describe('Where the king rises.'),
+  lid: Spot.optional().describe('R46: where the Lid lies. The king of a barrow with a lid cannot be killed, only laid (the Long Barrow).'),
   twin: z
     .strictObject({ king: z.string(), throneSpot: Spot })
     .optional()
@@ -136,7 +149,23 @@ export interface BarrowsApi {
    * charter runs that far (R40), else says why. A barrow not built yet is not open.
    */
   enterMouth(instance: MapInstance, entity: EntityId, trigger: string): 'entered' | 'refused' | 'closed';
+  /** R46: the king kneeling at the Lid in this instance, and until which tick; undefined if he is not. */
+  kneeling(instance: MapInstance): { npc: EntityId; until: number } | undefined;
+  /** R46: whether this taker knows every name the Laying needs. */
+  knowsNames(player: EntityId): boolean;
+  /**
+   * R46: a taker speaks the names at the Lid. Lays the kneeling king if they know them all:
+   * 'laid', or why not ('not_kneeling', 'no_names').
+   */
+  lay(instance: MapInstance, player: EntityId): 'laid' | 'not_kneeling' | 'no_names';
 }
+
+/** R46: the king knelt at the Lid (kneeling: true), or rose again or was laid (kneeling: false, laid). */
+export const Kneeling = defineEvent({
+  name: 'barrows:kneeling',
+  schema: z.strictObject({ npc: z.number(), kneeling: z.boolean(), laid: z.boolean() }),
+  broadcast: true,
+});
 
 declare module '@flagstone-engine/sim' {
   interface ModuleApis {

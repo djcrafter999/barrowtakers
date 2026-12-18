@@ -326,7 +326,14 @@ Each rule is enforced by config or a script and has a scenario test (see
   he despawns, his loot drops (one crown half), every player in the
   instance gets the flag `laid_saelred` and progress on
   `barrowtakers:q_the_laying`. If nobody does, he rises again at 50%
-  health. He cannot be killed outright.
+  health. He cannot be killed outright. (The barrows module keeps the
+  window: he kneels on the hit that takes him under 25%, on the free
+  tile beside the Lid, with the `kneeling` status; a combat rule stops
+  every attack on him or by him while he kneels. The Lid's dialogue
+  offers the names only to a taker who knows all five, while he kneels.
+  Laying him also sets Wake 60, as a king's death does (R35). If
+  anything kills him outright he gets up at his coffin's foot a second
+  later at 50%.)
 - **R47** XP comes from kills (each NPC's `xp`, to everyone who damaged
   it), cleansing (R30) and quests. Lifting, selling and trading give
   none.

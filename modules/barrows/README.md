@@ -66,10 +66,24 @@ R31-R41). It grows issue by issue; what it has now:
   health modifier of +25% per player inside beyond the first, and full
   health. NPCs placed when the instance opens, before anyone is in, are
   not scaled.
-- Admin: `barrows:wake <player | instance key> <0-100>`.
+- **R46 the Laying:** in a barrow whose property has a `lid` spot (the
+  Long Barrow) the king cannot die. On the hit that takes him under 25%
+  (config `laying.kneelBelow`) he kneels on the free tile beside the
+  Lid for 30 s with the `barrowtakers:kneeling` status, and a combat
+  rule forbids attacks on him and by him. `lay(instance, player)` (the
+  Lid's dialogue, `scripts/saelred.ts`) lays him if the taker has every
+  flag in `laying.names`: he despawns, `loot_saelred` drops, every taker
+  inside gets `laid_saelred` and a count of the custom objective
+  `laid_saelred`, and Wake goes to 60. Otherwise he rises at 50% when
+  the 30 s end. Killed outright, he gets up at his throne a second
+  later at 50%. `barrows:kneeling` `{ npc, kneeling, laid }` fires each
+  time.
+- Admin: `barrows:wake <player | instance key> <0-100>`; `barrows:kneel
+  <player>` (the king kneels) and `barrows:lay <player>` (speak the
+  names) for captures.
 
 `ctx.use('barrows')`: `barrow(instance)`, `wake`, `stage`, `highest`,
-`king(instance)`, `sealed(instance)`, `risen(instance)`, `change(instance, delta)`, `set(instance, value)`.
+`king(instance)`, `sealed(instance)`, `risen(instance)`, `change(instance, delta)`, `set(instance, value)`, `kneeling(instance)`, `knowsNames(player)`, `lay(instance, player)`.
 
 ## Config
 

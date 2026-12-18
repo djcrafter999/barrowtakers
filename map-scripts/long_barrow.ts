@@ -152,6 +152,8 @@ export default (b: MapBuilder): string => {
   for (const [id, npc, c, count] of SLEEPING)
     m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
+  // The Lid: a dialogue object at the coffin's head (the Laying, R46).
+  m.place({ id: 'the_lid', type: 'npc_spawner', x: LID_SPOT.x, y: LID_SPOT.y, floor: LID_SPOT.floor, props: { npc: 'barrowtakers:the_lid', respawnMs: NEVER } });
   m.place({ id: 'lid_reached', type: 'trigger', x: LID_DOOR.x, y: LID_DOOR.y, floor: LID_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({
     id: 'mouth',
@@ -172,6 +174,7 @@ export default (b: MapBuilder): string => {
         guardian: 'barrowtakers:steward_shade',
         guardianSpot: GUARDIAN_SPOT,
         throneSpot: THRONE_SPOT,
+        lid: LID_SPOT,
         entry: ENTRY,
         wight: 'barrowtakers:unburied_courtier',
         earthfall: EARTHFALL,

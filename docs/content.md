@@ -263,7 +263,7 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 | `barrowtakers:loot_cyneward` | always: cyneward_spear; barrowmail 25%; groats 120-200 | Cyneward |
 | `barrowtakers:loot_eadric` | always: eadric_gauntlet; barrowmail 25%; groats 120-200 | Eadric |
 | `barrowtakers:loot_twins` | dropped once, where the second twin dies (script `twin_fell`; neither twin has a `loot` of his own): twin_circlets; 1 roll: kingsbane_spade, tenor_bell, bone_sling equal; groats 200-300 | Osred and Oswy |
-| `barrowtakers:loot_saelred` | always: one of crown_half_sun or crown_half_moon (50/50); 1 roll: kingsbane_spade, tenor_bell, bone_sling, barrowmail equal; groats 300-400 | Saelred, when laid |
+| `barrowtakers:loot_saelred` | dropped by the barrows module when he is laid (he has no `loot` of his own and never dies): one of crown_half_sun or crown_half_moon (50/50); 1 roll: kingsbane_spade, tenor_bell, bone_sling, barrowmail equal; groats 300-400 | Saelred, when laid |
 | `barrowtakers:loot_claimant` | always: grave_salt 1 | The Claimant |
 
 Quest drops (hound_tooth, wenna_comb, hasket_ledger) are given by the
@@ -334,6 +334,7 @@ formula.
 | `barrowtakers:bleeding` | Bleeding | - | - | periodic 2 damage every 2 s, 6 s, stack 3 | hound_bite | M4 |
 | `barrowtakers:burning` | Burning | - | - | periodic 3 damage every 2 s, 6 s, refresh | husk_flare, ash_burst | M4 |
 | `barrowtakers:deafened` | Deafened | - | - | prevents cast, 2 s | saelred_knock | M5 |
+| `barrowtakers:kneeling` | Kneeling | - | - | prevents move and cast, 30 s; the barrows module also forbids attacks on and by him (R46) | the Laying | M5 |
 
 Curse statuses last 10 minutes and are refreshed by the curses module
 every 10 s while their relics are carried; they do not persist (the

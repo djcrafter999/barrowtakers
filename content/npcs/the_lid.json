@@ -1,0 +1,10 @@
+{
+  "name": "The Lid",
+  "sprite": "barrowtakers:bt-lid",
+  "faction": "objects",
+  "attackable": false,
+  "level": 1,
+  "behaviour": {
+    "fightsBack": false
+  }
+}

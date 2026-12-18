@@ -1,0 +1,24 @@
+{
+  "name": "Saelred the Unburied",
+  "sprite": "barrowtakers:bt-saelred",
+  "faction": "barrow",
+  "level": 18,
+  "attributes": {
+    "might": 14,
+    "nerve": 16,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 2002
+  },
+  "speedMs": 500,
+  "xp": 1500,
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 14,
+    "leash": 100
+  },
+  "onThink": "barrowtakers:saelred_think"
+}

@@ -2,7 +2,7 @@ import type {} from '@flagstone-engine/quests/shared';
 import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/particles/shared';
 import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shared';
-import { Died } from '@flagstone-engine/combat/shared';
+import { Died, Hit } from '@flagstone-engine/combat/shared';
 import { Bag, ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/parties/shared';
 import type {} from '@flagstone-engine/skills/shared';
@@ -12,7 +12,7 @@ import { NpcKilled, NpcSpawned } from '@flagstone-engine/npc/shared';
 import { type EntityId, firstGids, type MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
-import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, CarriedOut, Earthfall, STAGES, StageRisen, WakeChanged } from './shared.ts';
+import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, CarriedOut, Earthfall, Kneeling, STAGES, StageRisen, WakeChanged } from './shared.ts';
 
 /** The Risen stage's index in STAGES. */
 const RISEN = STAGES.findIndex((st) => st.name === 'Risen');
@@ -33,6 +33,8 @@ interface WakeState {
   king: 'sleeping' | 'risen' | 'dead';
   /** Kings of this barrow killed so far (two in Twinbarrow: R35 holds on the second). */
   kingsFallen: number;
+  /** R46: the king kneeling at the Lid, and the tick he rises again unless laid. */
+  kneeling?: { npc: number; until: number } | undefined;
   /** Tick when earthfall clears, while it seals the way out. */
   sealedUntil: number;
   /** Tick the instance opened (the run's length, R39). */
@@ -218,6 +220,15 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     if (barrow === undefined || s === undefined || s.king === 'dead') return;
     const kings = [barrow.king, ...(barrow.twin === undefined ? [] : [barrow.twin.king])];
     if (!kings.includes(which)) return;
+    if (barrow.lid !== undefined) {
+      // R46: he cannot be killed outright. Whatever put him down, he gets up again at his throne.
+      write(instance, { ...s, kneeling: undefined });
+      instance.scheduler.after(1000, () => {
+        const id = npc.spawn(instance, barrow.king, barrow.throneSpot);
+        if (id !== null) rouse(id, config.laying.riseAt);
+      });
+      return;
+    }
     const kingsFallen = (s.kingsFallen ?? 0) + 1;
     if (kingsFallen < kings.length) {
       write(instance, { ...s, kingsFallen });
@@ -226,6 +237,99 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     write(instance, { ...s, kingsFallen, king: 'dead' });
     set(instance, config.wakeAfterKing);
   });
+
+  // ---- R46: the Laying. The king of a barrow with a lid kneels at it, and is laid or rises ----
+
+  const stats = ctx.use('stats');
+  const skills2 = ctx.use('skills');
+  const combat = ctx.use('combat');
+  /** Saelred kneeling, by entity: nobody may attack him, and he attacks nobody. */
+  const kneelingNow = new Set<number>();
+  combat.addRule((attacker, target) => (kneelingNow.has(attacker) || kneelingNow.has(target) ? false : undefined));
+
+  const rouse = (id: EntityId, fraction: number) => {
+    const max = stats.resource(id, 'health')?.max;
+    if (max !== undefined) stats.set(id, 'health', Math.max(1, Math.round(max * fraction)));
+  };
+
+  const kneel = (instance: MapInstance, id: EntityId) => {
+    const barrow = barrowOf(instance);
+    const s = read(instance);
+    if (barrow?.lid === undefined || s === undefined || s.kneeling !== undefined) return;
+    const until = instance.tick + instance.ticksFor(config.laying.kneelMs);
+    write(instance, { ...s, kneeling: { npc: id, until } });
+    kneelingNow.add(id);
+    // He goes down at the Lid's side, stops fighting, and everyone stops fighting him.
+    const spot = instance.findFreeTile({ x: barrow.lid.x, y: barrow.lid.y - 1, floor: barrow.lid.floor });
+    const at = instance.entities.get(id, Position);
+    if (spot !== null && at !== undefined) instance.entities.set(id, Position, { ...at, x: spot.x, y: spot.y, floor: barrow.lid.floor });
+    skills2.applyStatus(id, config.laying.status);
+    combat.setTarget(id, null);
+    combat.clearThreat(id);
+    for (const p of instance.entities.with(PlayerControlled)) if (combat.target(p) === id) combat.setTarget(p, null);
+    chat.system(`${npc.npc(npc.npcOf(id) ?? '')?.name ?? 'The king'} falls to his knees at the Lid. If anyone knows his names, now is the time to speak them.`, players(instance));
+    instance.events.emit(Kneeling, { npc: id, kneeling: true, laid: false });
+  };
+
+  const riseAgain = (instance: MapInstance) => {
+    const s = read(instance);
+    if (s?.kneeling === undefined) return;
+    const id = s.kneeling.npc as EntityId;
+    write(instance, { ...s, kneeling: undefined });
+    kneelingNow.delete(id);
+    if (!instance.entities.exists(id)) return;
+    skills2.removeStatus(id, config.laying.status);
+    rouse(id, config.laying.riseAt);
+    chat.system(`${npc.npc(npc.npcOf(id) ?? '')?.name ?? 'The king'} rises again. Nobody spoke his names.`, players(instance));
+    instance.events.emit(Kneeling, { npc: id, kneeling: false, laid: false });
+  };
+
+  const knowsNames = (player: EntityId) => config.laying.names.every((f) => flags.is(player, f));
+
+  const lay = (instance: MapInstance, player: EntityId): 'laid' | 'not_kneeling' | 'no_names' => {
+    const s = read(instance);
+    if (s?.kneeling === undefined || !instance.entities.exists(s.kneeling.npc as EntityId)) return 'not_kneeling';
+    if (!knowsNames(player)) return 'no_names';
+    const id = s.kneeling.npc as EntityId;
+    const at = instance.entities.get(id, Position);
+    const name = npc.npc(npc.npcOf(id) ?? '')?.name ?? 'The king';
+    kneelingNow.delete(id);
+    write(instance, { ...s, kneeling: undefined, king: 'dead' });
+    npc.despawn(id);
+    if (at !== undefined) inventory.dropLoot(instance, at, config.laying.loot);
+    const inside = players(instance);
+    for (const p of inside) {
+      flags.set(p, config.laying.flag, 1);
+      if (ctx.has('quests')) ctx.use('quests').progress(p, 'custom', 'laid_saelred');
+    }
+    chat.system(`The last name is spoken. ${name} lies down under the Lid, and is still.`, inside);
+    instance.events.emit(Kneeling, { npc: id, kneeling: false, laid: true });
+    set(instance, config.wakeAfterKing);
+    return 'laid';
+  };
+
+  // He kneels the moment a blow takes him below a quarter (and on his own think, for damage from anywhere else).
+  const checkKneel = (instance: MapInstance, id: EntityId) => {
+    const barrow = barrowOf(instance);
+    if (barrow?.lid === undefined || npc.npcOf(id) !== barrow.king || kneelingNow.has(id)) return;
+    const h = stats.resource(id, 'health');
+    if (h !== undefined && h.current > 0 && h.current < h.max * config.laying.kneelBelow) kneel(instance, id);
+  };
+  ctx.on(Hit, (instance, { target }) => checkKneel(instance, target as EntityId));
+  ctx.system(
+    defineSystem({
+      id: 'barrows:laying',
+      run: (instance: MapInstance) => {
+        const barrow = barrowOf(instance);
+        if (barrow?.lid === undefined) return;
+        const s = read(instance);
+        if (s === undefined) return;
+        if (s.kneeling !== undefined && instance.tick >= s.kneeling.until) riseAgain(instance);
+        else if (s.king === 'risen' && s.kneeling === undefined && instance.tick % 5 === 0)
+          for (const e of npc.list(instance)) if (npc.npcOf(e) === barrow.king) checkKneel(instance, e);
+      },
+    }),
+  );
 
   ctx.system(
     defineSystem({
@@ -427,6 +531,37 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     },
   });
 
+  ctx.command({
+    name: 'barrows:kneel',
+    role: 'admin',
+    usage: '<player>',
+    description: 'Beats the king of the player\'s barrow (one with a Lid) down to just under the kneel line, so he kneels (R46).',
+    run: ([who = '']) => {
+      const p = ctx.findPlayer(who);
+      const instance = p === undefined ? undefined : world.instanceOf(p.entity);
+      const barrow = instance === undefined ? undefined : barrowOf(instance);
+      const king = instance === undefined || barrow?.lid === undefined ? undefined : npc.list(instance).find((e) => npc.npcOf(e) === barrow.king);
+      if (instance === undefined || king === undefined) return { ok: false, output: 'Usage: barrows:kneel <player in a barrow whose king walks and has a Lid>' };
+      rouse(king, config.laying.kneelBelow - 0.01);
+      checkKneel(instance, king);
+      return { ok: true, output: `${instance.key}: the king kneels.` };
+    },
+  });
+
+  ctx.command({
+    name: 'barrows:lay',
+    role: 'admin',
+    usage: '<player>',
+    description: 'The player speaks the names at the Lid, as its dialogue does (R46): for captures, which cannot click an answer.',
+    run: ([who = '']) => {
+      const p = ctx.findPlayer(who);
+      const instance = p === undefined ? undefined : world.instanceOf(p.entity);
+      if (p === undefined || instance === undefined) return { ok: false, output: 'Usage: barrows:lay <player>' };
+      const r = lay(instance, p.entity);
+      return { ok: r === 'laid', output: r };
+    },
+  });
+
   // ---- R40: the charter check at the mouths on the Downs ----
   const enterMouth = (instance: MapInstance, entity: EntityId, trigger: string): 'entered' | 'refused' | 'closed' => {
     const ns = instance.mapId.split(':')[0] ?? 'barrowtakers';
@@ -456,6 +591,12 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   return {
     enterMouth,
     config,
+    kneeling: (i) => {
+      const k = read(i)?.kneeling;
+      return k === undefined ? undefined : { npc: k.npc as EntityId, until: k.until };
+    },
+    knowsNames,
+    lay,
     barrow: barrowOf,
     wake: (i) => read(i)?.wake,
     stage: (i) => read(i)?.stage,

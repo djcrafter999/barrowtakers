@@ -1,0 +1,17 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:crown_half_sun",
+      "weight": 1
+    },
+    {
+      "item": "barrowtakers:crown_half_moon",
+      "weight": 1
+    }
+  ],
+  "currency": {
+    "min": 300,
+    "max": 400
+  }
+}
