@@ -147,6 +147,7 @@ export default (b: MapBuilder): string => {
         guardian: 'barrowtakers:salt_guardian',
         guardianSpot: GUARDIAN_SPOT,
         throneSpot: THRONE_SPOT,
+        entry: ENTRY,
         wight: 'barrowtakers:brine_wight',
         earthfall: EARTHFALL,
       },

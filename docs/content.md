@@ -12,7 +12,7 @@ Currency: **groats**. Item values are in groats.
 | Id | Name | Size (tiles) | Floors | Contents | Milestone |
 |----|------|--------------|--------|----------|-----------|
 | `barrowtakers:marrowby` | Marrowby | 64 x 56 | 0 | Lychgate (spawn and respawn), Market Cross (open square for trading), the Drowned Lamb (Tallow), Saltwell chapel (Hessel, 4 cleansing circles, chapel tiles tagged `saltwell`), Quennell's Antiquities, Gessop's charm stall, Cray's smithy, Reeve's Hall, Brother Amis at the Lychgate, Old Pell on the Cross, east gate to the Downs | M1 (Lychgate, Cross, Lamb, Saltwell, Hall, gate); M2 (the rest) |
-| `barrowtakers:downs` | Saltmarsh Downs | 128 x 96 | 0 | Chalk road from Marrowby, salt marsh (move cost 1.5, tag `marsh`) in the south, six barrow mouths as portals, adders on the chalk, marsh-hounds in the marsh, the Takers' Stone (a waymark with the charter's rules) | M1 (road and Brinebarrow mouth); M2 (all mouths, Reedbarrow); M4 (hounds) |
+| `barrowtakers:downs` | Saltmarsh Downs | 128 x 96 | 0 | Chalk road from Marrowby, salt marsh (move cost 1.5, tag `marsh`) in the south, six barrow mouths (triggers `<barrow>_mouth` that check the charter, R40), adders on the chalk, marsh-hounds in the marsh, the Takers' Stone (a waymark with the charter's rules) | M1 (road and Brinebarrow mouth); M2 (all mouths, Reedbarrow); M4 (hounds) |
 | `barrowtakers:brinebarrow` | Brinebarrow | 48 x 40 | 0, -1 | Mouth, entry hall, earthfall band, 6 rooms on 0 and 5 on -1, 14 graves, 9 cists, 3 seal-stones, guardian spot, the Salt Throne | M1 |
 | `barrowtakers:reedbarrow` | Reedbarrow | 48 x 48 | 0, -1 | Half-flooded: water tiles (move cost 2, tag `water`) in the lower rooms; 16 graves, 10 cists, 3 seal-stones, the Reed Bower throne | M2 |
 | `barrowtakers:houndbarrow` | Houndbarrow | 56 x 48 | 0, -1 | Kennels: long runs and pens; 18 graves, 11 cists, 4 seal-stones, the Kennel Throne | M4 |
@@ -21,7 +21,7 @@ Currency: **groats**. Item values are in groats.
 | `barrowtakers:long_barrow` | The Long Barrow | 32 x 96 | 0, -1, -2 | A long narrow mound: processional way on 0, the court on -1, the Lid chamber on -2 with the Lid (dialogue object) and Saelred's coffin; trigger `lid_reached`; 24 graves, 12 cists, 4 seal-stones | M5 |
 
 Every barrow map has: map property `barrow` (tier 1-3, king NPC,
-guardian NPC, guardian spot, throne spot, earthfall tile list); `grave`
+guardian NPC, guardian spot, throne spot, entry spot, earthfall tile list); `grave`
 entities (spawn points read by the barrows module); `npc_spawner`s for
 its critters and wights at Sleeping; one cist spawner per cist (count 1,
 no respawn); seal-stones (count 1, no respawn); a mouth portal back to

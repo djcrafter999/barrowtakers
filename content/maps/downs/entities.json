@@ -1,13 +1,13 @@
 [
-  {"id":"reedbarrow_mouth","type":"trigger","x":32,"y":72,"props":{"onEnter":"barrowtakers:barrow_not_open"}},
-  {"id":"houndbarrow_mouth","type":"trigger","x":70,"y":23,"props":{"onEnter":"barrowtakers:barrow_not_open"}},
-  {"id":"ashbarrow_mouth","type":"trigger","x":100,"y":45,"props":{"onEnter":"barrowtakers:barrow_not_open"}},
-  {"id":"twinbarrow_mouth","type":"trigger","x":110,"y":17,"props":{"onEnter":"barrowtakers:barrow_not_open"}},
-  {"id":"long_barrow_mouth","type":"trigger","x":86,"y":70,"props":{"onEnter":"barrowtakers:barrow_not_open"}},
+  {"id":"brinebarrow_mouth","type":"trigger","x":40,"y":30,"props":{"onEnter":"barrowtakers:barrow_mouth"}},
+  {"id":"reedbarrow_mouth","type":"trigger","x":32,"y":72,"props":{"onEnter":"barrowtakers:barrow_mouth"}},
+  {"id":"houndbarrow_mouth","type":"trigger","x":70,"y":23,"props":{"onEnter":"barrowtakers:barrow_mouth"}},
+  {"id":"ashbarrow_mouth","type":"trigger","x":100,"y":45,"props":{"onEnter":"barrowtakers:barrow_mouth"}},
+  {"id":"twinbarrow_mouth","type":"trigger","x":110,"y":17,"props":{"onEnter":"barrowtakers:barrow_mouth"}},
+  {"id":"long_barrow_mouth","type":"trigger","x":86,"y":70,"props":{"onEnter":"barrowtakers:barrow_mouth"}},
   {"id":"takers_stone","type":"npc_spawner","x":24,"y":51,"props":{"npc":"barrowtakers:takers_stone"}},
   {"id":"adders_1","type":"npc_spawner","x":58,"y":40,"props":{"npc":"barrowtakers:downs_adder","count":2,"radius":2,"respawnMs":60000}},
   {"id":"adders_2","type":"npc_spawner","x":80,"y":54,"props":{"npc":"barrowtakers:downs_adder","count":2,"radius":2,"respawnMs":60000}},
   {"id":"adders_3","type":"npc_spawner","x":104,"y":30,"props":{"npc":"barrowtakers:downs_adder","count":2,"radius":2,"respawnMs":60000}},
-  {"id":"to_marrowby","type":"portal","x":0,"y":48,"props":{"to":{"map":"barrowtakers:marrowby","x":61,"y":27}}},
-  {"id":"brinebarrow_mouth","type":"portal","x":40,"y":30,"props":{"to":{"map":"barrowtakers:brinebarrow","x":24,"y":36}}}
+  {"id":"to_marrowby","type":"portal","x":0,"y":48,"props":{"to":{"map":"barrowtakers:marrowby","x":61,"y":27}}}
 ]

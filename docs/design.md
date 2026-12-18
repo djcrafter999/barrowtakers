@@ -262,7 +262,10 @@ Each rule is enforced by config or a script and has a scenario test (see
   nothing out.
 - **R40** A barrow mouth refuses a player whose charter tier (flag
   `charter_tier`) is below the barrow's tier, with "Your charter does not
-  run that far, taker." Each party member is checked alone. Tier 1 comes
+  run that far, taker." Each party member is checked alone. (Each mouth
+  on the Downs is a trigger `<barrow>_mouth`; the barrows module checks
+  the charter and sends the taker to the barrow's `entry` spot, by the
+  barrow map's instance policy.) Tier 1 comes
   with the charter (`barrowtakers:q_charter`), tier 2 at the end of
   Act 1, tier 3 at the end of Act 2.
 - **R41** Barrow creatures are faction `barrow`, hostile to players.

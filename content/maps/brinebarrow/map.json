@@ -25,6 +25,11 @@
         "y": 33,
         "floor": -1
       },
+      "entry": {
+        "x": 24,
+        "y": 36,
+        "floor": 0
+      },
       "wight": "barrowtakers:brine_wight",
       "earthfall": [
         {

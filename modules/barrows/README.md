@@ -6,7 +6,7 @@ R31-R41). It grows issue by issue; what it has now:
 
 - The `grave` entity type: a spot wights rise from (no props).
 - The `barrow` map property: `tier`, `king`, `guardian`, `guardianSpot`,
-  `throneSpot`, `wight` and `earthfall` (a list of `{ x, y, floor }`).
+  `throneSpot`, `entry`, `wight` and `earthfall` (a list of `{ x, y, floor }`).
 - **R31 Wake:** per barrow instance, in the module's store under
   `wake:<instance key>`, from `instances:opened` until the instance is
   closed or released (a new copy starts at 0).
@@ -14,6 +14,13 @@ R31-R41). It grows issue by issue; what it has now:
   (relics a player dropped in the instance count once: the module keeps
   a per-item tally of relics that left a bag there); +4 per seal-stone
   (`barrowtakers:seal_broken`, the seal's onDeath). Capped at 100.
+- **R40 charter check:** a Downs mouth is a trigger named
+  `<barrow>_mouth` running `barrowtakers:barrow_mouth`, which calls
+  `enterMouth`: a taker whose flag `charter_tier` is below the barrow's
+  `tier` hears "Your charter does not run that far, taker." and stays
+  out; otherwise they go to the barrow map's `entry` spot (its instance
+  policy picks the copy). A mouth whose map does not exist yet says
+  "This barrow is not open."
 - **R12 Whispering:** every 15 s (on the instance's beat), +1 per stack
   of `barrowtakers:curse_whispering` on the players inside. The curses
   module keeps those stacks (none under a Wax Plug).
