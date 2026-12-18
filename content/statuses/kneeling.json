@@ -1,0 +1,13 @@
+{
+  "name": "Kneeling",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "kneeling"
+  },
+  "durationMs": 30000,
+  "stacking": "refresh",
+  "prevents": [
+    "move",
+    "cast"
+  ]
+}

@@ -267,6 +267,7 @@ ICONS = [
     # The crown halves (M5)
     ("crown_half_sun", "crown_half", "#e0c050"),
     ("crown_half_moon", "crown_half", "#c8c8e0"),
+    ("kneeling", "mound", "#d8d0c0"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [
@@ -553,6 +554,8 @@ CREATURES = [
     ("lid_crawler", "rat", "#4a4038"),
     ("courtier", "figure", "#8a7aa0"),
     ("steward_shade", "shade", "#4a3a5a"),
+    ("saelred", "king", "#d8d0c0"),
+    ("lid", "slab", "#5a4a3a"),
 ]
 
 

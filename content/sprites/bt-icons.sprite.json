@@ -423,152 +423,156 @@
       "frames": [103],
       "ms": 1000
     },
-    "brine_torc_clean": {
+    "kneeling": {
       "frames": [104],
       "ms": 1000
     },
-    "gull_brooch_clean": {
+    "brine_torc_clean": {
       "frames": [105],
       "ms": 1000
     },
-    "whalebone_comb_clean": {
+    "gull_brooch_clean": {
       "frames": [106],
       "ms": 1000
     },
-    "drowned_cup_clean": {
+    "whalebone_comb_clean": {
       "frames": [107],
       "ms": 1000
     },
-    "sea_glass_eye_clean": {
+    "drowned_cup_clean": {
       "frames": [108],
       "ms": 1000
     },
-    "hrothmund_helm_clean": {
+    "sea_glass_eye_clean": {
       "frames": [109],
       "ms": 1000
     },
-    "reed_circlet_clean": {
+    "hrothmund_helm_clean": {
       "frames": [110],
       "ms": 1000
     },
-    "otter_pin_clean": {
+    "reed_circlet_clean": {
       "frames": [111],
       "ms": 1000
     },
-    "eel_bangle_clean": {
+    "otter_pin_clean": {
       "frames": [112],
       "ms": 1000
     },
-    "heron_quill_clean": {
+    "eel_bangle_clean": {
       "frames": [113],
       "ms": 1000
     },
-    "silt_mirror_clean": {
+    "heron_quill_clean": {
       "frames": [114],
       "ms": 1000
     },
-    "aelfrun_veil_clean": {
+    "silt_mirror_clean": {
       "frames": [115],
       "ms": 1000
     },
-    "hound_collar_clean": {
+    "aelfrun_veil_clean": {
       "frames": [116],
       "ms": 1000
     },
-    "fang_necklace_clean": {
+    "hound_collar_clean": {
       "frames": [117],
       "ms": 1000
     },
-    "bone_whistle_clean": {
+    "fang_necklace_clean": {
       "frames": [118],
       "ms": 1000
     },
-    "iron_leash_clean": {
+    "bone_whistle_clean": {
       "frames": [119],
       "ms": 1000
     },
-    "hunt_horn_clean": {
+    "iron_leash_clean": {
       "frames": [120],
       "ms": 1000
     },
-    "cyneward_spear_clean": {
+    "hunt_horn_clean": {
       "frames": [121],
       "ms": 1000
     },
-    "ash_ring_clean": {
+    "cyneward_spear_clean": {
       "frames": [122],
       "ms": 1000
     },
-    "ember_bowl_clean": {
+    "ash_ring_clean": {
       "frames": [123],
       "ms": 1000
     },
-    "char_knife_clean": {
+    "ember_bowl_clean": {
       "frames": [124],
       "ms": 1000
     },
-    "cinder_beads_clean": {
+    "char_knife_clean": {
       "frames": [125],
       "ms": 1000
     },
-    "smoke_glass_clean": {
+    "cinder_beads_clean": {
       "frames": [126],
       "ms": 1000
     },
-    "eadric_gauntlet_clean": {
+    "smoke_glass_clean": {
       "frames": [127],
       "ms": 1000
     },
-    "twin_rings_clean": {
+    "eadric_gauntlet_clean": {
       "frames": [128],
       "ms": 1000
     },
-    "split_coin_clean": {
+    "twin_rings_clean": {
       "frames": [129],
       "ms": 1000
     },
-    "brother_blade_clean": {
+    "split_coin_clean": {
       "frames": [130],
       "ms": 1000
     },
-    "shared_cup_clean": {
+    "brother_blade_clean": {
       "frames": [131],
       "ms": 1000
     },
-    "two_faced_mask_clean": {
+    "shared_cup_clean": {
       "frames": [132],
       "ms": 1000
     },
-    "twin_circlets_clean": {
+    "two_faced_mask_clean": {
       "frames": [133],
       "ms": 1000
     },
-    "nail_bracelet_clean": {
+    "twin_circlets_clean": {
       "frames": [134],
       "ms": 1000
     },
-    "lid_tablet_clean": {
+    "nail_bracelet_clean": {
       "frames": [135],
       "ms": 1000
     },
-    "last_breath_flask_clean": {
+    "lid_tablet_clean": {
       "frames": [136],
       "ms": 1000
     },
-    "unrung_bell_clean": {
+    "last_breath_flask_clean": {
       "frames": [137],
       "ms": 1000
     },
-    "burial_chain_clean": {
+    "unrung_bell_clean": {
       "frames": [138],
       "ms": 1000
     },
-    "crown_half_sun_clean": {
+    "burial_chain_clean": {
       "frames": [139],
       "ms": 1000
     },
-    "crown_half_moon_clean": {
+    "crown_half_sun_clean": {
       "frames": [140],
+      "ms": 1000
+    },
+    "crown_half_moon_clean": {
+      "frames": [141],
       "ms": 1000
     }
   }
