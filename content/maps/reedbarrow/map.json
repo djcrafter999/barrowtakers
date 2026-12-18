@@ -2,7 +2,7 @@
   "width": 48,
   "height": 48,
   "floors": [0, -1],
-  "tilesets": ["barrowtakers:bt-tiles"],
+  "tilesets": ["barrowtakers:bt-tiles-reed"],
   "layers": [
     {
       "id": "ground",
@@ -31,6 +31,7 @@
         "floor": 0
       },
       "wight": "barrowtakers:reed_drowner",
+      "earthfallTile": "barrowtakers:bt-tiles-reed/11",
       "earthfall": [
         {
           "x": 23,

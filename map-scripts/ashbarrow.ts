@@ -20,7 +20,7 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * Rebuild: rm -r content/maps/ashbarrow && npx flagstone map script map-scripts/ashbarrow.ts
  */
 
-const T = (i: number) => `bt-tiles/${i}`;
+const T = (i: number) => `bt-tiles-ash/${i}`;
 const WALL = T(8);
 const GRAVE = T(10);
 const MOUTH = T(12);
@@ -76,7 +76,7 @@ export default (b: MapBuilder): string => {
     width: 56,
     height: 48,
     floors: [0, -1],
-    tilesets: ['barrowtakers:bt-tiles'],
+    tilesets: ['barrowtakers:bt-tiles-ash'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   m.fill(WALL, { floor: 0 }).fill(WALL, { floor: -1 });
@@ -174,6 +174,7 @@ export default (b: MapBuilder): string => {
         throneSpot: THRONE_SPOT,
         entry: ENTRY,
         wight: 'barrowtakers:ash_husk',
+        earthfallTile: 'barrowtakers:bt-tiles-ash/11',
         earthfall: EARTHFALL,
       },
     },

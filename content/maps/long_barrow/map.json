@@ -2,7 +2,7 @@
   "width": 32,
   "height": 96,
   "floors": [0, -1, -2],
-  "tilesets": ["barrowtakers:bt-tiles"],
+  "tilesets": ["barrowtakers:bt-tiles-long"],
   "layers": [
     {
       "id": "ground",
@@ -36,6 +36,7 @@
         "floor": 0
       },
       "wight": "barrowtakers:unburied_courtier",
+      "earthfallTile": "barrowtakers:bt-tiles-long/11",
       "earthfall": [
         {
           "x": 15,

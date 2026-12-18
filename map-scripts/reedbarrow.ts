@@ -18,7 +18,7 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * Rebuild: rm -r content/maps/reedbarrow && npx flagstone map script map-scripts/reedbarrow.ts
  */
 
-const T = (i: number) => `bt-tiles/${i}`;
+const T = (i: number) => `bt-tiles-reed/${i}`;
 const WALL = T(8);
 const FLOOR = T(9);
 const GRAVE = T(10);
@@ -70,7 +70,7 @@ export default (b: MapBuilder): string => {
     width: 48,
     height: 48,
     floors: [0, -1],
-    tilesets: ['barrowtakers:bt-tiles'],
+    tilesets: ['barrowtakers:bt-tiles-reed'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   m.fill(WALL, { floor: 0 }).fill(WALL, { floor: -1 });
@@ -165,6 +165,7 @@ export default (b: MapBuilder): string => {
         throneSpot: THRONE_SPOT,
         entry: ENTRY,
         wight: 'barrowtakers:reed_drowner',
+        earthfallTile: 'barrowtakers:bt-tiles-reed/11',
         earthfall: EARTHFALL,
       },
     },
