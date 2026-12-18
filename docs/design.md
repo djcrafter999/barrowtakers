@@ -427,6 +427,16 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   7 of 10 runs must get both out alive. In M2 every pair gets out of
   every run, usually with 40-80% health left at its lowest, so the
   rising caps and creature counts stay as they are.
+- **Act 2 balance check (M4):** the same harness sends a level 8
+  spade, bell and sling, three Strong Tonics each, through Houndbarrow
+  and Ashbarrow ten times each, lifting a relic about every 15 s and
+  turning for the mouth at Risen. At least 7 of 10 runs must get all
+  three out alive. In M4 all 20 runs get out without a tonic, the
+  lowest taker at 60-80% health; a level 8 pair (spade and sling) also
+  gets out of all 20, down to 22-34% after two or three tonics. Tier 2
+  is a three-taker barrow that a strong pair can still work, so hound
+  speed, rising caps and king health stay as they are until playtests
+  say otherwise.
 
 ## Multiplayer
 
