@@ -1,4 +1,6 @@
 import type {} from '@flagstone-engine/parties/shared';
+import type {} from '@flagstone-engine/inventory/shared';
+import type {} from '@flagstone-engine/skills/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import type { Bot } from '@flagstone-engine/bots';
 import type { TestWorld } from '@flagstone-engine/testkit';
@@ -26,4 +28,26 @@ export async function enterBrinebarrow(world: TestWorld, bot: Bot): Promise<void
 /** The key of the instance a bot is in. */
 export function instanceKey(world: TestWorld, bot: Bot): string | undefined {
   return world.server.world.instanceOf(bot.self().id as EntityId)?.key;
+}
+
+/** Puts an item on the ground under a bot and has it pick it up (a real pickup: `pickedUp` and all). */
+export async function pickUp(world: TestWorld, bot: Bot, item: string): Promise<void> {
+  const id = bot.self().id as EntityId;
+  const instance = world.server.world.instanceOf(id);
+  if (instance === undefined) throw new Error('bot is nowhere');
+  const self = bot.self();
+  const [ground] = world.server.modules.use('inventory').spawnGround(instance, { x: self.x, y: self.y, floor: self.floor ?? 0 }, item, 1);
+  if (ground === undefined) throw new Error(`could not drop ${item}`);
+  const r = await bot.intent('inventory:pickUp', { entity: ground });
+  if (!r.ok) throw new Error(`pick up failed: ${JSON.stringify(r)}`);
+}
+
+/** A bot's stacks of a status (0 if it has none). */
+export function stacks(world: TestWorld, bot: Bot, status: string): number {
+  return (
+    world.server.modules
+      .use('skills')
+      .statuses(bot.self().id as EntityId)
+      .find((s) => s.id === status)?.stacks ?? 0
+  );
 }

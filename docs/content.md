@@ -304,7 +304,7 @@ formula.
 |----|------|-----------------|---------------------|--------|--------------|-----------|
 | `barrowtakers:curse_leaden` | Leaden | - | applied by curses module | stack (max 3); walking time +20% per stack (by the module, R7) | Leaden relics | M1 |
 | `barrowtakers:curse_brine` | Brine | - | curses module | stack 3; max health mul -0.10 per stack | Brine relics | M1 |
-| `barrowtakers:curse_gnawing` | Gnawing | - | curses module | stack 3; periodic every 4 s, 1 damage per stack | Gnawing relics | M1 |
+| `barrowtakers:curse_gnawing` | Gnawing | - | curses module | stack 3; 1 damage per stack every 4 s, dealt by the module (it keeps the carrier in combat, so health does not regenerate) | Gnawing relics | M1 |
 | `barrowtakers:curse_feeble` | Feeble | - | curses module | stack 3; attack mul -0.15 per stack | Feeble relics | M1 |
 | `barrowtakers:curse_wightsworn` | Wightsworn | - | curses module | stack 3; attack mul +0.10 per stack; retargeting by the module (R11) | Wightsworn relics | M1 |
 | `barrowtakers:curse_whispering` | Whispering | - | curses module | stack 3; no modifiers; Wake by the barrows module (R12) | Whispering relics | M2 |
