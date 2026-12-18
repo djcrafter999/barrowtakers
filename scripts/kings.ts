@@ -30,6 +30,12 @@ const KINGS: Record<string, { skill: string; summon: string; summonCount: number
     // With each howl he charges the living taker with the least health within this many tiles, and fights them.
     chargeWeakest: 12,
   },
+  'barrowtakers:eadric_risen': {
+    skill: 'barrowtakers:ash_burst', // every 9 s (its cooldown): a burning ring under his target
+    summon: 'barrowtakers:ash_husk',
+    summonCount: 0,
+    summonAt: 0.5,
+  },
 };
 
 /** Kings that have called their wights already (entity ids are never reused within a run). */

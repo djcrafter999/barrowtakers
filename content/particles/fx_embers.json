@@ -1,0 +1,27 @@
+{
+  "rate": 0,
+  "burst": 18,
+  "lifetimeMs": 900,
+  "speed": 1.5,
+  "gravity": -1.5,
+  "size": [
+    0.1,
+    0.03
+  ],
+  "colors": [
+    "#ffd080",
+    "#e07030",
+    "#5a2a1a"
+  ],
+  "blend": "add",
+  "soft": true,
+  "on": [
+    {
+      "event": "skills:statusApplied",
+      "at": "entity",
+      "when": {
+        "status": "barrowtakers:burning"
+      }
+    }
+  ]
+}

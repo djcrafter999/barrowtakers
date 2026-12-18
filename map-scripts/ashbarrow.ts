@@ -15,7 +15,7 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * by the fourth (the Hasket ledger lies there); the Hearth Throne room at
  * the deepest point, its dais between two hearths (trigger
  * `throne_ashbarrow` at its door).
- * 18 graves, 11 cists, 4 seal-stones.
+ * 18 graves, 11 cists, 4 seal-stones; ash moths and ash husks at Sleeping.
  *
  * Rebuild: rm -r content/maps/ashbarrow && npx flagstone map script map-scripts/ashbarrow.ts
  */
@@ -127,9 +127,27 @@ export default (b: MapBuilder): string => {
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
   const NEVER = 86_400_000;
+  CISTS.forEach((c, i) =>
+    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_ash', respawnMs: NEVER } }),
+  );
   SEALS.forEach((c, i) =>
     m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }),
   );
+
+  // The barrow at Sleeping: moths in the ash of the Burned Hall, husks standing where they burned.
+  const SLEEPING: [string, string, Spot, number][] = [
+    ['moths_hall_west', 'ash_moth', at(12, 21), 2],
+    ['moths_hall_east', 'ash_moth', at(44, 21), 2],
+    ['husks_hall', 'ash_husk', at(28, 17), 2],
+    ['husk_hall_south', 'ash_husk', at(22, 28), 1],
+    ['husk_north', 'ash_husk', at(28, 8), 1],
+    ['moths_guardian_hall', 'ash_moth', at(36, 16, -1), 2],
+    ['husks_guardian_hall', 'ash_husk', at(18, 22, -1), 2],
+    ['husk_sw_vault', 'ash_husk', at(7, 38, -1), 1],
+    ['husks_throne', 'ash_husk', at(20, 42, -1), 2],
+  ];
+  for (const [id, npc, c, count] of SLEEPING)
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
   m.place({ id: 'wenna_shrine', type: 'trigger', x: SHRINE.x, y: SHRINE.y, floor: SHRINE.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({ id: 'throne_ashbarrow', type: 'trigger', x: THRONE_DOOR.x, y: THRONE_DOOR.y, floor: THRONE_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });

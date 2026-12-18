@@ -217,12 +217,23 @@ ICONS = [
     ("hound_bite", "teeth", "#a03030"),
     ("hound_howl", "rings", "#7a6a5a"),
     ("bleeding", "drop", "#a01818"),
+    # Ashbarrow relics, monster skills and status (M4)
+    ("ash_ring", "ring", FAMILY["gnawing"]),
+    ("ember_bowl", "bowl", FAMILY["brine"]),
+    ("char_knife", "blade", "#2a2420"),
+    ("cinder_beads", "beads", FAMILY["whispering"]),
+    ("smoke_glass", "glass", FAMILY["leaden"]),
+    ("eadric_gauntlet", "gauntlet", FAMILY["gnawing"]),
+    ("husk_flare", "flame", "#e07030"),
+    ("ash_burst", "rings", "#e07030"),
+    ("burning", "flame", "#f0a030"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [
     "brine_torc", "gull_brooch", "whalebone_comb", "drowned_cup", "sea_glass_eye", "hrothmund_helm",
     "reed_circlet", "otter_pin", "eel_bangle", "heron_quill", "silt_mirror", "aelfrun_veil",
     "hound_collar", "fang_necklace", "bone_whistle", "iron_leash", "hunt_horn", "cyneward_spear",
+    "ash_ring", "ember_bowl", "char_knife", "cinder_beads", "smoke_glass", "eadric_gauntlet",
 ]
 
 
@@ -400,6 +411,28 @@ def icon(d, x0, y0, kind, colour, ground=None):
         d.line([x0 + 4, y0 + 28, x0 + 24, y0 + 8], fill="#7a5a3a", width=3)
         d.polygon([(x0 + 22, y0 + 5), (x0 + 29, y0 + 2), (x0 + 26, y0 + 9)], fill=c, outline=k)
         d.line([x0 + 17, y0 + 10, x0 + 23, y0 + 16], fill=k, width=2)
+    elif kind == "ring":
+        d.ellipse([x0 + 7, y0 + 9, x0 + 25, y0 + 27], outline="#3a3028", width=4)
+        d.ellipse([x0 + 12, y0 + 4, x0 + 20, y0 + 12], fill=c, outline=k)
+    elif kind == "bowl":
+        d.pieslice([x0 + 4, y0 + 2, x0 + 28, y0 + 26], 0, 180, fill="#a07040", outline=k)
+        d.ellipse([x0 + 12, y0 + 11, x0 + 20, y0 + 16], fill="#f07030")
+        d.line([x0 + 4, y0 + 14, x0 + 28, y0 + 14], fill=c, width=2)
+    elif kind == "beads":
+        for i in range(7):
+            x, y = 6 + i * 3, 8 + abs(3 - i) * 3
+            d.ellipse([x0 + x, y0 + y, x0 + x + 5, y0 + y + 5], fill="#3a3028", outline=c)
+    elif kind == "glass":
+        d.ellipse([x0 + 5, y0 + 5, x0 + 27, y0 + 27], fill="#6a5a48", outline=c, width=3)
+        d.arc([x0 + 9, y0 + 9, x0 + 23, y0 + 23], 200, 280, fill="#e0c090", width=2)
+    elif kind == "gauntlet":
+        d.rectangle([x0 + 9, y0 + 15, x0 + 23, y0 + 29], fill="#6a6a70", outline=k)
+        for x in (9, 13, 17, 21):
+            d.rectangle([x0 + x, y0 + 4, x0 + x + 2, y0 + 15], fill="#6a6a70", outline=k)
+        d.rectangle([x0 + 9, y0 + 22, x0 + 23, y0 + 24], fill=c)
+    elif kind == "flame":
+        d.polygon([(x0 + 16, y0 + 3), (x0 + 25, y0 + 18), (x0 + 22, y0 + 28), (x0 + 10, y0 + 28), (x0 + 7, y0 + 18)], fill=c, outline=k)
+        d.polygon([(x0 + 16, y0 + 13), (x0 + 20, y0 + 22), (x0 + 16, y0 + 27), (x0 + 12, y0 + 22)], fill="#ffe0a0")
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)
@@ -433,6 +466,10 @@ CREATURES = [
     ("hound_wight", "figure", "#a8a090"),
     ("kennel_guardian", "figure", "#5a4a3a"),
     ("cyneward", "king", "#b09070"),
+    ("moth", "moth", "#a09a90"),
+    ("husk", "figure", "#5a504a"),
+    ("hearth_guardian", "figure", "#7a3a22"),
+    ("eadric", "king", "#4a4038"),
 ]
 
 
@@ -475,6 +512,11 @@ def creature(d, x0, y0, kind, colour, frame):
             d.line([x0 + x, y0 + 22, x0 + x + leg, y0 + 29], fill=k, width=2)
         d.line([x0 + 5, y0 + 16, x0 + 1, y0 + 11], fill=k, width=2)
         d.point((x0 + 26, y0 + 11 + bob), fill="#e04040")
+    elif kind == "moth":
+        flap = (0, 4, -2)[frame]
+        d.polygon([(x0 + 16, y0 + 16), (x0 + 3, y0 + 8 - flap), (x0 + 5, y0 + 24)], fill=colour, outline=k)
+        d.polygon([(x0 + 16, y0 + 16), (x0 + 29, y0 + 8 - flap), (x0 + 27, y0 + 24)], fill=colour, outline=k)
+        d.ellipse([x0 + 13, y0 + 10, x0 + 19, y0 + 26], fill="#4a4038", outline=k)
     elif kind == "snake":
         wig = (0, 2, -2)[frame]
         pts = [(x0 + 4, y0 + 24), (x0 + 10, y0 + 20 + wig), (x0 + 16, y0 + 24), (x0 + 22, y0 + 20 - wig), (x0 + 26, y0 + 16)]

@@ -56,7 +56,8 @@ scenario('a taker chooses the Sling at the Reeve, gets its kit and hits from 5 t
       if (listening && h.attacker === id) hits.push(h);
     });
     expect(await ann.intent('combat:target', { entity: crab })).toEqual({ ok: true });
-    await world.advance({ seconds: 2 });
+    // A swing can miss: give it a few swings to land one.
+    for (let s = 0; s < 8 && hits.length === 0; s++) await world.advance({ seconds: 1 });
     listening = false;
     expect(hits.length).toBeGreaterThan(0);
     expect(hits[0]?.ranged).toBe(true);

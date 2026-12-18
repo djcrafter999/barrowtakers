@@ -283,76 +283,136 @@
       "frames": [68],
       "ms": 1000
     },
-    "brine_torc_clean": {
+    "ash_ring": {
       "frames": [69],
       "ms": 1000
     },
-    "gull_brooch_clean": {
+    "ember_bowl": {
       "frames": [70],
       "ms": 1000
     },
-    "whalebone_comb_clean": {
+    "char_knife": {
       "frames": [71],
       "ms": 1000
     },
-    "drowned_cup_clean": {
+    "cinder_beads": {
       "frames": [72],
       "ms": 1000
     },
-    "sea_glass_eye_clean": {
+    "smoke_glass": {
       "frames": [73],
       "ms": 1000
     },
-    "hrothmund_helm_clean": {
+    "eadric_gauntlet": {
       "frames": [74],
       "ms": 1000
     },
-    "reed_circlet_clean": {
+    "husk_flare": {
       "frames": [75],
       "ms": 1000
     },
-    "otter_pin_clean": {
+    "ash_burst": {
       "frames": [76],
       "ms": 1000
     },
-    "eel_bangle_clean": {
+    "burning": {
       "frames": [77],
       "ms": 1000
     },
-    "heron_quill_clean": {
+    "brine_torc_clean": {
       "frames": [78],
       "ms": 1000
     },
-    "silt_mirror_clean": {
+    "gull_brooch_clean": {
       "frames": [79],
       "ms": 1000
     },
-    "aelfrun_veil_clean": {
+    "whalebone_comb_clean": {
       "frames": [80],
       "ms": 1000
     },
-    "hound_collar_clean": {
+    "drowned_cup_clean": {
       "frames": [81],
       "ms": 1000
     },
-    "fang_necklace_clean": {
+    "sea_glass_eye_clean": {
       "frames": [82],
       "ms": 1000
     },
-    "bone_whistle_clean": {
+    "hrothmund_helm_clean": {
       "frames": [83],
       "ms": 1000
     },
-    "iron_leash_clean": {
+    "reed_circlet_clean": {
       "frames": [84],
       "ms": 1000
     },
-    "hunt_horn_clean": {
+    "otter_pin_clean": {
       "frames": [85],
       "ms": 1000
     },
-    "cyneward_spear_clean": {
+    "eel_bangle_clean": {
       "frames": [86],
+      "ms": 1000
+    },
+    "heron_quill_clean": {
+      "frames": [87],
+      "ms": 1000
+    },
+    "silt_mirror_clean": {
+      "frames": [88],
+      "ms": 1000
+    },
+    "aelfrun_veil_clean": {
+      "frames": [89],
+      "ms": 1000
+    },
+    "hound_collar_clean": {
+      "frames": [90],
+      "ms": 1000
+    },
+    "fang_necklace_clean": {
+      "frames": [91],
+      "ms": 1000
+    },
+    "bone_whistle_clean": {
+      "frames": [92],
+      "ms": 1000
+    },
+    "iron_leash_clean": {
+      "frames": [93],
+      "ms": 1000
+    },
+    "hunt_horn_clean": {
+      "frames": [94],
+      "ms": 1000
+    },
+    "cyneward_spear_clean": {
+      "frames": [95],
+      "ms": 1000
+    },
+    "ash_ring_clean": {
+      "frames": [96],
+      "ms": 1000
+    },
+    "ember_bowl_clean": {
+      "frames": [97],
+      "ms": 1000
+    },
+    "char_knife_clean": {
+      "frames": [98],
+      "ms": 1000
+    },
+    "cinder_beads_clean": {
+      "frames": [99],
+      "ms": 1000
+    },
+    "smoke_glass_clean": {
+      "frames": [100],
+      "ms": 1000
+    },
+    "eadric_gauntlet_clean": {
+      "frames": [101],
       "ms": 1000
     }
   }

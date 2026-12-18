@@ -1,0 +1,25 @@
+{
+  "name": "Hearth Guardian",
+  "sprite": "barrowtakers:bt-hearth_guardian",
+  "faction": "barrow",
+  "level": 11,
+  "attributes": {
+    "might": 7,
+    "nerve": 9,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 376
+  },
+  "speedMs": 500,
+  "xp": 250,
+  "loot": "barrowtakers:loot_guardian_ash",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 8,
+    "leash": 20
+  },
+  "onThink": "barrowtakers:monster_think"
+}

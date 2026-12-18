@@ -1,0 +1,24 @@
+{
+  "name": "Ash Moth",
+  "sprite": "barrowtakers:bt-moth",
+  "faction": "barrow",
+  "level": 7,
+  "attributes": {
+    "might": 3,
+    "nerve": 3,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -66
+  },
+  "speedMs": 400,
+  "xp": 20,
+  "loot": "barrowtakers:loot_critter",
+  "behaviour": {
+    "aggroRadius": 3,
+    "wander": 4,
+    "wanderChance": 0.2,
+    "leash": 8,
+    "fleeAt": 0.3
+  }
+}

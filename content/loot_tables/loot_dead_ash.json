@@ -1,0 +1,33 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:tonic_small",
+      "chance": 0.2
+    },
+    {
+      "item": "barrowtakers:ash_ring",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:ember_bowl",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:char_knife",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:cinder_beads",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:smoke_glass",
+      "chance": 0.008
+    }
+  ],
+  "currency": {
+    "min": 8,
+    "max": 16
+  }
+}

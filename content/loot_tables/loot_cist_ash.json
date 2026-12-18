@@ -1,0 +1,29 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:ash_ring",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:ember_bowl",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:char_knife",
+      "weight": 20
+    },
+    {
+      "item": "barrowtakers:cinder_beads",
+      "weight": 18
+    },
+    {
+      "item": "barrowtakers:smoke_glass",
+      "weight": 18
+    }
+  ],
+  "currency": {
+    "min": 5,
+    "max": 12
+  }
+}
