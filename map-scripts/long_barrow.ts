@@ -17,7 +17,8 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * Floor -2: the landing in the north; the Lid chamber, with Saelred's
  * coffin on its dais and the Lid at its head (trigger `lid_reached` at the
  * chamber's door; Wenna waits here in Act 3).
- * 24 graves, 12 cists, 4 seal-stones.
+ * 24 graves, 12 cists, 4 seal-stones; lid-crawlers and unburied courtiers
+ * at Sleeping.
  *
  * Rebuild: rm -r content/maps/long_barrow && npx flagstone map script map-scripts/long_barrow.ts
  */
@@ -131,9 +132,25 @@ export default (b: MapBuilder): string => {
   }
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
-  // The cists (CISTS) and the creatures come with the Long Barrow's creatures and relics.
   const NEVER = 86_400_000;
+  CISTS.forEach((c, i) => m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_long', respawnMs: NEVER } }));
   SEALS.forEach((c, i) => m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }));
+
+  // The barrow at Sleeping: lid-crawlers scuttling along the processional way, courtiers still
+  // standing at their places in the court and on the road north, crawlers under the Lid.
+  const SLEEPING: [string, string, Spot, number][] = [
+    ['crawlers_way_north', 'lid_crawler', at(16, 24), 2],
+    ['crawlers_way_mid', 'lid_crawler', at(16, 50), 2],
+    ['courtier_way_south', 'unburied_courtier', at(16, 76), 1],
+    ['crawlers_south_hall', 'lid_crawler', at(12, 88), 2],
+    ['courtiers_court_west', 'unburied_courtier', at(8, 70, -1), 1],
+    ['courtiers_court_east', 'unburied_courtier', at(24, 70, -1), 1],
+    ['crawlers_road', 'lid_crawler', at(16, 30, -1), 2],
+    ['courtier_road', 'unburied_courtier', at(16, 14, -1), 1],
+    ['crawlers_lid', 'lid_crawler', at(8, 32, -2), 2],
+  ];
+  for (const [id, npc, c, count] of SLEEPING)
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
   m.place({ id: 'lid_reached', type: 'trigger', x: LID_DOOR.x, y: LID_DOOR.y, floor: LID_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({

@@ -256,6 +256,14 @@ ICONS = [
     ("two_faced_mask", "mask", FAMILY["leaden"]),
     ("twin_circlets", "circlet", FAMILY["whispering"]),
     ("twin_swap", "mirror", "#8c96a0"),
+    # Long Barrow relics, monster skill and status (M5)
+    ("nail_bracelet", "bangle", FAMILY["gnawing"]),
+    ("lid_tablet", "book", FAMILY["whispering"]),
+    ("last_breath_flask", "flask", FAMILY["brine"]),
+    ("unrung_bell", "bell", FAMILY["wightsworn"]),
+    ("burial_chain", "chain", FAMILY["leaden"]),
+    ("saelred_knock", "rings", "#6a5a4a"),
+    ("deafened", "hush", "#8a7a9a"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [
@@ -264,6 +272,7 @@ RELICS = [
     "hound_collar", "fang_necklace", "bone_whistle", "iron_leash", "hunt_horn", "cyneward_spear",
     "ash_ring", "ember_bowl", "char_knife", "cinder_beads", "smoke_glass", "eadric_gauntlet",
     "twin_rings", "split_coin", "brother_blade", "shared_cup", "two_faced_mask", "twin_circlets",
+    "nail_bracelet", "lid_tablet", "last_breath_flask", "unrung_bell", "burial_chain",
 ]
 
 
@@ -530,6 +539,9 @@ CREATURES = [
     ("twin_guardian", "figure", "#5a6a7a"),
     ("osred", "king", "#9aa8b8"),
     ("oswy", "king", "#c8b8a0"),
+    ("lid_crawler", "rat", "#4a4038"),
+    ("courtier", "figure", "#8a7aa0"),
+    ("steward_shade", "shade", "#4a3a5a"),
 ]
 
 

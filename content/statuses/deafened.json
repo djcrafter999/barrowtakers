@@ -1,0 +1,12 @@
+{
+  "name": "Deafened",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "deafened"
+  },
+  "durationMs": 2000,
+  "stacking": "refresh",
+  "prevents": [
+    "cast"
+  ]
+}

@@ -26,7 +26,11 @@
       "barrowtakers:twin_rings",
       "barrowtakers:split_coin",
       "barrowtakers:shared_cup",
-      "barrowtakers:two_faced_mask"
+      "barrowtakers:two_faced_mask",
+      "barrowtakers:nail_bracelet",
+      "barrowtakers:lid_tablet",
+      "barrowtakers:last_breath_flask",
+      "barrowtakers:unrung_bell"
     ]
   },
   "sellRate": 0.35

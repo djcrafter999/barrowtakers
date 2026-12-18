@@ -1,10 +1,16 @@
 import { fileURLToPath } from 'node:url';
 import type {} from '@flagstone-engine/flags/shared';
+import { GroundItem } from '@flagstone-engine/inventory/shared';
+import type {} from '@flagstone-engine/npc/shared';
+import { SkillLanded } from '@flagstone-engine/skills/shared';
+import type {} from '@flagstone-engine/stats/shared';
+import { type MapInstance, Position } from '@flagstone-engine/sim';
+import type {} from '../modules/barrows/shared.ts';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import { MOUTHS } from '../map-scripts/downs.ts';
-import { COFFIN_TILES, ENTRY, LID_DOOR, MOUTH_TILE, STAIRS_0, STAIRS_1 } from '../map-scripts/long_barrow.ts';
+import { COFFIN_TILES, ENTRY, GUARDIAN_SPOT, LID_DOOR, MOUTH_TILE, STAIRS_0, STAIRS_1 } from '../map-scripts/long_barrow.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const R = (n: string) => `barrowtakers:${n}`;
@@ -44,7 +50,10 @@ scenario('the way to the Lid runs the whole mound three times: entry to the sout
   world.command(`teleport ann ${ENTRY.x} ${ENTRY.y} 0 barrowtakers:long_barrow`);
   await ann.waitFor(() => ann.mapId() === R('long_barrow'), { what: 'the Long Barrow' });
   await world.advance({ ticks: 2 });
-  world.command('stats:set ann health 100000'); // nothing here yet, but the walk is long
+  // An empty barrow: this is about the way, not the dead on it.
+  const npc = world.server.modules.use('npc');
+  const instance = world.server.world.instanceOf(ann.self().id as EntityId) as MapInstance;
+  for (const e of npc.list(instance)) if (npc.npc(npc.npcOf(e) ?? '')?.faction === 'barrow') npc.despawn(e);
   const walk = async (x: number, y: number, floor: number, then: number) => {
     await ann.intent('core:moveTo', { x, y, floor });
     await ann.waitFor(() => ann.self().floor === then, { what: `floor ${then}`, timeoutTicks: 2000 });
@@ -58,4 +67,40 @@ scenario('the way to the Lid runs the whole mound three times: entry to the sout
   const rows = world.ascii(-2, R('long_barrow')).split('\n');
   for (let y = COFFIN_TILES.y; y < COFFIN_TILES.y + COFFIN_TILES.h; y++)
     for (let x = COFFIN_TILES.x; x < COFFIN_TILES.x + COFFIN_TILES.w; x++) expect(rows[y]?.[x]).toBe('#');
+});
+
+scenario("at Risen the Steward's Shade walks in the court; his Knock deafens takers around him, and he drops the Burial Chain", async (t) => {
+  const world = await t.startGame(game, { seed: 2 });
+  const npc = world.server.modules.use('npc');
+  const stats = world.server.modules.use('stats');
+  const skills = world.server.modules.use('skills');
+  const barrows = world.server.modules.use('barrows');
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  world.server.modules.use('flags').set(id, 'charter_tier', 3);
+  world.command(`teleport ann ${GUARDIAN_SPOT.x} ${GUARDIAN_SPOT.y + 1} -1 barrowtakers:long_barrow`);
+  await ann.waitFor(() => ann.mapId() === R('long_barrow'), { what: 'the Long Barrow' });
+  stats.addModifier(id, { source: 'test', target: 'health', add: 1_000_000 });
+  stats.addModifier(id, { source: 'test', target: 'defense', add: 1_000 });
+  stats.restore(id);
+  await world.advance({ ticks: 2 });
+  const instance = world.server.world.instanceOf(id) as MapInstance;
+  for (const e of npc.list(instance)) if (npc.npc(npc.npcOf(e) ?? '')?.faction === 'barrow') npc.despawn(e);
+  const landed: { skill: string; targets: readonly number[] }[] = [];
+  instance.events.on(SkillLanded, (e) => landed.push(e));
+
+  barrows.set(instance, 74);
+  expect(npc.list(instance).some((e) => npc.npcOf(e) === R('steward_shade'))).toBe(false);
+  barrows.set(instance, 75);
+  const steward = npc.list(instance).find((e) => npc.npcOf(e) === R('steward_shade'));
+  if (steward === undefined) throw new Error('the Steward did not walk');
+  const at = instance.entities.get(steward, Position);
+  expect(Math.max(Math.abs((at?.x ?? 0) - GUARDIAN_SPOT.x), Math.abs((at?.y ?? 0) - GUARDIAN_SPOT.y))).toBeLessThanOrEqual(1);
+  await ann.waitFor(() => landed.some((l) => l.skill === R('saelred_knock') && l.targets.includes(id)), { what: 'the Knock', timeoutTicks: 400 });
+  expect(skills.statuses(id).some((s) => s.id === R('deafened'))).toBe(true);
+
+  stats.set(steward, 'health', 0);
+  await world.advance({ ticks: 2 });
+  const chains = instance.entities.with(GroundItem).filter((e) => instance.entities.get(e, GroundItem)?.item === R('burial_chain'));
+  expect(chains).toHaveLength(1);
 });

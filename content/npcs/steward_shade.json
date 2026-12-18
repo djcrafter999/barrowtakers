@@ -1,0 +1,25 @@
+{
+  "name": "The Steward's Shade",
+  "sprite": "barrowtakers:bt-steward_shade",
+  "faction": "barrow",
+  "level": 16,
+  "attributes": {
+    "might": 12,
+    "nerve": 14,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 516
+  },
+  "speedMs": 500,
+  "xp": 500,
+  "loot": "barrowtakers:loot_guardian_long",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 8,
+    "leash": 20
+  },
+  "onThink": "barrowtakers:monster_think"
+}
