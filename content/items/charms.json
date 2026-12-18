@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lead_pin",
+    "name": "Lead Pin",
+    "description": "A lead pin for the heavy ones. Heavier than you think. Worn at the neck, it wards Leaden: no Leaden curse, and Leaden relics weigh half on your Ward.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "lead_pin",
+    "tags": [
+      "charm",
+      "ward_leaden"
+    ],
+    "slot": "neck",
+    "value": 70
+  },
+  {
+    "id": "salt_knot",
+    "name": "Salt Knot",
+    "description": "Cord knotted wet and dried in salt. Keeps the sea out of your blood. Worn at the neck, it wards Brine: no Brine curse, and Brine relics weigh half on your Ward.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "salt_knot",
+    "tags": [
+      "charm",
+      "ward_brine"
+    ],
+    "slot": "neck",
+    "value": 60
+  },
+  {
+    "id": "rowan_tooth",
+    "name": "Rowan Tooth",
+    "description": "A peg of rowan carved like a tooth. Things that gnaw find it already bitten. Worn at the neck, it wards Gnawing: no Gnawing curse, and Gnawing relics weigh half on your Ward.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "rowan_tooth",
+    "tags": [
+      "charm",
+      "ward_gnawing"
+    ],
+    "slot": "neck",
+    "value": 70
+  },
+  {
+    "id": "iron_nail",
+    "name": "Iron Nail",
+    "description": "A coffin nail, bent once. Iron holds when the arm won't. Worn at the neck, it wards Feeble: no Feeble curse, and Feeble relics weigh half on your Ward.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "iron_nail",
+    "tags": [
+      "charm",
+      "ward_feeble"
+    ],
+    "slot": "neck",
+    "value": 60
+  },
+  {
+    "id": "blind_eye",
+    "name": "Blind Eye",
+    "description": "A stone eye with its lid sewn shut. The dead do not see you looking. Worn at the neck, it wards Wightsworn: no Wightsworn curse, and Wightsworn relics weigh half on your Ward.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "blind_eye",
+    "tags": [
+      "charm",
+      "ward_wightsworn"
+    ],
+    "slot": "neck",
+    "value": 80
+  },
+  {
+    "id": "wax_plug",
+    "name": "Wax Plug",
+    "description": "Two plugs of bee's wax on a string. You will not hear what the relic says. Worn at the neck, it wards Whispering: no Whispering curse, and Whispering relics weigh half on your Ward.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "wax_plug",
+    "tags": [
+      "charm",
+      "ward_whispering"
+    ],
+    "slot": "neck",
+    "value": 90
+  },
+  {
+    "id": "grave_salt",
+    "name": "Grave-Salt",
+    "description": "Salt from under the Saltwell, blessed and bagged. Restores 25 Ward, then the salt has no more to give you for 10 minutes.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "grave_salt",
+    "stackable": true,
+    "maxStack": 10,
+    "onUse": "barrowtakers:use_grave_salt",
+    "consume": false,
+    "value": 40
+  }
+]

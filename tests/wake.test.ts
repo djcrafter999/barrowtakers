@@ -30,7 +30,9 @@ scenario('Wake rises 1 per 9 s, 2 per relic lifted, 4 per seal-stone, and stops 
   barrows.set(instance, 10);
   await pickUp(world, ann, R('gull_brooch'));
   expect(barrows.wake(instance)).toBe(12);
-  // A seal-stone broken by whatever means: its onDeath runs seal_broken.
+  // A seal-stone broken by whatever means: its onDeath runs seal_broken. (Crabs out of the way first:
+  // where they wander depends on the random stream.)
+  for (const e of npc.list(instance)) if (npc.npcOf(e) === R('shore_crab')) npc.despawn(e);
   const seal = npc.spawn(instance, R('seal_stone'), { x: 20, y: 32, floor: 0 });
   if (seal === null) throw new Error('no room');
   world.server.modules.use('stats').set(seal, 'health', 1);

@@ -136,7 +136,8 @@ Each rule is enforced by config or a script and has a scenario test (see
   <relic> crawls back into your pack."
 - **R14** A charm in the `neck` equipment slot wards its family: the
   wearer gets no status from that family, and that family's relics
-  count half weight towards Ward drain (R16). One charm at a time.
+  count half weight towards Ward drain (R16). One charm at a time. A
+  charm is an item tagged `charm` and `ward_<family>`.
 - **R15** Each cursed relic has a clean twin (`<relic>_clean`) made only
   by cleansing. A clean relic has no curse, no weight and the tags
   `relic`, `clean` and its king, and its description names the king and

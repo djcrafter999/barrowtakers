@@ -1,0 +1,30 @@
+{
+  "name": "Gessop's Charms",
+  "stock": [
+    {
+      "item": "barrowtakers:lead_pin"
+    },
+    {
+      "item": "barrowtakers:salt_knot"
+    },
+    {
+      "item": "barrowtakers:rowan_tooth"
+    },
+    {
+      "item": "barrowtakers:iron_nail"
+    },
+    {
+      "item": "barrowtakers:blind_eye"
+    },
+    {
+      "item": "barrowtakers:wax_plug"
+    },
+    {
+      "item": "barrowtakers:grave_salt",
+      "price": 40,
+      "count": 10,
+      "restockMs": 300000
+    }
+  ],
+  "buys": "none"
+}

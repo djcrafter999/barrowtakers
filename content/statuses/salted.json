@@ -1,0 +1,10 @@
+{
+  "name": "Salted",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "salted"
+  },
+  "durationMs": 600000,
+  "stacking": "ignore",
+  "persist": true
+}
