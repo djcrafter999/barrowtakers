@@ -1,0 +1,35 @@
+{
+  "name": "The Downs Remember",
+  "description": "The Reeve will extend your charter to the deeper barrows when you know five kings' names. Cleanse, and listen.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_reed_queen",
+      "barrowtakers:q_salt_names"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Learn five names (name-rank 5).",
+      "objectives": [
+        {
+          "flag": "name_rank",
+          "count": 5,
+          "text": "Names learned"
+        }
+      ]
+    },
+    {
+      "text": "Go back to the Reeve.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:reeve_hasket",
+          "text": "Talk to Reeve Hasket"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 100,
+    "xp": 250
+  }
+}

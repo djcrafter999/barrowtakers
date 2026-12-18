@@ -8,6 +8,8 @@ import type { ScenarioContext, TestWorld } from '@flagstone-engine/testkit';
 import type { MapInstance } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/stats/shared';
 import type {} from '../modules/barrows/shared.ts';
+import { CIRCLES, HESSEL } from '../map-scripts/marrowby.ts';
+import { expect } from 'vitest';
 
 /** Puts `others` in `leader`'s party (invite and accept). */
 export async function party(world: TestWorld, leader: Bot, ...others: Bot[]): Promise<void> {
@@ -103,5 +105,31 @@ export async function answer(world: TestWorld, bot: Bot, text: string): Promise<
   if (choice < 0) throw new Error(`no answer '${text}' in ${JSON.stringify(open)}`);
   const r = await bot.intent('dialogue:choose', { choice });
   if (!r.ok) throw new Error(`choose failed: ${JSON.stringify(r)}`);
+  await world.advance({ ticks: 1 });
+}
+
+type Offer = { slot: number; item: string; fee: number; needs: number };
+
+/** Stands the bot by Hessel and opens her panel; returns what it offers. */
+export async function offer(world: TestWorld, bot: Bot): Promise<Offer[]> {
+  world.command(`teleport ${bot.self().name} ${HESSEL.x} ${HESSEL.y + 1}`);
+  await world.advance({ ticks: 2 });
+  world.command(`curses:cleansing ${bot.self().name}`);
+  await world.advance({ ticks: 1 });
+  return (bot.events().filter((e) => e.name === 'curses:cleansing').at(-1)?.data as { relics: Offer[] }).relics;
+}
+
+/** Cleanses one of `item` from the bot's bag: pay, walk to a circle, stand. */
+export async function cleanse(world: TestWorld, bot: Bot, item: string) {
+  const clean = () => bot.heard().filter((l) => l.text.endsWith('It is clean.')).length;
+  const done = clean();
+  const relics = await offer(world, bot);
+  const o = relics.find((r) => r.item === item);
+  if (o === undefined) throw new Error(`${item} not offered`);
+  expect((await bot.intent('curses:cleanse', { slot: o.slot })).ok).toBe(true);
+  const [circle] = CIRCLES;
+  if (circle === undefined) throw new Error('no circles');
+  expect(await bot.moveTo(circle.x, circle.y)).toEqual({ ok: true });
+  await bot.waitFor(() => clean() > done, { what: 'the rite', timeoutTicks: 400 });
   await world.advance({ ticks: 1 });
 }

@@ -142,8 +142,8 @@ export default (b: MapBuilder): string => {
   for (const [id, npc, c, count] of SLEEPING)
     m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
-  m.place({ id: 'pell_mark', type: 'trigger', x: PELL_MARK.x, y: PELL_MARK.y, floor: PELL_MARK.floor });
-  m.place({ id: 'throne_reedbarrow', type: 'trigger', x: BOWER_DOOR.x, y: BOWER_DOOR.y, floor: BOWER_DOOR.floor });
+  m.place({ id: 'pell_mark', type: 'trigger', x: PELL_MARK.x, y: PELL_MARK.y, floor: PELL_MARK.floor, props: { onEnter: 'barrowtakers:reached' } });
+  m.place({ id: 'throne_reedbarrow', type: 'trigger', x: BOWER_DOOR.x, y: BOWER_DOOR.y, floor: BOWER_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({
     id: 'mouth',
     type: 'portal',

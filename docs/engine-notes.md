@@ -245,6 +245,26 @@ each overridden module's full config.
   `spawn(instance, npc, at, { level?, bonus? })` passed through to
   `stats.init`.
 
+### Reach objectives on floors below 0
+
+- **Needed for:** nothing blocking. Act 1's "reach" stages (the Reed
+  Bower's door, Pell's mark) are on Reedbarrow's floor -1; the story
+  already names triggers for them (`throne_reedbarrow`, `pell_mark`).
+- **Finding (1.2.0):** a quest `reach` objective's `floor` must be
+  `>= 0`, though maps may have negative floors (barrows go down to -1
+  and -2). `npx flagstone validate` with
+  `{ "reach": { "map": "barrowtakers:reedbarrow", "x": 24, "y": 30, "floor": -1 } }`
+  in a quest stage gives:
+  `TW1001 error at content/quests/q_reed_queen.json:18 /stages/0/objectives/0/reach/floor: Too small: expected number to be >=0`.
+- **In the game:** the triggers run `barrowtakers:reached`, which counts
+  the custom objective `reach_<trigger>`. This is the design's own
+  choice (story.md: "reach the trigger"), not a workaround.
+- **Engine issue draft:** "quests: allow `reach.floor` below 0". The
+  quests module's reach schema uses `z.number().int().min(0)` for
+  `floor`; floors are any integer elsewhere (map `floors`, stairs,
+  positions). Repro: the quest above plus a two-floor map with floor -1;
+  `validate` rejects it.
+
 ### No per-item data
 
 - **Needed for:** nothing blocking. The design keeps every copy of a

@@ -39,8 +39,8 @@
   {"id":"drowners_gallery","type":"npc_spawner","x":6,"y":14,"floor":-1,"props":{"npc":"barrowtakers:reed_drowner","count":2,"radius":2,"respawnMs":86400000}},
   {"id":"drowners_guardian_hall","type":"npc_spawner","x":15,"y":22,"floor":-1,"props":{"npc":"barrowtakers:reed_drowner","count":2,"radius":2,"respawnMs":86400000}},
   {"id":"drowner_bower","type":"npc_spawner","x":30,"y":40,"floor":-1,"props":{"npc":"barrowtakers:reed_drowner","count":1,"radius":2,"respawnMs":86400000}},
-  {"id":"pell_mark","type":"trigger","x":4,"y":17,"floor":-1},
-  {"id":"throne_reedbarrow","type":"trigger","x":24,"y":30,"floor":-1},
+  {"id":"pell_mark","type":"trigger","x":4,"y":17,"floor":-1,"props":{"onEnter":"barrowtakers:reached"}},
+  {"id":"throne_reedbarrow","type":"trigger","x":24,"y":30,"floor":-1,"props":{"onEnter":"barrowtakers:reached"}},
   {"id":"mouth","type":"portal","x":24,"y":46,"props":{"to":{"map":"barrowtakers:downs","x":32,"y":70}}},
   {"id":"entry","type":"spawn_point","x":24,"y":43}
 ]

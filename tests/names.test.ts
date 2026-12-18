@@ -1,42 +1,14 @@
 import { fileURLToPath } from 'node:url';
-import type { Bot } from '@flagstone-engine/bots';
 import type {} from '@flagstone-engine/flags/shared';
 import { Bag } from '@flagstone-engine/inventory/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { scenario } from '@flagstone-engine/testkit';
-import type { TestWorld } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { CIRCLES, HESSEL } from '../map-scripts/marrowby.ts';
 import type {} from '../modules/curses/shared.ts';
+import { cleanse, offer } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const R = (n: string) => `barrowtakers:${n}`;
-type Offer = { slot: number; item: string; fee: number; needs: number };
-
-/** Stands the bot by Hessel and opens her panel; returns what it offers. */
-async function offer(world: TestWorld, bot: Bot): Promise<Offer[]> {
-  world.command(`teleport ${bot.self().name} ${HESSEL.x} ${HESSEL.y + 1}`);
-  await world.advance({ ticks: 2 });
-  world.command(`curses:cleansing ${bot.self().name}`);
-  await world.advance({ ticks: 1 });
-  return (bot.events().filter((e) => e.name === 'curses:cleansing').at(-1)?.data as { relics: Offer[] }).relics;
-}
-
-/** Cleanses one of `item` from the bot's bag: pay, walk to a circle, stand. */
-async function cleanse(world: TestWorld, bot: Bot, item: string) {
-  const clean = () => bot.heard().filter((l) => l.text.endsWith('It is clean.')).length;
-  const done = clean();
-  const relics = await offer(world, bot);
-  const o = relics.find((r) => r.item === item);
-  if (o === undefined) throw new Error(`${item} not offered`);
-  expect((await bot.intent('curses:cleanse', { slot: o.slot })).ok).toBe(true);
-  const [circle] = CIRCLES;
-  if (circle === undefined) throw new Error('no circles');
-  expect(await bot.moveTo(circle.x, circle.y)).toEqual({ ok: true });
-  await bot.waitFor(() => clean() > done, { what: 'the rite', timeoutTicks: 400 });
-  await world.advance({ ticks: 1 });
-}
-
 scenario('the first Tide-Torc cleansed whispers Saltfather, sets name_brine_torc and name-rank 1; a second gives no name (R29)', async (t) => {
   const world = await t.startGame(game);
   const inventory = world.server.modules.use('inventory');

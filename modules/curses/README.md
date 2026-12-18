@@ -35,8 +35,13 @@ R42-R44). It grows issue by issue; what it does now:
   needs; the panel lists relics above the player's rank greyed with
   "Needs N names" and `curses:cleanse` refuses them (`needs_names`). The
   first cleanse of a relic with a `whispers:<name>` tag sets the flag
-  `name_<relic>`, sets `name_rank` to the count of such flags and sends
-  the whisper line.
+  `name_<relic>`, sets `name_rank` to the count of such flags, adds 1
+  to `names_<king>` (the clean twin's king tag) and sends the whisper
+  line and "You have learned one of <King>'s names (n of total)."
+- **q_the_claim:** dialogue condition `carries_cursed` (cursed weight
+  above 0) and action `ward_test`, which sets the carrier's Ward to 0;
+  the Claim follows within a second. Surviving it counts the custom
+  objective `claim_survived`.
 - **R27 cleansing rite:** Hessel's dialogue runs the action
   `curses:cleansing`, which sends `curses:cleansing` `{ relics }` (each
   cursed relic in the bag with a `_clean` twin: slot, name, weight, fee)

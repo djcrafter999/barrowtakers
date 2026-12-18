@@ -1,0 +1,39 @@
+{
+  "name": "Three Names of Salt",
+  "description": "The Salt-King hid his names in his grave-goods. Have three of his relics cleansed at the Saltwell and learn the names they whisper.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_two_ways"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Learn three of Hrothmund's names by cleansing Brinebarrow relics.",
+      "objectives": [
+        {
+          "flag": "names_hrothmund",
+          "count": 3,
+          "text": "Hrothmund's names learned"
+        }
+      ]
+    },
+    {
+      "text": "Go back to Mother Hessel.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:mother_hessel",
+          "text": "Talk to Mother Hessel"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "xp": 150,
+    "items": [
+      {
+        "item": "barrowtakers:salt_knot",
+        "count": 1
+      }
+    ]
+  }
+}

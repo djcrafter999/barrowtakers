@@ -1,0 +1,38 @@
+{
+  "name": "What Comes for the Greedy",
+  "description": "Mother Hessel will thin your Ward to nothing while you carry a cursed relic, so you meet what comes for the greedy while she is watching. Live through it.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_two_ways"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Survive the Claimant: kill it, or put down what it wants and let it fade.",
+      "objectives": [
+        {
+          "custom": "claim_survived",
+          "text": "Survive a Claimant"
+        }
+      ]
+    },
+    {
+      "text": "Go back to Mother Hessel.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:mother_hessel",
+          "text": "Talk to Mother Hessel"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "xp": 120,
+    "items": [
+      {
+        "item": "barrowtakers:grave_salt",
+        "count": 2
+      }
+    ]
+  }
+}
