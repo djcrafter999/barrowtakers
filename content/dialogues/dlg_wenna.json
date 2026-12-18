@@ -1,0 +1,68 @@
+{
+  "npc": "barrowtakers:wenna",
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "wenna_seen",
+          "not": true
+        }
+      ],
+      "to": "first"
+    },
+    {
+      "to": "hello"
+    }
+  ],
+  "nodes": {
+    "first": {
+      "text": "You walked through Eadric's fire to get here, {player}. It is still burning, for him. Sit, if the ash lets you. I am Wenna. I was the last of the barrow-wives: we put the kings down, and we tied them there.",
+      "do": [
+        {
+          "setFlag": "wenna_seen"
+        }
+      ],
+      "next": "hello"
+    },
+    "hello": {
+      "text": "The fire is quieter when someone listens. Ask.",
+      "choices": [
+        {
+          "text": "What did the barrow-wives do?",
+          "to": "bindings"
+        },
+        {
+          "text": "Why hide the kings' names?",
+          "to": "names"
+        },
+        {
+          "text": "Who is calling them?",
+          "to": "calling"
+        },
+        {
+          "text": "What do you keep reaching for?",
+          "to": "comb"
+        },
+        {
+          "text": "I'll leave you to your fire."
+        }
+      ]
+    },
+    "bindings": {
+      "text": "We sang each king into his mound and tied him with curses, so that whatever left the barrow took the barrow with it. A brooch that weighs too much. A cup that weakens the hand. You have felt our work on your back. I am not sorry for it.",
+      "next": "hello"
+    },
+    "names": {
+      "text": "A king has many names: what his mother called him, what his men shouted, what his enemies spat. Whoever holds all of them can call him up. So we hid them, one in each cursed thing, where no one would think to look. And then your Saltwell started washing them out.",
+      "next": "hello"
+    },
+    "calling": {
+      "text": "We hid their names so no one could call them. Someone is calling. Every name your salt frees goes down, not up, and something under the Downs is gathering them. You have heard the knocking from the road. Ask your Hessel what she hears when you stand in her circles.",
+      "next": "hello"
+    },
+    "comb": {
+      "text": "My comb. I lost it in Eadric's hearth, the night he burned his hall around his own guests. A barrow-wife does not finish a binding with her hair down. It is in his throne room still, among his grave-goods.",
+      "next": "hello"
+    }
+  }
+}

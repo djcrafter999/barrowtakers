@@ -452,6 +452,7 @@ Listed in `docs/art-and-audio.md`, Audio, with their events.
 | `shade_pair` | twin_shade onSpawn | Spawns its pair unless it is itself a pair | content |
 | `twin_swap` | twin_swap skill | Swaps the caster with the nearest twin or guardian | content |
 | `lay_saelred` | dlg_lid action | Checks the five names and the kneel window, lays Saelred, flags, quest progress, loot | R46 |
+| `wenna_shrine` | trigger `wenna_shrine` (Ashbarrow -1) | Counts `reach_wenna_shrine`; the first time in an instance, spawns Wenna by her altar with the line "The ash on the altar stirs, and a woman is sitting there who was not there before." | story |
 | `quest_drop` | `npc:killed` of hounds; cists and vault in Ashbarrow | Gives quest items to party members with the quest | story |
 | `ward_test` | dlg_hessel action in q_the_claim | Sets Ward to 0 if the player carries a cursed relic, so the Claim comes within a second (at 10 a weight-1 carrier would wait 20 minutes) | story |
 | Respawn config | combat | Lychgate, 5 s, full | R4 |
