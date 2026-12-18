@@ -1,0 +1,17 @@
+{
+  "name": "Howl of the Pack",
+  "description": "A howl from the deep kennels, and two hounds come running.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hound_howl"
+  },
+  "cooldownMs": 12000,
+  "castMs": 1000,
+  "targeting": "self",
+  "effects": [
+    {
+      "summon": "barrowtakers:barrow_hound",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Bleeding",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "bleeding"
+  },
+  "durationMs": 6000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "periodic": {
+    "everyMs": 2000,
+    "damage": 2
+  }
+}

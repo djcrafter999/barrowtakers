@@ -1,0 +1,25 @@
+{
+  "name": "Cyneward the Hound-Lord",
+  "sprite": "barrowtakers:bt-cyneward",
+  "faction": "barrow",
+  "level": 12,
+  "attributes": {
+    "might": 8,
+    "nerve": 10,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 1010
+  },
+  "speedMs": 450,
+  "xp": 700,
+  "loot": "barrowtakers:loot_cyneward",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 12,
+    "leash": 100
+  },
+  "onThink": "barrowtakers:king_think"
+}

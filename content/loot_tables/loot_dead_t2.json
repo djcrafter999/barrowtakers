@@ -1,0 +1,33 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:tonic_small",
+      "chance": 0.2
+    },
+    {
+      "item": "barrowtakers:hound_collar",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:fang_necklace",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:bone_whistle",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:iron_leash",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:hunt_horn",
+      "chance": 0.008
+    }
+  ],
+  "currency": {
+    "min": 8,
+    "max": 16
+  }
+}

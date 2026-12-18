@@ -12,7 +12,12 @@
       "barrowtakers:otter_pin",
       "barrowtakers:eel_bangle",
       "barrowtakers:heron_quill",
-      "barrowtakers:silt_mirror"
+      "barrowtakers:silt_mirror",
+      "barrowtakers:hound_collar",
+      "barrowtakers:fang_necklace",
+      "barrowtakers:bone_whistle",
+      "barrowtakers:iron_leash",
+      "barrowtakers:hunt_horn"
     ]
   },
   "sellRate": 0.35

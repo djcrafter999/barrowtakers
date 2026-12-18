@@ -1,0 +1,29 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:hound_collar",
+      "weight": 18
+    },
+    {
+      "item": "barrowtakers:fang_necklace",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:bone_whistle",
+      "weight": 20
+    },
+    {
+      "item": "barrowtakers:iron_leash",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:hunt_horn",
+      "weight": 18
+    }
+  ],
+  "currency": {
+    "min": 5,
+    "max": 12
+  }
+}

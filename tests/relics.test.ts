@@ -24,10 +24,20 @@ const REED = [
   { id: 'aelfrun_veil', family: 'whispering', weight: 3, value: 400, grasping: true, rank: 18, name: undefined },
 ].map((r) => ({ ...r, king: 'Aelfrun' }));
 
-scenario('Brinebarrow and Reedbarrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
+// docs/content.md, Cursed relics (Houndbarrow, M4).
+const HOUND = [
+  { id: 'hound_collar', family: 'wightsworn', weight: 2, value: 120, grasping: false, rank: 8, name: 'Cyne' },
+  { id: 'fang_necklace', family: 'gnawing', weight: 2, value: 100, grasping: false, rank: 8, name: 'Pack-Father' },
+  { id: 'bone_whistle', family: 'whispering', weight: 2, value: 110, grasping: false, rank: 8, name: 'Caller of Nine' },
+  { id: 'iron_leash', family: 'leaden', weight: 2, value: 130, grasping: false, rank: 8, name: 'Warden of the Gate' },
+  { id: 'hunt_horn', family: 'feeble', weight: 2, value: 140, grasping: false, rank: 8, name: 'Cyneward Who Ran' },
+  { id: 'cyneward_spear', family: 'wightsworn', weight: 3, value: 420, grasping: true, rank: 18, name: undefined },
+].map((r) => ({ ...r, king: 'Cyneward' }));
+
+scenario('barrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
   const world = await t.startGame(game);
   const inventory = world.server.modules.use('inventory');
-  for (const r of [...RELICS, ...REED]) {
+  for (const r of [...RELICS, ...REED, ...HOUND]) {
     const cursed = inventory.item(`barrowtakers:${r.id}`);
     expect(cursed, r.id).toBeDefined();
     const tags = [

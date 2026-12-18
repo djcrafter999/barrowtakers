@@ -1,0 +1,20 @@
+{
+  "name": "Hound Bite",
+  "description": "Teeth that hold on, and a wound that keeps running.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hound_bite"
+  },
+  "cooldownMs": 6000,
+  "range": 1,
+  "targeting": "entity",
+  "effects": [
+    {
+      "damage": 5,
+      "scale": 0.5
+    },
+    {
+      "status": "barrowtakers:bleeding"
+    }
+  ]
+}

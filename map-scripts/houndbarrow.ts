@@ -13,7 +13,8 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * west and east kennels with their pens; the east vault and the west vault
  * behind the third and fourth seal-stones; the Kennel Throne room at the
  * deepest point (trigger `throne_houndbarrow` at its door).
- * 18 graves, 11 cists, 4 seal-stones.
+ * 18 graves, 11 cists, 4 seal-stones; hounds in the pens and hound-wights
+ * on the runs at Sleeping.
  *
  * Rebuild: rm -r content/maps/houndbarrow && npx flagstone map script map-scripts/houndbarrow.ts
  */
@@ -135,9 +136,29 @@ export default (b: MapBuilder): string => {
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
   const NEVER = 86_400_000;
+  CISTS.forEach((c, i) =>
+    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_hound', respawnMs: NEVER } }),
+  );
   SEALS.forEach((c, i) =>
     m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }),
   );
+
+  // The barrow at Sleeping: hounds asleep in the pens, hound-wights on the Long Run and in the kennels.
+  const SLEEPING: [string, string, Spot, number][] = [
+    ['hounds_pen_b', 'barrow_hound', at(13, 20), 2],
+    ['hounds_pen_e', 'barrow_hound', at(43, 21), 2],
+    ['hounds_pen_sw', 'barrow_hound', at(6, 34), 1],
+    ['hounds_pen_se', 'barrow_hound', at(41, 34), 1],
+    ['wights_run_west', 'hound_wight', at(10, 27), 1],
+    ['wights_run_east', 'hound_wight', at(46, 28), 1],
+    ['wight_north', 'hound_wight', at(28, 8), 1],
+    ['hounds_west_kennels', 'barrow_hound', at(9, 20, -1), 2],
+    ['hounds_east_kennels', 'barrow_hound', at(47, 26, -1), 2],
+    ['wights_guardian_hall', 'hound_wight', at(20, 23, -1), 2],
+    ['wight_throne', 'hound_wight', at(34, 43, -1), 1],
+  ];
+  for (const [id, npc, c, count] of SLEEPING)
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
   m.place({ id: 'throne_houndbarrow', type: 'trigger', x: THRONE_DOOR.x, y: THRONE_DOOR.y, floor: THRONE_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({
