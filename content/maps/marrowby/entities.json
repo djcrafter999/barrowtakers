@@ -1,3 +1,4 @@
 [
-  {"id":"lychgate","type":"spawn_point","x":7,"y":27}
+  {"id":"lychgate","type":"spawn_point","x":7,"y":27},
+  {"id":"to_downs","type":"portal","x":63,"y":27,"props":{"to":{"map":"barrowtakers:downs","x":2,"y":48}}}
 ]
