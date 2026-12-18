@@ -1,0 +1,38 @@
+{
+  "npc": "barrowtakers:old_pell",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "The bar at the top's the one to watch. When it goes red, you go home. New, are you?",
+      "choices": [
+        {
+          "text": "Where do I start?",
+          "to": "start"
+        },
+        {
+          "text": "What bar?",
+          "to": "wake"
+        },
+        {
+          "text": "You were a taker?",
+          "to": "past"
+        },
+        {
+          "text": "Just passing, Pell."
+        }
+      ]
+    },
+    "start": {
+      "text": "The Reeve's Hall, south-east of the Cross, with the big door. Hasket'll ask what you dig with and sell you a charter. Then he'll send you round the trade. Do as he says; he's the one with the ink.",
+      "next": "hello"
+    },
+    "wake": {
+      "text": "Wake. Every barrow sleeps till you walk in. Every step you take, every piece you lift, every seal you crack, it wakes a little more. Grey's fine. Amber, the dead start getting up. Red, the guardian walks. And when it's all the way up, the king comes out and the roof comes down behind you.",
+      "next": "hello"
+    },
+    "past": {
+      "text": "Thirty years. Brinebarrow, Reedbarrow, the little mounds. Lost my partner in the Reed Queen's water and never went back down. Carved my mark where I turned round. Still there, I expect.",
+      "next": "hello"
+    }
+  }
+}

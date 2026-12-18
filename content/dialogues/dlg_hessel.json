@@ -40,6 +40,20 @@
           "to": "how"
         },
         {
+          "text": "You look troubled, Mother.",
+          "if": [
+            {
+              "flag": "name_rank",
+              "min": 3
+            }
+          ],
+          "to": "knocking"
+        },
+        {
+          "text": "What are the names the relics whisper?",
+          "to": "names"
+        },
+        {
           "text": "Not today."
         }
       ]
@@ -79,6 +93,14 @@
           "completeQuest": "barrowtakers:q_two_ways"
         }
       ],
+      "next": "hello"
+    },
+    "knocking": {
+      "text": "Every name I free, I hear something knock. Under the floor, or under the Downs, I can't tell. Three knocks, and then quiet, as if it were listening for the next one. I'd like to know what.",
+      "next": "hello"
+    },
+    "names": {
+      "text": "Every king hid his names in his grave-goods, so no one could call him up. When the salt takes the strings off a piece, the name comes loose and you hear it. Keep them. The more of a king's names you know, the deeper the Reeve will let you dig, and the heavier the pieces I'll dare to put down for you.",
       "next": "hello"
     }
   }

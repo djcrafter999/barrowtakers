@@ -85,6 +85,16 @@
           "to": "rechoose"
         },
         {
+          "text": "How's the trade?",
+          "if": [
+            {
+              "flag": "charter_tier",
+              "min": 1
+            }
+          ],
+          "to": "trade"
+        },
+        {
           "text": "Good day, Reeve."
         }
       ]
@@ -217,6 +227,10 @@
     },
     "rechoose": {
       "text": "Your calling is written, taker. The Hall does not unwrite its ink."
+    },
+    "trade": {
+      "text": "Tithes are up. You're doing well. Don't do too well.",
+      "next": "hello"
     }
   }
 }
