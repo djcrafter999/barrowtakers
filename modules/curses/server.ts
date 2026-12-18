@@ -1,13 +1,13 @@
 import { CombatState, Died, Respawned } from '@flagstone-engine/combat/shared';
 import { Bag, EquipmentChanged, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
-import type { EntityId } from '@flagstone-engine/schema';
+import { type EntityId, tileProperties } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, Movement, PlayerControlled, Position } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { curseStatus, FAMILIES, type Family, relicInfo } from './relics.ts';
-import { type CursesApi, cursesModule } from './shared.ts';
+import { type CursesApi, cursesModule, WardChanged } from './shared.ts';
 
 const none = (): Record<Family, number> => Object.fromEntries(FAMILIES.map((f) => [f, 0])) as Record<Family, number>;
 
@@ -18,6 +18,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const skills = ctx.use('skills');
   const npc = ctx.use('npc');
   const combat = ctx.use('combat');
+  const chat = ctx.use('chat');
 
   const isPlayer = (id: EntityId) => world.instanceOf(id)?.entities.has(id, PlayerControlled) === true;
 
@@ -35,6 +36,18 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   };
 
   const statusOf = (id: EntityId, status: string) => skills.statuses(id).find((s) => s.id === status);
+  /** W (R16): summed weight of cursed relics in the bag. Warded families count half (charms, M2). */
+  const weight = (id: EntityId): number => {
+    let w = 0;
+    const bag = world.instanceOf(id)?.entities.get(id, Bag);
+    for (const slot of bag?.slots ?? []) {
+      if (slot === null) continue;
+      const info = relicInfo(inventory.item(slot.item)?.tags);
+      if (info?.cursed === true) w += info.weight * slot.count;
+    }
+    return w;
+  };
+
   const stacksOf = (id: EntityId, status: string) => statusOf(id, status)?.stacks ?? 0;
 
   /** Sets a status to exactly `stacks` stacks (0 removes it), with a fresh duration. */
@@ -139,6 +152,92 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     }),
   );
 
+  // ---- R16-R18: Ward drains with weight, regenerates without, warns at 30 ----
+
+  /** Fractions of a Ward point not yet applied, by character (drain negative, regen positive). */
+  const wardAcc = new Map<EntityId, number>();
+  /** Characters warned since Ward last stood above the line (R18). */
+  const warned = new Set<EntityId>();
+  const lastSent = new Map<EntityId, string>();
+
+  const onSaltwell = (instance: MapInstance, id: EntityId): boolean => {
+    const pos = instance.entities.get(id, Position);
+    if (pos === undefined) return false;
+    for (const layer of instance.map.meta.layers) {
+      const gid = instance.tileAt(pos.x, pos.y, pos.floor, layer.id);
+      if (gid !== 0 && tileProperties(world.project, instance.map, gid).tags.includes('saltwell')) return true;
+    }
+    return false;
+  };
+
+  const sendWard = (id: EntityId, force = false) => {
+    const ward = stats.resource(id, 'ward');
+    if (ward === undefined) return;
+    const data = { current: ward.current, max: ward.max, thin: ward.current <= config.wardThin, weight: weight(id) };
+    const key = JSON.stringify(data);
+    if (!force && lastSent.get(id) === key) return;
+    lastSent.set(id, key);
+    ctx.notify(WardChanged, data, [id]);
+  };
+
+  /** R18: the warning, once per crossing to 30 or below. */
+  const checkThin = (id: EntityId) => {
+    const ward = stats.resource(id, 'ward')?.current;
+    if (ward === undefined) return;
+    if (ward > config.wardThin) warned.delete(id);
+    else if (!warned.has(id)) {
+      warned.add(id);
+      chat.system('Your Ward is thin. Something has noticed.', [id]);
+    }
+  };
+
+  const wardSecond = (instance: MapInstance, id: EntityId) => {
+    const w = weight(id);
+    let acc = wardAcc.get(id) ?? 0;
+    if (w > 0) {
+      if (acc > 0) acc = 0;
+      acc -= w * config.wardDrainPerWeight;
+    } else {
+      if (acc < 0) acc = 0;
+      acc += onSaltwell(instance, id) ? 1 : 1000 / config.wardRegenEveryMs;
+    }
+    // Whole points only; a tiny epsilon keeps 20 x 0.05 from landing at 0.9999.
+    const whole = acc < 0 ? Math.ceil(acc - 1e-9) : Math.floor(acc + 1e-9);
+    if (whole !== 0) {
+      stats.change(id, 'ward', whole);
+      acc -= whole;
+    }
+    const ward = stats.resource(id, 'ward');
+    if (ward !== undefined && ward.current >= ward.max && acc > 0) acc = 0;
+    wardAcc.set(id, acc);
+  };
+
+  ctx.system(
+    defineSystem({
+      id: 'curses:ward',
+      run: (instance: MapInstance) => {
+        if (instance.tick % instance.ticksFor(1000) !== 0) return;
+        // R16: only characters in the world drain; one lingering after a disconnect does not.
+        const online = new Set(ctx.players().filter((p) => p.online).map((p) => p.entity));
+        for (const id of instance.entities.with(PlayerControlled)) {
+          if (!online.has(id) || combat.isDead(id)) continue;
+          wardSecond(instance, id);
+          checkThin(id);
+          sendWard(id);
+        }
+      },
+    }),
+  );
+  ctx.onPlayerArrive((_i, id) => {
+    checkThin(id);
+    sendWard(id, true);
+  });
+  ctx.onPlayerLeave((_i, id) => {
+    wardAcc.delete(id);
+    lastSent.delete(id);
+    warned.delete(id);
+  });
+
   // ---- R4: death does not change Ward ----
   // Combat's respawn refills every resource, so keep Ward at death and put it back on respawn.
   const wardAtDeath = new Map<EntityId, number>();
@@ -157,5 +256,5 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   });
   ctx.onPlayerLeave((_instance, entity) => wardAtDeath.delete(entity));
 
-  return { config, carried, evaluate: (id) => evaluate(id) };
+  return { config, carried, weight, evaluate: (id) => evaluate(id) };
 });

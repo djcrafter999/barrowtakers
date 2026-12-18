@@ -17,10 +17,18 @@ R42-R44). It grows issue by issue; what it does now:
 - **R11 Wightsworn:** every 500 ms, each barrow creature within 8 tiles
   with sight of a Wightsworn carrier targets the carrier with the most
   stacks, then the nearest.
+- **R16-R18 Ward:** each second, for characters online (not lingering),
+  Ward drains by W / 120 (W: summed relic weight), or with W = 0 regains
+  1 per 6 s, 1 per s on a `saltwell` tile. Whole points are applied; the
+  remainder is carried. Crossing to 30 or below sends "Your Ward is thin.
+  Something has noticed." once until Ward is above 30 again.
+- **Ward bar:** `curses:ward` `{ current, max, thin, weight }` goes to the
+  carrier's client when it changes; the client draws the bar under the
+  character frame and pulses it while thin.
 - **R4:** death does not change Ward (combat's respawn refills every
   resource, so the module puts Ward back).
 
-`ctx.use('curses')`: `carried(entity)` (relics per family),
+`ctx.use('curses')`: `carried(entity)` (relics per family), `weight(entity)`,
 `evaluate(entity)`.
 
 ## Config
@@ -31,5 +39,8 @@ R42-R44). It grows issue by issue; what it does now:
 | `refreshMs` | 10000 | How often carried curses are refreshed. |
 | `leadenPerStack` | 0.2 | Walking time added per Leaden stack. |
 | `gnawingEveryMs` | 4000 | Gnawing's beat. |
+| `wardDrainPerWeight` | 1/120 | Ward per second per weight point. |
+| `wardRegenEveryMs` | 6000 | Regen beat with nothing cursed. |
+| `wardThin` | 30 | The warning line. |
 | `wightswornRadius` | 8 | Reach of Wightsworn's pull. |
 | `wightswornEveryMs` | 500 | How often it pulls. |
