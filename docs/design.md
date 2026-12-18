@@ -402,6 +402,14 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 - **Ward pacing:** a tier 1 haul (weight 6) drains 110 Ward in about 37
   minutes; a tier 2 haul (weight 10) in about 22; a tier 3 haul (weight
   15) in about 15. Heavy hauls must be sold, traded or cleansed fast.
+- **Act 1 balance check (M2):** `tests/balance.test.ts` sends level 3
+  pairs of every calling pairing (spade, bell, sling: six pairs) through
+  Brinebarrow and Reedbarrow ten times each. Each pair moves room to room
+  on floor 0, lifts a relic about every 20 s, fights with basic attacks,
+  calling skills and tonics, and turns for the mouth at Waking. At least
+  7 of 10 runs must get both out alive. In M2 every pair gets out of
+  every run, usually with 40-80% health left at its lowest, so the
+  rising caps and creature counts stay as they are.
 
 ## Multiplayer
 
