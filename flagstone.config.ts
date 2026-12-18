@@ -11,8 +11,8 @@ export default defineGame({
   name: 'Barrowtakers',
   version: '0.1.0',
   tileSize: 32,
-  startMap: 'barrowtakers:town',
-  startPosition: { x: 6, y: 9 },
+  startMap: 'barrowtakers:marrowby',
+  startPosition: { x: 7, y: 27 }, // the Lychgate (map-scripts/marrowby.ts)
   player: { sprite: 'barrowtakers:character', speedMs: 200 },
   modules: [
     ...kitRpg({
@@ -48,7 +48,7 @@ export default defineGame({
         swingMs: 1500,
         range: 1,
         regenInCombat: false,
-        respawn: { delayMs: 5000, map: 'barrowtakers:town', x: 6, y: 9, floor: 0, restore: 1 },
+        respawn: { delayMs: 5000, map: 'barrowtakers:marrowby', x: 7, y: 27, floor: 0, restore: 1 },
       },
       npc: {
         factions: {

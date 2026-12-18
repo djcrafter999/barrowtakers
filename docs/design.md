@@ -407,6 +407,9 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 | Twinbarrow (`barrowtakers:twinbarrow`) | 0, -1 | Tier 3 mirrored barrow of the Twin Kings | perParty | Downs |
 | The Long Barrow (`barrowtakers:long_barrow`) | 0, -1, -2 | Tier 3 barrow of Saelred the Unburied | perParty | Downs |
 
+Renders of the built maps are in `docs/maps/` (refreshed when a map
+changes); the map scripts in `map-scripts/` build them.
+
 Every barrow has the same grammar so players learn it once: the mouth
 and an entry hall on floor 0, side vaults behind seal-stones, graves in
 every room (where wights rise), cists with relics, stairs down, a
