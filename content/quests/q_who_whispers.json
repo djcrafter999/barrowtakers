@@ -1,0 +1,20 @@
+{
+  "name": "Who Whispers Through the Curses",
+  "description": "Wenna says someone is calling the kings' names, and the Hasket ledger says what lies under the town. Learn twelve names, and Mother Hessel thinks she can say who.",
+  "requires": { "quests": ["barrowtakers:q_wennas_comb", "barrowtakers:q_hasket_ledger"] },
+  "stages": [
+    {
+      "text": "Learn twelve names (name-rank 12).",
+      "objectives": [{ "flag": "name_rank", "count": 12, "text": "Names learned" }]
+    },
+    {
+      "text": "Go back to Mother Hessel.",
+      "objectives": [{ "talk": "barrowtakers:mother_hessel", "text": "Talk to Mother Hessel" }]
+    },
+    {
+      "text": "Tell the Reeve what lies under Marrowby.",
+      "objectives": [{ "talk": "barrowtakers:reeve_hasket", "text": "Talk to Reeve Hasket" }]
+    }
+  ],
+  "rewards": { "xp": 1000 }
+}

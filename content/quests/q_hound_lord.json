@@ -1,0 +1,20 @@
+{
+  "name": "The Hound-Lord's Kennels",
+  "description": "Houndbarrow is Cyneward the Hound-Lord's: kennels under the chalk. The Reeve wants its Kennel-Guardian dead and two pieces out by the mouth.",
+  "requires": { "quests": ["barrowtakers:q_downs_remember"] },
+  "stages": [
+    {
+      "text": "Kill the Kennel-Guardian in Houndbarrow.",
+      "objectives": [{ "kill": "barrowtakers:kennel_guardian", "count": 1, "text": "Kennel-Guardian killed" }]
+    },
+    {
+      "text": "Carry relics out of Houndbarrow by its mouth.",
+      "objectives": [{ "custom": "carry_out_houndbarrow", "count": 2, "text": "Relics carried out of Houndbarrow" }]
+    },
+    {
+      "text": "Tell the Reeve.",
+      "objectives": [{ "talk": "barrowtakers:reeve_hasket", "text": "Talk to Reeve Hasket" }]
+    }
+  ],
+  "rewards": { "currency": 150, "xp": 600 }
+}

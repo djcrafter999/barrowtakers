@@ -1,0 +1,16 @@
+{
+  "name": "Ash and Oath",
+  "description": "Mother Hessel has heard of a shrine below Ashbarrow's burned hall, where the ash will not settle. Find it, and see who keeps it.",
+  "requires": { "quests": ["barrowtakers:q_downs_remember"] },
+  "stages": [
+    {
+      "text": "Find the shrine below Ashbarrow's burned hall.",
+      "objectives": [{ "custom": "reach_wenna_shrine", "text": "Stand at the shrine" }]
+    },
+    {
+      "text": "Speak to whoever keeps it.",
+      "objectives": [{ "talk": "barrowtakers:wenna", "text": "Talk to Wenna" }]
+    }
+  ],
+  "rewards": { "xp": 500, "flags": { "met_wenna": 1 } }
+}

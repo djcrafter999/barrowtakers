@@ -364,3 +364,24 @@ each overridden module's full config.
   clashes at boot), or allowing unprefixed names for `role: 'player'`
   commands with a clash check, would do it. Engine 1.2.0
   (`@flagstone-engine/server`, `src/module-host.ts`).
+
+### Captures cannot reach late-act dialogue
+
+- **Needed for:** screenshots of Act 2's dialogue (#56), and every act
+  after it.
+- **Finding (1.2.0):** `quests:start` (admin) refuses a quest whose
+  `requires` are not done ("Refused: requires"), and `quests:complete`
+  refuses one that is not ready. A capture script can only run admin
+  commands, so to show Hessel naming Saelred it would have to play the
+  whole chain of a dozen quests through the browser first. Scenario
+  tests reach the same point in a few lines through the quests API.
+- **In the game:** #56's PR quotes the dialogue instead of a
+  screenshot; `tests/act2.test.ts` walks it.
+- **Engine issue draft:** "quests: an admin command to finish a quest
+  and its prerequisites". Repro: `flagstone capture` with a script
+  whose first line is `await c.admin('quests:start capture
+  game:q_late')` for a quest with `requires.quests`; it fails with
+  "Refused: requires". Wanted: `quests:complete <player> <quest>
+  --force` (or `quests:grant`) that marks the quest and its
+  prerequisites done without rewards, for captures and moderators.
+  Engine 1.2.0 (`@flagstone-engine/quests`, admin commands).
