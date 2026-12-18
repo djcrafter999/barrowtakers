@@ -137,6 +137,8 @@ each overridden module's full config.
   sets it again in `onPlayerArrive` (each map change spawns the
   character anew). This is writing a core component rather than a
   documented API, so the engine issue below is still worth filing.
+- **M1 result:** works. The R7 scenario measures a 20% longer walk per
+  stack and checks it again after a map change and a sale.
 - **Fallback if that misbehaves:** Leaden applies a short
   `prevents move` pulse (0.2 s every 1 s per stack) for a similar feel,
   and the R7 test checks average tiles per second instead.
