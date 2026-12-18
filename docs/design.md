@@ -410,6 +410,17 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   gets 35% from the fence, a taker who can cleanse it makes 60%, so
   trades settle somewhere around 45-55% of value, and higher when the
   family is commissioned or the buyer wears the right charm.
+- **Tier 2 market check (M4):** `tests/market-t2.test.ts` prices every
+  non-grasping tier 2 relic on three market days from the game itself:
+  Tallow pays 35% of value; a rank-8 taker who cleanses it and sells it
+  clean nets 60%, or 110% when Quennell's patrons commission its
+  family. Rank-5 takers then trade each relic to a rank-8 one, splitting
+  that gap by a seeded haggle. Over 30 trades the average price is 55%
+  of value (43-85%): 47% for relics not commissioned that day and 72%
+  for commissioned ones. The plain spread lands where it should; the
+  commission premium is the number for the M7 economy pass (#86) to
+  watch, since it pulls the average up on days when tier 2 families are
+  wanted.
 - **Income targets:** a tier 1 run of 6-8 relics earns about 100 groats
   fenced or 200 cleansed; a tier 3 run of 5 relics earns about 450
   fenced or 800 cleansed.

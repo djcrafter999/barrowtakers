@@ -122,7 +122,10 @@ export async function offer(world: TestWorld, bot: Bot): Promise<Offer[]> {
 
 /** Cleanses one of `item` from the bot's bag: pay, walk to a circle, stand. */
 export async function cleanse(world: TestWorld, bot: Bot, item: string, circleIndex = 0) {
-  const clean = () => bot.heard().filter((l) => l.text.endsWith('It is clean.')).length;
+  // Counted by the clean twin in the bag: a bot keeps only its latest messages, so a count of
+  // "It is clean." lines stops rising on a long run.
+  const inventory = world.server.modules.use('inventory');
+  const clean = () => inventory.count(bot.self().id as EntityId, `${item}_clean`);
   const done = clean();
   const relics = await offer(world, bot);
   const o = relics.find((r) => r.item === item);
