@@ -7,6 +7,8 @@ export const BarrowsConfigSchema = z.strictObject({
   wakeEveryMs: z.number().int().min(100).default(9000).describe('Wake +1 this often while a player is inside (R32).'),
   wakePerRelic: z.number().int().min(0).default(2).describe('Wake per relic first lifted from the barrow floor (R32).'),
   wakePerSeal: z.number().int().min(0).default(4).describe('Wake per seal-stone broken (R32).'),
+  earthfallMs: z.number().int().min(1000).default(90_000).describe('How long earthfall seals the way out (R35).'),
+  wakeAfterKing: z.number().int().min(0).max(100).default(60).describe('Wake when the king dies (R35).'),
   rising: z
     .array(z.strictObject({ everyMs: z.number().int().min(1000), graves: z.number().int().min(1), cap: z.number().int().min(1) }))
     .length(5)
@@ -32,6 +34,10 @@ export const BarrowPropertySchema = z.strictObject({
   throneSpot: Spot.describe('Where the king rises.'),
   wight: z.string().describe('The NPC that rises from graves (R34).'),
   earthfall: z.array(Spot).min(1).describe('Tiles that become walls for 90 s at Wrath (R35).'),
+  earthfallTile: z
+    .string()
+    .default('barrowtakers:bt-tiles/11')
+    .describe('The wall tile earthfall puts down, as <tileset id>/<index> (one of the map\'s tilesets).'),
 });
 export type BarrowProperty = z.output<typeof BarrowPropertySchema>;
 
@@ -52,6 +58,13 @@ export const WakeChanged = defineEvent({
   broadcast: false,
 });
 
+/** Earthfall came down (sealed) or cleared, for the dust burst and sound. */
+export const Earthfall = defineEvent({
+  name: 'barrows:earthfall',
+  schema: z.strictObject({ sealed: z.boolean(), x: z.number(), y: z.number(), floor: z.number() }),
+  broadcast: true,
+});
+
 /** A barrow entered a new stage: the stinger (M6 sound) for everyone inside. */
 export const StageRisen = defineEvent({
   name: 'barrows:stage',
@@ -70,7 +83,7 @@ export const barrowsModule = defineModule({
     grave: z.strictObject({}),
   },
   mapProperties: { barrow: BarrowPropertySchema },
-  events: { WakeChanged, StageRisen },
+  events: { WakeChanged, StageRisen, Earthfall },
 });
 
 /** What other modules and scripts get from ctx.use('barrows'). */
@@ -84,6 +97,10 @@ export interface BarrowsApi {
   stage(instance: MapInstance): number | undefined;
   /** Highest Wake the instance reached. */
   highest(instance: MapInstance): number | undefined;
+  /** The king of this instance: not yet risen, alive, or dead for good (R35). */
+  king(instance: MapInstance): 'sleeping' | 'risen' | 'dead' | undefined;
+  /** Whether earthfall seals the way out right now. */
+  sealed(instance: MapInstance): boolean;
   /** Risen wights alive in the instance. */
   risen(instance: MapInstance): readonly EntityId[];
   /** Changes Wake by `delta` (0..100). Raising it may raise the stage; lowering never lowers it (R33). */

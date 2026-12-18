@@ -412,6 +412,12 @@ flagstone docs modules` lists the enabled and available ones. For logic that doe
 not fit a script, `npx flagstone module new <id>` scaffolds a game-local
 module with an example intent, event and test.
 
+## Captures
+
+`captures/*.ts` are `flagstone capture` scripts for PR evidence; their
+GIFs and stills are copied to `docs/shots/`. In the cloud sandbox pass
+`--browser /opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+
 ## When something fails
 
 - Read the code, location and fix in the message; `npx flagstone docs
