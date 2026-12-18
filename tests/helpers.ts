@@ -1,4 +1,5 @@
 import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
+import { Bag } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/parties/shared';
 import type {} from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/skills/shared';
@@ -132,4 +133,26 @@ export async function cleanse(world: TestWorld, bot: Bot, item: string) {
   expect(await bot.moveTo(circle.x, circle.y)).toEqual({ ok: true });
   await bot.waitFor(() => clean() > done, { what: 'the rite', timeoutTicks: 400 });
   await world.advance({ ticks: 1 });
+}
+
+/** Trades the whole stacks of `items` (by item id) from `from` to `to`, with nothing back: request, answer, offer, ready, confirm (R42). */
+export async function trade(world: TestWorld, from: Bot, to: Bot, items: string[], currency = 0): Promise<void> {
+  const ok = (r: { ok: boolean }, what: string) => {
+    if (!r.ok) throw new Error(`${what} failed: ${JSON.stringify(r)}`);
+  };
+  ok(await from.intent('trade:request', { entity: to.self().id }), 'trade request');
+  await world.advance({ ticks: 1 });
+  ok(await to.intent('trade:answer', { entity: from.self().id, accept: true }), 'trade answer');
+  await world.advance({ ticks: 1 });
+  const id = from.self().id as EntityId;
+  const slots = world.server.world.instanceOf(id)?.entities.get(id, Bag)?.slots ?? [];
+  const offer = slots.flatMap((s, slot) => (s !== null && items.includes(s.item) ? [{ slot, count: s.count }] : []));
+  ok(await from.intent('trade:offer', { items: offer, currency: 0 }), 'offer');
+  ok(await to.intent('trade:offer', { items: [], currency }), 'offer back');
+  await world.advance({ ticks: 1 });
+  ok(await from.intent('trade:ready', {}), 'ready');
+  ok(await to.intent('trade:ready', {}), 'ready back');
+  await world.advance({ ticks: 1 });
+  ok(await from.intent('trade:confirm', {}), 'confirm');
+  ok(await to.intent('trade:confirm', {}), 'confirm back');
 }

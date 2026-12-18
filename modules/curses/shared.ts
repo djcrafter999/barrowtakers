@@ -80,7 +80,7 @@ export const cursesModule = defineModule({
   id: 'curses',
   version: '0.1.0',
   dependsOn: ['stats', 'combat', 'inventory', 'skills', 'npc', 'chat', 'dialogue', 'flags'],
-  optionalDependsOn: ['shops', 'quests'],
+  optionalDependsOn: ['shops', 'quests', 'trade'],
   configSchema: CursesConfigSchema,
   intents: { CleanseIntent },
   events: { WardChanged, CleansingOffer, RiteChanged },

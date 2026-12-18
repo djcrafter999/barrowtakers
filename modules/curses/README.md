@@ -11,6 +11,11 @@ R42-R44). It grows issue by issue; what it does now:
   stack, the carrier hears "The <relic>'s curse settles on you:
   <Family>."; when it takes the last, "<Family> lifts.". Map changes and
   respawns re-make the statuses silently.
+- **R42 trade:** relics trade like any item (the kit's trade module with
+  defaults). The swap's own bag changes re-evaluate both sides, and
+  `trade:completed` evaluates both again, so statuses, Leaden walking
+  and Ward weight match the new bags in the trade's tick. A carrier who
+  trades away the last relic sees the Claimant fade 3 s later (R21).
 - **R7 Leaden:** sets the carrier's `Movement.speedMs` to the game's
   walking time x (1 + 0.2 per stack), again after every map change.
 - **R8, R10, R11 (attack):** Brine, Feeble and Wightsworn work through

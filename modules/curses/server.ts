@@ -1,5 +1,6 @@
 import type {} from '@flagstone-engine/quests/shared';
 import { ItemSold } from '@flagstone-engine/shops/shared';
+import { TradeCompleted } from '@flagstone-engine/trade/shared';
 import { CombatState, Died, Respawned } from '@flagstone-engine/combat/shared';
 import { Bag, EquipmentChanged, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
@@ -129,6 +130,12 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   ctx.onPlayerEnter((_i, entity) => evaluate(entity));
   ctx.onPlayerArrive((_i, entity) => evaluate(entity));
   ctx.on(Respawned, (_i, { entity }) => evaluate(entity as EntityId));
+  // R42: a trade's swap already speaks through itemAdded/itemRemoved; this makes both sides' statuses,
+  // walking time and Ward weight match their new bags in the trade's own tick even if that changes.
+  ctx.on(TradeCompleted, (_i, { a, b }) => {
+    evaluate(a as EntityId);
+    evaluate(b as EntityId);
+  });
 
   // Refresh carried curses so they never run out while carried.
   ctx.system(
