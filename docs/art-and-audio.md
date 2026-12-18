@@ -117,3 +117,14 @@ decided in M6). Particles:
 | Music: the Downs | Wind and a slow pipe | downs | M6 |
 | Music: barrows | Sparse drone, two variants | barrows (under ambience) | M6 |
 | Music: the Laying | Choir resolving to silence | Saelred laid | M6 |
+
+Every sound effect above is in `content/sounds/` (M6, #79), made by
+`tools/make-sounds.py`. The twelve calling skills are cued on
+`skills:used` in their JSON files; the rest are played by the `curses`
+and `barrows` modules where the rule happens (each stage stinger once,
+the relic chime only for a cursed relic, the rite bell once per 5 s),
+and `tests/audio.test.ts` checks each one in the server's audio log.
+Kenney's CC0 packs give the coins, wood, stone and bell impacts; the
+bells, whispers, drones, breath, rumble and the cracked horn are
+synthesised stand-ins for the Freesound picks, to be swapped for
+recordings under the same file names.

@@ -1,0 +1,14 @@
+{
+  "file": "skill_pepper_shot.ogg",
+  "volume": 0.8,
+  "pitchSpread": 0.06,
+  "on": [
+    {
+      "event": "skills:used",
+      "at": ".",
+      "when": {
+        "skill": "barrowtakers:pepper_shot"
+      }
+    }
+  ]
+}

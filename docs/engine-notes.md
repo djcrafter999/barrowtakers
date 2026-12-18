@@ -430,3 +430,43 @@ each overridden module's full config.
   --force` (or `quests:grant`) that marks the quest and its
   prerequisites done without rewards, for captures and moderators.
   Engine 1.2.0 (`@flagstone-engine/quests`, admin commands).
+
+### A sound at a point in a party instance
+
+- **Needed for:** M6 sounds heard where they happen inside a barrow:
+  grave rises, earthfall, the king's horn, a cist breaking (#79).
+- **Finding (1.2.0):** `audio.play(id, { x, y, floor, map })` without
+  `to` looks up `world.instances.get(map, 'shared')`, so for a perParty
+  barrow it plays to the players of the shared instance (there are none)
+  instead of the party inside. `particles.burst` takes an `instance` key
+  for the same reason; `audio.play` has none.
+- **In the game:** the barrows module passes the instance's players as
+  `to`, with the point as `at`, which plays positionally to the right
+  people.
+- **Engine issue draft:** "audio: play at a point in a non-shared
+  instance". Repro: a scenario with a perParty map, a bot inside, and
+  `ctx.use('audio').play('game:x', { x, y, floor, map })`: the bot gets
+  no `audio:play`. Wanted: an optional `instance` on the point, as
+  `particles.burst` has. Engine 1.2.0 (`@flagstone-engine/audio`
+  `server.ts`).
+
+### Playing attack, death and rise animations
+
+- **Needed for:** the attack, death and rise frames every M6 sprite
+  sheet carries (#76; art-and-audio.md asks for attack 2-3, death 2 and
+  rise 4 frames).
+- **Finding (1.2.0):** the client picks `walk` while a step runs and
+  otherwise the entity's `core:sprite` `animation` (default `idle`),
+  with a facing suffix. Nothing in combat or npc changes that animation
+  on a swing, a death or a spawn, so the frames never show. A server
+  module could set `animation` to `attack` and back on `combat:hit`,
+  but the change is a synced component write per swing and the timing
+  would be the server's, not the client's frame clock.
+- **In the game:** nothing yet; the frames are in the sheets.
+- **Engine issue draft:** "client: play one-shot animations on combat
+  and npc events". Wanted: a sprite JSON field mapping events to
+  one-shot animations (e.g. `"cues": { "combat:hit@attacker":
+  "attack", "npc:spawned": "rise" }`) or a client API
+  `playOnce(entity, animation)`, falling back to the state animation
+  when the one-shot ends. Engine 1.2.0 (`@flagstone-engine/client`
+  `presentation.ts`, `client.ts`).

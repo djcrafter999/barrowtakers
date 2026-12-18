@@ -11,6 +11,7 @@ import { expect } from 'vitest';
 import { CIRCLES, HESSEL } from '../map-scripts/marrowby.ts';
 import type {} from '../modules/curses/shared.ts';
 import type {} from '@flagstone-engine/particles/shared';
+import type {} from '@flagstone-engine/audio/shared';
 import { stacks } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -56,6 +57,13 @@ scenario('a taker pays for a Drowned Cup, stands 10 s on a circle, and has the c
   const stats = world.server.modules.use('stats');
   const particles = world.server.modules.use('particles');
   const bursts: string[] = [];
+  const sounds: string[] = [];
+  const audio = world.server.modules.use('audio');
+  const play = audio.play.bind(audio);
+  audio.play = (sound, at, to) => {
+    sounds.push(sound);
+    return play(sound, at, to);
+  };
   const burst = particles.burst.bind(particles);
   particles.burst = (fx, at) => {
     bursts.push(fx);
@@ -81,6 +89,10 @@ scenario('a taker pays for a Drowned Cup, stands 10 s on a circle, and has the c
   expect(stacks(world, ann, R('curse_feeble'))).toBe(0);
   expect(said(ann, 'It is clean.')).toBe(true);
   expect(bursts).toContain(R('fx_cleanse')); // salt sparkle rising from the circle (M6)
+  // The hand-bell tolls as she starts and once per 5 s (10 s: at 0 and 5), then the salt hisses and the name is whispered.
+  expect(sounds.filter((x) => x === R('rite_toll'))).toHaveLength(2);
+  expect(sounds).toContain(R('salt_hiss'));
+  expect(sounds).toContain(R('name_hrothmund'));
 });
 
 scenario('stepping off, dying, letting go of the relic or running out of time cancels the rite with a full refund (R27)', async (t) => {

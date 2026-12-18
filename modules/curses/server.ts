@@ -12,6 +12,7 @@ import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { Emitters } from '@flagstone-engine/particles/shared';
+import type {} from '@flagstone-engine/audio/shared';
 import { curseStatus, FAMILIES, type Family, relicInfo } from './relics.ts';
 import { CleanseIntent, CleansingOffer, type CursesApi, cursesModule, RiteChanged, WardChanged } from './shared.ts';
 
@@ -30,6 +31,12 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const combat = ctx.use('combat');
   const chat = ctx.use('chat');
   const particles = ctx.has('particles') ? ctx.use('particles') : undefined;
+  const audio = ctx.has('audio') ? ctx.use('audio') : undefined;
+  /** M6: a sound for one taker (`at` their entity: heard where they stand) or, with `to` 'all', everyone. */
+  const sound = (id: string, who: EntityId | 'all', at: EntityId | null = null) => {
+    if (who === 'all') audio?.play(`barrowtakers:${id}`, null);
+    else audio?.play(`barrowtakers:${id}`, at, [who]);
+  };
 
   const isPlayer = (id: EntityId) => world.instanceOf(id)?.entities.has(id, PlayerControlled) === true;
 
@@ -125,7 +132,11 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
         const relic = relicOf(id, family);
         const name = relic === undefined ? 'relic' : nameOfItem(relic);
         chat.system(`The ${name}'s curse settles on you: ${familyName(family)}.`, [id]);
-      } else if (announce && had && want === 0) chat.system(`${familyName(family)} lifts.`, [id]);
+        sound('curse_settles', id);
+      } else if (announce && had && want === 0) {
+        chat.system(`${familyName(family)} lifts.`, [id]);
+        sound('curse_lifts', id);
+      }
     }
     applyWalk(id, ward.has('leaden') ? 0 : Math.min(config.maxStacks, counts.leaden));
     aura(id);
@@ -145,7 +156,13 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     for (const x of want) if (!has.includes(x)) particles.attach(id, x);
   };
 
-  ctx.on(ItemAdded, (_i, { entity }) => evaluate(entity as EntityId, false, true));
+  ctx.on(ItemAdded, (_i, { entity, item }) => {
+    // A cursed relic coming into the bag: a soft chime and a low note in its family's tone.
+    const info = relicInfo(inventory.item(item)?.tags);
+    if (info?.cursed === true && isPlayer(entity as EntityId))
+      sound(`relic_pickup_${info.family}`, entity as EntityId);
+    evaluate(entity as EntityId, false, true);
+  });
   ctx.on(ItemRemoved, (_i, { entity }) => evaluate(entity as EntityId, false, true));
   ctx.on(EquipmentChanged, (_i, { entity }) => evaluate(entity as EntityId, false, true));
   ctx.onPlayerEnter((_i, entity) => evaluate(entity));
@@ -291,6 +308,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     else if (!warned.has(id)) {
       warned.add(id);
       chat.system('Your Ward is thin. Something has noticed.', [id]);
+      sound('ward_warning', id);
     }
   };
 
@@ -412,6 +430,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     particles?.attach(claimant, 'barrowtakers:fx_claimant');
     combat.setTarget(claimant, id);
     chat.system('Your Ward breaks. Something has come to claim what you carry.', [id]);
+    sound('claimant_arrives', id, claimant);
     return true;
   };
 
@@ -423,7 +442,10 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (how !== 'killed' && c.instance.entities.exists(c.claimant) && npc.state(c.claimant) !== 'dead') npc.despawn(c.claimant);
     const id = entityOf(char);
     if (id === undefined) return;
-    if (how === 'faded') chat.system('With nothing left to claim, the Claimant loses your scent and fades.', [id]);
+    if (how === 'faded') {
+      chat.system('With nothing left to claim, the Claimant loses your scent and fades.', [id]);
+      sound('claimant_fades', id);
+    }
     if ((how === 'faded' || how === 'killed') && !combat.isDead(id) && ctx.has('quests'))
       ctx.use('quests').progress(id, 'custom', 'claim_survived');
   };
@@ -619,6 +641,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     chat.system(`As the strings leave it, the ${nameOfItem(item)} whispers a name: ${whispers}.`, [id]);
     const king = kingOf(item);
     if (king === undefined) return;
+    sound(`name_${king}`, id); // R29: a voice says the name, pitched per king
     const known = flags.add(id, `names_${king}`);
     chat.system(`You have learned one of ${possessive(king)} names (${known} of ${namesOf(king)}).`, [id]);
   };
@@ -730,6 +753,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (xp > 0) stats.addXp(id, xp);
     chat.system(`The salt takes the strings from the ${nameOfItem(r.item)}. It is clean.`, [id]);
     const here = posOf(r.instance, id);
+    sound('salt_hiss', id, id);
     if (here !== undefined) particles?.burst('barrowtakers:fx_cleanse', { ...here, map: r.instance.mapId, instance: r.instance.instanceKey });
     learnName(id, r.item);
     ctx.notify(RiteChanged, { state: 'done', item: r.item, leftMs: 0 }, [id]);
@@ -761,6 +785,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
               const need = config.riteMsPerWeight * r.weight;
               chat.system(`Mother Hessel rings the bell. Stand still for ${Math.round(need / 1000)} seconds.`, [id]);
               ctx.notify(RiteChanged, { state: 'stand', item: r.item, leftMs: need }, [id]);
+              sound('rite_toll', id, id);
             } else if (instance.tick >= r.reachBy) endRite(id, 'you did not reach a circle in time');
             continue;
           }
@@ -769,9 +794,14 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
             continue;
           }
           const need = instance.ticksFor(config.riteMsPerWeight * r.weight);
-          if (instance.tick - r.since >= need) finish(id, r);
-          else if ((instance.tick - r.since) % instance.ticksFor(1000) === 0)
-            ctx.notify(RiteChanged, { state: 'stand', item: r.item, leftMs: ms(instance, need - (instance.tick - r.since)) }, [id]);
+          const done = instance.tick - r.since;
+          if (done >= need) {
+            finish(id, r);
+            continue;
+          }
+          if (done > 0 && done % instance.ticksFor(5000) === 0) sound('rite_toll', id, id); // the hand-bell, once per 5 s
+          if (done % instance.ticksFor(1000) === 0)
+            ctx.notify(RiteChanged, { state: 'stand', item: r.item, leftMs: ms(instance, need - done) }, [id]);
         }
       },
     }),
@@ -784,6 +814,9 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (shop !== config.fence || relicInfo(inventory.item(item)?.tags)?.cursed !== true || !ctx.has('quests')) return;
     ctx.use('quests').progress(player as EntityId, 'custom', 'sold_to_fence', count);
   });
+
+  // Coins at the fence and every shop.
+  ctx.on(ItemSold, (_instance, { player }) => sound('coins', player as EntityId));
 
   // ---- R26: market days and commissions ----
   // Server time is counted in the module's store a second at a time, so a market day runs on across
@@ -817,6 +850,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
       `A new market day. Ilberd Quennell's patrons want ${familiesText(market.families)} relics: he pays half again for them cleansed.`,
       'all',
     );
+    sound('market_bell', 'all'); // R26: the commission announced
   };
   let marketTick = -1;
   ctx.system(

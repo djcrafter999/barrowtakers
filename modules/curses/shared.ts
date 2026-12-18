@@ -94,7 +94,7 @@ export const cursesModule = defineModule({
   id: 'curses',
   version: '0.1.0',
   dependsOn: ['stats', 'combat', 'inventory', 'skills', 'npc', 'chat', 'dialogue', 'flags'],
-  optionalDependsOn: ['shops', 'quests', 'trade', 'particles'],
+  optionalDependsOn: ['shops', 'quests', 'trade', 'particles', 'audio'],
   configSchema: CursesConfigSchema,
   intents: { CleanseIntent },
   mapProperties: { place: PlacePropertySchema },
