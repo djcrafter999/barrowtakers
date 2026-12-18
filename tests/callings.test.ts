@@ -3,7 +3,7 @@ import { Hit } from '@flagstone-engine/combat/shared';
 import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/inventory/shared';
 import type { EntityId } from '@flagstone-engine/schema';
-import type { MapInstance } from '@flagstone-engine/sim';
+import { type MapInstance, Sprite } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/stats/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
@@ -114,4 +114,24 @@ scenario('each calling has the R3 stats at levels 1 and 10, bonuses kept over a 
     await world.advance({ ticks: 2 });
     expect(read(bot.self().id as EntityId)).toEqual(expected(10, calling));
   }
+});
+
+scenario('a taker wears the look of their calling, also after a map change', async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  const look = () => (world.server.world.instanceOf(id) as MapInstance).entities.get(id, Sprite)?.spriteId;
+  expect(look()).toBe(R('character'));
+
+  expect(world.command('callings:choose ann spade').ok).toBe(true);
+  expect(look()).toBe(R('bt-taker_spade'));
+
+  world.command('teleport ann 5 5 0 barrowtakers:downs');
+  await ann.waitFor(() => ann.mapId() === 'barrowtakers:downs', { what: 'the Downs' });
+  expect(look()).toBe(R('bt-taker_spade'));
+
+  const bea = await world.bot('bea');
+  const beaId = bea.self().id as EntityId;
+  expect(world.command('callings:choose bea bell').ok).toBe(true);
+  expect((world.server.world.instanceOf(beaId) as MapInstance).entities.get(beaId, Sprite)?.spriteId).toBe(R('bt-taker_bell'));
 });

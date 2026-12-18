@@ -11,6 +11,7 @@ const Calling = z.strictObject({
   bonus: z.number().default(2).describe('How much it raises it, re-applied on every entry.'),
   weapon: z.string().describe('The calling weapon in the starting kit (equipped in main_hand).'),
   range: z.number().int().min(1).optional().describe('Basic attack range, if not the combat default (Sling: 5).'),
+  sprite: z.string().optional().describe("The character's look once it has this calling (a sprite ID)."),
   skills: z
     .array(z.strictObject({ level: z.number().int().min(1), skill: z.string() }))
     .describe('Skills learned at each level (R2): levels 1, 3, 6 and 10.'),
@@ -41,6 +42,7 @@ export const CallingsConfigSchema = z.strictObject({
         attribute: 'might',
         bonus: 2,
         weapon: 'barrowtakers:iron_spade',
+        sprite: 'barrowtakers:bt-taker_spade',
         skills: [
           { level: 1, skill: 'barrowtakers:spadework' },
           { level: 3, skill: 'barrowtakers:shore_up' },
@@ -54,6 +56,7 @@ export const CallingsConfigSchema = z.strictObject({
         attribute: 'nerve',
         bonus: 2,
         weapon: 'barrowtakers:handbell',
+        sprite: 'barrowtakers:bt-taker_bell',
         skills: [
           { level: 1, skill: 'barrowtakers:toll' },
           { level: 3, skill: 'barrowtakers:knell' },
@@ -67,6 +70,7 @@ export const CallingsConfigSchema = z.strictObject({
         attribute: 'wit',
         bonus: 2,
         weapon: 'barrowtakers:leather_sling',
+        sprite: 'barrowtakers:bt-taker_sling',
         range: 5,
         skills: [
           { level: 1, skill: 'barrowtakers:sling_stone' },
