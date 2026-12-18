@@ -1010,5 +1010,65 @@
       "saelred"
     ],
     "value": 320
+  },
+  {
+    "id": "crown_half_sun",
+    "name": "Crown of the Unburied, sun half",
+    "description": "The left half of a gold crown, broken clean down the middle. It was never meant to come off his head. From the barrow of Saelred the Unburied. Wightsworn: the dead come for you, and you hit harder. Weight 4.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "crown_half_sun",
+    "tags": [
+      "relic",
+      "cursed",
+      "wightsworn",
+      "weight4",
+      "rank28",
+      "grasping",
+      "crown"
+    ],
+    "value": 600
+  },
+  {
+    "id": "crown_half_sun_clean",
+    "name": "Crown of the Unburied, sun half (cleansed)",
+    "description": "The left half of a gold crown, broken clean down the middle. It was never meant to come off his head. Cleansed at the Saltwell; it was Saelred's. It held no name.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "crown_half_sun_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "saelred"
+    ],
+    "value": 600
+  },
+  {
+    "id": "crown_half_moon",
+    "name": "Crown of the Unburied, moon half",
+    "description": "The right half of a pale gold crown, broken clean down the middle. Held to the ear, it knocks. From the barrow of Saelred the Unburied. Whispering: inside a barrow, the barrow wakes faster. Weight 4.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "crown_half_moon",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight4",
+      "rank28",
+      "grasping",
+      "crown"
+    ],
+    "value": 600
+  },
+  {
+    "id": "crown_half_moon_clean",
+    "name": "Crown of the Unburied, moon half (cleansed)",
+    "description": "The right half of a pale gold crown, broken clean down the middle. Held to the ear, it knocks. Cleansed at the Saltwell; it was Saelred's. It held no name.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "crown_half_moon_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "saelred"
+    ],
+    "value": 600
   }
 ]
