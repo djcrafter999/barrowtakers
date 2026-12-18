@@ -5,7 +5,7 @@
 
   ```
   python3 tools/make-placeholder-art.py
-  npx flagstone art tileset art-source/bt-tiles.png --name bt-tiles --blocking 13,14,23,25,29 --opaque 1,2,8,11,18
+  npx flagstone art tileset art-source/bt-tiles.png --name bt-tiles --blocking 13,14,23,25,29,31 --opaque 1,2,8,11,18
   ```
 
   Then put back the tags in `content/tilesets/bt-tiles.tileset.json`:

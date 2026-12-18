@@ -1,0 +1,53 @@
+{
+  "width": 32,
+  "height": 96,
+  "floors": [0, -1, -2],
+  "tilesets": ["barrowtakers:bt-tiles"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "instancePolicy": "perParty",
+  "properties": {
+    "barrow": {
+      "tier": 3,
+      "king": "barrowtakers:saelred_unburied",
+      "guardian": "barrowtakers:steward_shade",
+      "guardianSpot": {
+        "x": 16,
+        "y": 66,
+        "floor": -1
+      },
+      "throneSpot": {
+        "x": 16,
+        "y": 36,
+        "floor": -2
+      },
+      "entry": {
+        "x": 16,
+        "y": 4,
+        "floor": 0
+      },
+      "wight": "barrowtakers:unburied_courtier",
+      "earthfall": [
+        {
+          "x": 15,
+          "y": 11,
+          "floor": 0
+        },
+        {
+          "x": 16,
+          "y": 11,
+          "floor": 0
+        },
+        {
+          "x": 17,
+          "y": 11,
+          "floor": 0
+        }
+      ]
+    }
+  }
+}
