@@ -1,0 +1,38 @@
+{
+  "name": "Salt for Salt",
+  "description": "Nan Gessop wants grave-salt, the kind a Claimant leaves behind, for the charms she won't sell to just anybody.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_the_claim"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Bring Nan Gessop three grave-salts.",
+      "objectives": [
+        {
+          "collect": "barrowtakers:grave_salt",
+          "count": 3,
+          "text": "Grave-salt"
+        }
+      ]
+    },
+    {
+      "text": "Give them to Nan Gessop.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:nan_gessop",
+          "text": "Talk to Nan Gessop"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "items": [
+      {
+        "item": "barrowtakers:blind_eye",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,6 +1,19 @@
 {
   "npc": "barrowtakers:ilberd_quennell",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_catalogue",
+          "is": "ready"
+        }
+      ],
+      "to": "catalogue_done"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "Good day. Clean, catalogued and in a case: that is how a king should end. Have you brought me something laid to rest?",
@@ -16,6 +29,25 @@
         {
           "text": "What are your patrons after this market day?",
           "to": "market"
+        },
+        {
+          "text": "What are you writing?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_catalogue"
+            }
+          ],
+          "to": "catalogue_offer"
+        },
+        {
+          "text": "About the catalogue.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_catalogue",
+              "is": "active"
+            }
+          ],
+          "to": "catalogue_wait"
         },
         {
           "text": "Not today."
@@ -359,6 +391,26 @@
     },
     "market_none": {
       "text": "No letters from my patrons yet. Ask me again when the market bell has rung.",
+      "next": "hello"
+    },
+    "catalogue_offer": {
+      "text": "A catalogue of the barrow kings' goods: every piece, cleansed, described and in its case. Bring me one cleansed relic of each of the six curses and I shall begin a page in your name.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_catalogue"
+        }
+      ]
+    },
+    "catalogue_wait": {
+      "text": "One of each: Leaden, Brine, Gnawing, Feeble, Wightsworn, Whispering. Cleansed, and sold to me."
+    },
+    "catalogue_done": {
+      "text": "Six curses, six pieces at rest. Your page is begun, taker. Every clean piece you sell me from now goes into it.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_catalogue"
+        }
+      ],
       "next": "hello"
     }
   }

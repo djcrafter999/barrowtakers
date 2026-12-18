@@ -43,6 +43,9 @@ R42-R44). It grows issue by issue; what it does now:
   Contract: 30 groats and 80 XP per tier of the lowest-tier relic
   counted, kept in the flag `contract_tier`). A finished rite on a relic
   of a commissioned family also counts `cleansed_commissioned`.
+- **Catalogue:** each clean relic sold to Quennell sets the flag
+  `cat_<relic>` and counts `sold_family_clean_<family>` (its cursed
+  twin's family) for `q_catalogue`.
 - **R42 trade:** relics trade like any item (the kit's trade module with
   defaults). The swap's own bag changes re-evaluate both sides, and
   `trade:completed` evaluates both again, so statuses, Leaden walking

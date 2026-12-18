@@ -820,6 +820,15 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     chat.system(`Quennell adds ${bonus} groats: the ${nameOfItem(item)} is on commission.`, [player as EntityId]);
   });
 
+  // Quennell's Catalogue: each clean relic sold to him sets `cat_<relic>` and counts `sold_family_clean_<family>`.
+  ctx.on(ItemSold, (_instance, { player, shop, item, count }) => {
+    if (shop !== config.antiquarian || relicInfo(inventory.item(item)?.tags)?.clean !== true || count <= 0) return;
+    const id = player as EntityId;
+    flags.set(id, `cat_${(item.split(':')[1] ?? item).replace(/_clean$/, '')}`, 1);
+    const family = familyOfClean(item);
+    if (family !== undefined && ctx.has('quests')) ctx.use('quests').progress(id, 'custom', `sold_family_clean_${family}`, count);
+  });
+
   dialogue.condition('commissioned', ({ args }) => commissioned((args as { family?: Family }).family));
 
   const commissionsLine = () =>
