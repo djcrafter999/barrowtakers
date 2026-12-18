@@ -2,6 +2,7 @@ import type {} from '@flagstone-engine/quests/shared';
 import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/particles/shared';
 import type {} from '@flagstone-engine/audio/shared';
+import type {} from '@flagstone-engine/lighting/shared';
 import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shared';
 import { Died, Hit } from '@flagstone-engine/combat/shared';
 import { Bag, ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
@@ -13,7 +14,7 @@ import { NpcKilled, NpcSpawned } from '@flagstone-engine/npc/shared';
 import { type EntityId, firstGids, type MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
-import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, CarriedOut, Earthfall, Kneeling, STAGES, StageRisen, WakeChanged } from './shared.ts';
+import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, CarriedOut, Earthfall, Kneeling, LANTERN, STAGES, StageRisen, WakeChanged } from './shared.ts';
 
 /** The Risen stage's index in STAGES. */
 const RISEN = STAGES.findIndex((st) => st.name === 'Risen');
@@ -510,6 +511,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
 
   ctx.onPlayerArrive((instance, id) => {
     send(instance, read(instance), [id]); // the Wake bar: what they walked into, or that they left
+    if (ctx.has('lighting')) ctx.use('lighting').setLight(id, barrowOf(instance) === undefined ? null : { ...LANTERN });
     const name = nameOf(id);
     if (name === undefined) return;
     const was = inBarrow.get(name);

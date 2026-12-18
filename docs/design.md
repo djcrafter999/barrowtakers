@@ -414,7 +414,8 @@ size; drops relics on death; posts run summaries; checks the charter at
 each mouth. HUD widget: Wake bar with stage name. Sound: a stinger once
 per stage entered, an ambience loop per stage on the client (quiet once
 Saelred is laid, when the Laying choir plays), knocks under the Lid; each
-map loops its own music (`music` property).
+map loops its own music (`music` property). Light: a lantern on each taker
+inside a barrow (lighting module).
 
 ### Fights
 
@@ -552,6 +553,10 @@ copy with the same 32 tiles in the same order and its accent on the
 barrow tiles (`bt-tiles-brine`, `-reed`, `-hound`, `-ash`, `-twin`,
 `-long`), so a map script draws every barrow with the same tile numbers.
 A barrow names its earthfall tile in its own tileset (`earthfallTile`).
+Each barrow map also sets a dim `lighting` ambient in its accent
+(lighting module); inside, the barrows module gives every taker a
+lantern (radius 5, warm, a little flicker) and puts it out when they
+leave. Town and the Downs have no `lighting` property and stay bright.
 `tools/build-tiles.py` builds all seven sheets from the M6 art packs
 (LPC and Dungeon Crawl tiles, recoloured; see `CREDITS.md`).
 
@@ -566,8 +571,11 @@ and the rest of the barrow.
 
 Engine modules on: stats, flags, inventory, combat, npc, chat, quests,
 shops, dialogue, skills, trade, parties, instances (from kit-rpg), plus
-particles and audio. Off: guilds, pvp, building (turned off in the kit's
-overrides), lighting and weather (not added). Game-local modules:
+particles, audio and lighting. Off: guilds, pvp, building (turned off in
+the kit's overrides) and weather (not added). **Lighting is on (decided
+in M6, #82):** barrows are dark and each taker carries a lantern there;
+the trial showed curse auras stay clear because every carrier stands in
+their own light (`docs/shots/m6-lighting.png`). Game-local modules:
 `callings`, `curses`, `barrows`. Config is in `docs/engine-notes.md`.
 
 ## UI and controls
@@ -603,16 +611,13 @@ overrides), lighting and weather (not added). Game-local modules:
 - Player stalls, auction house, mail or offline trade (the market is
   face-to-face on purpose; see the README's note on Gloam Market).
 - PvP, guilds, building, crafting.
-- Lighting and weather. Barrows read as dark through their tiles and
-  sound, not a lighting system (see Open questions).
+- Weather and a day/night cycle (town and the Downs are always lit).
 - Random affixes or per-item state: two copies of a relic are always
   identical (the engine has no per-item data).
 - Mobile, touch and gamepad.
 
 ## Open questions
 
-- Should lighting be added at M6 for darker barrows? It was left out at
-  selection; it is visual only and would cost little. Decide in M6.
 - Is 35% / 40% the right fence-to-cleansing spread once real players
   trade? The M7 balance pass checks average trade prices against it.
 - Does Wightsworn make Spade players hoard Wightsworn relics so much
