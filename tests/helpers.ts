@@ -121,14 +121,14 @@ export async function offer(world: TestWorld, bot: Bot): Promise<Offer[]> {
 }
 
 /** Cleanses one of `item` from the bot's bag: pay, walk to a circle, stand. */
-export async function cleanse(world: TestWorld, bot: Bot, item: string) {
+export async function cleanse(world: TestWorld, bot: Bot, item: string, circleIndex = 0) {
   const clean = () => bot.heard().filter((l) => l.text.endsWith('It is clean.')).length;
   const done = clean();
   const relics = await offer(world, bot);
   const o = relics.find((r) => r.item === item);
   if (o === undefined) throw new Error(`${item} not offered`);
   expect((await bot.intent('curses:cleanse', { slot: o.slot })).ok).toBe(true);
-  const [circle] = CIRCLES;
+  const circle = CIRCLES[circleIndex];
   if (circle === undefined) throw new Error('no circles');
   expect(await bot.moveTo(circle.x, circle.y)).toEqual({ ok: true });
   await bot.waitFor(() => clean() > done, { what: 'the rite', timeoutTicks: 1200 });
