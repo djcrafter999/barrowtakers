@@ -31,6 +31,8 @@ interface WakeState {
   guardian: boolean;
   /** R35: the king has not risen yet, walks, or is dead for good. */
   king: 'sleeping' | 'risen' | 'dead';
+  /** Kings of this barrow killed so far (two in Twinbarrow: R35 holds on the second). */
+  kingsFallen: number;
   /** Tick when earthfall clears, while it seals the way out. */
   sealedUntil: number;
   /** Tick the instance opened (the run's length, R39). */
@@ -40,7 +42,7 @@ interface WakeState {
   carried: Record<string, string[]>;
 }
 
-const fresh = (): WakeState => ({ wake: 0, stage: 0, highest: 0, dropped: {}, lastRise: -1, risen: [], guardian: false, king: 'sleeping', sealedUntil: -1, openedAt: -1, members: [], carried: {} });
+const fresh = (): WakeState => ({ wake: 0, stage: 0, highest: 0, dropped: {}, lastRise: -1, risen: [], guardian: false, king: 'sleeping', kingsFallen: 0, sealedUntil: -1, openedAt: -1, members: [], carried: {} });
 
 export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   const { config, world } = ctx;
@@ -181,6 +183,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     const s = read(instance);
     if (barrow === undefined || s === undefined || s.king !== 'sleeping') return;
     const king = npc.spawn(instance, barrow.king, barrow.throneSpot);
+    if (barrow.twin !== undefined) npc.spawn(instance, barrow.twin.king, barrow.twin.throneSpot);
     const gid = earthfallGid(instance, barrow);
     const layer = layerOf(instance);
     for (const t of barrow.earthfall) instance.setTile(t.x, t.y, t.floor, layer, gid);
@@ -208,11 +211,19 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   );
 
   // The king's death: Wake falls to 60, and he does not rise again in this instance.
+  // Where two kings rise together (Twinbarrow), that happens on the second death.
   ctx.on(NpcKilled, (instance, { npc: which }) => {
     const barrow = barrowOf(instance);
     const s = read(instance);
-    if (barrow === undefined || s === undefined || which !== barrow.king) return;
-    write(instance, { ...s, king: 'dead' });
+    if (barrow === undefined || s === undefined || s.king === 'dead') return;
+    const kings = [barrow.king, ...(barrow.twin === undefined ? [] : [barrow.twin.king])];
+    if (!kings.includes(which)) return;
+    const kingsFallen = (s.kingsFallen ?? 0) + 1;
+    if (kingsFallen < kings.length) {
+      write(instance, { ...s, kingsFallen });
+      return;
+    }
+    write(instance, { ...s, kingsFallen, king: 'dead' });
     set(instance, config.wakeAfterKing);
   });
 

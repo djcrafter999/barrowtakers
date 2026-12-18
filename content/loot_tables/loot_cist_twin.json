@@ -1,0 +1,29 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:twin_rings",
+      "weight": 20
+    },
+    {
+      "item": "barrowtakers:split_coin",
+      "weight": 24
+    },
+    {
+      "item": "barrowtakers:brother_blade",
+      "weight": 12
+    },
+    {
+      "item": "barrowtakers:shared_cup",
+      "weight": 24
+    },
+    {
+      "item": "barrowtakers:two_faced_mask",
+      "weight": 20
+    }
+  ],
+  "currency": {
+    "min": 10,
+    "max": 20
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:brother_blade"
+    }
+  ],
+  "currency": {
+    "min": 80,
+    "max": 150
+  }
+}

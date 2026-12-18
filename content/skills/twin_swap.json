@@ -1,0 +1,15 @@
+{
+  "name": "Swap",
+  "description": "Where it stood, its twin stands; where its twin stood, it does.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "twin_swap"
+  },
+  "cooldownMs": 15000,
+  "targeting": "self",
+  "effects": [
+    {
+      "script": "barrowtakers:twin_swap"
+    }
+  ]
+}

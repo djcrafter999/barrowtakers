@@ -37,6 +37,10 @@ export const BarrowPropertySchema = z.strictObject({
   guardian: z.string().describe('The guardian NPC that spawns once on reaching Risen (R34).'),
   guardianSpot: Spot.describe('Where the guardian spawns.'),
   throneSpot: Spot.describe('Where the king rises.'),
+  twin: z
+    .strictObject({ king: z.string(), throneSpot: Spot })
+    .optional()
+    .describe('A second king who rises with the first at his own throne (Twinbarrow); R35 holds when both are dead.'),
   entry: Spot.describe('Where a taker who comes in by the mouth on the Downs stands (R40).'),
   wight: z.string().describe('The NPC that rises from graves (R34).'),
   earthfall: z.array(Spot).min(1).describe('Tiles that become walls for 90 s at Wrath (R35).'),

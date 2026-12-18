@@ -18,7 +18,8 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * south of each; passages in to the Meeting Court (the guardian's spot);
  * the Twin Thrones room at the deepest point, a dais for each king (trigger
  * `throne_twinbarrow` at its door).
- * 20 graves, 12 cists, 4 seal-stones, every one mirrored.
+ * 20 graves, 12 cists, 4 seal-stones, every one mirrored; twin shades (in
+ * pairs) and mirror-wights at Sleeping, also mirrored.
  *
  * Rebuild: rm -r content/maps/twinbarrow && npx flagstone map script map-scripts/twinbarrow.ts
  */
@@ -128,8 +129,23 @@ export default (b: MapBuilder): string => {
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
   const NEVER = 86_400_000;
-  // The cists (CISTS) come with Twinbarrow's creatures and relics.
+  CISTS.forEach((c, i) => m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_twin', respawnMs: NEVER } }));
   SEALS.forEach((c, i) => m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }));
+
+  // The barrow at Sleeping, the same on both sides: a twin shade in each spot (each brings its pair,
+  // scripts/twins.ts), and mirror-wights standing where the other wing has one too.
+  const SLEEPING: [string, string, Spot][] = [
+    ['shades_parting', 'twin_shade', at(27, 27)],
+    ['shades_wing', 'twin_shade', at(10, 24)],
+    ['wight_gallery', 'mirror_wight', at(29, 15)],
+    ['wight_wing', 'mirror_wight', at(13, 18)],
+    ['shades_hall_below', 'twin_shade', at(11, 25, -1)],
+    ['wights_court', 'mirror_wight', at(28, 24, -1)],
+    ['shades_vault_below', 'twin_shade', at(8, 39, -1)],
+  ];
+  for (const [id, npc, c] of SLEEPING)
+    for (const [side, s] of [['west', c], ['east', mirror(c)]] as const)
+      m.place({ id: `${id}_${side}`, type: 'npc_spawner', x: s.x, y: s.y, floor: s.floor, props: { npc: `barrowtakers:${npc}`, count: 1, radius: 1, respawnMs: NEVER } });
 
   m.place({ id: 'throne_twinbarrow', type: 'trigger', x: THRONE_DOOR.x, y: THRONE_DOOR.y, floor: THRONE_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({
@@ -151,6 +167,7 @@ export default (b: MapBuilder): string => {
         guardian: 'barrowtakers:twin_guardian',
         guardianSpot: GUARDIAN_SPOT,
         throneSpot: OSRED_THRONE,
+        twin: { king: 'barrowtakers:oswy_risen', throneSpot: OSWY_THRONE },
         entry: ENTRY,
         wight: 'barrowtakers:mirror_wight',
         earthfall: EARTHFALL,

@@ -1,0 +1,12 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:twin_circlets"
+    }
+  ],
+  "currency": {
+    "min": 200,
+    "max": 300
+  }
+}

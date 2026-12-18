@@ -25,6 +25,14 @@
         "y": 5,
         "floor": -1
       },
+      "twin": {
+        "king": "barrowtakers:oswy_risen",
+        "throneSpot": {
+          "x": 37,
+          "y": 5,
+          "floor": -1
+        }
+      },
       "entry": {
         "x": 32,
         "y": 43,

@@ -365,6 +365,31 @@ each overridden module's full config.
   commands with a clash check, would do it. Engine 1.2.0
   (`@flagstone-engine/server`, `src/module-host.ts`).
 
+### onSpawn scripts at boot cannot use the npc module
+
+- **Found in:** M5, Twinbarrow's twin shades (#61), engine 1.2.0.
+- **What happens:** the npc module fills every map's spawners in its own
+  `setup`, before the module host has enabled its API. An NPC whose
+  `onSpawn` script calls `ctx.use('npc')` (to spawn a companion, or list
+  who is near) throws `Module 'npc' is not enabled.` and the server does
+  not start. The same script works for NPCs spawned later (a party's
+  copy of a barrow opening, a spawner refilling, `npc.spawn`).
+- **In the game:** `shade_pair` returns early while `ctx.has('npc')` is
+  false. That only happens for the map templates filled at boot, which
+  nobody plays in (barrows are `perParty`); every copy a party enters
+  pairs its shades. `tests/twinbarrow.test.ts` checks the pairs in a
+  party's copy.
+- **Engine issue draft:** "npc: onSpawn runs before the npc API is
+  enabled for spawners filled at boot". Repro: an NPC
+  `{ "onSpawn": "game:pair" }` where `game:pair` is
+  `defineScript('game:pair', (ctx) => ctx.use('npc').list(ctx.instance))`,
+  placed by an `npc_spawner` on the start map; `t.startGame(game)` in a
+  scenario throws `Module 'npc' is not enabled.` from
+  `npc/src/server.ts` `setup` -> `fill` -> `spawn` -> `runScript`.
+  Expected: spawners are filled after every module's API is enabled (or
+  the npc API is enabled before `fill`). Engine 1.2.0
+  (`@flagstone-engine/npc`, `@flagstone-engine/server` `module-host.ts`).
+
 ### Captures cannot reach late-act dialogue
 
 - **Needed for:** screenshots of Act 2's dialogue (#56), and every act

@@ -44,10 +44,20 @@ const ASH = [
   { id: 'eadric_gauntlet', family: 'gnawing', weight: 3, value: 420, grasping: true, rank: 18, name: undefined },
 ].map((r) => ({ ...r, king: 'Eadric' }));
 
+// docs/content.md, Cursed relics (Twinbarrow, M5). The clean twins carry the king tag `twins`.
+const TWIN = [
+  { id: 'twin_rings', family: 'whispering', weight: 3, value: 260, grasping: false, rank: 18, name: 'Os' },
+  { id: 'split_coin', family: 'feeble', weight: 3, value: 220, grasping: false, rank: 18, name: 'the Halves' },
+  { id: 'brother_blade', family: 'wightsworn', weight: 3, value: 320, grasping: true, rank: 18, name: 'Born Together' },
+  { id: 'shared_cup', family: 'brine', weight: 3, value: 240, grasping: false, rank: 18, name: 'Osred-and-Oswy' },
+  { id: 'two_faced_mask', family: 'leaden', weight: 3, value: 280, grasping: false, rank: 18, name: 'Who Buried Whom' },
+  { id: 'twin_circlets', family: 'whispering', weight: 3, value: 450, grasping: true, rank: 18, name: undefined },
+].map((r) => ({ ...r, king: 'Twin Kings', kingTag: 'twins' }));
+
 scenario('barrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
   const world = await t.startGame(game);
   const inventory = world.server.modules.use('inventory');
-  for (const r of [...RELICS, ...REED, ...HOUND, ...ASH]) {
+  for (const r of [...RELICS, ...REED, ...HOUND, ...ASH, ...TWIN].map((r) => ({ kingTag: r.king.toLowerCase(), ...r }))) {
     const cursed = inventory.item(`barrowtakers:${r.id}`);
     expect(cursed, r.id).toBeDefined();
     const tags = [
@@ -64,7 +74,7 @@ scenario('barrow relics carry exactly R5 tags; clean twins carry R15 tags', asyn
     expect(cursed?.description).toContain(r.king);
     const clean = inventory.item(`barrowtakers:${r.id}_clean`);
     expect(clean, `${r.id}_clean`).toBeDefined();
-    expect([...(clean?.tags ?? [])].sort()).toEqual(['clean', r.king.toLowerCase(), 'relic'].sort());
+    expect([...(clean?.tags ?? [])].sort()).toEqual(['clean', r.kingTag, 'relic'].sort());
     expect(clean?.value).toBe(r.value);
     expect(clean?.name).toBe(`${cursed?.name} (cleansed)`);
     expect(clean?.description).toContain(r.king);

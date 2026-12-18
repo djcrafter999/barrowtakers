@@ -1,0 +1,22 @@
+{
+  "name": "Mirror-Wight",
+  "sprite": "barrowtakers:bt-mirror_wight",
+  "faction": "barrow",
+  "level": 13,
+  "attributes": {
+    "might": 9,
+    "nerve": 10,
+    "wit": 0
+  },
+  "speedMs": 550,
+  "xp": 70,
+  "loot": "barrowtakers:loot_dead_t3",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 14
+  },
+  "onThink": "barrowtakers:monster_think"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Osred, the Elder Twin",
+  "sprite": "barrowtakers:bt-osred",
+  "faction": "barrow",
+  "level": 16,
+  "attributes": {
+    "might": 12,
+    "nerve": 14,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 1032
+  },
+  "speedMs": 500,
+  "xp": 700,
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 12,
+    "leash": 100
+  },
+  "onThink": "barrowtakers:twins_think",
+  "onDeath": "barrowtakers:twin_fell"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Twin Shade",
+  "sprite": "barrowtakers:bt-twin_shade",
+  "faction": "barrow",
+  "level": 12,
+  "attributes": {
+    "might": 6,
+    "nerve": 7,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -78
+  },
+  "speedMs": 400,
+  "xp": 40,
+  "loot": "barrowtakers:loot_critter",
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 14
+  },
+  "onSpawn": "barrowtakers:shade_pair"
+}
