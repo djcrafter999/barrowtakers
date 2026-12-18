@@ -226,7 +226,10 @@ Each rule is enforced by config or a script and has a scenario test (see
 
 - **R31** Each barrow map is `perParty`. Wake (0-100) belongs to the
   instance and starts at 0 when the instance opens. A party member who
-  re-enters a running instance finds its Wake unchanged. Instances are
+  re-enters a running instance finds its Wake unchanged. A taker who
+  logs out inside and comes back within 5 minutes is back in the same
+  instance; a disconnected character does not count as inside (no
+  Wake, rising or scaling for it). Instances are
   released 5 minutes after they empty, and their Wake with them.
 - **R32** Wake rises by 1 every 9 s while at least one player is inside;
   by 2 for each relic picked up from the ground in the barrow (each
