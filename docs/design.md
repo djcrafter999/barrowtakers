@@ -253,7 +253,9 @@ Each rule is enforced by config or a script and has a scenario test (see
   with "There is nothing here to hush." and its cooldown is not spent.
 - **R37** Every barrow creature spawned in a barrow instance (spawner,
   rising or king) gets +25% maximum health for each player in the
-  instance beyond the first, counted when it spawns.
+  instance beyond the first, counted when it spawns. (Creatures placed
+  as the instance opens, before anyone is inside, are not scaled; the
+  Claimant keeps its own rule, R19.)
 - **R38** When a player dies inside a barrow, every relic in their bag
   drops on their death tile, owned by their party (or by them alone)
   for the ownership window, and stays 10 minutes. Nothing else drops.

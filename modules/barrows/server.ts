@@ -7,7 +7,8 @@ import { Bag, ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/parties/shared';
 import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/flags/shared';
-import { NpcKilled } from '@flagstone-engine/npc/shared';
+import type {} from '@flagstone-engine/stats/shared';
+import { NpcKilled, NpcSpawned } from '@flagstone-engine/npc/shared';
 import { type EntityId, firstGids, type MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
@@ -289,6 +290,21 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
       if (!inventory.take(id, item, count)) continue;
       for (let i = 0; i < count; i++) inventory.spawnGround(instance, { x, y, floor }, item, 1, owners);
     }
+  });
+
+  // ---- R37: party scaling ----
+  // Every barrow creature spawned in a barrow instance (spawner, rising, guardian or king) gets +25% maximum
+  // health per player inside beyond the first, counted as it spawns.
+  ctx.on(NpcSpawned, (instance, { entity, npc: npcId }) => {
+    if (barrowOf(instance) === undefined || config.unscaled.includes(npcId)) return;
+    if (npc.npc(npcId)?.faction !== 'barrow') return;
+    const extra = players(instance).length - 1;
+    if (extra <= 0) return;
+    const stats = ctx.use('stats');
+    const id = entity as EntityId;
+    stats.addModifier(id, { source: 'barrows:party', target: 'health', mul: config.healthPerExtraPlayer * extra });
+    const max = stats.resource(id, 'health')?.max;
+    if (max !== undefined) stats.set(id, 'health', max);
   });
 
   // ---- R39: the run summary, and the carried_out event ----

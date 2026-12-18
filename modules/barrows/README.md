@@ -58,6 +58,11 @@ R31-R41). It grows issue by issue; what it has now:
   (q_hush_bounty).
 - **Wake bar:** `barrows:wake` `{ wake, stage }` (stage -1 outside a
   barrow) goes to each player inside on change and on arrival.
+- **R37 party scaling:** on `npc:spawned` in a barrow instance, a
+  `barrow`-faction NPC (not the Claimant, config `unscaled`) gets a
+  health modifier of +25% per player inside beyond the first, and full
+  health. NPCs placed when the instance opens, before anyone is in, are
+  not scaled.
 - Admin: `barrows:wake <player | instance key> <0-100>`.
 
 `ctx.use('barrows')`: `barrow(instance)`, `wake`, `stage`, `highest`,
