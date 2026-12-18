@@ -4,898 +4,599 @@
   "frameHeight": 32,
   "animations": {
     "idle": {
-      "frames": [
-        13
-      ],
+      "frames": [0],
       "ms": 1000
     },
     "leaden": {
-      "frames": [
-        0
-      ],
+      "frames": [1],
       "ms": 1000
     },
     "brine": {
-      "frames": [
-        1
-      ],
+      "frames": [2],
       "ms": 1000
     },
     "gnawing": {
-      "frames": [
-        2
-      ],
+      "frames": [3],
       "ms": 1000
     },
     "feeble": {
-      "frames": [
-        3
-      ],
+      "frames": [4],
       "ms": 1000
     },
     "wightsworn": {
-      "frames": [
-        4
-      ],
+      "frames": [5],
       "ms": 1000
     },
     "whispering": {
-      "frames": [
-        5
-      ],
+      "frames": [6],
       "ms": 1000
     },
     "grasping": {
-      "frames": [
-        6
-      ],
+      "frames": [7],
       "ms": 1000
     },
     "brine_torc": {
-      "frames": [
-        7
-      ],
-      "ms": 1000
-    },
-    "gull_brooch": {
-      "frames": [
-        8
-      ],
-      "ms": 1000
-    },
-    "whalebone_comb": {
-      "frames": [
-        9
-      ],
-      "ms": 1000
-    },
-    "drowned_cup": {
-      "frames": [
-        10
-      ],
-      "ms": 1000
-    },
-    "sea_glass_eye": {
-      "frames": [
-        11
-      ],
-      "ms": 1000
-    },
-    "hrothmund_helm": {
-      "frames": [
-        12
-      ],
-      "ms": 1000
-    },
-    "tonic": {
-      "frames": [
-        13
-      ],
-      "ms": 1000
-    },
-    "focus_draught": {
-      "frames": [
-        14
-      ],
-      "ms": 1000
-    },
-    "chilled": {
-      "frames": [
-        15
-      ],
-      "ms": 1000
-    },
-    "grasp": {
-      "frames": [
-        16
-      ],
-      "ms": 1000
-    },
-    "spray": {
-      "frames": [
-        17
-      ],
-      "ms": 1000
-    },
-    "iron_spade": {
-      "frames": [
-        18
-      ],
-      "ms": 1000
-    },
-    "handbell": {
-      "frames": [
-        19
-      ],
-      "ms": 1000
-    },
-    "leather_sling": {
-      "frames": [
-        20
-      ],
-      "ms": 1000
-    },
-    "waxed_jerkin": {
-      "frames": [
-        21
-      ],
-      "ms": 1000
-    },
-    "spadework": {
-      "frames": [
-        22
-      ],
-      "ms": 1000
-    },
-    "shore_up": {
-      "frames": [
-        23
-      ],
-      "ms": 1000
-    },
-    "bury": {
-      "frames": [
-        24
-      ],
-      "ms": 1000
-    },
-    "earthbreaker": {
-      "frames": [
-        25
-      ],
-      "ms": 1000
-    },
-    "shored": {
-      "frames": [
-        26
-      ],
-      "ms": 1000
-    },
-    "buried": {
-      "frames": [
-        27
-      ],
-      "ms": 1000
-    },
-    "toll": {
-      "frames": [
-        28
-      ],
-      "ms": 1000
-    },
-    "knell": {
-      "frames": [
-        29
-      ],
-      "ms": 1000
-    },
-    "hush": {
-      "frames": [
-        30
-      ],
-      "ms": 1000
-    },
-    "passing_bell": {
-      "frames": [
-        31
-      ],
-      "ms": 1000
-    },
-    "knelled": {
-      "frames": [
-        32
-      ],
-      "ms": 1000
-    },
-    "sling_stone": {
-      "frames": [
-        33
-      ],
-      "ms": 1000
-    },
-    "pepper_shot": {
-      "frames": [
-        34
-      ],
-      "ms": 1000
-    },
-    "tripline": {
-      "frames": [
-        35
-      ],
-      "ms": 1000
-    },
-    "volley": {
-      "frames": [
-        36
-      ],
-      "ms": 1000
-    },
-    "peppered": {
-      "frames": [
-        37
-      ],
-      "ms": 1000
-    },
-    "tripped": {
-      "frames": [
-        38
-      ],
-      "ms": 1000
-    },
-    "leather_cap": {
-      "frames": [
-        39
-      ],
-      "ms": 1000
-    },
-    "marsh_boots": {
-      "frames": [
-        40
-      ],
-      "ms": 1000
-    },
-    "takers_coat": {
-      "frames": [
-        41
-      ],
-      "ms": 1000
-    },
-    "lead_pin": {
-      "frames": [
-        42
-      ],
-      "ms": 1000
-    },
-    "salt_knot": {
-      "frames": [
-        43
-      ],
-      "ms": 1000
-    },
-    "rowan_tooth": {
-      "frames": [
-        44
-      ],
-      "ms": 1000
-    },
-    "iron_nail": {
-      "frames": [
-        45
-      ],
-      "ms": 1000
-    },
-    "blind_eye": {
-      "frames": [
-        46
-      ],
-      "ms": 1000
-    },
-    "wax_plug": {
-      "frames": [
-        47
-      ],
-      "ms": 1000
-    },
-    "grave_salt": {
-      "frames": [
-        48
-      ],
-      "ms": 1000
-    },
-    "salted": {
-      "frames": [
-        49
-      ],
-      "ms": 1000
-    },
-    "claim": {
-      "frames": [
-        50
-      ],
-      "ms": 1000
-    },
-    "reed_circlet": {
-      "frames": [
-        51
-      ],
-      "ms": 1000
-    },
-    "otter_pin": {
-      "frames": [
-        52
-      ],
-      "ms": 1000
-    },
-    "eel_bangle": {
-      "frames": [
-        53
-      ],
-      "ms": 1000
-    },
-    "heron_quill": {
-      "frames": [
-        54
-      ],
-      "ms": 1000
-    },
-    "silt_mirror": {
-      "frames": [
-        55
-      ],
-      "ms": 1000
-    },
-    "aelfrun_veil": {
-      "frames": [
-        56
-      ],
-      "ms": 1000
-    },
-    "drowner_pull": {
-      "frames": [
-        57
-      ],
-      "ms": 1000
-    },
-    "reed_drown": {
-      "frames": [
-        58
-      ],
-      "ms": 1000
-    },
-    "drowned": {
-      "frames": [
-        59
-      ],
-      "ms": 1000
-    },
-    "hound_collar": {
-      "frames": [
-        60
-      ],
-      "ms": 1000
-    },
-    "fang_necklace": {
-      "frames": [
-        61
-      ],
-      "ms": 1000
-    },
-    "bone_whistle": {
-      "frames": [
-        62
-      ],
-      "ms": 1000
-    },
-    "iron_leash": {
-      "frames": [
-        63
-      ],
-      "ms": 1000
-    },
-    "hunt_horn": {
-      "frames": [
-        64
-      ],
-      "ms": 1000
-    },
-    "cyneward_spear": {
-      "frames": [
-        65
-      ],
-      "ms": 1000
-    },
-    "hound_bite": {
-      "frames": [
-        66
-      ],
-      "ms": 1000
-    },
-    "hound_howl": {
-      "frames": [
-        67
-      ],
-      "ms": 1000
-    },
-    "bleeding": {
-      "frames": [
-        68
-      ],
-      "ms": 1000
-    },
-    "ash_ring": {
-      "frames": [
-        69
-      ],
-      "ms": 1000
-    },
-    "ember_bowl": {
-      "frames": [
-        70
-      ],
-      "ms": 1000
-    },
-    "char_knife": {
-      "frames": [
-        71
-      ],
-      "ms": 1000
-    },
-    "cinder_beads": {
-      "frames": [
-        72
-      ],
-      "ms": 1000
-    },
-    "smoke_glass": {
-      "frames": [
-        73
-      ],
-      "ms": 1000
-    },
-    "eadric_gauntlet": {
-      "frames": [
-        74
-      ],
-      "ms": 1000
-    },
-    "husk_flare": {
-      "frames": [
-        75
-      ],
-      "ms": 1000
-    },
-    "ash_burst": {
-      "frames": [
-        76
-      ],
-      "ms": 1000
-    },
-    "burning": {
-      "frames": [
-        77
-      ],
-      "ms": 1000
-    },
-    "barrow_mattock": {
-      "frames": [
-        78
-      ],
-      "ms": 1000
-    },
-    "lych_bell": {
-      "frames": [
-        79
-      ],
-      "ms": 1000
-    },
-    "gutstring_sling": {
-      "frames": [
-        80
-      ],
-      "ms": 1000
-    },
-    "coffin_lid_buckler": {
-      "frames": [
-        81
-      ],
-      "ms": 1000
-    },
-    "iron_cap": {
-      "frames": [
-        82
-      ],
-      "ms": 1000
-    },
-    "hobnail_boots": {
-      "frames": [
-        83
-      ],
-      "ms": 1000
-    },
-    "tonic_large": {
-      "frames": [
-        84
-      ],
-      "ms": 1000
-    },
-    "hound_tooth": {
-      "frames": [
-        85
-      ],
-      "ms": 1000
-    },
-    "wenna_comb": {
-      "frames": [
-        86
-      ],
-      "ms": 1000
-    },
-    "hasket_ledger": {
-      "frames": [
-        87
-      ],
-      "ms": 1000
-    },
-    "twin_rings": {
-      "frames": [
-        88
-      ],
-      "ms": 1000
-    },
-    "split_coin": {
-      "frames": [
-        89
-      ],
-      "ms": 1000
-    },
-    "brother_blade": {
-      "frames": [
-        90
-      ],
-      "ms": 1000
-    },
-    "shared_cup": {
-      "frames": [
-        91
-      ],
-      "ms": 1000
-    },
-    "two_faced_mask": {
-      "frames": [
-        92
-      ],
-      "ms": 1000
-    },
-    "twin_circlets": {
-      "frames": [
-        93
-      ],
-      "ms": 1000
-    },
-    "twin_swap": {
-      "frames": [
-        94
-      ],
-      "ms": 1000
-    },
-    "nail_bracelet": {
-      "frames": [
-        95
-      ],
-      "ms": 1000
-    },
-    "lid_tablet": {
-      "frames": [
-        96
-      ],
-      "ms": 1000
-    },
-    "last_breath_flask": {
-      "frames": [
-        97
-      ],
-      "ms": 1000
-    },
-    "unrung_bell": {
-      "frames": [
-        98
-      ],
-      "ms": 1000
-    },
-    "burial_chain": {
-      "frames": [
-        99
-      ],
-      "ms": 1000
-    },
-    "saelred_knock": {
-      "frames": [
-        100
-      ],
-      "ms": 1000
-    },
-    "deafened": {
-      "frames": [
-        101
-      ],
-      "ms": 1000
-    },
-    "crown_half_sun": {
-      "frames": [
-        102
-      ],
-      "ms": 1000
-    },
-    "crown_half_moon": {
-      "frames": [
-        103
-      ],
-      "ms": 1000
-    },
-    "kneeling": {
-      "frames": [
-        104
-      ],
-      "ms": 1000,
-      "loop": false
-    },
-    "kingsbane_spade": {
-      "frames": [
-        105
-      ],
-      "ms": 1000
-    },
-    "tenor_bell": {
-      "frames": [
-        106
-      ],
-      "ms": 1000
-    },
-    "bone_sling": {
-      "frames": [
-        107
-      ],
-      "ms": 1000
-    },
-    "barrowmail": {
-      "frames": [
-        108
-      ],
-      "ms": 1000
-    },
-    "gravewarden_helm": {
-      "frames": [
-        109
-      ],
-      "ms": 1000
-    },
-    "wightwalker_boots": {
-      "frames": [
-        110
-      ],
+      "frames": [8],
       "ms": 1000
     },
     "brine_torc_clean": {
-      "frames": [
-        111
-      ],
+      "frames": [9],
+      "ms": 1000
+    },
+    "gull_brooch": {
+      "frames": [10],
       "ms": 1000
     },
     "gull_brooch_clean": {
-      "frames": [
-        112
-      ],
+      "frames": [11],
+      "ms": 1000
+    },
+    "whalebone_comb": {
+      "frames": [12],
       "ms": 1000
     },
     "whalebone_comb_clean": {
-      "frames": [
-        113
-      ],
+      "frames": [13],
+      "ms": 1000
+    },
+    "drowned_cup": {
+      "frames": [14],
       "ms": 1000
     },
     "drowned_cup_clean": {
-      "frames": [
-        114
-      ],
+      "frames": [15],
+      "ms": 1000
+    },
+    "sea_glass_eye": {
+      "frames": [16],
       "ms": 1000
     },
     "sea_glass_eye_clean": {
-      "frames": [
-        115
-      ],
+      "frames": [17],
+      "ms": 1000
+    },
+    "hrothmund_helm": {
+      "frames": [18],
       "ms": 1000
     },
     "hrothmund_helm_clean": {
-      "frames": [
-        116
-      ],
+      "frames": [19],
+      "ms": 1000
+    },
+    "reed_circlet": {
+      "frames": [20],
       "ms": 1000
     },
     "reed_circlet_clean": {
-      "frames": [
-        117
-      ],
+      "frames": [21],
+      "ms": 1000
+    },
+    "otter_pin": {
+      "frames": [22],
       "ms": 1000
     },
     "otter_pin_clean": {
-      "frames": [
-        118
-      ],
+      "frames": [23],
+      "ms": 1000
+    },
+    "eel_bangle": {
+      "frames": [24],
       "ms": 1000
     },
     "eel_bangle_clean": {
-      "frames": [
-        119
-      ],
+      "frames": [25],
+      "ms": 1000
+    },
+    "heron_quill": {
+      "frames": [26],
       "ms": 1000
     },
     "heron_quill_clean": {
-      "frames": [
-        120
-      ],
+      "frames": [27],
+      "ms": 1000
+    },
+    "silt_mirror": {
+      "frames": [28],
       "ms": 1000
     },
     "silt_mirror_clean": {
-      "frames": [
-        121
-      ],
+      "frames": [29],
+      "ms": 1000
+    },
+    "aelfrun_veil": {
+      "frames": [30],
       "ms": 1000
     },
     "aelfrun_veil_clean": {
-      "frames": [
-        122
-      ],
+      "frames": [31],
+      "ms": 1000
+    },
+    "hound_collar": {
+      "frames": [32],
       "ms": 1000
     },
     "hound_collar_clean": {
-      "frames": [
-        123
-      ],
+      "frames": [33],
+      "ms": 1000
+    },
+    "fang_necklace": {
+      "frames": [34],
       "ms": 1000
     },
     "fang_necklace_clean": {
-      "frames": [
-        124
-      ],
+      "frames": [35],
+      "ms": 1000
+    },
+    "bone_whistle": {
+      "frames": [36],
       "ms": 1000
     },
     "bone_whistle_clean": {
-      "frames": [
-        125
-      ],
+      "frames": [37],
+      "ms": 1000
+    },
+    "iron_leash": {
+      "frames": [38],
       "ms": 1000
     },
     "iron_leash_clean": {
-      "frames": [
-        126
-      ],
+      "frames": [39],
+      "ms": 1000
+    },
+    "hunt_horn": {
+      "frames": [40],
       "ms": 1000
     },
     "hunt_horn_clean": {
-      "frames": [
-        127
-      ],
+      "frames": [41],
+      "ms": 1000
+    },
+    "cyneward_spear": {
+      "frames": [42],
       "ms": 1000
     },
     "cyneward_spear_clean": {
-      "frames": [
-        128
-      ],
+      "frames": [43],
+      "ms": 1000
+    },
+    "ash_ring": {
+      "frames": [44],
       "ms": 1000
     },
     "ash_ring_clean": {
-      "frames": [
-        129
-      ],
+      "frames": [45],
+      "ms": 1000
+    },
+    "ember_bowl": {
+      "frames": [46],
       "ms": 1000
     },
     "ember_bowl_clean": {
-      "frames": [
-        130
-      ],
+      "frames": [47],
+      "ms": 1000
+    },
+    "char_knife": {
+      "frames": [48],
       "ms": 1000
     },
     "char_knife_clean": {
-      "frames": [
-        131
-      ],
+      "frames": [49],
+      "ms": 1000
+    },
+    "cinder_beads": {
+      "frames": [50],
       "ms": 1000
     },
     "cinder_beads_clean": {
-      "frames": [
-        132
-      ],
+      "frames": [51],
+      "ms": 1000
+    },
+    "smoke_glass": {
+      "frames": [52],
       "ms": 1000
     },
     "smoke_glass_clean": {
-      "frames": [
-        133
-      ],
+      "frames": [53],
+      "ms": 1000
+    },
+    "eadric_gauntlet": {
+      "frames": [54],
       "ms": 1000
     },
     "eadric_gauntlet_clean": {
-      "frames": [
-        134
-      ],
+      "frames": [55],
+      "ms": 1000
+    },
+    "twin_rings": {
+      "frames": [56],
       "ms": 1000
     },
     "twin_rings_clean": {
-      "frames": [
-        135
-      ],
+      "frames": [57],
+      "ms": 1000
+    },
+    "split_coin": {
+      "frames": [58],
       "ms": 1000
     },
     "split_coin_clean": {
-      "frames": [
-        136
-      ],
+      "frames": [59],
+      "ms": 1000
+    },
+    "brother_blade": {
+      "frames": [60],
       "ms": 1000
     },
     "brother_blade_clean": {
-      "frames": [
-        137
-      ],
+      "frames": [61],
+      "ms": 1000
+    },
+    "shared_cup": {
+      "frames": [62],
       "ms": 1000
     },
     "shared_cup_clean": {
-      "frames": [
-        138
-      ],
+      "frames": [63],
+      "ms": 1000
+    },
+    "two_faced_mask": {
+      "frames": [64],
       "ms": 1000
     },
     "two_faced_mask_clean": {
-      "frames": [
-        139
-      ],
+      "frames": [65],
+      "ms": 1000
+    },
+    "twin_circlets": {
+      "frames": [66],
       "ms": 1000
     },
     "twin_circlets_clean": {
-      "frames": [
-        140
-      ],
+      "frames": [67],
+      "ms": 1000
+    },
+    "nail_bracelet": {
+      "frames": [68],
       "ms": 1000
     },
     "nail_bracelet_clean": {
-      "frames": [
-        141
-      ],
+      "frames": [69],
+      "ms": 1000
+    },
+    "lid_tablet": {
+      "frames": [70],
       "ms": 1000
     },
     "lid_tablet_clean": {
-      "frames": [
-        142
-      ],
+      "frames": [71],
+      "ms": 1000
+    },
+    "last_breath_flask": {
+      "frames": [72],
       "ms": 1000
     },
     "last_breath_flask_clean": {
-      "frames": [
-        143
-      ],
+      "frames": [73],
+      "ms": 1000
+    },
+    "unrung_bell": {
+      "frames": [74],
       "ms": 1000
     },
     "unrung_bell_clean": {
-      "frames": [
-        144
-      ],
+      "frames": [75],
+      "ms": 1000
+    },
+    "burial_chain": {
+      "frames": [76],
       "ms": 1000
     },
     "burial_chain_clean": {
-      "frames": [
-        145
-      ],
+      "frames": [77],
+      "ms": 1000
+    },
+    "crown_half_sun": {
+      "frames": [78],
       "ms": 1000
     },
     "crown_half_sun_clean": {
-      "frames": [
-        146
-      ],
+      "frames": [79],
+      "ms": 1000
+    },
+    "crown_half_moon": {
+      "frames": [80],
       "ms": 1000
     },
     "crown_half_moon_clean": {
-      "frames": [
-        147
-      ],
+      "frames": [81],
+      "ms": 1000
+    },
+    "iron_spade": {
+      "frames": [82],
+      "ms": 1000
+    },
+    "handbell": {
+      "frames": [83],
+      "ms": 1000
+    },
+    "leather_sling": {
+      "frames": [84],
+      "ms": 1000
+    },
+    "waxed_jerkin": {
+      "frames": [85],
+      "ms": 1000
+    },
+    "leather_cap": {
+      "frames": [86],
+      "ms": 1000
+    },
+    "marsh_boots": {
+      "frames": [87],
+      "ms": 1000
+    },
+    "takers_coat": {
+      "frames": [88],
+      "ms": 1000
+    },
+    "barrow_mattock": {
+      "frames": [89],
+      "ms": 1000
+    },
+    "lych_bell": {
+      "frames": [90],
+      "ms": 1000
+    },
+    "gutstring_sling": {
+      "frames": [91],
+      "ms": 1000
+    },
+    "coffin_lid_buckler": {
+      "frames": [92],
+      "ms": 1000
+    },
+    "iron_cap": {
+      "frames": [93],
+      "ms": 1000
+    },
+    "hobnail_boots": {
+      "frames": [94],
+      "ms": 1000
+    },
+    "kingsbane_spade": {
+      "frames": [95],
+      "ms": 1000
+    },
+    "tenor_bell": {
+      "frames": [96],
+      "ms": 1000
+    },
+    "bone_sling": {
+      "frames": [97],
+      "ms": 1000
+    },
+    "barrowmail": {
+      "frames": [98],
+      "ms": 1000
+    },
+    "gravewarden_helm": {
+      "frames": [99],
+      "ms": 1000
+    },
+    "wightwalker_boots": {
+      "frames": [100],
+      "ms": 1000
+    },
+    "lead_pin": {
+      "frames": [101],
+      "ms": 1000
+    },
+    "salt_knot": {
+      "frames": [102],
+      "ms": 1000
+    },
+    "rowan_tooth": {
+      "frames": [103],
+      "ms": 1000
+    },
+    "iron_nail": {
+      "frames": [104],
+      "ms": 1000
+    },
+    "blind_eye": {
+      "frames": [105],
+      "ms": 1000
+    },
+    "wax_plug": {
+      "frames": [106],
+      "ms": 1000
+    },
+    "hound_tooth": {
+      "frames": [107],
+      "ms": 1000
+    },
+    "wenna_comb": {
+      "frames": [108],
+      "ms": 1000
+    },
+    "hasket_ledger": {
+      "frames": [109],
+      "ms": 1000
+    },
+    "tonic": {
+      "frames": [110],
+      "ms": 1000
+    },
+    "tonic_large": {
+      "frames": [111],
+      "ms": 1000
+    },
+    "focus_draught": {
+      "frames": [112],
+      "ms": 1000
+    },
+    "grave_salt": {
+      "frames": [113],
+      "ms": 1000
+    },
+    "grasp": {
+      "frames": [114],
+      "ms": 1000
+    },
+    "spray": {
+      "frames": [115],
+      "ms": 1000
+    },
+    "claim": {
+      "frames": [116],
+      "ms": 1000
+    },
+    "drowner_pull": {
+      "frames": [117],
+      "ms": 1000
+    },
+    "reed_drown": {
+      "frames": [118],
+      "ms": 1000
+    },
+    "hound_bite": {
+      "frames": [119],
+      "ms": 1000
+    },
+    "hound_howl": {
+      "frames": [120],
+      "ms": 1000
+    },
+    "husk_flare": {
+      "frames": [121],
+      "ms": 1000
+    },
+    "ash_burst": {
+      "frames": [122],
+      "ms": 1000
+    },
+    "twin_swap": {
+      "frames": [123],
+      "ms": 1000
+    },
+    "saelred_knock": {
+      "frames": [124],
+      "ms": 1000
+    },
+    "chilled": {
+      "frames": [125],
+      "ms": 1000
+    },
+    "shored": {
+      "frames": [126],
+      "ms": 1000
+    },
+    "buried": {
+      "frames": [127],
+      "ms": 1000
+    },
+    "knelled": {
+      "frames": [128],
+      "ms": 1000
+    },
+    "peppered": {
+      "frames": [129],
+      "ms": 1000
+    },
+    "tripped": {
+      "frames": [130],
+      "ms": 1000
+    },
+    "salted": {
+      "frames": [131],
+      "ms": 1000
+    },
+    "drowned": {
+      "frames": [132],
+      "ms": 1000
+    },
+    "bleeding": {
+      "frames": [133],
+      "ms": 1000
+    },
+    "burning": {
+      "frames": [134],
+      "ms": 1000
+    },
+    "deafened": {
+      "frames": [135],
+      "ms": 1000
+    },
+    "kneeling": {
+      "frames": [136],
+      "ms": 1000
+    },
+    "spadework": {
+      "frames": [137],
+      "ms": 1000
+    },
+    "shore_up": {
+      "frames": [138],
+      "ms": 1000
+    },
+    "bury": {
+      "frames": [139],
+      "ms": 1000
+    },
+    "earthbreaker": {
+      "frames": [140],
+      "ms": 1000
+    },
+    "toll": {
+      "frames": [141],
+      "ms": 1000
+    },
+    "knell": {
+      "frames": [142],
+      "ms": 1000
+    },
+    "hush": {
+      "frames": [143],
+      "ms": 1000
+    },
+    "passing_bell": {
+      "frames": [144],
+      "ms": 1000
+    },
+    "sling_stone": {
+      "frames": [145],
+      "ms": 1000
+    },
+    "pepper_shot": {
+      "frames": [146],
+      "ms": 1000
+    },
+    "tripline": {
+      "frames": [147],
+      "ms": 1000
+    },
+    "volley": {
+      "frames": [148],
       "ms": 1000
     }
   }

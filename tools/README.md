@@ -36,6 +36,18 @@
   cp art-source/sprites/credits.csv docs/credits/lpc-characters.csv
   ```
 
+- `build-icons.py` renders every icon (M6, #77) from game-icons.net
+  SVGs in `art-source/game-icons/` (a clone of
+  https://github.com/game-icons/icons; needs `pip install cairosvg`),
+  keeping every animation name of the old sheet, and writes
+  `docs/credits/game-icons.csv`:
+
+  ```
+  python3 tools/build-icons.py
+  npx flagstone art sprite art-source/bt-icons.png --name bt-icons --frame 32x32 --anims "$(cat art-source/bt-icons.anims.txt)" --force
+  npx flagstone art sprite art-source/bt-items.png --name items --frame 32x32 --anims "$(cat art-source/bt-items.anims.txt)" --force
+  ```
+
 - `make-placeholder-art.py` draws the game's own placeholder tiles
   (`art-source/bt-tiles.png`) until M6 brings real art. Rebuild and import:
 
