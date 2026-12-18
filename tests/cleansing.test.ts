@@ -10,6 +10,7 @@ import type { TestWorld } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import { CIRCLES, HESSEL } from '../map-scripts/marrowby.ts';
 import type {} from '../modules/curses/shared.ts';
+import type {} from '@flagstone-engine/particles/shared';
 import { stacks } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -53,6 +54,13 @@ const said = (bot: Bot, text: string) => bot.heard().some((l) => l.text.includes
 scenario('a taker pays for a Drowned Cup, stands 10 s on a circle, and has the clean cup in the same slot and 15 XP more (R27, R30)', async (t) => {
   const world = await t.startGame(game);
   const stats = world.server.modules.use('stats');
+  const particles = world.server.modules.use('particles');
+  const bursts: string[] = [];
+  const burst = particles.burst.bind(particles);
+  particles.burst = (fx, at) => {
+    bursts.push(fx);
+    return burst(fx, at);
+  };
   const ann = await world.bot('ann');
   const { id, slot, inventory } = await payForCup(world, ann);
   expect(inventory.currency(id)).toBe(100 - FEE);
@@ -72,6 +80,7 @@ scenario('a taker pays for a Drowned Cup, stands 10 s on a circle, and has the c
   await world.advance({ ticks: 1 });
   expect(stacks(world, ann, R('curse_feeble'))).toBe(0);
   expect(said(ann, 'It is clean.')).toBe(true);
+  expect(bursts).toContain(R('fx_cleanse')); // salt sparkle rising from the circle (M6)
 });
 
 scenario('stepping off, dying, letting go of the relic or running out of time cancels the rite with a full refund (R27)', async (t) => {

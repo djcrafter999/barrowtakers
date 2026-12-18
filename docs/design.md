@@ -396,6 +396,14 @@ Claimant; runs the cleansing panel and rite; keeps commissions and
 market days in its key-value store; adds the `/hawk` command; pays the
 commission bonus on `shops:sold`.
 
+It also shows the curses: each carried family puts a steady emitter of
+slow motes in its colour on the carrier (`fx_curse_<family>`), with a
+second one (`fx_curse_<family>_more`) from 2 stacks; a Claimant trails
+`fx_claimant` smoke; a finished rite bursts `fx_cleanse` salt. Five
+takers carrying all six families at 3 stacks through a Wrath fight show
+at most about 600 particles at once (`tests/particles.test.ts`), well
+under the 2,000 cap.
+
 ### Barrows (game-local `barrows`)
 
 Owns R31-R41. Keeps Wake per barrow instance in its store, raises it

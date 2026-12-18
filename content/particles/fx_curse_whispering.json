@@ -1,0 +1,32 @@
+{
+  "rate": 3,
+  "lifetimeMs": 2000,
+  "lifetimeSpread": 0.4,
+  "speed": 0.25,
+  "speedSpread": 0.6,
+  "direction": 0,
+  "spread": 360,
+  "gravity": -0.08,
+  "size": [
+    0.16,
+    0.05
+  ],
+  "colors": [
+    "#c89af8",
+    "#5a2a9a"
+  ],
+  "alpha": [
+    1,
+    0
+  ],
+  "soft": true,
+  "blend": "add",
+  "offset": {
+    "x": 0,
+    "y": -0.7
+  },
+  "area": {
+    "w": 1.0,
+    "h": 1.3
+  }
+}
