@@ -30,7 +30,9 @@ the Downs; instance policy `perParty`.
 ## NPCs and monsters
 
 Levels are NPC levels for stats. "Health x" means a multiplier on the
-level's normal health (a `bonus`). Barrow creatures are faction
+level's normal health (a `bonus`). Barrow creatures set their own
+attributes in content (wights are low on might and swing every 2 s, so a
+level 1 taker can take one alone); the M7 balance pass checks them. Barrow creatures are faction
 `barrow`; Downs creatures `wild` (hostile to players); town `town`;
 objects `objects` (hostile to nobody, attackable).
 

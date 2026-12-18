@@ -1,0 +1,25 @@
+{
+  "name": "Salt Guardian",
+  "sprite": "barrowtakers:bt-guardian",
+  "faction": "barrow",
+  "level": 5,
+  "attributes": {
+    "might": 4,
+    "nerve": 6,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 232
+  },
+  "speedMs": 500,
+  "xp": 90,
+  "loot": "barrowtakers:loot_guardian_t1",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 20
+  },
+  "onThink": "barrowtakers:monster_think"
+}

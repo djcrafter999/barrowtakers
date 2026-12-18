@@ -57,7 +57,6 @@ export default defineGame({
           wild: { hostileTo: ['players'] },
           town: { hostileTo: [] },
           objects: { hostileTo: [] },
-          monsters: { hostileTo: ['players'] }, // the scaffold's rat until it is removed
         },
         thinkMs: 500,
         corpseMs: 3000,
@@ -66,7 +65,7 @@ export default defineGame({
       quests: {},
       shops: { range: 2, buyBackSlots: 6 },
       dialogue: {},
-      skills: { startingSkills: ['barrowtakers:firebolt'], hotbarSize: 9, globalCooldownMs: 500, powerStat: 'attack' },
+      skills: { startingSkills: [], hotbarSize: 9, globalCooldownMs: 500, powerStat: 'attack' },
       trade: {},
       parties: { maxSize: 5, shareRange: 12, xp: 'full', loot: 'roundRobin' },
       guilds: false,

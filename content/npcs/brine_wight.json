@@ -1,0 +1,22 @@
+{
+  "name": "Brine-Wight",
+  "sprite": "barrowtakers:bt-wight",
+  "faction": "barrow",
+  "level": 3,
+  "attributes": {
+    "might": 2,
+    "nerve": 4,
+    "wit": 0
+  },
+  "speedMs": 550,
+  "xp": 18,
+  "loot": "barrowtakers:loot_dead_t1",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 5,
+    "leash": 14
+  },
+  "onThink": "barrowtakers:monster_think"
+}

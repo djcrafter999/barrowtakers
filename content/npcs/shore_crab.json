@@ -1,0 +1,23 @@
+{
+  "name": "Shore Crab",
+  "sprite": "barrowtakers:bt-crab",
+  "faction": "barrow",
+  "level": 1,
+  "attributes": {
+    "might": 1,
+    "nerve": 3,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -32
+  },
+  "speedMs": 450,
+  "xp": 6,
+  "loot": "barrowtakers:loot_critter",
+  "behaviour": {
+    "wander": 2,
+    "wanderChance": 0.2,
+    "leash": 6,
+    "fightsBack": true
+  }
+}

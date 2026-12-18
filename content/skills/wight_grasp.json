@@ -1,0 +1,20 @@
+{
+  "name": "Grasp of the Dead",
+  "description": "A cold hand closes on you.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "grasp"
+  },
+  "cooldownMs": 8000,
+  "range": 1,
+  "targeting": "entity",
+  "effects": [
+    {
+      "damage": 4,
+      "scale": 0.4
+    },
+    {
+      "status": "barrowtakers:chilled"
+    }
+  ]
+}

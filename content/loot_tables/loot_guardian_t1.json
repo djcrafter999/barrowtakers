@@ -1,0 +1,12 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:sea_glass_eye"
+    }
+  ],
+  "currency": {
+    "min": 20,
+    "max": 40
+  }
+}
