@@ -288,5 +288,150 @@
       }
     ],
     "value": 120
+  },
+  {
+    "id": "kingsbane_spade",
+    "name": "Kingsbane Spade",
+    "description": "A Spade's spade with a blade of barrow-iron, honed on a king's lintel. It goes through grave-earth like water. Attack +14, might +2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "kingsbane_spade",
+    "tags": [
+      "weapon",
+      "spade",
+      "tier3"
+    ],
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 14
+      },
+      {
+        "target": "might",
+        "add": 2
+      }
+    ],
+    "value": 520
+  },
+  {
+    "id": "tenor_bell",
+    "name": "Tenor Bell",
+    "description": "A Bell's tenor bell, cast from three melted handbells. The dead stop to listen when it rings. Attack +10, focus +40, nerve +2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "tenor_bell",
+    "tags": [
+      "weapon",
+      "bell",
+      "tier3"
+    ],
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 10
+      },
+      {
+        "target": "focus",
+        "add": 40
+      },
+      {
+        "target": "nerve",
+        "add": 2
+      }
+    ],
+    "value": 520
+  },
+  {
+    "id": "bone_sling",
+    "name": "Bone Sling",
+    "description": "A Sling's sling with a pouch of whalebone and a cord of plaited hair. It throws true in the dark. Attack +13, wit +2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "bone_sling",
+    "tags": [
+      "weapon",
+      "sling",
+      "tier3"
+    ],
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 13
+      },
+      {
+        "target": "wit",
+        "add": 2
+      }
+    ],
+    "value": 520
+  },
+  {
+    "id": "barrowmail",
+    "name": "Barrowmail",
+    "description": "Mail made from the rings of a king's hauberk, re-riveted by Cray. Defense +9, health +60.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "barrowmail",
+    "tags": [
+      "armour",
+      "tier3"
+    ],
+    "slot": "chest",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 9
+      },
+      {
+        "target": "health",
+        "add": 60
+      }
+    ],
+    "value": 450
+  },
+  {
+    "id": "gravewarden_helm",
+    "name": "Gravewarden Helm",
+    "description": "An old warden's helm, salted inside. The whispers come through it fainter. Defense +6, ward +10.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "gravewarden_helm",
+    "tags": [
+      "armour",
+      "tier3"
+    ],
+    "slot": "head",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 6
+      },
+      {
+        "target": "ward",
+        "add": 10
+      }
+    ],
+    "value": 400
+  },
+  {
+    "id": "wightwalker_boots",
+    "name": "Wightwalker Boots",
+    "description": "Boots soled with a wight's own hide. They walk where the dead walk and keep the nerve. Defense +5, nerve +2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "wightwalker_boots",
+    "tags": [
+      "armour",
+      "tier3"
+    ],
+    "slot": "feet",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 5
+      },
+      {
+        "target": "nerve",
+        "add": 2
+      }
+    ],
+    "value": 400
   }
 ]

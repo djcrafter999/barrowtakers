@@ -296,7 +296,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     kneelingNow.delete(id);
     write(instance, { ...s, kneeling: undefined, king: 'dead' });
     npc.despawn(id);
-    if (at !== undefined) inventory.dropLoot(instance, at, config.laying.loot);
+    if (at !== undefined) for (const table of config.laying.loot) inventory.dropLoot(instance, at, table);
     const inside = players(instance);
     for (const p of inside) {
       flags.set(p, config.laying.flag, 1);
