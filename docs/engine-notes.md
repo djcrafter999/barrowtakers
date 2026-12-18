@@ -83,7 +83,7 @@ each overridden module's full config.
 - **Item scripts:** `use_grave_salt`.
 - **Dialogue actions and conditions:** `choose_calling`, `has_calling`,
   `begin_cleansing`, `ward_test`, `lay_saelred`, `name_rank_at_least`,
-  `knows_saelred`, `saelred_kneeling`.
+  `knows_saelred`, `saelred_kneeling`, `at_the_lid`.
 - **Instance policies:** the engine's `perParty` on every barrow map,
   `shared` on Marrowby and the Downs. No custom policy.
 - **Map properties:** `barrow` on each barrow map (tier, king,

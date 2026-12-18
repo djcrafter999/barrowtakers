@@ -154,6 +154,8 @@ export default (b: MapBuilder): string => {
 
   // The Lid: a dialogue object at the coffin's head (the Laying, R46).
   m.place({ id: 'the_lid', type: 'npc_spawner', x: LID_SPOT.x, y: LID_SPOT.y, floor: LID_SPOT.floor, props: { npc: 'barrowtakers:the_lid', respawnMs: NEVER } });
+  // Wenna waits beside the coffin in every copy of the barrow (her Lid branches, dlg_wenna).
+  m.place({ id: 'wenna_lid', type: 'npc_spawner', x: WENNA_SPOT.x, y: WENNA_SPOT.y, floor: WENNA_SPOT.floor, props: { npc: 'barrowtakers:wenna', respawnMs: NEVER } });
   m.place({ id: 'lid_reached', type: 'trigger', x: LID_DOOR.x, y: LID_DOOR.y, floor: LID_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({
     id: 'mouth',

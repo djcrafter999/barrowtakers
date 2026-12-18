@@ -45,10 +45,10 @@ scenario('quests start only from dialogue: each has exactly one starting dialogu
   expect(ids.length).toBeGreaterThan(10);
 
   // Every quest story.md puts in M1-M4 is in the game, every quest in the game is in story.md,
-  // and none is from a later milestone.
+  // and none is from a later milestone than M5 (Act 3 is being built).
   const due = [...story].filter(([, q]) => q.milestone <= 4).map(([id]) => id).sort();
   expect(ids).toEqual(expect.arrayContaining(due));
-  for (const id of ids) expect([id, (story.get(id)?.milestone ?? 99) <= 4]).toEqual([id, true]);
+  for (const id of ids) expect([id, (story.get(id)?.milestone ?? 99) <= 5]).toEqual([id, true]);
 
   // Who starts what.
   const startedBy = new Map<string, string[]>();

@@ -53,6 +53,7 @@
   {"id":"courtier_road","type":"npc_spawner","x":16,"y":14,"floor":-1,"props":{"npc":"barrowtakers:unburied_courtier","count":1,"radius":2,"respawnMs":86400000}},
   {"id":"crawlers_lid","type":"npc_spawner","x":8,"y":32,"floor":-2,"props":{"npc":"barrowtakers:lid_crawler","count":2,"radius":2,"respawnMs":86400000}},
   {"id":"the_lid","type":"npc_spawner","x":16,"y":29,"floor":-2,"props":{"npc":"barrowtakers:the_lid","respawnMs":86400000}},
+  {"id":"wenna_lid","type":"npc_spawner","x":11,"y":28,"floor":-2,"props":{"npc":"barrowtakers:wenna","respawnMs":86400000}},
   {"id":"lid_reached","type":"trigger","x":16,"y":19,"floor":-2,"props":{"onEnter":"barrowtakers:reached"}},
   {"id":"mouth","type":"portal","x":16,"y":1,"props":{"to":{"map":"barrowtakers:downs","x":86,"y":68}}},
   {"id":"entry","type":"spawn_point","x":16,"y":4}

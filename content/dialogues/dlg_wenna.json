@@ -4,6 +4,41 @@
     {
       "if": [
         {
+          "script": "barrowtakers:at_the_lid"
+        },
+        {
+          "quest": "barrowtakers:q_long_barrow",
+          "is": "ready"
+        }
+      ],
+      "to": "lid_meet"
+    },
+    {
+      "if": [
+        {
+          "script": "barrowtakers:at_the_lid"
+        },
+        {
+          "quest": "barrowtakers:q_long_barrow",
+          "is": [
+            "active",
+            "done"
+          ]
+        }
+      ],
+      "to": "lid_hello"
+    },
+    {
+      "if": [
+        {
+          "script": "barrowtakers:at_the_lid"
+        }
+      ],
+      "to": "lid_silent"
+    },
+    {
+      "if": [
+        {
           "quest": "barrowtakers:q_ash_and_oath",
           "is": "ready"
         }
@@ -114,6 +149,61 @@
     },
     "comb_wait": {
       "text": "Eadric's throne room, the cist beside his hearth. Then your Hessel's altar. He will not like you taking it."
+    },
+    "lid_silent": {
+      "text": "A woman sits beside the coffin with her hands in her lap, her hair bound up for a binding. She does not look at you. Whatever brought you down here, it was not the Saltwell, and she is not waiting for you."
+    },
+    "lid_meet": {
+      "text": "So the well sent you after all, {player}. Yes, it is me. When your salt began washing the names loose I came down here to finish what I started four hundred years ago. Listen to him. He has been knocking since the night we closed him in.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_long_barrow"
+        },
+        {
+          "setFlag": "wenna_seen"
+        }
+      ],
+      "next": "lid_hello"
+    },
+    "lid_hello": {
+      "text": "Saelred is under that lid, and he is listening. Speak quietly. Ask.",
+      "choices": [
+        {
+          "text": "Why can't he be killed?",
+          "to": "lid_never_dead"
+        },
+        {
+          "text": "How do I lay him?",
+          "to": "lid_how"
+        },
+        {
+          "text": "Where are his names?",
+          "to": "lid_names"
+        },
+        {
+          "text": "Who closed him in?",
+          "to": "lid_binding"
+        },
+        {
+          "text": "I'll go back up."
+        }
+      ]
+    },
+    "lid_never_dead": {
+      "text": "He was never dead. We put him in his coffin breathing, because a king who is still breathing cannot be called up. Cut him down and he gets up again at the foot of his coffin. A dead man you can kill. A sleeping one you have to put to bed.",
+      "next": "lid_hello"
+    },
+    "lid_how": {
+      "text": "Wake the barrow until he comes up angry. Beat him down until he kneels at the Lid: he will, when he is weak enough, and he will not stay down long. Then speak his names to the Lid, all of them, before he rises. When he kneels, say all five. Not four. Four is an invitation.",
+      "next": "lid_hello"
+    },
+    "lid_names": {
+      "text": "One in each of the things we buried with him: the nails from his bracelet, the tablet on this lid, the flask that holds his last breath, the bell we never rang, and the chain we tied him with. Take them up to your Hessel and let the salt wash his names out of them. You need all five in your own mouth. Hearing them from someone else is not knowing them.",
+      "next": "lid_hello"
+    },
+    "lid_binding": {
+      "text": "We did. Six of us, and I was the youngest. We sang him down and the others went home, and I stayed to tie the last knot. I never tied it. Someone came down the processional way with a torch, and I ran. That knot is what he has been picking at ever since.",
+      "next": "lid_hello"
     }
   }
 }
