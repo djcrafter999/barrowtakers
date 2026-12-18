@@ -1,5 +1,14 @@
 {
   "name": "The Saltwell (tonics)",
-  "stock": [{ "item": "barrowtakers:tonic_small", "price": 12 }],
+  "stock": [
+    {
+      "item": "barrowtakers:tonic_small",
+      "price": 12
+    },
+    {
+      "item": "barrowtakers:focus_draught",
+      "price": 15
+    }
+  ],
   "buys": "none"
 }

@@ -6,3 +6,8 @@ import type {} from '@flagstone-engine/stats/shared';
 export const drinkTonic = defineScript<{ user: EntityId }>('barrowtakers:drink_tonic', (ctx, { user }) => {
   ctx.use('stats').heal(user, 40);
 });
+
+/** Hessel's Focus Draught (`barrowtakers:focus_draught`): restores 40 focus. */
+export const drinkFocusDraught = defineScript<{ user: EntityId }>('barrowtakers:drink_focus_draught', (ctx, { user }) => {
+  ctx.use('stats').change(user, 'focus', 40);
+});
