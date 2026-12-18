@@ -132,6 +132,7 @@ ICONS = [
     ("sea_glass_eye", "eye", FAMILY["wightsworn"]),
     ("hrothmund_helm", "helm", FAMILY["brine"]),
     ("tonic", "flask", "#c03050"),
+    ("focus_draught", "flask", "#4080d0"),
     ("chilled", "flake", "#a0d8f0"),
     ("grasp", "hand", "#b8f0b0"),
     ("spray", "drop", "#e8f4ff"),

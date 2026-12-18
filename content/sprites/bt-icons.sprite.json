@@ -63,180 +63,184 @@
       "frames": [13],
       "ms": 1000
     },
-    "chilled": {
+    "focus_draught": {
       "frames": [14],
       "ms": 1000
     },
-    "grasp": {
+    "chilled": {
       "frames": [15],
       "ms": 1000
     },
-    "spray": {
+    "grasp": {
       "frames": [16],
       "ms": 1000
     },
-    "iron_spade": {
+    "spray": {
       "frames": [17],
       "ms": 1000
     },
-    "handbell": {
+    "iron_spade": {
       "frames": [18],
       "ms": 1000
     },
-    "leather_sling": {
+    "handbell": {
       "frames": [19],
       "ms": 1000
     },
-    "waxed_jerkin": {
+    "leather_sling": {
       "frames": [20],
       "ms": 1000
     },
-    "spadework": {
+    "waxed_jerkin": {
       "frames": [21],
       "ms": 1000
     },
-    "shore_up": {
+    "spadework": {
       "frames": [22],
       "ms": 1000
     },
-    "bury": {
+    "shore_up": {
       "frames": [23],
       "ms": 1000
     },
-    "earthbreaker": {
+    "bury": {
       "frames": [24],
       "ms": 1000
     },
-    "shored": {
+    "earthbreaker": {
       "frames": [25],
       "ms": 1000
     },
-    "buried": {
+    "shored": {
       "frames": [26],
       "ms": 1000
     },
-    "toll": {
+    "buried": {
       "frames": [27],
       "ms": 1000
     },
-    "knell": {
+    "toll": {
       "frames": [28],
       "ms": 1000
     },
-    "hush": {
+    "knell": {
       "frames": [29],
       "ms": 1000
     },
-    "passing_bell": {
+    "hush": {
       "frames": [30],
       "ms": 1000
     },
-    "knelled": {
+    "passing_bell": {
       "frames": [31],
       "ms": 1000
     },
-    "sling_stone": {
+    "knelled": {
       "frames": [32],
       "ms": 1000
     },
-    "pepper_shot": {
+    "sling_stone": {
       "frames": [33],
       "ms": 1000
     },
-    "tripline": {
+    "pepper_shot": {
       "frames": [34],
       "ms": 1000
     },
-    "volley": {
+    "tripline": {
       "frames": [35],
       "ms": 1000
     },
-    "peppered": {
+    "volley": {
       "frames": [36],
       "ms": 1000
     },
-    "tripped": {
+    "peppered": {
       "frames": [37],
       "ms": 1000
     },
-    "leather_cap": {
+    "tripped": {
       "frames": [38],
       "ms": 1000
     },
-    "marsh_boots": {
+    "leather_cap": {
       "frames": [39],
       "ms": 1000
     },
-    "takers_coat": {
+    "marsh_boots": {
       "frames": [40],
       "ms": 1000
     },
-    "lead_pin": {
+    "takers_coat": {
       "frames": [41],
       "ms": 1000
     },
-    "salt_knot": {
+    "lead_pin": {
       "frames": [42],
       "ms": 1000
     },
-    "rowan_tooth": {
+    "salt_knot": {
       "frames": [43],
       "ms": 1000
     },
-    "iron_nail": {
+    "rowan_tooth": {
       "frames": [44],
       "ms": 1000
     },
-    "blind_eye": {
+    "iron_nail": {
       "frames": [45],
       "ms": 1000
     },
-    "wax_plug": {
+    "blind_eye": {
       "frames": [46],
       "ms": 1000
     },
-    "grave_salt": {
+    "wax_plug": {
       "frames": [47],
       "ms": 1000
     },
-    "salted": {
+    "grave_salt": {
       "frames": [48],
       "ms": 1000
     },
-    "claim": {
+    "salted": {
       "frames": [49],
       "ms": 1000
     },
-    "reed_circlet": {
+    "claim": {
       "frames": [50],
       "ms": 1000
     },
-    "brine_torc_clean": {
+    "reed_circlet": {
       "frames": [51],
       "ms": 1000
     },
-    "gull_brooch_clean": {
+    "brine_torc_clean": {
       "frames": [52],
       "ms": 1000
     },
-    "whalebone_comb_clean": {
+    "gull_brooch_clean": {
       "frames": [53],
       "ms": 1000
     },
-    "drowned_cup_clean": {
+    "whalebone_comb_clean": {
       "frames": [54],
       "ms": 1000
     },
-    "sea_glass_eye_clean": {
+    "drowned_cup_clean": {
       "frames": [55],
       "ms": 1000
     },
-    "hrothmund_helm_clean": {
+    "sea_glass_eye_clean": {
       "frames": [56],
       "ms": 1000
     },
-    "reed_circlet_clean": {
+    "hrothmund_helm_clean": {
       "frames": [57],
+      "ms": 1000
+    },
+    "reed_circlet_clean": {
+      "frames": [58],
       "ms": 1000
     }
   }
