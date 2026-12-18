@@ -38,6 +38,16 @@ to draw in the project (a small commission is the fallback). Sounds
 from CC0 libraries; music from CC-BY composers or a commission.
 Placeholder art is replaced in M6.
 
+**What M6 used (the repository is public, so only CC0 and CC-BY(-SA)):**
+tiles from the LPC base assets and the Dungeon Crawl 32x32 tiles
+(`tools/build-tiles.py`); figures from the Universal LPC Spritesheet
+Character Generator, 64 x 64 frames that stand about a tile and a half
+tall, with walk, attack (slash), death (hurt) and rise (death backwards)
+in four directions (`tools/build-sprites.py`); small creatures from
+Dungeon Crawl and LPC (one drawn facing, mirrored for the other side,
+with a two-frame step: no free 32 px set has four-way crabs, moths or
+rats). Everything is recoloured to the palette above.
+
 ## Asset list
 
 | Asset | Kind (tileset / sprite / icon / effect) | Frames or tiles | Used by | Milestone | Placeholder ok until |

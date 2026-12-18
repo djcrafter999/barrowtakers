@@ -19,6 +19,23 @@
   done
   ```
 
+- `build-sprites.py` builds every character, creature and object sheet
+  (M6, #76) into `art-source/sprites/`, with `credits.csv` (the
+  generator's credits for exactly the layers used; copy it to
+  `docs/credits/lpc-characters.csv`). It reads the LPC character
+  generator's files from `art-source/lpc-gen/` (`spritesheets/` and
+  `CREDITS.csv` of
+  https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator;
+  `--need <list of the repository's files>` prints which ones), plus
+  `lpc-base/` and `dcss/`. `import-sprites.sh` imports them all, keeping
+  the sprite IDs the NPCs use:
+
+  ```
+  python3 tools/build-sprites.py
+  sh tools/import-sprites.sh
+  cp art-source/sprites/credits.csv docs/credits/lpc-characters.csv
+  ```
+
 - `make-placeholder-art.py` draws the game's own placeholder tiles
   (`art-source/bt-tiles.png`) until M6 brings real art. Rebuild and import:
 

@@ -7,7 +7,7 @@ import type { EntityId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import type {} from '@flagstone-engine/skills/shared';
 import { LeveledUp } from '@flagstone-engine/stats/shared';
-import { defineSystem, type MapInstance, PlayerControlled } from '@flagstone-engine/sim';
+import { defineSystem, type MapInstance, PlayerControlled, Sprite } from '@flagstone-engine/sim';
 import { CALLINGS, CallingChosen, type CallingId, type CallingsApi, callingsModule, Title } from './shared.ts';
 
 const SOURCE = 'callings';
@@ -36,6 +36,16 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
         } else if (at <= level && !skills.knows(id, skill)) skills.learn(id, skill);
       }
     }
+  };
+
+  /** The calling's look (the sprite is made anew on each map, so this runs on every arrival). */
+  const dress = (id: EntityId) => {
+    const mine = calling(id);
+    const sprite = mine === undefined ? undefined : config.callings[mine].sprite;
+    const instance = world.instanceOf(id);
+    const was = instance?.entities.get(id, Sprite);
+    if (instance === undefined || sprite === undefined || was === undefined || was.spriteId === sprite) return;
+    instance.entities.set(id, Sprite, { ...was, spriteId: sprite });
   };
 
   /** R3: the attribute bonus (modifiers are not saved, so this runs on every entry); Sling's range. */
@@ -71,6 +81,7 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
     }
     if (config.currency > 0) inventory.addCurrency(id, config.currency);
     apply(id);
+    dress(id);
     stats.restore(id);
     chat.system(`You are a taker of the ${c.name}.`, [id]);
     const instance = world.instanceOf(id);
@@ -99,10 +110,12 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
 
   ctx.onPlayerEnter((instance, id) => {
     apply(id);
+    dress(id);
     showTitle(instance, id);
   });
   // Each map change makes the character anew, and combat arms it with the default range.
   ctx.onPlayerArrive((_i, id) => {
+    dress(id);
     const mine = calling(id);
     const range = mine === undefined ? undefined : config.callings[mine].range;
     if (range !== undefined) combat.arm(id, { range });

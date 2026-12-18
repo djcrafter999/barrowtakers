@@ -3,13 +3,118 @@
   "frameWidth": 32,
   "frameHeight": 32,
   "animations": {
+    "idle_south": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "idle_west": {
+      "frames": [
+        5
+      ],
+      "ms": 1000
+    },
+    "idle_east": {
+      "frames": [
+        10
+      ],
+      "ms": 1000
+    },
+    "idle_north": {
+      "frames": [
+        15
+      ],
+      "ms": 1000
+    },
+    "walk_south": {
+      "frames": [
+        1,
+        2
+      ],
+      "ms": 150
+    },
+    "walk_west": {
+      "frames": [
+        6,
+        7
+      ],
+      "ms": 150
+    },
+    "walk_east": {
+      "frames": [
+        11,
+        12
+      ],
+      "ms": 150
+    },
+    "walk_north": {
+      "frames": [
+        16,
+        17
+      ],
+      "ms": 150
+    },
+    "attack_south": {
+      "frames": [
+        3,
+        4
+      ],
+      "ms": 120,
+      "loop": false
+    },
+    "attack_west": {
+      "frames": [
+        8,
+        9
+      ],
+      "ms": 120,
+      "loop": false
+    },
+    "attack_east": {
+      "frames": [
+        13,
+        14
+      ],
+      "ms": 120,
+      "loop": false
+    },
+    "attack_north": {
+      "frames": [
+        18,
+        19
+      ],
+      "ms": 120,
+      "loop": false
+    },
     "idle": {
-      "frames": [0],
+      "frames": [
+        0
+      ],
       "ms": 1000
     },
     "walk": {
-      "frames": [1, 2],
+      "frames": [
+        1,
+        2
+      ],
       "ms": 150
+    },
+    "attack": {
+      "frames": [
+        3,
+        4
+      ],
+      "ms": 120,
+      "loop": false
+    },
+    "death": {
+      "frames": [
+        20,
+        21
+      ],
+      "ms": 200,
+      "loop": false
     }
   }
 }

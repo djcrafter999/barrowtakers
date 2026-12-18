@@ -368,6 +368,12 @@ one line each, then a confirm. The `calling` flag holds 1 (Spade), 2
 both equipped, and 20 groats. The charter is offered only after the
 choice. Sling players have basic attack range 5.
 
+Each calling has its own look, set from the choice on and on every map
+(the callings module puts the calling's `sprite` on the character): the
+Spade carries a long spade, the Bell wears a hood and pale robe, the
+Sling a leather jerkin and a red head-cloth. A taker with no calling
+yet wears the plain `character` sprite.
+
 Titles: the flag `title_layer_of_kings` (a reward of q_the_laying) gives
 "Layer of Kings"; `title_keeper` (set by the curses module when the
 37th clean relic is catalogued, with the line "...You are a Keeper of
