@@ -5,8 +5,8 @@ import type { MapBuilder } from '@flagstone-engine/schema';
  * (spawn and respawn) in the west, the Market Cross in the middle, the
  * Drowned Lamb north of it, Quennell's Antiquities north-east, the Saltwell
  * chapel south-west with its four cleansing circles, the Reeve's Hall
- * south-east and the east gate to the Downs. Gessop's stall, Cray's smithy
- * and Amis's yard come in M2 (lots left open). No hostile spawners (R41).
+ * south-east, Cray's smithy north-east and the east gate to the Downs.
+ * Gessop's stall and Amis's yard come in M2 (lots left open). No hostile spawners (R41).
  *
  * Rebuild: rm -r content/maps/marrowby && npx flagstone map script map-scripts/marrowby.ts
  */
@@ -29,6 +29,7 @@ export const TALLOW = { x: 31, y: 13 };
 export const QUENNELL = { x: 46, y: 17 };
 export const HESSEL = { x: 15, y: 42 };
 export const REEVE = { x: 47, y: 40 };
+export const CRAY = { x: 55, y: 7 };
 /** The east gate: its portal leads to the Downs. */
 export const EAST_GATE = { x: 63, y: 27 };
 /** The four cleansing circles (R27). */
@@ -75,8 +76,10 @@ export default (b: MapBuilder): string => {
   m.room(40, 36, 15, 11, { floor: COBBLES, wall: WALL, doors: [{ x: 47, y: 36, tile: COBBLES }] });
   m.rect(47, 29, 1, 7, COBBLES);
 
-  // Lots for M2: Gessop's stall on the Cross, Cray's smithy here (north-east), Amis's yard at the Lychgate.
-  m.rect(52, 4, 8, 7, PATH);
+  // Cray's smithy (north-east), door south, a lane down to the high street.
+  m.room(51, 3, 10, 8, { floor: PATH, wall: WALL, doors: [{ x: 55, y: 10, tile: PATH }] });
+  m.rect(55, 11, 1, 15, PATH);
+  // Lots for M2: Gessop's stall on the Cross, Amis's yard at the Lychgate.
 
   // The east gate to the Downs.
   m.rect(63, 26, 1, 3, GATE);
@@ -85,6 +88,7 @@ export default (b: MapBuilder): string => {
   m.place({ id: 'quennell', type: 'npc_spawner', x: QUENNELL.x, y: QUENNELL.y, props: { npc: 'barrowtakers:ilberd_quennell' } });
   m.place({ id: 'hessel', type: 'npc_spawner', x: HESSEL.x, y: HESSEL.y, props: { npc: 'barrowtakers:mother_hessel' } });
   m.place({ id: 'reeve', type: 'npc_spawner', x: REEVE.x, y: REEVE.y, props: { npc: 'barrowtakers:reeve_hasket' } });
+  m.place({ id: 'cray', type: 'npc_spawner', x: CRAY.x, y: CRAY.y, props: { npc: 'barrowtakers:tobin_cray' } });
   m.place({ id: 'lychgate', type: 'spawn_point', x: LYCHGATE.x, y: LYCHGATE.y });
   m.place({
     id: 'to_downs',

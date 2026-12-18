@@ -5,9 +5,18 @@
     "description": "A Spade's tool and weapon. Digs graves open; shuts wights up.",
     "sprite": "barrowtakers:bt-icons",
     "animation": "iron_spade",
-    "tags": ["weapon", "spade", "tier1"],
+    "tags": [
+      "weapon",
+      "spade",
+      "tier1"
+    ],
     "slot": "main_hand",
-    "modifiers": [{ "target": "attack", "add": 3 }],
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 3
+      }
+    ],
     "value": 10
   },
   {
@@ -16,9 +25,22 @@
     "description": "A Bell's handbell. Its note carries further underground than it should.",
     "sprite": "barrowtakers:bt-icons",
     "animation": "handbell",
-    "tags": ["weapon", "bell", "tier1"],
+    "tags": [
+      "weapon",
+      "bell",
+      "tier1"
+    ],
     "slot": "main_hand",
-    "modifiers": [{ "target": "attack", "add": 2 }, { "target": "focus", "add": 10 }],
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 2
+      },
+      {
+        "target": "focus",
+        "add": 10
+      }
+    ],
     "value": 10
   },
   {
@@ -27,9 +49,18 @@
     "description": "A Sling's sling. Stones from five paces.",
     "sprite": "barrowtakers:bt-icons",
     "animation": "leather_sling",
-    "tags": ["weapon", "sling", "tier1"],
+    "tags": [
+      "weapon",
+      "sling",
+      "tier1"
+    ],
     "slot": "main_hand",
-    "modifiers": [{ "target": "attack", "add": 3 }],
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 3
+      }
+    ],
     "value": 10
   },
   {
@@ -38,9 +69,82 @@
     "description": "Every new taker's jerkin. Keeps out the damp, and a little of the dead.",
     "sprite": "barrowtakers:bt-icons",
     "animation": "waxed_jerkin",
-    "tags": ["armour", "tier1"],
+    "tags": [
+      "armour",
+      "tier1"
+    ],
     "slot": "chest",
-    "modifiers": [{ "target": "defense", "add": 2 }, { "target": "health", "add": 10 }],
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 2
+      },
+      {
+        "target": "health",
+        "add": 10
+      }
+    ],
     "value": 8
+  },
+  {
+    "id": "leather_cap",
+    "name": "Leather Cap",
+    "description": "Boiled leather. Better than your skull against a falling lintel.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "leather_cap",
+    "tags": [
+      "armour",
+      "tier1"
+    ],
+    "slot": "head",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 1
+      }
+    ],
+    "value": 15
+  },
+  {
+    "id": "marsh_boots",
+    "name": "Marsh Boots",
+    "description": "Greased boots for the salt marsh and the wet barrows.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "marsh_boots",
+    "tags": [
+      "armour",
+      "tier1"
+    ],
+    "slot": "feet",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 1
+      }
+    ],
+    "value": 15
+  },
+  {
+    "id": "takers_coat",
+    "name": "Taker's Coat",
+    "description": "Cray's heavy coat, iron rings sewn under the wax. Defense +5, health +30.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "takers_coat",
+    "tags": [
+      "armour",
+      "tier1"
+    ],
+    "slot": "chest",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 5
+      },
+      {
+        "target": "health",
+        "add": 30
+      }
+    ],
+    "value": 120
   }
 ]

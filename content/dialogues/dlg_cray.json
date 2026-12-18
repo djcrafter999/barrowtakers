@@ -1,0 +1,42 @@
+{
+  "npc": "barrowtakers:tobin_cray",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "Mind the sparks. You want iron, or you want to stand there looking like wight-bait?",
+      "choices": [
+        {
+          "text": "Show me your iron.",
+          "to": "shop"
+        },
+        {
+          "text": "What's worth buying?",
+          "to": "tiers"
+        },
+        {
+          "text": "Where does your iron come from?",
+          "to": "iron"
+        },
+        {
+          "text": "Just looking."
+        }
+      ]
+    },
+    "tiers": {
+      "text": "Cap and boots for a first lift. The coat when you've money: it'll take a wight's grasp and keep your guts in. The good stuff, mattocks and lych bells, I'll forge when you bring me better than salt-crabs' leavings. Deeper barrows, better iron.",
+      "next": "hello"
+    },
+    "iron": {
+      "text": "Good iron from bad places. Barrow nails, coffin bands, the odd king's buckle. Hound teeth temper well. Don't ask how I know.",
+      "next": "hello"
+    },
+    "shop": {
+      "text": "Half what I sell it for, if you're selling. Don't look at me like that, I've a forge to feed.",
+      "do": [
+        {
+          "openShop": "barrowtakers:shop_cray"
+        }
+      ]
+    }
+  }
+}

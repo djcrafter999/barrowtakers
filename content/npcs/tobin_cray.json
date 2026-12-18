@@ -1,0 +1,10 @@
+{
+  "name": "Tobin Cray",
+  "sprite": "barrowtakers:bt-cray",
+  "faction": "town",
+  "attackable": false,
+  "level": 1,
+  "behaviour": {
+    "fightsBack": false
+  }
+}

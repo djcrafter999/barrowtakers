@@ -160,6 +160,10 @@ ICONS = [
     ("volley", "volley", "#a0a0a0"),
     ("peppered", "pepper", "#e07030"),
     ("tripped", "rope", "#8a7a5a"),
+    # Tier 1 gear (M2)
+    ("leather_cap", "cap", "#8a5a34"),
+    ("marsh_boots", "boots", "#5a4a30"),
+    ("takers_coat", "jerkin", "#4a5a6a"),
 ]
 
 
@@ -265,6 +269,13 @@ def icon(d, x0, y0, kind, colour, ground=None):
     elif kind == "volley":
         for x, y in ((6, 6), (16, 4), (24, 10), (8, 16), (18, 14), (12, 24), (22, 22)):
             d.ellipse([x0 + x, y0 + y, x0 + x + 5, y0 + y + 5], fill=c, outline=k)
+    elif kind == "cap":
+        d.pieslice([x0 + 6, y0 + 8, x0 + 26, y0 + 30], 180, 360, fill=c, outline=k)
+        d.rectangle([x0 + 4, y0 + 18, x0 + 28, y0 + 21], fill=c, outline=k)
+    elif kind == "boots":
+        for x in (5, 17):
+            d.rectangle([x0 + x, y0 + 6, x0 + x + 7, y0 + 22], fill=c, outline=k)
+            d.rectangle([x0 + x, y0 + 20, x0 + x + 10, y0 + 26], fill=c, outline=k)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)
@@ -283,6 +294,7 @@ CREATURES = [
     ("hessel", "figure", "#e8e4d4"),
     ("tallow", "figure", "#5a5040"),
     ("quennell", "figure", "#3a5a4a"),
+    ("cray", "figure", "#6a3a2a"),
 ]
 
 
