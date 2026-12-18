@@ -457,7 +457,7 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 | Brinebarrow (`barrowtakers:brinebarrow`) | 0, -1 | Tier 1 barrow of the Salt-King | perParty | Downs |
 | Reedbarrow (`barrowtakers:reedbarrow`) | 0, -1 | Tier 1 drowned barrow of the Reed Queen | perParty | Downs |
 | Houndbarrow (`barrowtakers:houndbarrow`) | 0, -1 | Tier 2 kennel barrow of the Hound-Lord: the Long Run across floor 0 with barred pens either side (kennel bars block walking, not sight), kennels on -1, the Kennel Throne at the deepest point | perParty | Downs |
-| Ashbarrow (`barrowtakers:ashbarrow`) | 0, -1 | Tier 2 burned barrow of Eadric Ashhand, with Wenna's shrine | perParty | Downs |
+| Ashbarrow (`barrowtakers:ashbarrow`) | 0, -1 | Tier 2 burned barrow of Eadric Ashhand: the Burned Hall drifted with ash (move cost 1.25) on floor 0; on -1 Wenna's shrine (trigger `wenna_shrine`), the Hasket vault behind a seal-stone, and the Hearth Throne between two hearths | perParty | Downs |
 | Twinbarrow (`barrowtakers:twinbarrow`) | 0, -1 | Tier 3 mirrored barrow of the Twin Kings | perParty | Downs |
 | The Long Barrow (`barrowtakers:long_barrow`) | 0, -1, -2 | Tier 3 barrow of Saelred the Unburied | perParty | Downs |
 

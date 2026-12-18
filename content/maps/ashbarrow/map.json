@@ -1,0 +1,53 @@
+{
+  "width": 56,
+  "height": 48,
+  "floors": [0, -1],
+  "tilesets": ["barrowtakers:bt-tiles"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "instancePolicy": "perParty",
+  "properties": {
+    "barrow": {
+      "tier": 2,
+      "king": "barrowtakers:eadric_risen",
+      "guardian": "barrowtakers:hearth_guardian",
+      "guardianSpot": {
+        "x": 28,
+        "y": 19,
+        "floor": -1
+      },
+      "throneSpot": {
+        "x": 28,
+        "y": 39,
+        "floor": -1
+      },
+      "entry": {
+        "x": 28,
+        "y": 43,
+        "floor": 0
+      },
+      "wight": "barrowtakers:ash_husk",
+      "earthfall": [
+        {
+          "x": 27,
+          "y": 34,
+          "floor": 0
+        },
+        {
+          "x": 28,
+          "y": 34,
+          "floor": 0
+        },
+        {
+          "x": 29,
+          "y": 34,
+          "floor": 0
+        }
+      ]
+    }
+  }
+}
