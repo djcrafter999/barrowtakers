@@ -72,7 +72,16 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   // Instances do not survive a restart: forget what the store kept from before.
   for (const k of ctx.store.keys('wake:')) ctx.store.delete(k);
 
-  const players = (instance: MapInstance) => instance.entities.with(PlayerControlled);
+  /**
+   * The takers inside who are online. A character lingering after a disconnect is not "inside" for the
+   * Wake, the rising or party scaling (R31: a barrow does not stir while its taker is logged out).
+   */
+  const players = (instance: MapInstance) => {
+    const here = instance.entities.with(PlayerControlled);
+    if (here.length === 0) return here;
+    const online = new Set(ctx.players().filter((p) => p.online).map((p) => p.entity));
+    return here.filter((id) => online.has(id));
+  };
   const send = (instance: MapInstance, s: WakeState | undefined, to: readonly EntityId[] = players(instance)) => {
     if (to.length > 0) ctx.notify(WakeChanged, s === undefined ? { wake: 0, stage: -1 } : { wake: s.wake, stage: s.stage }, to);
   };
