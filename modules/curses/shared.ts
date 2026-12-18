@@ -21,6 +21,14 @@ export const CursesConfigSchema = z.strictObject({
   riteMsPerWeight: z.number().int().min(100).default(10_000).describe('Time on the circle per weight point (R27).'),
   fence: z.string().default('barrowtakers:shop_tallow').describe('The shop whose cursed-relic purchases count as `sold_to_fence` for quests.'),
   cleanseXpPerWeight: z.number().int().min(0).default(15).describe('XP per weight point for a finished rite (R30).'),
+  claimant: z.string().default('barrowtakers:claimant').describe('The NPC that comes at Ward 0 (R19).'),
+  claimRadius: z.number().int().min(1).default(4).describe('The Claimant appears on the nearest free tile this close to its carrier (R19).'),
+  claimantLevels: z.number().int().min(0).default(2).describe("The Claimant's level above its carrier's (R19)."),
+  claimantHealth: z.number().min(1).default(3).describe("The Claimant's health, times a normal NPC of its level (R19)."),
+  claimFadeMs: z.number().int().min(0).default(3000).describe('A carrier with no cursed relic this long sees the Claimant fade (R21).'),
+  claimReturnMs: z.number().int().min(0).default(10_000).describe('After entering the world at Ward 0, the Claimant comes this much later (R22).'),
+  wardAfterClaimantKilled: z.number().int().min(0).default(40).describe("The carrier's Ward when their Claimant is killed (R21)."),
+  wardAfterClaimed: z.number().int().min(0).default(50).describe("The carrier's Ward on respawn after their Claimant killed them (R20)."),
 });
 export type CursesConfig = z.output<typeof CursesConfigSchema>;
 
@@ -81,6 +89,8 @@ export interface CursesApi {
   evaluate(entity: EntityId): void;
   /** Whether a Claimant is after this character now (R19; nothing lifts their Ward while it lives). */
   claimed(entity: EntityId): boolean;
+  /** The character's Claimant, if one is after them. */
+  claimant(entity: EntityId): EntityId | undefined;
   /** The player's rite in progress, if any (R27). */
   rite(entity: EntityId): { item: string; slot: number; fee: number; circle: { x: number; y: number; floor: number } | null } | undefined;
 }

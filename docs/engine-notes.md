@@ -228,6 +228,23 @@ each overridden module's full config.
   in `use` before `affordable`, or the intent's data passed to module
   guards, would do it.
 
+### Spawning an NPC at a level
+
+- **Needed for:** the Claimant (R19), M2: its level is its carrier's
+  level + 2 and its health three times a normal NPC of that level.
+- **Finding (1.2.0):** `npc.spawn(instance, npc, at)` takes no level or
+  bonus; the NPC gets its content's level, and `stats.init` does nothing
+  to an entity that already has stats.
+- **Workaround in the game:** the curses module spawns the level-1
+  `barrowtakers:claimant` and raises it with `stats.addXp` to the level
+  it needs (its attributes grow as a character's do), then adds a
+  `health` modifier of `mul: 2`. Side effect: a "Level N!" floats over
+  the Claimant as it appears.
+- **Engine issue draft:** "npc: spawn an NPC at a given level". Scaled
+  enemies (summons, level-matched elites, party scaling) need
+  `spawn(instance, npc, at, { level?, bonus? })` passed through to
+  `stats.init`.
+
 ### No per-item data
 
 - **Needed for:** nothing blocking. The design keeps every copy of a

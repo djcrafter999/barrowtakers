@@ -173,6 +173,7 @@ ICONS = [
     ("wax_plug", "charm_plug", FAMILY["whispering"]),
     ("grave_salt", "salt", "#f4f1e6"),
     ("salted", "salt", "#d8d0b0"),
+    ("claim", "hand", "#3a2a3a"),
 ]
 
 
@@ -328,6 +329,7 @@ CREATURES = [
     ("quennell", "figure", "#3a5a4a"),
     ("cray", "figure", "#6a3a2a"),
     ("gessop", "figure", "#8a6a9a"),
+    ("claimant", "shade", "#2a1a2a"),
 ]
 
 
@@ -349,6 +351,13 @@ def creature(d, x0, y0, kind, colour, frame):
         d.line([x0 + 19, y0 + 25, x0 + 19 - step, y0 + 30], fill=k, width=2)
         if kind == "king":
             d.polygon([(x0 + 10, y0 + 5 + bob), (x0 + 12, y0 + bob), (x0 + 16, y0 + 4 + bob), (x0 + 20, y0 + bob), (x0 + 22, y0 + 5 + bob)], fill="#c9a54a", outline=k)
+    elif kind == "shade":
+        d.polygon([(x0 + 16, y0 + 2 + bob), (x0 + 25, y0 + 12 + bob), (x0 + 27, y0 + 31), (x0 + 5, y0 + 31), (x0 + 7, y0 + 12 + bob)], fill=colour, outline="#8a6a8a")
+        d.ellipse([x0 + 11, y0 + 9 + bob, x0 + 14, y0 + 12 + bob], fill="#e0d0f0")
+        d.ellipse([x0 + 18, y0 + 9 + bob, x0 + 21, y0 + 12 + bob], fill="#e0d0f0")
+        for i in range(3):
+            x = 8 + i * 7 + (frame * 2)
+            d.line([x0 + x, y0 + 26, x0 + x - 2, y0 + 31], fill="#5a4a5a")
     elif kind == "box":
         d.rectangle([x0 + 5, y0 + 12, x0 + 27, y0 + 27], fill=colour, outline=k)
         d.rectangle([x0 + 4, y0 + 9, x0 + 28, y0 + 13], fill="#6a5a3a", outline=k)
