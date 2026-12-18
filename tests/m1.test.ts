@@ -103,6 +103,9 @@ scenario('M1 end to end: charter, a run left at Waking, fence, rite and antiquar
   await party(world, ann, bob);
   for (const b of takers) {
     await talkTo(world, b, R('reeve_hasket'), REEVE);
+    await answer(world, b, b === ann ? 'The Spade' : 'The Bell');
+    await answer(world, b, b === ann ? 'Yes. The Spade.' : 'Yes. The Bell.');
+    await answer(world, b, 'Continue');
     await answer(world, b, 'I want to be a taker');
     for (const [who, at] of [['mother_hessel', HESSEL], ['corvin_tallow', TALLOW], ['ilberd_quennell', QUENNELL]] as const) {
       await talkTo(world, b, R(who), at);

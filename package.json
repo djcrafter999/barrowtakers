@@ -52,6 +52,10 @@
     "#barrows": {
       "browser": "./modules/barrows/client.ts",
       "default": "./modules/barrows/server.ts"
+    },
+    "#callings": {
+      "browser": "./modules/callings/client.ts",
+      "default": "./modules/callings/server.ts"
     }
   }
 }

@@ -4,6 +4,7 @@ import { particles } from '@flagstone-engine/particles';
 import { defineGame } from '@flagstone-engine/schema';
 import { curses } from '#curses';
 import { barrows } from '#barrows';
+import { callings } from '#callings';
 
 // Module config as docs/engine-notes.md (Modules) describes it. An override
 // replaces a module's whole config, so each one here is complete.
@@ -17,7 +18,7 @@ export default defineGame({
   player: { sprite: 'barrowtakers:character', speedMs: 200 },
   modules: [
     ...kitRpg({
-      // R3 (calling bonuses come with the callings module in M2).
+      // R3 (the callings module adds the calling bonuses).
       stats: {
         attributes: ['might', 'nerve', 'wit'],
         startAttribute: 5,
@@ -77,5 +78,6 @@ export default defineGame({
     [audio, { musicVolume: 0.4 }],
     [curses, {}],
     [barrows, {}],
+    [callings, {}],
   ],
 });

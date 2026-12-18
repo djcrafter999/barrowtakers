@@ -319,6 +319,12 @@ Bell's Passing Bell restores 10 Ward to allies within 3 tiles; it is the
 only Ward healing besides salt and the Saltwell. Skill numbers are in
 `docs/content.md`.
 
+The Reeve's first talk with a new taker is the choice: three answers,
+one line each, then a confirm. The `calling` flag holds 1 (Spade), 2
+(Bell) or 3 (Sling). The kit is the calling weapon and a waxed jerkin,
+both equipped, and 20 groats. The charter is offered only after the
+choice. Sling players have basic attack range 5.
+
 ### Curses (game-local `curses`)
 
 Owns R5-R30, R42-R44. Watches bag and equipment changes; keeps one

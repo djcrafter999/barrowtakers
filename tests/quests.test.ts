@@ -22,6 +22,9 @@ scenario('a taker earns the charter, makes the first lift and learns both ways t
 
   // The charter: the Reeve, the three of the trade, the Reeve again.
   await talkTo(world, ann, R('reeve_hasket'), REEVE);
+  await answer(world, ann, 'The Spade');
+  await answer(world, ann, 'Yes. The Spade.');
+  await answer(world, ann, 'Continue');
   await answer(world, ann, 'I want to be a taker');
   expect(state('q_charter')).toBe('active');
   expect(quests.canStart(id, R('q_first_lift')).ok).toBe(false);
@@ -32,7 +35,7 @@ scenario('a taker earns the charter, makes the first lift and learns both ways t
   await talkTo(world, ann, R('reeve_hasket'), REEVE);
   expect(state('q_charter')).toBe('done');
   expect(flags.get(id, 'charter_tier')).toBe(1);
-  expect(inventory.currency(id)).toBe(20);
+  expect(inventory.currency(id)).toBe(40); // 20 with the calling's kit, 20 for the charter
 
   // First lift: three relics out of Brinebarrow by the mouth.
   await answer(world, ann, 'Continue');
