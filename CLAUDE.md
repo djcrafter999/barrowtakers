@@ -56,3 +56,17 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   run `npm install @flagstone-engine/cli@latest` and the same for each
   `@flagstone-engine/*` package in `package.json` (all at one version),
   then validate and test.
+
+## Project rules for Barrowtakers
+
+- Every PR that changes something you can see or play (maps, art, UI,
+  creatures, a new mechanic) attaches screenshots, and where motion
+  matters a `npx flagstone capture` GIF or clip.
+- At the end of every milestone, publish a visual HTML summary of what
+  the milestone added (screens, captures, what changed, what's next) for
+  Jacob. Don't wait for him to view it before starting the next
+  milestone: it is to keep him up to date.
+- Claude merges its own PRs once checks pass, and flags anything risky
+  first.
+- Engine problems are drafted as issues for Jacob to post on
+  djcrafter999/flagstone-engine; never push there.
