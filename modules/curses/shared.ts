@@ -19,6 +19,7 @@ export const CursesConfigSchema = z.strictObject({
   cleanseFee: z.number().min(0).max(1).default(0.4).describe("The rite's fee: this share of the relic's value, rounded down (R27)."),
   riteReachMs: z.number().int().min(1000).default(60_000).describe('Time to step onto a free circle once paid (R27).'),
   riteMsPerWeight: z.number().int().min(100).default(10_000).describe('Time on the circle per weight point (R27).'),
+  fence: z.string().default('barrowtakers:shop_tallow').describe('The shop whose cursed-relic purchases count as `sold_to_fence` for quests.'),
   cleanseXpPerWeight: z.number().int().min(0).default(15).describe('XP per weight point for a finished rite (R30).'),
 });
 export type CursesConfig = z.output<typeof CursesConfigSchema>;
@@ -61,6 +62,7 @@ export const cursesModule = defineModule({
   id: 'curses',
   version: '0.1.0',
   dependsOn: ['stats', 'combat', 'inventory', 'skills', 'npc', 'chat', 'dialogue'],
+  optionalDependsOn: ['shops', 'quests'],
   configSchema: CursesConfigSchema,
   intents: { CleanseIntent },
   events: { WardChanged, CleansingOffer, RiteChanged },

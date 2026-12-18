@@ -1,0 +1,19 @@
+{
+  "name": "The Takers' Charter",
+  "description": "Reeve Hasket will put your name to a charter once you know the three people a taker cannot do without.",
+  "stages": [
+    {
+      "text": "Meet the trade: Mother Hessel at the Saltwell, Corvin Tallow at the Drowned Lamb, Ilberd Quennell at his Antiquities.",
+      "objectives": [
+        { "talk": "barrowtakers:mother_hessel", "text": "Talk to Mother Hessel" },
+        { "talk": "barrowtakers:corvin_tallow", "text": "Talk to Corvin Tallow" },
+        { "talk": "barrowtakers:ilberd_quennell", "text": "Talk to Ilberd Quennell" }
+      ]
+    },
+    {
+      "text": "Go back to the Reeve's Hall.",
+      "objectives": [{ "talk": "barrowtakers:reeve_hasket", "text": "Talk to Reeve Hasket" }]
+    }
+  ],
+  "rewards": { "currency": 20, "xp": 50, "flags": { "charter_tier": 1 } }
+}

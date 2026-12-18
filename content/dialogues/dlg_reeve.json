@@ -1,0 +1,43 @@
+{
+  "npc": "barrowtakers:reeve_hasket",
+  "start": [
+    { "if": [{ "quest": "barrowtakers:q_charter", "is": "ready" }], "to": "charter_done" },
+    { "if": [{ "quest": "barrowtakers:q_first_lift", "is": "ready" }], "to": "lift_done" },
+    { "if": [{ "quest": "barrowtakers:q_charter", "is": "active" }], "to": "charter_wait" },
+    { "if": [{ "quest": "barrowtakers:q_first_lift", "is": "active" }], "to": "lift_wait" },
+    { "to": "hello" }
+  ],
+  "nodes": {
+    "hello": {
+      "text": "A charter, a tithe, and don't bring anything back that bites. Mostly. What can the Hall do for you, {player}?",
+      "choices": [
+        { "text": "I want to be a taker.", "if": [{ "canStart": "barrowtakers:q_charter" }], "to": "charter_offer" },
+        { "text": "Is there a barrow for me?", "if": [{ "canStart": "barrowtakers:q_first_lift" }], "to": "lift_offer" },
+        { "text": "Good day, Reeve." }
+      ]
+    },
+    "charter_offer": {
+      "text": "Everyone does, the first week. Before I put your name on a charter, go and meet the three people you'll need: Mother Hessel at the Saltwell, Tallow at the Lamb, and Quennell up the street. Then come back.",
+      "do": [{ "startQuest": "barrowtakers:q_charter" }]
+    },
+    "charter_wait": {
+      "text": "Hessel, Tallow, Quennell. All three, then me. They don't bite either. Mostly."
+    },
+    "charter_done": {
+      "text": "Good. Your name, your charter: tier one, Brinebarrow and the little mounds. The tithe comes out of what you sell. Don't make me regret the ink.",
+      "do": [{ "completeQuest": "barrowtakers:q_charter" }],
+      "next": "hello"
+    },
+    "lift_offer": {
+      "text": "Brinebarrow, out past the east gate on the chalk road. Hrothmund the Salt-King's mound. Bring three pieces out by the mouth, on your own legs, and the Hall will call you a taker.",
+      "do": [{ "startQuest": "barrowtakers:q_first_lift" }]
+    },
+    "lift_wait": {
+      "text": "Three pieces, out by the mouth. Dying in there doesn't count, whatever the wights tell you."
+    },
+    "lift_done": {
+      "text": "Three out and you're still pink. The Hall thanks you, and takes its share.",
+      "do": [{ "completeQuest": "barrowtakers:q_first_lift" }]
+    }
+  }
+}

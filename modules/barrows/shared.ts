@@ -83,7 +83,7 @@ export const barrowsModule = defineModule({
   id: 'barrows',
   version: '0.1.0',
   dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat', 'parties'],
-  optionalDependsOn: ['particles'],
+  optionalDependsOn: ['particles', 'quests'],
   configSchema: BarrowsConfigSchema,
   entityTypes: {
     /** A grave: wights rise here (R34). Drawn as a grave-slab tile under it. */

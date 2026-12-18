@@ -1,3 +1,4 @@
+import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/parties/shared';
 import type {} from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/skills/shared';
@@ -72,3 +73,32 @@ export async function unkillable(t: ScenarioContext, game: string, seed = 5) {
   return { world, ann, instance, barrows: world.server.modules.use('barrows') };
 }
 
+
+/** Teleports a bot next to a townsperson (one tile south of `at`) and starts talking. */
+export async function talkTo(world: TestWorld, bot: Bot, npcId: string, at: { x: number; y: number }): Promise<void> {
+  const id = bot.self().id as EntityId;
+  if (bot.mapId() !== 'barrowtakers:marrowby') {
+    world.command(`teleport ${bot.self().name} ${at.x} ${at.y + 1} 0 barrowtakers:marrowby`);
+    await bot.waitFor(() => bot.mapId() === 'barrowtakers:marrowby', { what: 'Marrowby' });
+  } else world.command(`teleport ${bot.self().name} ${at.x} ${at.y + 1}`);
+  await world.advance({ ticks: 2 });
+  const instance = world.server.world.instanceOf(id);
+  if (instance === undefined) throw new Error('bot is nowhere');
+  const npc = world.server.modules.use('npc');
+  const who = npc.list(instance).find((e) => npc.npcOf(e) === npcId);
+  if (who === undefined) throw new Error(`${npcId} is not here`);
+  const r = await bot.intent('dialogue:talk', { entity: who });
+  if (!r.ok) throw new Error(`talk failed: ${JSON.stringify(r)}`);
+  await world.advance({ ticks: 1 });
+}
+
+/** Picks the answer whose text starts with `text` in the open dialogue. */
+export async function answer(world: TestWorld, bot: Bot, text: string): Promise<void> {
+  const id = bot.self().id as EntityId;
+  const open = world.server.world.instanceOf(id)?.entities.get(id, OpenDialogue);
+  const choice = open?.choices.findIndex((c) => c.startsWith(text)) ?? -1;
+  if (choice < 0) throw new Error(`no answer '${text}' in ${JSON.stringify(open)}`);
+  const r = await bot.intent('dialogue:choose', { choice });
+  if (!r.ok) throw new Error(`choose failed: ${JSON.stringify(r)}`);
+  await world.advance({ ticks: 1 });
+}

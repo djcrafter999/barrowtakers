@@ -1,3 +1,5 @@
+import type {} from '@flagstone-engine/quests/shared';
+import { ItemSold } from '@flagstone-engine/shops/shared';
 import { CombatState, Died, Respawned } from '@flagstone-engine/combat/shared';
 import { Bag, EquipmentChanged, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
@@ -369,6 +371,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const at = now.findIndex((s) => s?.item === twinOf(r.item));
     if (at >= 0 && at !== r.slot && now[r.slot] === null)
       world.intents.handle(r.instance, { entity: id, seq: 0, name: 'inventory:move', data: { from: { bag: at }, to: { bag: r.slot } } });
+    if (ctx.has('quests')) ctx.use('quests').progress(id, 'custom', 'cleansed');
     const xp = config.cleanseXpPerWeight * r.weight;
     if (xp > 0) stats.addXp(id, xp);
     chat.system(`The salt takes the strings from the ${nameOfItem(r.item)}. It is clean.`, [id]);
@@ -418,6 +421,12 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   );
   ctx.on(Died, (_instance, { entity }) => endRite(entity as EntityId, 'you died'));
   ctx.onPlayerLeave((_instance, id) => endRite(id, 'you left'));
+
+  // Quests: a cursed relic sold to the fence counts as `sold_to_fence` (q_two_ways).
+  ctx.on(ItemSold, (_instance, { player, shop, item, count }) => {
+    if (shop !== config.fence || relicInfo(inventory.item(item)?.tags)?.cursed !== true || !ctx.has('quests')) return;
+    ctx.use('quests').progress(player as EntityId, 'custom', 'sold_to_fence', count);
+  });
 
   return {
     config,

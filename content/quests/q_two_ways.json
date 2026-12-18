@@ -1,0 +1,19 @@
+{
+  "name": "Two Ways to Be Rid",
+  "description": "Mother Hessel wants you to learn both ways of putting a relic down: cheap, and right.",
+  "requires": { "quests": ["barrowtakers:q_charter"] },
+  "stages": [
+    {
+      "text": "Sell a cursed relic to Corvin Tallow, and have one cleansed at the Saltwell.",
+      "objectives": [
+        { "custom": "sold_to_fence", "text": "Sell a cursed relic to the fence" },
+        { "custom": "cleansed", "text": "Cleanse a relic at the Saltwell" }
+      ]
+    },
+    {
+      "text": "Go back to Mother Hessel.",
+      "objectives": [{ "talk": "barrowtakers:mother_hessel", "text": "Talk to Mother Hessel" }]
+    }
+  ],
+  "rewards": { "xp": 80, "items": [{ "item": "barrowtakers:tonic_small", "count": 3 }] }
+}
