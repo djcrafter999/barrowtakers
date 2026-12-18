@@ -1,0 +1,29 @@
+{
+  "rate": 0,
+  "burst": 40,
+  "lifetimeMs": 1200,
+  "lifetimeSpread": 0.3,
+  "speed": 1.1,
+  "speedSpread": 0.5,
+  "direction": 0,
+  "spread": 50,
+  "gravity": -0.4,
+  "size": [
+    0.1,
+    0.02
+  ],
+  "colors": [
+    "#ffffff",
+    "#e8e4d4"
+  ],
+  "alpha": [
+    1,
+    0
+  ],
+  "soft": true,
+  "blend": "add",
+  "area": {
+    "w": 0.8,
+    "h": 0.4
+  }
+}

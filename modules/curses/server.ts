@@ -11,6 +11,7 @@ import type {} from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/stats/shared';
+import { Emitters } from '@flagstone-engine/particles/shared';
 import { curseStatus, FAMILIES, type Family, relicInfo } from './relics.ts';
 import { CleanseIntent, CleansingOffer, type CursesApi, cursesModule, RiteChanged, WardChanged } from './shared.ts';
 
@@ -28,6 +29,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const npc = ctx.use('npc');
   const combat = ctx.use('combat');
   const chat = ctx.use('chat');
+  const particles = ctx.has('particles') ? ctx.use('particles') : undefined;
 
   const isPlayer = (id: EntityId) => world.instanceOf(id)?.entities.has(id, PlayerControlled) === true;
 
@@ -126,6 +128,21 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
       } else if (announce && had && want === 0) chat.system(`${familyName(family)} lifts.`, [id]);
     }
     applyWalk(id, ward.has('leaden') ? 0 : Math.min(config.maxStacks, counts.leaden));
+    aura(id);
+  };
+
+  /** M6: motes in each carried family's colour around the carrier, more from 2 stacks (art-and-audio.md, Particles). */
+  const aura = (id: EntityId) => {
+    if (particles === undefined) return;
+    const want = new Set<string>();
+    for (const family of FAMILIES) {
+      const stacks = statusOf(id, curseStatus(family))?.stacks ?? 0;
+      if (stacks > 0) want.add(`barrowtakers:fx_curse_${family}`);
+      if (stacks > 1) want.add(`barrowtakers:fx_curse_${family}_more`);
+    }
+    const has = (world.instanceOf(id)?.entities.get(id, Emitters)?.ids ?? []).filter((x) => x.startsWith('barrowtakers:fx_curse_'));
+    for (const x of has) if (!want.has(x)) particles.detach(id, x);
+    for (const x of want) if (!has.includes(x)) particles.attach(id, x);
   };
 
   ctx.on(ItemAdded, (_i, { entity }) => evaluate(entity as EntityId, false, true));
@@ -392,6 +409,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     stats.addModifier(claimant, { source: 'curses:claim', target: 'health', mul: config.claimantHealth - 1 });
     stats.restore(claimant);
     claims.set(char, { claimant, instance, emptySince: null });
+    particles?.attach(claimant, 'barrowtakers:fx_claimant');
     combat.setTarget(claimant, id);
     chat.system('Your Ward breaks. Something has come to claim what you carry.', [id]);
     return true;
@@ -711,6 +729,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const xp = config.cleanseXpPerWeight * r.weight;
     if (xp > 0) stats.addXp(id, xp);
     chat.system(`The salt takes the strings from the ${nameOfItem(r.item)}. It is clean.`, [id]);
+    const here = posOf(r.instance, id);
+    if (here !== undefined) particles?.burst('barrowtakers:fx_cleanse', { ...here, map: r.instance.mapId, instance: r.instance.instanceKey });
     learnName(id, r.item);
     ctx.notify(RiteChanged, { state: 'done', item: r.item, leftMs: 0 }, [id]);
   };

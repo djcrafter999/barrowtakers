@@ -1,7 +1,7 @@
 {
   "rate": 0,
   "burst": 18,
-  "lifetimeMs": 900,
+  "lifetimeMs": 800,
   "speed": 0.8,
   "gravity": -0.6,
   "size": [
