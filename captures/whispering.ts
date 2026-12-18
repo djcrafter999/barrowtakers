@@ -2,6 +2,7 @@ import { capture } from '@flagstone-engine/cli';
 
 /** Two Reed Circlets carried into Brinebarrow: the curse's line (R44) and the Wake climbing faster (R12). */
 export const whispering = capture(async (c) => {
+  await c.admin('flags:set capture charter_tier 1');
   await c.admin('teleport capture 40 31 0 barrowtakers:downs');
   await c.wait(800);
   await c.admin('inventory:give capture barrowtakers:reed_circlet 2');

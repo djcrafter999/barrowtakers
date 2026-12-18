@@ -6,6 +6,8 @@ import { defineEvent, defineModule } from '@flagstone-engine/sim';
 export const BarrowsConfigSchema = z.strictObject({
   wakeEveryMs: z.number().int().min(100).default(9000).describe('Wake +1 this often while a player is inside (R32).'),
   whisperEveryMs: z.number().int().min(100).default(15000).describe('Wake +1 per Whispering stack carried inside, this often (R12).'),
+  charterRefused: z.string().default('Your charter does not run that far, taker.').describe('The R40 line.'),
+  notOpen: z.string().default('This barrow is not open.').describe('Said by the mouth of a barrow not built yet.'),
   wakePerRelic: z.number().int().min(0).default(2).describe('Wake per relic first lifted from the barrow floor (R32).'),
   wakePerSeal: z.number().int().min(0).default(4).describe('Wake per seal-stone broken (R32).'),
   earthfallMs: z.number().int().min(1000).default(90_000).describe('How long earthfall seals the way out (R35).'),
@@ -33,6 +35,7 @@ export const BarrowPropertySchema = z.strictObject({
   guardian: z.string().describe('The guardian NPC that spawns once on reaching Risen (R34).'),
   guardianSpot: Spot.describe('Where the guardian spawns.'),
   throneSpot: Spot.describe('Where the king rises.'),
+  entry: Spot.describe('Where a taker who comes in by the mouth on the Downs stands (R40).'),
   wight: z.string().describe('The NPC that rises from graves (R34).'),
   earthfall: z.array(Spot).min(1).describe('Tiles that become walls for 90 s at Wrath (R35).'),
   earthfallTile: z
@@ -83,7 +86,7 @@ export const StageRisen = defineEvent({
 export const barrowsModule = defineModule({
   id: 'barrows',
   version: '0.1.0',
-  dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat', 'parties', 'skills'],
+  dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat', 'parties', 'skills', 'flags'],
   optionalDependsOn: ['particles', 'quests'],
   configSchema: BarrowsConfigSchema,
   entityTypes: {
@@ -115,6 +118,11 @@ export interface BarrowsApi {
   change(instance: MapInstance, delta: number): void;
   /** Sets Wake (0..100), as `change`. */
   set(instance: MapInstance, value: number): void;
+  /**
+   * A taker steps into a barrow mouth (the trigger `<barrow>_mouth`): sends them in if their
+   * charter runs that far (R40), else says why. A barrow not built yet is not open.
+   */
+  enterMouth(instance: MapInstance, entity: EntityId, trigger: string): 'entered' | 'refused' | 'closed';
 }
 
 declare module '@flagstone-engine/sim' {

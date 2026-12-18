@@ -6,8 +6,9 @@ import { Died } from '@flagstone-engine/combat/shared';
 import { Bag, ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/parties/shared';
 import type {} from '@flagstone-engine/skills/shared';
+import type {} from '@flagstone-engine/flags/shared';
 import { NpcKilled } from '@flagstone-engine/npc/shared';
-import { type EntityId, firstGids } from '@flagstone-engine/schema';
+import { type EntityId, firstGids, type MapId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
 import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, CarriedOut, Earthfall, STAGES, StageRisen, WakeChanged } from './shared.ts';
@@ -43,6 +44,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   const chat = ctx.use('chat');
   const npc = ctx.use('npc');
   const skills = ctx.use('skills');
+  const flags = ctx.use('flags');
   const particles = ctx.has('particles') ? ctx.use('particles') : undefined;
 
   const barrowOf = (instance: MapInstance): BarrowProperty | undefined => {
@@ -381,7 +383,27 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     },
   });
 
+  // ---- R40: the charter check at the mouths on the Downs ----
+  const enterMouth = (instance: MapInstance, entity: EntityId, trigger: string): 'entered' | 'refused' | 'closed' => {
+    const ns = instance.mapId.split(':')[0] ?? 'barrowtakers';
+    const map = `${ns}:${trigger.replace(/_mouth$/, '')}` as MapId;
+    const template = world.instances.get(map);
+    const barrow = template === undefined ? undefined : barrowOf(template);
+    if (barrow === undefined) {
+      chat.system(config.notOpen, [entity]);
+      return 'closed';
+    }
+    // Each taker is checked alone: a party can split at the mouth.
+    if (flags.get(entity, 'charter_tier') < barrow.tier) {
+      chat.system(config.charterRefused, [entity]);
+      return 'refused';
+    }
+    instance.requestTransfer(entity, { map, ...barrow.entry });
+    return 'entered';
+  };
+
   return {
+    enterMouth,
     config,
     barrow: barrowOf,
     wake: (i) => read(i)?.wake,

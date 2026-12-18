@@ -7,7 +7,7 @@ import type { MapBuilder } from '@flagstone-engine/schema';
  * Causeways cross the salt marsh in the south (tag `marsh`, move cost 1.5)
  * to Reedbarrow and the Long Barrow. Adders lie on chalk patches off the
  * eastern road, away from the way to Brinebarrow. Mouths of barrows not
- * built yet are triggers that say "This barrow is not open."
+ * built yet say "This barrow is not open."; the others check the charter (R40).
  *
  * Rebuild: rm -r content/maps/downs && npx flagstone map script map-scripts/downs.ts
  */
@@ -78,16 +78,17 @@ export default (b: MapBuilder): string => {
 
   // Brinebarrow: a long mound with its mouth in the south face.
   m.rect(36, 25, 9, 6, MOUND);
-  m.set(BRINEBARROW_MOUTH.x, BRINEBARROW_MOUTH.y, MOUTH);
   // The other mounds. Reedbarrow and the Long Barrow open north onto their causeways.
   m.rect(28, 72, 9, 6, MOUND);
   m.rect(66, 18, 9, 6, MOUND);
   m.rect(96, 40, 9, 6, MOUND);
   m.rect(103, 11, 6, 7, MOUND).rect(112, 11, 6, 7, MOUND).rect(108, 11, 4, 7, MOUND);
   m.rect(84, 70, 5, 22, MOUND);
-  for (const [name, at] of Object.entries(MOUTHS)) {
+  // Every mouth is a trigger named `<barrow>_mouth`: the barrows module checks the charter (R40)
+  // and sends the taker in, or says the barrow is not open while its map is not built.
+  for (const [name, at] of Object.entries({ brinebarrow: BRINEBARROW_MOUTH, ...MOUTHS })) {
     m.set(at.x, at.y, MOUTH);
-    m.place({ id: `${name}_mouth`, type: 'trigger', x: at.x, y: at.y, props: { onEnter: 'barrowtakers:barrow_not_open' } });
+    m.place({ id: `${name}_mouth`, type: 'trigger', x: at.x, y: at.y, props: { onEnter: 'barrowtakers:barrow_mouth' } });
   }
 
   // The Takers' Stone at the fork, and the adders.
@@ -102,13 +103,6 @@ export default (b: MapBuilder): string => {
     x: MARROWBY_GATE.x,
     y: MARROWBY_GATE.y,
     props: { to: { map: 'barrowtakers:marrowby', x: 61, y: 27 } },
-  });
-  m.place({
-    id: 'brinebarrow_mouth',
-    type: 'portal',
-    x: BRINEBARROW_MOUTH.x,
-    y: BRINEBARROW_MOUTH.y,
-    props: { to: { map: 'barrowtakers:brinebarrow', x: 24, y: 36 } },
   });
   return 'Built the Downs.';
 };

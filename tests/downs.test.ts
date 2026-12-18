@@ -1,10 +1,13 @@
 import { fileURLToPath } from 'node:url';
+import type {} from '@flagstone-engine/flags/shared';
 import { NpcTag } from '@flagstone-engine/npc/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { type MapInstance, Position } from '@flagstone-engine/sim';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { ADDER_PATCHES, MOUTHS } from '../map-scripts/downs.ts';
+import { ADDER_PATCHES, BEFORE_BRINEBARROW, BRINEBARROW_MOUTH, MOUTHS } from '../map-scripts/downs.ts';
+import type {} from '../modules/barrows/shared.ts';
+import { party } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const R = (n: string) => `barrowtakers:${n}`;
@@ -51,4 +54,26 @@ scenario('the mouths of barrows not built yet say "This barrow is not open."', a
   await ann.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });
   await ann.waitFor(() => ann.heard().some((l) => l.text === 'This barrow is not open.'), { what: 'the closed mouth', timeoutTicks: 40 });
   expect(ann.mapId()).toBe(R('downs'));
+});
+
+scenario('a taker without a charter is refused at the Brinebarrow mouth with the R40 line, while their chartered party member goes in (R40)', async (t) => {
+  const world = await t.startGame(game);
+  const flags = world.server.modules.use('flags');
+  const [ann, bob] = await world.bots('ann', 'bob');
+  await party(world, ann, bob);
+  flags.set(bob.self().id as EntityId, 'charter_tier', 1);
+  for (const b of [ann, bob]) world.command(`teleport ${b.self().name} ${BEFORE_BRINEBARROW.x + (b === ann ? 0 : 1)} ${BEFORE_BRINEBARROW.y} 0 barrowtakers:downs`);
+  await ann.waitFor(() => ann.mapId() === R('downs') && bob.mapId() === R('downs'), { what: 'the Downs' });
+  await world.advance({ ticks: 2 });
+
+  await ann.intent('core:moveTo', { ...BRINEBARROW_MOUTH, floor: 0 });
+  await ann.waitFor(() => ann.heard().some((l) => l.text === 'Your charter does not run that far, taker.'), { what: 'the refusal', timeoutTicks: 40 });
+  expect(ann.mapId()).toBe(R('downs'));
+  await ann.intent('core:moveTo', { x: BEFORE_BRINEBARROW.x - 1, y: BEFORE_BRINEBARROW.y, floor: 0 });
+  await world.advance({ seconds: 1 });
+
+  await bob.intent('core:moveTo', { ...BRINEBARROW_MOUTH, floor: 0 });
+  await bob.waitFor(() => bob.mapId() === R('brinebarrow'), { what: 'Brinebarrow', timeoutTicks: 40 });
+  expect(bob.heard().some((l) => l.text.includes('charter'))).toBe(false);
+  expect(world.server.modules.use('barrows').config.charterRefused).toBe('Your charter does not run that far, taker.');
 });

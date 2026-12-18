@@ -23,6 +23,9 @@ export async function party(world: TestWorld, leader: Bot, ...others: Bot[]): Pr
 
 /** Teleports a bot to the tile in front of the Brinebarrow mouth and walks it in. */
 export async function enterBrinebarrow(world: TestWorld, bot: Bot): Promise<void> {
+  // The mouth wants a charter (R40); tests that are not about the charter hand one out.
+  const flags = world.server.modules.use('flags');
+  if (flags.get(bot.self().id as EntityId, 'charter_tier') < 1) flags.set(bot.self().id as EntityId, 'charter_tier', 1);
   const here = bot.self();
   if (bot.mapId() !== 'barrowtakers:downs' || here.x !== 40 || here.y !== 31)
     world.command(`teleport ${bot.self().name} 40 31 0 barrowtakers:downs`);
