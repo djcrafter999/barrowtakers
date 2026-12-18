@@ -1,12 +1,30 @@
 {
   "width": 64,
   "height": 56,
-  "floors": [0],
-  "tilesets": ["barrowtakers:bt-tiles"],
+  "floors": [
+    0
+  ],
+  "tilesets": [
+    "barrowtakers:bt-tiles"
+  ],
   "layers": [
     {
       "id": "ground",
       "pass": "ground"
     }
-  ]
+  ],
+  "properties": {
+    "place": {
+      "name": "Marrowby",
+      "areas": [
+        {
+          "name": "Market Cross",
+          "x": 24,
+          "y": 21,
+          "width": 16,
+          "height": 13
+        }
+      ]
+    }
+  }
 }

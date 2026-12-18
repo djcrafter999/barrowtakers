@@ -27,6 +27,12 @@ R42-R44). It grows issue by issue; what it does now:
   adds half its value. Dialogue condition `commissioned {family}`
   (Quennell's and Tallow's lines). Commands: `curses:commissions`
   (player) and `curses:market roll` (admin).
+- **R43 hawk:** `curses:hawk <slot> <price>` (role player; slots from 1)
+  posts "<player> hawks <relic> (<Family>, weight w, rank r) for <price>
+  groats at <place>." to everyone, once per 60 s per character. Empty
+  slots, non-relics and a missing price are refused without spending
+  the minute. The place is the first area of the map property `place`
+  the player stands in, else its `name`, else the map id in words.
 - **R42 trade:** relics trade like any item (the kit's trade module with
   defaults). The swap's own bag changes re-evaluate both sides, and
   `trade:completed` evaluates both again, so statuses, Leaden walking

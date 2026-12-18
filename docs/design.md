@@ -286,7 +286,10 @@ Each rule is enforced by config or a script and has a scenario test (see
 - **R43** `/hawk <bag slot> <price>` posts one global system line:
   "<player> hawks <relic> (<family>, weight <w>, rank <r>) for <price>
   groats at <place>." It is refused for empty slots and non-relic
-  items, and allowed once per 60 s per player.
+  items, and allowed once per 60 s per player. Bag slots count from 1.
+  The place is a named area of the map (the Market Cross square) or
+  else the map's name (map property `place`). A clean relic reads
+  "(clean, once <family>)" instead of family, weight and rank.
 - **R44** Gaining or losing a curse family shows a system line to the
   carrier ("The Gull Brooch's curse settles on you: Leaden." /
   "Leaden lifts."). Only a change to the bag or to what is worn speaks

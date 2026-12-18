@@ -826,6 +826,51 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     },
   });
 
+  // ---- R43: /hawk <bag slot> <price> ----
+  /** Where a player stands, for the hawk line: a named area of the map, else the map's name. */
+  const placeOf = (id: EntityId): string => {
+    const instance = world.instanceOf(id);
+    const at = instance?.entities.get(id, Position);
+    const place = instance?.map.meta.properties?.place as { name: string; areas?: { name: string; x: number; y: number; width: number; height: number }[] } | undefined;
+    const area = place?.areas?.find((a) => at !== undefined && at.x >= a.x && at.x < a.x + a.width && at.y >= a.y && at.y < a.y + a.height);
+    if (area !== undefined) return area.name;
+    if (place !== undefined) return place.name;
+    const name = (instance?.map.id ?? '').split(':')[1] ?? '';
+    return name.split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  };
+  /** World tick of each character's last hawk. */
+  const lastHawk = new Map<number, number>();
+  const hawk = (who: string, slotText: string, priceText: string): { ok: boolean; output: string } => {
+    const p = ctx.findPlayer(who);
+    if (p === undefined || !p.online) return { ok: false, output: 'Only a taker in the world can hawk.' };
+    const slot = Number(slotText);
+    const price = Number(priceText);
+    if (slotText === '' || priceText === '' || !Number.isInteger(slot) || slot < 1 || !Number.isInteger(price) || price < 0)
+      return { ok: false, output: 'Usage: /curses:hawk <bag slot, from 1> <price in groats>' };
+    const stack = slots(p.entity)[slot - 1];
+    if (stack === null || stack === undefined) return { ok: false, output: `Bag slot ${slot} is empty.` };
+    const def = inventory.item(stack.item);
+    const info = relicInfo(def?.tags);
+    if (info === undefined) return { ok: false, output: `Only relics are hawked, and the ${def?.name ?? stack.item} is no relic.` };
+    const last = lastHawk.get(p.characterId);
+    const wait = last === undefined ? 0 : last + world.ticksFor(config.hawkEveryMs) - world.tick;
+    if (wait > 0) return { ok: false, output: `Your voice needs a rest: hawk again in ${Math.ceil((wait * 1000) / world.tickRate / 1000)} s.` };
+    lastHawk.set(p.characterId, world.tick);
+    const family = info.family ?? familyOfClean(stack.item);
+    const what = info.cursed
+      ? `(${family === undefined ? 'cursed' : familyName(family)}, weight ${info.weight}, rank ${info.rank})`
+      : `(clean${family === undefined ? '' : `, once ${familyName(family)}`})`;
+    chat.system(`${p.name} hawks ${def?.name ?? stack.item} ${what} for ${price} groats at ${placeOf(p.entity)}.`, 'all');
+    return { ok: true, output: 'Hawked.' };
+  };
+  ctx.command({
+    name: 'curses:hawk',
+    role: 'player',
+    usage: '<bag slot> <price>',
+    description: 'Calls a relic in your bag for sale to every taker, once a minute (R43).',
+    run: ([slot = '', price = ''], actor) => hawk(actor.name, slot, price),
+  });
+
   return {
     config,
     carried,

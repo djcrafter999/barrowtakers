@@ -1,8 +1,12 @@
 {
   "width": 128,
   "height": 96,
-  "floors": [0],
-  "tilesets": ["barrowtakers:bt-tiles"],
+  "floors": [
+    0
+  ],
+  "tilesets": [
+    "barrowtakers:bt-tiles"
+  ],
   "layers": [
     {
       "id": "ground",
@@ -17,6 +21,10 @@
       "ashbarrow": 2,
       "twinbarrow": 3,
       "long_barrow": 3
+    },
+    "place": {
+      "name": "the Downs",
+      "areas": []
     }
   }
 }
