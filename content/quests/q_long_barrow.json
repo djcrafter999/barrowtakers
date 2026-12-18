@@ -1,0 +1,16 @@
+{
+  "name": "The Long Barrow",
+  "description": "The knocking comes from the Long Barrow, the oldest mound on the Downs. Mother Hessel wants someone to walk its processional way all the way down to the Lid, and see who is keeping watch there.",
+  "requires": { "quests": ["barrowtakers:q_who_whispers"] },
+  "stages": [
+    {
+      "text": "Walk the Long Barrow down to the Lid chamber.",
+      "objectives": [{ "custom": "reach_lid_reached", "text": "Reach the Lid" }]
+    },
+    {
+      "text": "Speak to whoever waits at the Lid.",
+      "objectives": [{ "talk": "barrowtakers:wenna", "text": "Talk to Wenna at the Lid" }]
+    }
+  ],
+  "rewards": { "xp": 1500 }
+}

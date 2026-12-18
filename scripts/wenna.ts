@@ -21,3 +21,6 @@ export const wennaShrine = defineScript<{ entity: EntityId; trigger: string }>('
   const inside = [...ctx.instance.entities.with(PlayerControlled)];
   ctx.use('chat').system('The ash on the altar stirs, and a woman is sitting there who was not there before.', inside);
 });
+
+/** Dialogue condition: the speaker is in the Long Barrow, so this is Wenna at the Lid, not at her shrine. */
+export const atTheLid = defineScript<{ player: EntityId }>('barrowtakers:at_the_lid', (ctx) => ctx.instance.mapId === 'barrowtakers:long_barrow');

@@ -245,6 +245,25 @@
           "to": "whispers_told"
         },
         {
+          "text": "Where is the knocking coming from?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_long_barrow"
+            }
+          ],
+          "to": "long_offer"
+        },
+        {
+          "text": "About the Long Barrow.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_long_barrow",
+              "is": "active"
+            }
+          ],
+          "to": "long_wait"
+        },
+        {
           "text": "Not today."
         }
       ]
@@ -467,6 +486,17 @@
     },
     "whispers_told": {
       "text": "Saelred. Tell the Reeve, and watch his face."
+    },
+    "long_offer": {
+      "text": "The Long Barrow. The oldest mound on the Downs, and the only one the barrow-wives never let us dig. Saelred is in there, and the names you've been washing out of his kin are going down to him. Walk it to the bottom, {player}, to the Lid. Somebody is keeping watch down there. I want to know who.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_long_barrow"
+        }
+      ]
+    },
+    "long_wait": {
+      "text": "The Long Barrow, all the way down to the Lid. Three floors, and every one of them walked end to end. Take friends. And when you meet whoever waits there, be polite."
     }
   }
 }
