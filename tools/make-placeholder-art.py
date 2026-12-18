@@ -264,6 +264,9 @@ ICONS = [
     ("burial_chain", "chain", FAMILY["leaden"]),
     ("saelred_knock", "rings", "#6a5a4a"),
     ("deafened", "hush", "#8a7a9a"),
+    # The crown halves (M5)
+    ("crown_half_sun", "crown_half", "#e0c050"),
+    ("crown_half_moon", "crown_half", "#c8c8e0"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [
@@ -273,6 +276,7 @@ RELICS = [
     "ash_ring", "ember_bowl", "char_knife", "cinder_beads", "smoke_glass", "eadric_gauntlet",
     "twin_rings", "split_coin", "brother_blade", "shared_cup", "two_faced_mask", "twin_circlets",
     "nail_bracelet", "lid_tablet", "last_breath_flask", "unrung_bell", "burial_chain",
+    "crown_half_sun", "crown_half_moon",
 ]
 
 
@@ -491,6 +495,13 @@ def icon(d, x0, y0, kind, colour, ground=None):
         d.ellipse([x0 + 9, y0 + 11, x0 + 13, y0 + 15], fill=k)
         d.ellipse([x0 + 19, y0 + 11, x0 + 23, y0 + 15], fill=k)
         d.arc([x0 + 10, y0 + 16, x0 + 22, y0 + 24], 20, 160, fill=k, width=2)
+    elif kind == "crown_half":
+        left = colour == "#e0c050"
+        xs = (4, 16) if left else (16, 28)
+        d.rectangle([x0 + xs[0], y0 + 16, x0 + xs[1], y0 + 25], fill=c, outline=k)
+        for px in range(xs[0], xs[1], 6):
+            d.polygon([(x0 + px, y0 + 16), (x0 + px + 3, y0 + 7), (x0 + px + 6, y0 + 16)], fill=c, outline=k)
+        d.line([x0 + 16, y0 + 6, x0 + 16, y0 + 27], fill=k, width=2)
     elif kind == "book":
         d.rectangle([x0 + 6, y0 + 5, x0 + 26, y0 + 27], fill=c, outline=k)
         d.rectangle([x0 + 8, y0 + 7, x0 + 24, y0 + 25], outline="#c9a54a")
