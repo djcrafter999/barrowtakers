@@ -46,7 +46,12 @@ tall, with walk, attack (slash), death (hurt) and rise (death backwards)
 in four directions (`tools/build-sprites.py`); small creatures from
 Dungeon Crawl and LPC (one drawn facing, mirrored for the other side,
 with a two-frame step: no free 32 px set has four-way crabs, moths or
-rats). Everything is recoloured to the palette above.
+rats). Icons are game-icons.net glyphs on a dark iron tile
+(`tools/build-icons.py`): the six curse families differ by shape (anvil,
+drop, teeth, broken blade, eye, lips) as well as colour, cursed relics
+take their family's colour, and a clean twin shares its relic's glyph in
+bone with a salt-white rim. Everything is recoloured to the palette
+above.
 
 ## Asset list
 
