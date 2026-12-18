@@ -479,7 +479,7 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 | Reedbarrow (`barrowtakers:reedbarrow`) | 0, -1 | Tier 1 drowned barrow of the Reed Queen | perParty | Downs |
 | Houndbarrow (`barrowtakers:houndbarrow`) | 0, -1 | Tier 2 kennel barrow of the Hound-Lord: the Long Run across floor 0 with barred pens either side (kennel bars block walking, not sight), kennels on -1, the Kennel Throne at the deepest point | perParty | Downs |
 | Ashbarrow (`barrowtakers:ashbarrow`) | 0, -1 | Tier 2 burned barrow of Eadric Ashhand: the Burned Hall drifted with ash (move cost 1.25) on floor 0; on -1 Wenna's shrine (trigger `wenna_shrine`), the Hasket vault behind a seal-stone, and the Hearth Throne between two hearths | perParty | Downs |
-| Twinbarrow (`barrowtakers:twinbarrow`) | 0, -1 | Tier 3 mirrored barrow of the Twin Kings | perParty | Downs |
+| Twinbarrow (`barrowtakers:twinbarrow`) | 0, -1 | Tier 3 mirrored barrow of the Twin Kings: two wings, each the mirror of the other across the middle column, part at the Parting on floor 0 and meet again on -1 at the Meeting Court (the guardian's) and the Twin Thrones, a dais for each king; each wing has its own stairs and two vaults behind seal-stones (mirror-floor tiles, a seam of old floor down the middle) | perParty | Downs |
 | The Long Barrow (`barrowtakers:long_barrow`) | 0, -1, -2 | Tier 3 barrow of Saelred the Unburied | perParty | Downs |
 
 Renders of the built maps are in `docs/maps/` (refreshed when a map

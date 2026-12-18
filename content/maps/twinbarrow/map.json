@@ -1,0 +1,53 @@
+{
+  "width": 64,
+  "height": 48,
+  "floors": [0, -1],
+  "tilesets": ["barrowtakers:bt-tiles"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "instancePolicy": "perParty",
+  "properties": {
+    "barrow": {
+      "tier": 3,
+      "king": "barrowtakers:osred_risen",
+      "guardian": "barrowtakers:twin_guardian",
+      "guardianSpot": {
+        "x": 32,
+        "y": 24,
+        "floor": -1
+      },
+      "throneSpot": {
+        "x": 27,
+        "y": 5,
+        "floor": -1
+      },
+      "entry": {
+        "x": 32,
+        "y": 43,
+        "floor": 0
+      },
+      "wight": "barrowtakers:mirror_wight",
+      "earthfall": [
+        {
+          "x": 31,
+          "y": 34,
+          "floor": 0
+        },
+        {
+          "x": 32,
+          "y": 34,
+          "floor": 0
+        },
+        {
+          "x": 33,
+          "y": 34,
+          "floor": 0
+        }
+      ]
+    }
+  }
+}
