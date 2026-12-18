@@ -48,6 +48,10 @@
     "#curses": {
       "browser": "./modules/curses/client.ts",
       "default": "./modules/curses/server.ts"
+    },
+    "#barrows": {
+      "browser": "./modules/barrows/client.ts",
+      "default": "./modules/barrows/server.ts"
     }
   }
 }

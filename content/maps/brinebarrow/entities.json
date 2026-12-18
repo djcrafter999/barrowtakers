@@ -1,0 +1,20 @@
+[
+  {"id":"stairs_down","type":"stairs","x":24,"y":4,"props":{"to":{"floor":-1,"x":24,"y":5}}},
+  {"id":"stairs_up","type":"stairs","x":24,"y":4,"floor":-1,"props":{"to":{"floor":0,"x":24,"y":5}}},
+  {"id":"grave_20_32","type":"grave","x":20,"y":32},
+  {"id":"grave_28_32","type":"grave","x":28,"y":32},
+  {"id":"grave_17_16","type":"grave","x":17,"y":16},
+  {"id":"grave_31_22","type":"grave","x":31,"y":22},
+  {"id":"grave_4_16","type":"grave","x":4,"y":16},
+  {"id":"grave_10_22","type":"grave","x":10,"y":22},
+  {"id":"grave_38_22","type":"grave","x":38,"y":22},
+  {"id":"grave_44_16","type":"grave","x":44,"y":16},
+  {"id":"grave_4_4","type":"grave","x":4,"y":4},
+  {"id":"grave_44_4","type":"grave","x":44,"y":4},
+  {"id":"grave_21_4","type":"grave","x":21,"y":4},
+  {"id":"grave_b5_10","type":"grave","x":5,"y":10,"floor":-1},
+  {"id":"grave_b28_17","type":"grave","x":28,"y":17,"floor":-1},
+  {"id":"grave_b20_35","type":"grave","x":20,"y":35,"floor":-1},
+  {"id":"mouth","type":"portal","x":24,"y":38,"props":{"to":{"map":"barrowtakers:downs","x":40,"y":31}}},
+  {"id":"entry","type":"spawn_point","x":24,"y":36}
+]

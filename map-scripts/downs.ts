@@ -52,6 +52,12 @@ export default (b: MapBuilder): string => {
     y: MARROWBY_GATE.y,
     props: { to: { map: 'barrowtakers:marrowby', x: 61, y: 27 } },
   });
-  // The mouth's portal into the barrow is placed with Brinebarrow (#4).
+  m.place({
+    id: 'brinebarrow_mouth',
+    type: 'portal',
+    x: BRINEBARROW_MOUTH.x,
+    y: BRINEBARROW_MOUTH.y,
+    props: { to: { map: 'barrowtakers:brinebarrow', x: 24, y: 36 } },
+  });
   return 'Built the Downs (M1 part).';
 };
