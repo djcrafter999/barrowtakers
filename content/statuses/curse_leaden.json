@@ -1,0 +1,11 @@
+{
+  "name": "Leaden",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "leaden"
+  },
+  "durationMs": 600000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "persist": false
+}

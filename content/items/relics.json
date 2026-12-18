@@ -1,0 +1,165 @@
+[
+  {
+    "id": "brine_torc",
+    "name": "Tide-Torc",
+    "description": "A twisted torc of sea-green bronze, cold and wet to the touch however long it is kept dry. From the barrow of Hrothmund the Salt-King. Brine: your health is lower. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "brine_torc",
+    "tags": [
+      "relic",
+      "cursed",
+      "brine",
+      "weight1"
+    ],
+    "value": 40
+  },
+  {
+    "id": "gull_brooch",
+    "name": "Gull Brooch",
+    "description": "A silver brooch in the shape of a gull, far heavier than it looks. From the barrow of Hrothmund the Salt-King. Leaden: you walk slower. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "gull_brooch",
+    "tags": [
+      "relic",
+      "cursed",
+      "leaden",
+      "weight1"
+    ],
+    "value": 35
+  },
+  {
+    "id": "whalebone_comb",
+    "name": "Whalebone Comb",
+    "description": "A long comb of whalebone; its teeth are sharper than a comb's should be. From the barrow of Hrothmund the Salt-King. Gnawing: it gnaws at your health. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "whalebone_comb",
+    "tags": [
+      "relic",
+      "cursed",
+      "gnawing",
+      "weight1"
+    ],
+    "value": 30
+  },
+  {
+    "id": "drowned_cup",
+    "name": "Drowned Cup",
+    "description": "A drinking cup green with brine; whatever is poured into it tastes of the sea. From the barrow of Hrothmund the Salt-King. Feeble: your blows are weaker. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "drowned_cup",
+    "tags": [
+      "relic",
+      "cursed",
+      "feeble",
+      "weight1"
+    ],
+    "value": 45
+  },
+  {
+    "id": "sea_glass_eye",
+    "name": "Sea-Glass Eye",
+    "description": "A ball of sea-glass with a pupil in it that follows the dead. From the barrow of Hrothmund the Salt-King. Wightsworn: the dead come for you, and you hit harder. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "sea_glass_eye",
+    "tags": [
+      "relic",
+      "cursed",
+      "wightsworn",
+      "weight1"
+    ],
+    "value": 50
+  },
+  {
+    "id": "hrothmund_helm",
+    "name": "Salt-King's Helm",
+    "description": "The Salt-King's own helm, crusted with salt. It wants to go back to his head. From the barrow of Hrothmund the Salt-King. Brine: your health is lower. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hrothmund_helm",
+    "tags": [
+      "relic",
+      "cursed",
+      "brine",
+      "weight3",
+      "grasping"
+    ],
+    "value": 400
+  },
+  {
+    "id": "brine_torc_clean",
+    "name": "Tide-Torc (cleansed)",
+    "description": "A twisted torc of sea-green bronze, cold and wet to the touch however long it is kept dry. Cleansed at the Saltwell; it was Hrothmund the Salt-King's. It whispered the name Saltfather.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "brine_torc_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "hrothmund"
+    ],
+    "value": 40
+  },
+  {
+    "id": "gull_brooch_clean",
+    "name": "Gull Brooch (cleansed)",
+    "description": "A silver brooch in the shape of a gull, far heavier than it looks. Cleansed at the Saltwell; it was Hrothmund the Salt-King's. It whispered the name Gull-Counter.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "gull_brooch_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "hrothmund"
+    ],
+    "value": 35
+  },
+  {
+    "id": "whalebone_comb_clean",
+    "name": "Whalebone Comb (cleansed)",
+    "description": "A long comb of whalebone; its teeth are sharper than a comb's should be. Cleansed at the Saltwell; it was Hrothmund the Salt-King's. It whispered the name Hroth.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "whalebone_comb_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "hrothmund"
+    ],
+    "value": 30
+  },
+  {
+    "id": "drowned_cup_clean",
+    "name": "Drowned Cup (cleansed)",
+    "description": "A drinking cup green with brine; whatever is poured into it tastes of the sea. Cleansed at the Saltwell; it was Hrothmund the Salt-King's. It whispered the name Wavebreaker.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "drowned_cup_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "hrothmund"
+    ],
+    "value": 45
+  },
+  {
+    "id": "sea_glass_eye_clean",
+    "name": "Sea-Glass Eye (cleansed)",
+    "description": "A ball of sea-glass with a pupil in it that follows the dead. Cleansed at the Saltwell; it was Hrothmund the Salt-King's. It whispered the name First of the Shore.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "sea_glass_eye_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "hrothmund"
+    ],
+    "value": 50
+  },
+  {
+    "id": "hrothmund_helm_clean",
+    "name": "Salt-King's Helm (cleansed)",
+    "description": "The Salt-King's own helm, crusted with salt. It wants to go back to his head. Cleansed at the Saltwell; it was Hrothmund the Salt-King's. It held no name.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hrothmund_helm_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "hrothmund"
+    ],
+    "value": 400
+  }
+]

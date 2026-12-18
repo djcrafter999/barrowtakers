@@ -1,0 +1,17 @@
+{
+  "name": "Feeble",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "feeble"
+  },
+  "durationMs": 600000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "persist": false,
+  "modifiers": [
+    {
+      "target": "attack",
+      "mul": -0.15
+    }
+  ]
+}

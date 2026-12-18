@@ -108,6 +108,136 @@ def draw(d, x0, y0, base, pattern, i):
             d.arc([x0 + 16, y0 + y + 3, x0 + 28, y0 + y + 9], 200, 340, fill=light)
 
 
+# Item and status icons, one 32 x 32 frame each: (animation name, drawing, colour).
+FAMILY = {
+    "leaden": "#8c8c8c",
+    "brine": "#3f7fd0",
+    "gnawing": "#d03a3a",
+    "feeble": "#b0643a",
+    "wightsworn": "#b8f0b0",
+    "whispering": "#9a5ad0",
+}
+ICONS = [
+    ("leaden", "anvil", FAMILY["leaden"]),
+    ("brine", "drop", FAMILY["brine"]),
+    ("gnawing", "teeth", FAMILY["gnawing"]),
+    ("feeble", "blade", FAMILY["feeble"]),
+    ("wightsworn", "eye", FAMILY["wightsworn"]),
+    ("whispering", "mouth", FAMILY["whispering"]),
+    ("grasping", "hand", "#e0d0a0"),
+    ("brine_torc", "torc", FAMILY["brine"]),
+    ("gull_brooch", "brooch", FAMILY["leaden"]),
+    ("whalebone_comb", "comb", FAMILY["gnawing"]),
+    ("drowned_cup", "cup", FAMILY["feeble"]),
+    ("sea_glass_eye", "eye", FAMILY["wightsworn"]),
+    ("hrothmund_helm", "helm", FAMILY["brine"]),
+    ("tonic", "flask", "#c03050"),
+    ("chilled", "flake", "#a0d8f0"),
+    ("grasp", "hand", "#b8f0b0"),
+    ("spray", "drop", "#e8f4ff"),
+]
+
+
+def icon(d, x0, y0, kind, colour, ground=None):
+    if ground is not None:
+        d.ellipse([x0 + 1, y0 + 1, x0 + 30, y0 + 30], fill=ground)
+    c, k = colour, "#1a1a1a"
+    if kind == "anvil":
+        d.polygon([(x0 + 5, y0 + 10), (x0 + 27, y0 + 10), (x0 + 22, y0 + 16), (x0 + 10, y0 + 16)], fill=c, outline=k)
+        d.rectangle([x0 + 13, y0 + 16, x0 + 19, y0 + 22], fill=c, outline=k)
+        d.rectangle([x0 + 8, y0 + 22, x0 + 24, y0 + 26], fill=c, outline=k)
+    elif kind == "drop":
+        d.polygon([(x0 + 16, y0 + 4), (x0 + 9, y0 + 18), (x0 + 23, y0 + 18)], fill=c)
+        d.ellipse([x0 + 9, y0 + 12, x0 + 23, y0 + 27], fill=c, outline=k)
+    elif kind == "teeth":
+        d.rectangle([x0 + 5, y0 + 9, x0 + 27, y0 + 23], fill="#f0e8e0", outline=c, width=3)
+        for x in range(8, 26, 5):
+            d.polygon([(x0 + x, y0 + 11), (x0 + x + 4, y0 + 11), (x0 + x + 2, y0 + 16)], fill=c)
+    elif kind == "blade":
+        d.polygon([(x0 + 6, y0 + 26), (x0 + 24, y0 + 6), (x0 + 27, y0 + 9), (x0 + 9, y0 + 28)], fill=c, outline=k)
+        d.line([x0 + 14, y0 + 15, x0 + 18, y0 + 20], fill=k, width=2)
+    elif kind == "eye":
+        d.ellipse([x0 + 3, y0 + 9, x0 + 28, y0 + 23], fill="#f4f4ec", outline=k)
+        d.ellipse([x0 + 11, y0 + 10, x0 + 21, y0 + 22], fill=c, outline=k)
+        d.ellipse([x0 + 14, y0 + 13, x0 + 18, y0 + 19], fill=k)
+    elif kind == "mouth":
+        d.ellipse([x0 + 6, y0 + 9, x0 + 26, y0 + 25], fill=c, outline=k)
+        d.ellipse([x0 + 11, y0 + 13, x0 + 21, y0 + 21], fill=k)
+    elif kind == "hand":
+        d.rectangle([x0 + 9, y0 + 14, x0 + 23, y0 + 27], fill=c, outline=k)
+        for x in (9, 13, 17, 21):
+            d.rectangle([x0 + x, y0 + 5, x0 + x + 2, y0 + 14], fill=c, outline=k)
+    elif kind == "torc":
+        d.arc([x0 + 5, y0 + 5, x0 + 27, y0 + 27], 300, 240, fill=c, width=4)
+        d.ellipse([x0 + 6, y0 + 20, x0 + 11, y0 + 25], fill=c, outline=k)
+        d.ellipse([x0 + 21, y0 + 20, x0 + 26, y0 + 25], fill=c, outline=k)
+    elif kind == "brooch":
+        d.ellipse([x0 + 6, y0 + 6, x0 + 26, y0 + 26], fill=c, outline=k, width=2)
+        d.line([x0 + 4, y0 + 24, x0 + 28, y0 + 8], fill="#d0d0d0", width=2)
+    elif kind == "comb":
+        d.rectangle([x0 + 5, y0 + 8, x0 + 27, y0 + 13], fill="#ece4d0", outline=k)
+        for x in range(6, 27, 3):
+            d.line([x0 + x, y0 + 13, x0 + x, y0 + 25], fill="#ece4d0")
+        d.rectangle([x0 + 5, y0 + 8, x0 + 27, y0 + 10], fill=c)
+    elif kind == "cup":
+        d.polygon([(x0 + 6, y0 + 6), (x0 + 26, y0 + 6), (x0 + 21, y0 + 18), (x0 + 11, y0 + 18)], fill=c, outline=k)
+        d.rectangle([x0 + 15, y0 + 18, x0 + 17, y0 + 24], fill=c)
+        d.rectangle([x0 + 10, y0 + 24, x0 + 22, y0 + 27], fill=c, outline=k)
+    elif kind == "helm":
+        d.pieslice([x0 + 5, y0 + 5, x0 + 27, y0 + 30], 180, 360, fill=c, outline=k)
+        d.rectangle([x0 + 5, y0 + 17, x0 + 27, y0 + 20], fill="#e8e0c0", outline=k)
+        d.rectangle([x0 + 15, y0 + 17, x0 + 17, y0 + 27], fill=c, outline=k)
+    elif kind == "flask":
+        d.rectangle([x0 + 13, y0 + 4, x0 + 19, y0 + 11], fill="#d8d0c0", outline=k)
+        d.ellipse([x0 + 7, y0 + 10, x0 + 25, y0 + 28], fill=c, outline=k)
+    elif kind == "flake":
+        for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
+            d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)
+
+
+# Creatures and town folk: one row of three 32 x 32 frames (idle, walk 1, walk 2).
+CREATURES = [
+    ("crab", "crab", "#c8643c"),
+    ("wight", "figure", "#c8d4d0"),
+    ("guardian", "figure", "#7aa0b0"),
+    ("king", "king", "#d8e4ec"),
+    ("cist", "box", "#8a7a5a"),
+    ("seal_stone", "slab", "#9a958a"),
+    ("townsfolk", "figure", "#a0784a"),
+    ("reeve", "figure", "#5a3a7a"),
+    ("hessel", "figure", "#e8e4d4"),
+    ("tallow", "figure", "#5a5040"),
+    ("quennell", "figure", "#3a5a4a"),
+]
+
+
+def creature(d, x0, y0, kind, colour, frame):
+    k = "#141414"
+    bob = (0, -1, 1)[frame]
+    if kind == "crab":
+        d.ellipse([x0 + 8, y0 + 14 + bob, x0 + 24, y0 + 26 + bob], fill=colour, outline=k)
+        for s in (-1, 1):
+            cx = 16 + s * 10
+            d.ellipse([x0 + cx - 3, y0 + 10, x0 + cx + 3, y0 + 16], fill=colour, outline=k)
+        for x in (10, 13, 19, 22):
+            d.line([x0 + x, y0 + 25 + bob, x0 + x + (2 if frame == 1 else -2), y0 + 29], fill=k)
+    elif kind in ("figure", "king"):
+        d.ellipse([x0 + 11, y0 + 4 + bob, x0 + 21, y0 + 14 + bob], fill=colour, outline=k)
+        d.rectangle([x0 + 10, y0 + 14 + bob, x0 + 22, y0 + 25 + bob], fill=colour, outline=k)
+        step = (0, 2, -2)[frame]
+        d.line([x0 + 13, y0 + 25, x0 + 13 + step, y0 + 30], fill=k, width=2)
+        d.line([x0 + 19, y0 + 25, x0 + 19 - step, y0 + 30], fill=k, width=2)
+        if kind == "king":
+            d.polygon([(x0 + 10, y0 + 5 + bob), (x0 + 12, y0 + bob), (x0 + 16, y0 + 4 + bob), (x0 + 20, y0 + bob), (x0 + 22, y0 + 5 + bob)], fill="#c9a54a", outline=k)
+    elif kind == "box":
+        d.rectangle([x0 + 5, y0 + 12, x0 + 27, y0 + 27], fill=colour, outline=k)
+        d.rectangle([x0 + 4, y0 + 9, x0 + 28, y0 + 13], fill="#6a5a3a", outline=k)
+    elif kind == "slab":
+        d.rounded_rectangle([x0 + 6, y0 + 2, x0 + 26, y0 + 30], radius=4, fill=colour, outline=k)
+        d.line([x0 + 10, y0 + 10, x0 + 22, y0 + 22], fill=k)
+        d.line([x0 + 22, y0 + 10, x0 + 10, y0 + 22], fill=k)
+
+
 def main():
     cols = 8
     rows = (len(TILES) + cols - 1) // cols
@@ -119,6 +249,27 @@ def main():
     img.save("art-source/bt-tiles.png")
     for i, (name, *_rest) in enumerate(TILES):
         print(i, name)
+
+    # Icons: each cursed relic also has a clean frame (`<name>_clean`) with a salt-white rim.
+    frames = []
+    for name, kind, colour in ICONS:
+        frames.append((name, kind, colour, None))
+    for name, kind, colour in ICONS[7:13]:
+        frames.append((name + "_clean", kind, colour, "#f4f1e6"))
+    icons = Image.new("RGBA", (8 * T, ((len(frames) + 7) // 8) * T), (0, 0, 0, 0))
+    d = ImageDraw.Draw(icons)
+    for i, (name, kind, colour, ground) in enumerate(frames):
+        icon(d, (i % 8) * T, (i // 8) * T, kind, colour, ground)
+    icons.save("art-source/bt-icons.png")
+    print("icons:", ";".join(f"{n}={i}" for i, (n, *_r) in enumerate(frames)))
+
+    for name, kind, colour in CREATURES:
+        sheet = Image.new("RGBA", (3 * T, T), (0, 0, 0, 0))
+        d = ImageDraw.Draw(sheet)
+        for f in range(3):
+            creature(d, f * T, 0, kind, colour, f)
+        sheet.save(f"art-source/bt-{name}.png")
+    print("creatures:", " ".join(n for n, *_r in CREATURES))
 
 
 if __name__ == "__main__":

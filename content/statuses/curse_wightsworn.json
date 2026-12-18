@@ -1,0 +1,17 @@
+{
+  "name": "Wightsworn",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "wightsworn"
+  },
+  "durationMs": 600000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "persist": false,
+  "modifiers": [
+    {
+      "target": "attack",
+      "mul": 0.1
+    }
+  ]
+}
