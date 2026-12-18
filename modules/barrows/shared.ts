@@ -74,6 +74,12 @@ export const STAGES = [
 ] as const;
 export type StageName = (typeof STAGES)[number]['name'];
 
+/** The ambient loop a barrow plays at a stage (index into STAGES), or null outside barrows and once the king is laid. */
+export const ambienceFor = (stage: number, laid = false): string | null => {
+  const name = STAGES[stage]?.name;
+  return name === undefined || laid ? null : `barrowtakers:amb_${name.toLowerCase()}`;
+};
+
 /** Wake and stage of the barrow the player is in, sent to its client (the Wake bar). `stage` -1: not in a barrow. */
 export const WakeChanged = defineEvent({
   name: 'barrows:wake',

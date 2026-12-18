@@ -63,7 +63,7 @@ export default (b: MapBuilder): string => {
   m.rect(24, 21, 16, 13, COBBLES);
   m.set(31, 24, CROSS);
   // R43: a taker hawking from the square is "at Market Cross" (the curses module's `place` property).
-  m.props({ properties: { place: { name: 'Marrowby', areas: [{ name: 'Market Cross', x: 24, y: 21, width: 16, height: 13 }] } } });
+  m.props({ properties: { music: 'barrowtakers:music_marrowby', place: { name: 'Marrowby', areas: [{ name: 'Market Cross', x: 24, y: 21, width: 16, height: 13 }] } } });
 
   // The Lychgate yard, where takers wake; its gate opens east onto the high street.
   m.rect(2, 21, 11, 13, GRASS);

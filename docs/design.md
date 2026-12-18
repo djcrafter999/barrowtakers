@@ -411,7 +411,10 @@ from time, pickups, seal-stones and Whispering; changes stages; rises
 wights from graves; spawns the guardian and the king; seals and clears
 earthfall with the tile override layer; scales creature health by party
 size; drops relics on death; posts run summaries; checks the charter at
-each mouth. HUD widget: Wake bar with stage name.
+each mouth. HUD widget: Wake bar with stage name. Sound: a stinger once
+per stage entered, an ambience loop per stage on the client (quiet once
+Saelred is laid, when the Laying choir plays), knocks under the Lid; each
+map loops its own music (`music` property).
 
 ### Fights
 

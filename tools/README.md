@@ -68,3 +68,15 @@
   npx flagstone art sprite art-source/bt-icons.png --name bt-icons --frame 32x32 --anims "idle=13;<printed list>"
   npx flagstone art sprite art-source/bt-wight.png --name bt-wight --frame 32x32 --anims 'idle=0;walk=1-2@150'
   ```
+
+- **make-sounds.py** and **make-music.py** (M6) write the `.ogg` files in
+  `content/sounds/` straight away (Python with numpy, and ffmpeg with
+  libvorbis). `make-sounds.py` cuts and layers Kenney's CC0 Impact Sounds
+  and RPG Audio from `art-source/kenney/` with synthesis; `make-music.py`
+  is synthesis only (the map music, the Laying choir and the five Wake
+  ambiences, all loopable). Run either again to rebuild every file it
+  makes; the `.json` next to each sound is edited by hand.
+
+  ```
+  python3 tools/make-sounds.py && python3 tools/make-music.py
+  ```

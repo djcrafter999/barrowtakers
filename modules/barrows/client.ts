@@ -1,11 +1,28 @@
+import type {} from '@flagstone-engine/audio/client';
 import { defineClient } from '@flagstone-engine/client';
-import { barrowsModule, STAGES, WakeChanged } from './shared.ts';
+import { ambienceFor, barrowsModule, Kneeling, STAGES, WakeChanged } from './shared.ts';
 
 /** The Wake bar (design.md, UI): top centre inside barrows, the stage name in its colour. */
 export const barrows = defineClient(barrowsModule, (ctx) => {
   let wake: { wake: number; stage: number } = { wake: 0, stage: -1 };
+  // Each Wake stage has its own ambience under the map's music; it goes quiet once the king is laid.
+  let laid = false;
+  let ambience: string | null = null;
+  const setAmbience = () => {
+    const next = ambienceFor(wake.stage, laid);
+    if (next === ambience) return;
+    ambience = next;
+    if (ctx.has('audio')) ctx.use('audio').loop('barrow', next);
+  };
   ctx.on(WakeChanged, (e) => {
+    if (e.stage < 0) laid = false;
     wake = e;
+    setAmbience();
+  });
+  ctx.on(Kneeling, (e) => {
+    if (!e.laid) return;
+    laid = true;
+    setAmbience();
   });
   ctx.panel({
     id: 'barrows:wake',

@@ -128,3 +128,15 @@ Kenney's CC0 packs give the coins, wood, stone and bell impacts; the
 bells, whispers, drones, breath, rumble and the cracked horn are
 synthesised stand-ins for the Freesound picks, to be swapped for
 recordings under the same file names.
+
+Music and ambience (M6, #80) are made by `tools/make-music.py` as
+loopable stand-ins: a jig on fiddle with a pipe a quarter-tone sharp for
+Marrowby, wind and a slow pipe for the Downs, two sparse drones for the
+barrows (alternating by barrow), and a choir that resolves to silence for
+the Laying. Each map names its loop in the `music` property. Under it,
+the barrows client loops one ambience per Wake stage (`amb_sleeping` to
+`amb_wrath`, each the one before plus a layer), cross-fading on a stage
+change and going quiet when the player leaves or Saelred is laid; the
+server plays `music_laying` once when he is. The CC-BY tracks the plan
+named (Kevin MacLeod, Alexander Nakarada) and a recorded choir can
+replace these under the same file names.

@@ -10,10 +10,12 @@ import type {} from '@flagstone-engine/stats/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import type { TestWorld } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
+import type { Bot } from '@flagstone-engine/bots';
 import { LID_SPOT } from '../map-scripts/long_barrow.ts';
-import type {} from '../modules/barrows/shared.ts';
+import { ambienceFor } from '../modules/barrows/shared.ts';
 import type {} from '../modules/curses/shared.ts';
 import { unkillable } from './helpers.ts';
+import { atTheLid, beatDown, speak } from './laying-helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const R = (n: string) => `barrowtakers:${n}`;
@@ -127,4 +129,58 @@ scenario('coins at the fence, the market bell for a new market day, and a sound 
   }
   const callings = world.server.modules.use('callings');
   for (const c of Object.values(callings.config.callings)) for (const { skill } of c.skills) expect(cued.has(skill), skill).toBe(true);
+});
+
+/**
+ * The ambience the barrows client loops, replayed from what a bot heard: the same rule as
+ * modules/barrows/client.ts (ambienceFor of the last Wake stage, silent once the king is laid), repeats folded (#80).
+ */
+function ambienceHeard(bot: Bot) {
+  const out: (string | null)[] = [];
+  let stage = -1;
+  let laid = false;
+  for (const e of bot.events()) {
+    if (e.name === 'barrows:wake') {
+      stage = (e.data as { stage: number }).stage;
+      if (stage < 0) laid = false;
+    } else if (e.name === 'barrows:kneeling' && (e.data as { laid: boolean }).laid) laid = true;
+    else continue;
+    const a = ambienceFor(stage, laid)?.replace('barrowtakers:', '') ?? null;
+    if (out.at(-1) !== a) out.push(a);
+  }
+  return out;
+}
+
+scenario('every map loops its music; a barrow plays each Wake stage its ambience in turn, with one stinger each (#80, R33)', async (t) => {
+  for (const map of readdirSync(new URL('../content/maps', import.meta.url))) {
+    const music = JSON.parse(readFileSync(new URL(`../content/maps/${map}/map.json`, import.meta.url), 'utf8')).properties?.music as string;
+    expect(music, map).toMatch(/^barrowtakers:music_/);
+    expect(JSON.parse(readFileSync(new URL(`../content/sounds/${music.replace('barrowtakers:', '')}.json`, import.meta.url), 'utf8')).channel).toBe('music');
+  }
+  expect(ambienceFor(-1)).toBeNull();
+
+  const { world, ann, instance, barrows } = await unkillable(t, game);
+  const { ids } = audioLog(world);
+  for (const w of [30, 55, 80, 100]) {
+    barrows.set(instance, w);
+    await world.advance({ ticks: 2 });
+  }
+  expect(ambienceHeard(ann).filter((a) => a !== null)).toEqual(['sleeping', 'stirring', 'waking', 'risen', 'wrath'].map((s) => `amb_${s}`));
+  expect(ids().filter((i) => i.startsWith('stinger_'))).toEqual(['stinger_stirring', 'stinger_waking', 'stinger_risen', 'stinger_wrath']);
+  world.command('teleport ann 30 30 0 barrowtakers:marrowby');
+  await ann.waitFor(() => ann.mapId() === R('marrowby'), { what: 'Marrowby' });
+  await world.advance({ ticks: 2 });
+  expect(ambienceHeard(ann).at(-1)).toBeNull();
+});
+
+scenario('laying Saelred plays the Laying choir once and stills the barrow ambience (#80)', async (t) => {
+  const world = await t.startGame(game, { seed: 7 });
+  const { ids } = audioLog(world);
+  const { bots, saelred, lid } = await atTheLid(world, ['ann'], ['ann']);
+  const ann = bots[0] as Bot;
+  await beatDown(world, saelred);
+  expect((await speak(world, ann, lid)).ok).toBe(true);
+  await world.advance({ ticks: 4 });
+  expect(ids().filter((i) => i === 'music_laying')).toHaveLength(1);
+  expect(ambienceHeard(ann).slice(-2)).toEqual(['amb_wrath', null]);
 });
