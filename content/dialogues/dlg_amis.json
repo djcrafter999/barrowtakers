@@ -1,0 +1,59 @@
+{
+  "npc": "barrowtakers:brother_amis",
+  "start": [
+    {
+      "if": [
+        {
+          "flag": "met_amis",
+          "not": true
+        }
+      ],
+      "to": "first"
+    },
+    {
+      "to": "hello"
+    }
+  ],
+  "nodes": {
+    "first": {
+      "text": "You fell off the cart. They all do. Sit up slowly, {player}. This is the Lychgate; the living go out by the gate, and the dead come in by it. Old Pell on the Cross will point you at the Reeve.",
+      "do": [
+        {
+          "setFlag": "met_amis"
+        }
+      ],
+      "next": "hello"
+    },
+    "hello": {
+      "text": "Back again? Sit. You're paler than last time.",
+      "choices": [
+        {
+          "text": "What happens if I die down there?",
+          "to": "death"
+        },
+        {
+          "text": "What is this Ward everyone talks about?",
+          "to": "ward"
+        },
+        {
+          "text": "Who lies in your yard?",
+          "to": "yard"
+        },
+        {
+          "text": "I'm fine, Brother."
+        }
+      ]
+    },
+    "death": {
+      "text": "You wake here, on my slab, in five breaths or so, whole and cross. What you carried out of a barrow stays where you fell, on the floor of the mound, for a while. Go back for it with friends. Your Ward comes back with you as it left: dying does not mend it.",
+      "next": "hello"
+    },
+    "ward": {
+      "text": "It's your nerve. Every cursed piece in your bag leans on it, and the heavier the piece, the harder. Put the piece down and it comes back slowly; stand on the Saltwell floor and it comes back fast. Let it run out and something comes to take back what you're carrying. Don't let it run out.",
+      "next": "hello"
+    },
+    "yard": {
+      "text": "Takers, mostly. The ones who went back for one more piece. I keep their stones straight. It's what there is to do."
+    }
+  }
+}
