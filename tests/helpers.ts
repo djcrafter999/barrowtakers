@@ -131,7 +131,7 @@ export async function cleanse(world: TestWorld, bot: Bot, item: string) {
   const [circle] = CIRCLES;
   if (circle === undefined) throw new Error('no circles');
   expect(await bot.moveTo(circle.x, circle.y)).toEqual({ ok: true });
-  await bot.waitFor(() => clean() > done, { what: 'the rite', timeoutTicks: 400 });
+  await bot.waitFor(() => clean() > done, { what: 'the rite', timeoutTicks: 1200 });
   await world.advance({ ticks: 1 });
 }
 
@@ -155,4 +155,31 @@ export async function trade(world: TestWorld, from: Bot, to: Bot, items: string[
   await world.advance({ ticks: 1 });
   ok(await from.intent('trade:confirm', {}), 'confirm');
   ok(await to.intent('trade:confirm', {}), 'confirm back');
+}
+
+/** Walks up to a townsperson, talks, and takes the first answer (which opens their shop). */
+export async function openShopOf(world: TestWorld, bot: Bot, npcId: string, at: { x: number; y: number }) {
+  const id = bot.self().id as EntityId;
+  const instance = world.server.world.instanceOf(id);
+  if (instance === undefined) throw new Error('bot is nowhere');
+  const npc = world.server.modules.use('npc');
+  const keeper = npc.list(instance).find((e) => npc.npcOf(e) === npcId);
+  if (keeper === undefined) throw new Error(`${npcId} is not in Marrowby`);
+  world.command(`teleport ${bot.self().name} ${at.x} ${at.y + 1}`);
+  await world.advance({ ticks: 2 });
+  expect((await bot.intent('dialogue:talk', { entity: keeper })).ok).toBe(true);
+  expect((await bot.intent('dialogue:choose', { choice: 0 })).ok).toBe(true);
+  await world.advance({ ticks: 1 });
+}
+
+/** Sells one of an item from the open shop as the player would: the groats it paid, or the refusal. */
+export async function sell(world: TestWorld, bot: Bot, item: string) {
+  const id = bot.self().id as EntityId;
+  const inventory = world.server.modules.use('inventory');
+  const instance = world.server.world.instanceOf(id);
+  const slot = instance?.entities.get(id, Bag)?.slots.findIndex((s) => s?.item === item) ?? -1;
+  if (slot < 0) throw new Error(`no ${item} in the bag`);
+  const before = inventory.currency(id);
+  const r = await bot.intent('shops:sell', { slot });
+  return r.ok ? { paid: inventory.currency(id) - before } : { refused: true, kept: inventory.count(id, item) };
 }

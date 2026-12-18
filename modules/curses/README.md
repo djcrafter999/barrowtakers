@@ -11,6 +11,12 @@ R42-R44). It grows issue by issue; what it does now:
   stack, the carrier hears "The <relic>'s curse settles on you:
   <Family>."; when it takes the last, "<Family> lifts.". Map changes and
   respawns re-make the statuses silently.
+- **R13 Grasping:** a relic tagged `grasping` that leaves a living
+  player's bag and lands unowned on their tile (a drop) is taken off the
+  ground and given back in the same tick, with "The <relic> crawls back
+  into your pack." Trade, cleansing and the Claim take it without a
+  ground item, and R38's death drop is owned, so those keep it gone.
+  Tallow's shop lists every non-grasping cursed relic by id.
 - **R42 trade:** relics trade like any item (the kit's trade module with
   defaults). The swap's own bag changes re-evaluate both sides, and
   `trade:completed` evaluates both again, so statuses, Leaden walking
