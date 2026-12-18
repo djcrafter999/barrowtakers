@@ -1,0 +1,14 @@
+{
+  "name": "The Drowned Lamb (back room)",
+  "stock": [],
+  "buys": {
+    "items": [
+      "barrowtakers:brine_torc",
+      "barrowtakers:gull_brooch",
+      "barrowtakers:whalebone_comb",
+      "barrowtakers:drowned_cup",
+      "barrowtakers:sea_glass_eye"
+    ]
+  },
+  "sellRate": 0.35
+}

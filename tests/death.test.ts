@@ -23,7 +23,10 @@ scenario("a taker who dies in a barrow drops every relic on the death tile, owne
   if (instance === undefined) throw new Error('no instance');
   for (const r of ['gull_brooch', 'brine_torc', 'drowned_cup']) inventory.give(id, R(r), 1);
   inventory.give(id, R('tonic_small'), 1);
-  expect(await ann.moveTo(26, 34)).toEqual({ ok: true });
+  world.command('teleport ann 26 34 0'); // a walk there can be cut short by a crab
+  await world.advance({ ticks: 2 });
+  expect(world.server.world.instanceOf(id)).toBe(instance);
+  const tile = { ...instance.entities.get(id, Position) }; // where she dies
   stats.set(id, 'ward', 77);
   world.command('stats:set ann health 0');
   await world.advance({ ticks: 1 });
@@ -33,7 +36,7 @@ scenario("a taker who dies in a barrow drops every relic on the death tile, owne
     .filter(({ g }) => g?.item?.startsWith('barrowtakers:') === true);
   expect(ground.map(({ g }) => g?.item).sort()).toEqual([R('brine_torc'), R('drowned_cup'), R('gull_brooch')]);
   for (const { e, g } of ground) {
-    expect(instance.entities.get(e, Position)).toMatchObject({ x: 26, y: 34, floor: 0 });
+    expect(instance.entities.get(e, Position)).toMatchObject({ x: tile.x, y: tile.y, floor: tile.floor ?? 0 });
     expect([...(g?.owners ?? [])].sort()).toEqual(['ann', 'bob']);
     expect(g?.leftMs).toBe(600_000);
   }
@@ -42,7 +45,7 @@ scenario("a taker who dies in a barrow drops every relic on the death tile, owne
   await ann.waitFor(() => ann.mapId() === 'barrowtakers:marrowby', { what: 'the Lychgate', timeoutTicks: 200 });
   expect(stats.resource(ann.self().id as EntityId, 'ward')?.current).toBe(77);
   // A party member picks them up.
-  expect(await bob.moveTo(26, 34)).toEqual({ ok: true });
+  expect(await bob.moveTo(tile.x ?? 26, tile.y ?? 34)).toEqual({ ok: true });
   for (const { e } of ground) expect((await bob.intent('inventory:pickUp', { entity: e })).ok).toBe(true);
   expect(inventory.count(bob.self().id as EntityId, R('gull_brooch'))).toBe(1);
 });

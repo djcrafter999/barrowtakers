@@ -1,0 +1,22 @@
+{
+  "npc": "barrowtakers:corvin_tallow",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "Cursed? Love, everything's cursed. I just pay less for the honest ones. Got something heavy for me?",
+      "choices": [
+        { "text": "Show me what you'd pay.", "to": "shop" },
+        { "text": "What do you buy?", "to": "what" },
+        { "text": "Not today." }
+      ]
+    },
+    "what": {
+      "text": "Anything out of a barrow that still has strings on it, at a third and a bit. Not the big pieces that cling: I like my hands. And not the clean stuff. Quennell's up the street for that, if you like paying for paperwork.",
+      "next": "hello"
+    },
+    "shop": {
+      "text": "Don't tell me what it does. It's cheaper if I don't know.",
+      "do": [{ "openShop": "barrowtakers:shop_tallow" }]
+    }
+  }
+}
