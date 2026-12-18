@@ -135,28 +135,52 @@
       "frames": [31],
       "ms": 1000
     },
-    "brine_torc_clean": {
+    "sling_stone": {
       "frames": [32],
       "ms": 1000
     },
-    "gull_brooch_clean": {
+    "pepper_shot": {
       "frames": [33],
       "ms": 1000
     },
-    "whalebone_comb_clean": {
+    "tripline": {
       "frames": [34],
       "ms": 1000
     },
-    "drowned_cup_clean": {
+    "volley": {
       "frames": [35],
       "ms": 1000
     },
-    "sea_glass_eye_clean": {
+    "peppered": {
       "frames": [36],
       "ms": 1000
     },
-    "hrothmund_helm_clean": {
+    "tripped": {
       "frames": [37],
+      "ms": 1000
+    },
+    "brine_torc_clean": {
+      "frames": [38],
+      "ms": 1000
+    },
+    "gull_brooch_clean": {
+      "frames": [39],
+      "ms": 1000
+    },
+    "whalebone_comb_clean": {
+      "frames": [40],
+      "ms": 1000
+    },
+    "drowned_cup_clean": {
+      "frames": [41],
+      "ms": 1000
+    },
+    "sea_glass_eye_clean": {
+      "frames": [42],
+      "ms": 1000
+    },
+    "hrothmund_helm_clean": {
+      "frames": [43],
       "ms": 1000
     }
   }

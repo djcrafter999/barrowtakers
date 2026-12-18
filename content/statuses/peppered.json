@@ -1,0 +1,15 @@
+{
+  "name": "Peppered",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "peppered"
+  },
+  "durationMs": 6000,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "target": "attack",
+      "mul": -0.2
+    }
+  ]
+}

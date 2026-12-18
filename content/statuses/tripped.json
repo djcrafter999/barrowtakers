@@ -1,0 +1,12 @@
+{
+  "name": "Tripped",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "tripped"
+  },
+  "durationMs": 3000,
+  "stacking": "refresh",
+  "prevents": [
+    "move"
+  ]
+}
