@@ -107,9 +107,9 @@ north animations (`walk_south`, `idle_north`, ...), and one row becomes
 `idle` (frame 0) and `walk` (the row). A character sprite needs `idle` and
 `walk`. Items share a sheet and pick a frame with `"animation"`.
 
-The template's placeholder art is in `content/tilesets/placeholder-tileset.png`
-(12 tiles: grass, dirt, sand, floor, wall, water, tree, door, stairs up,
-stairs down, portal, roof) and `content/sprites/placeholder-*.png`.
+The template's placeholder art is gone (M6): tiles are the `bt-tiles*`
+sheets and sprites the `bt-*` sheets, built by the tools in `tools/`
+(see `tools/README.md`); `CREDITS.md` names every source.
 
 ### Maps
 
@@ -139,10 +139,11 @@ npx flagstone map place cave portal 1 10 --id to_town --props '{"to":{"map":"bar
 npx flagstone map check            # unreachable areas, blocked entities, bad portal targets
 ```
 
-The template's maps come from `map-scripts/world.ts`: running it again
-rebuilds them and drops anything placed with map commands. Either keep
-changing the script (its tile constants are the placeholder tileset's
-global IDs), or stop running it once you edit with commands.
+The game's maps come from `map-scripts/<map>.ts`: running one again
+(after moving its `content/maps/<map>/` folder aside, since a script
+will not overwrite a map) rebuilds it and drops anything placed with
+map commands. Keep changing the scripts rather than editing maps with
+commands.
 
 Placed entity types (`npx flagstone docs entities`): `spawn_point`,
 `portal` (`to: {map, x, y}`), `stairs`, `trigger` (`onEnter`: a script
