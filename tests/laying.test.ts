@@ -11,9 +11,9 @@ import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { scenario, type TestWorld } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { LID_SPOT, THRONE_SPOT } from '../map-scripts/long_barrow.ts';
+import { LID_SPOT, THRONE_SPOT, WENNA_SPOT } from '../map-scripts/long_barrow.ts';
 import type {} from '../modules/barrows/shared.ts';
-import { party } from './helpers.ts';
+import { answer, finishQuest, party } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const R = (n: string) => `barrowtakers:${n}`;
@@ -140,3 +140,40 @@ scenario('without his names Saelred rises again at half health after 30 s, and i
 });
 
 const npc = (world: TestWorld) => world.server.modules.use('npc');
+
+scenario("a taker without Saelred's names completes the Laying beside one who has them: both take it from Wenna, both are there when he is laid, both hand it in (#73)", async (t) => {
+  const world = await t.startGame(game, { seed: 7 });
+  const quests = world.server.modules.use('quests');
+  const flags = world.server.modules.use('flags');
+  const { bots, instance, saelred, lid } = await atTheLid(world, ['ann', 'bob'], ['ann']);
+  const [ann, bob] = bots as [Bot, Bot];
+  const wenna = npc(world).list(instance).find((e) => npc(world).npcOf(e) === R('wenna'));
+  if (wenna === undefined) throw new Error('Wenna is not at the Lid');
+  const talkToWenna = async (b: Bot) => {
+    world.command(`teleport ${b.self().name} ${WENNA_SPOT.x + 1} ${WENNA_SPOT.y} -2`);
+    await world.advance({ ticks: 2 });
+    expect((await b.intent('dialogue:talk', { entity: wenna })).ok).toBe(true);
+    await world.advance({ ticks: 1 });
+  };
+  for (const b of bots) {
+    const id = b.self().id as EntityId;
+    finishQuest(world, id, R('q_long_barrow'));
+    await talkToWenna(b);
+    await answer(world, b, "I'll help you lay him.");
+    await b.intent('dialogue:close', {});
+    expect(quests.state(id, R('q_the_laying'))).toBe('active');
+  }
+  expect(SAELRED_NAMES.every((f) => flags.get(bob.self().id as EntityId, f) === 0)).toBe(true);
+
+  await beatDown(world, saelred);
+  expect((await speak(world, ann, lid)).ok).toBe(true);
+  await world.advance({ ticks: 2 });
+  for (const b of bots) {
+    const id = b.self().id as EntityId;
+    expect(quests.state(id, R('q_the_laying'))).toBe('active'); // stage 2: tell Wenna
+    await talkToWenna(b);
+    expect(quests.state(id, R('q_the_laying'))).toBe('done');
+    expect(flags.get(id, 'title_layer_of_kings')).toBe(1);
+    await b.intent('dialogue:close', {});
+  }
+});
