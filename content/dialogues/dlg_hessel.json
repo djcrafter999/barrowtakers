@@ -264,6 +264,20 @@
           "to": "long_wait"
         },
         {
+          "text": "I found Wenna at the Lid.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_long_barrow",
+              "is": "done"
+            },
+            {
+              "flag": "laid_saelred",
+              "not": true
+            }
+          ],
+          "to": "long_after"
+        },
+        {
           "text": "Not today."
         }
       ]
@@ -497,6 +511,9 @@
     },
     "long_wait": {
       "text": "The Long Barrow, all the way down to the Lid. Three floors, and every one of them walked end to end. Take friends. And when you meet whoever waits there, be polite."
+    },
+    "long_after": {
+      "text": "Wenna. So she never left him. The barrow-wives were the Saltwell before there was a Saltwell, {player}. Whatever she asks of you down there, do it, and bring me what you lift: his names won't wash out of his things by themselves."
     }
   }
 }

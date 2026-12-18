@@ -19,6 +19,30 @@
           "script": "barrowtakers:at_the_lid"
         },
         {
+          "quest": "barrowtakers:q_names_of_saelred",
+          "is": "ready"
+        }
+      ],
+      "to": "lid_names_done"
+    },
+    {
+      "if": [
+        {
+          "script": "barrowtakers:at_the_lid"
+        },
+        {
+          "quest": "barrowtakers:q_the_laying",
+          "is": "ready"
+        }
+      ],
+      "to": "lid_laid_done"
+    },
+    {
+      "if": [
+        {
+          "script": "barrowtakers:at_the_lid"
+        },
+        {
           "quest": "barrowtakers:q_long_barrow",
           "is": [
             "active",
@@ -185,6 +209,44 @@
           "to": "lid_binding"
         },
         {
+          "text": "I'll learn his names.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_names_of_saelred"
+            }
+          ],
+          "to": "lid_names_offer"
+        },
+        {
+          "text": "About his names.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_names_of_saelred",
+              "is": "active"
+            }
+          ],
+          "to": "lid_names_wait"
+        },
+        {
+          "text": "I'll help you lay him.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_the_laying"
+            }
+          ],
+          "to": "lid_laying_offer"
+        },
+        {
+          "text": "About the laying.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_the_laying",
+              "is": "active"
+            }
+          ],
+          "to": "lid_laying_wait"
+        },
+        {
           "text": "I'll go back up."
         }
       ]
@@ -203,6 +265,46 @@
     },
     "lid_binding": {
       "text": "We did. Six of us, and I was the youngest. We sang him down and the others went home, and I stayed to tie the last knot. I never tied it. Someone came down the processional way with a torch, and I ran. That knot is what he has been picking at ever since.",
+      "next": "lid_hello"
+    },
+    "lid_names_offer": {
+      "text": "Good. Five of them, one in each thing we buried with him. Take them up to the Saltwell and let the salt wash them out, and come back with all five in your own mouth.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_names_of_saelred"
+        }
+      ]
+    },
+    "lid_names_wait": {
+      "text": "The nail bracelet, the lid tablet, the last-breath flask, the unrung bell, the burial chain. All five. Not four."
+    },
+    "lid_names_done": {
+      "text": "Say them to me. Quietly. ... Yes. That is him, all of him. Do not say them again until he kneels. Here: wax, for your ears. You will want it when he knocks.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_names_of_saelred"
+        }
+      ],
+      "next": "lid_hello"
+    },
+    "lid_laying_offer": {
+      "text": "Then bring friends, and wake the barrow until he comes up angry. You do not need his names to stand beside the one who speaks them; you need to be here when it is done. Be here.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_the_laying"
+        }
+      ]
+    },
+    "lid_laying_wait": {
+      "text": "Wake the barrow. Beat him down until he kneels. Then one of you speaks all five names to the Lid, before he rises."
+    },
+    "lid_laid_done": {
+      "text": "Listen. Nothing. Four hundred years I have been sitting here with that knocking, and now there is nothing. The knot is tied, {player}. You tied it. Go up into the light and let them call you what you are.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_the_laying"
+        }
+      ],
       "next": "lid_hello"
     }
   }

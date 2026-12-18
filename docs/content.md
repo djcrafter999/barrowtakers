@@ -363,10 +363,10 @@ Ids and summaries; stages, rewards and flags in full are in
 | `barrowtakers:q_who_whispers` | Who Whispers Through the Curses | Mother Hessel | flag: name-rank 12; talk to Hessel (she names Saelred and sets `heard_saelred`); talk to the Reeve | `charter_tier` 3, 1,000 XP | M4 |
 | `barrowtakers:q_twin_kings` | Two Crowns, One Grave | Reeve Hasket | kill twin_guardian; custom: carry 2 relics out of Twinbarrow | 300 groats, 1,500 XP | M5 |
 | `barrowtakers:q_long_barrow` | The Long Barrow | Mother Hessel | reach `lid_reached`; talk to Wenna | 1,500 XP | M5 |
-| `barrowtakers:q_reeves_secret` | The Reeve's Secret | Ilberd Quennell | talk to the Reeve (choice: expose or keep silent) | expose: `ending_exposed`, gravewarden_helm; silent: `ending_silent`, 500 groats; 1,000 XP either way | M5 |
-| `barrowtakers:q_names_of_saelred` | Five Names Under the Lid | Wenna | flag: all 5 of Saelred's names | wax_plug, 2,000 XP | M5 |
-| `barrowtakers:q_the_laying` | The Laying | Wenna | custom: be present when Saelred is laid (R46) | 3,000 XP, `laid_saelred`, title "Layer of Kings" | M5 |
-| `barrowtakers:q_crown_whole` | The Crown Made Whole | Ilberd Quennell | custom: cleanse a crown half of each kind; talk to Quennell | 1,000 groats, 2,000 XP | M5 |
+| `barrowtakers:q_reeves_secret` | The Reeve's Secret | Ilberd Quennell (needs `read_ledger`) | flag `ending_chosen` (the Reeve's choice: expose or keep silent); talk to Quennell | expose: `ending_exposed`, gravewarden_helm; silent: `ending_silent`, 500 groats; 1,000 XP either way | M5 |
+| `barrowtakers:q_names_of_saelred` | Five Names Under the Lid | Wenna | flag: all 5 of Saelred's names; talk to Wenna | wax_plug, 2,000 XP | M5 |
+| `barrowtakers:q_the_laying` | The Laying | Wenna | custom `laid_saelred`: be present when Saelred is laid (R46); talk to Wenna | 3,000 XP, `laid_saelred`, title "Layer of Kings" | M5 |
+| `barrowtakers:q_crown_whole` | The Crown Made Whole | Ilberd Quennell | custom `cleansed_crown_half_sun` and `cleansed_crown_half_moon` (own rites); bring both clean halves (taken) and talk to Quennell | 1,000 groats, 2,000 XP, `crown_whole` | M5 |
 | `barrowtakers:q_tallows_fancy` | Tallow's Fancy | Corvin Tallow | collect sea_glass_eye (cursed) x1, handed over | 60 groats, lead_pin | M2 |
 | `barrowtakers:q_gessops_salt` | Salt for Salt | Nan Gessop | collect grave_salt x3, handed over | blind_eye | M3 |
 | `barrowtakers:q_amis_rest` | Brother Amis's Rest | Brother Amis | kill brine_wight x12 | tonic_small x5, 200 XP | M2 |
@@ -381,7 +381,7 @@ Ids and summaries; stages, rewards and flags in full are in
 
 | Id | NPC | Purpose | Opens shop / starts quest | Milestone |
 |----|-----|---------|---------------------------|-----------|
-| `barrowtakers:dlg_reeve` | Reeve Hasket | Calling choice (R1), the charter, act quests, bounties, the confrontation | q_charter, q_first_lift, q_reed_queen, q_downs_remember, q_hound_lord, q_twin_kings, q_claimant_bounty, q_hush_bounty; finishes q_reeves_secret | M1 (charter, first lift), M2 (callings), later acts as they come |
+| `barrowtakers:dlg_reeve` | Reeve Hasket | Calling choice (R1), the charter, act quests, bounties, the confrontation | q_charter, q_first_lift, q_reed_queen, q_downs_remember, q_hound_lord, q_twin_kings, q_claimant_bounty, q_hush_bounty; the confrontation in q_reeves_secret (expose: `ending_exposed`, gravewarden_helm; keep silent: `ending_silent`, 500 groats; either sets `ending_chosen` and is asked once) | M1 (charter, first lift), M2 (callings), later acts as they come |
 | `barrowtakers:dlg_hessel` | Mother Hessel | Cleansing (opens the cleansing panel), tonics, lore of curses and names | opens shop_hessel; q_two_ways, q_the_claim, q_salt_names, q_rank_eight, q_ash_and_oath, q_who_whispers, q_long_barrow, q_cleansing_contract | M1 |
 | `barrowtakers:dlg_tallow` | Corvin Tallow | The fence: buys cursed goods, gossip | opens shop_tallow; q_tallows_fancy | M1 |
 | `barrowtakers:dlg_quennell` | Ilberd Quennell | Buys clean relics, names today's commissions, the catalogue | opens shop_quennell; q_hasket_ledger, q_reeves_secret, q_crown_whole, q_catalogue | M1 |

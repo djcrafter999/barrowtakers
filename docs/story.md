@@ -297,7 +297,8 @@ dead stay down when they are named.
   500 groats). 2) Talk to Quennell.
 - **Rewards:** expose: gravewarden_helm; silent: 500 groats; both:
   1,000 XP.
-- **Flags set:** `ending_exposed` or `ending_silent` (exactly one).
+- **Flags set:** `ending_exposed` or `ending_silent` (exactly one), and
+  `ending_chosen`, which stage 1 waits for.
 
 ### `barrowtakers:q_names_of_saelred` - Five Names Under the Lid (main, milestone M5)
 
@@ -325,6 +326,7 @@ dead stay down when they are named.
   crown_half_moon (the player's own rites; the halves may come by
   trade). 2) Talk to Quennell.
 - **Rewards:** 1,000 groats, 2,000 XP. The story ends.
+- **Flags set:** `crown_whole`.
 
 ### Side quests
 

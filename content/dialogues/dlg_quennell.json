@@ -4,6 +4,24 @@
     {
       "if": [
         {
+          "quest": "barrowtakers:q_reeves_secret",
+          "is": "ready"
+        }
+      ],
+      "to": "secret_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_crown_whole",
+          "is": "ready"
+        }
+      ],
+      "to": "crown_done"
+    },
+    {
+      "if": [
+        {
           "quest": "barrowtakers:q_hasket_ledger",
           "is": "ready"
         }
@@ -76,6 +94,44 @@
             }
           ],
           "to": "ledger_wait"
+        },
+        {
+          "text": "You still have the Hasket ledger in your head.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_reeves_secret"
+            }
+          ],
+          "to": "secret_offer"
+        },
+        {
+          "text": "About the Reeve.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_reeves_secret",
+              "is": "active"
+            }
+          ],
+          "to": "secret_wait"
+        },
+        {
+          "text": "Saelred is laid. What of his crown?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_crown_whole"
+            }
+          ],
+          "to": "crown_offer"
+        },
+        {
+          "text": "About the crown.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_crown_whole",
+              "is": "active"
+            }
+          ],
+          "to": "crown_wait"
         },
         {
           "text": "Not today."
@@ -463,6 +519,44 @@
         }
       ],
       "next": "hello"
+    },
+    "secret_offer": {
+      "text": "I do, and now you have been to the Lid you know it is true. The Haskets buried him breathing and kept the books. Someone should put that to the Reeve's face, and it should not be a collector with patrons to think of. Go to him. What the town hears after that is your choice, not mine.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_reeves_secret"
+        }
+      ]
+    },
+    "secret_wait": {
+      "text": "The Reeve, at the Hall. He will offer you something. They always do."
+    },
+    "secret_done": {
+      "text": "So it is done, one way or the other. I will not tell you whether you chose well: a catalogue records, it does not judge. But I will write it down.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_reeves_secret"
+        }
+      ]
+    },
+    "crown_offer": {
+      "text": "Every laying gives up half of it, a sun half or a moon half, and only a taker of twenty-eight names can have one cleansed. Bring me one of each, made clean by your own rite at the Saltwell, and the crown will be whole for the first time in four hundred years. It will be the last entry in the catalogue, {player}, and the best.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_crown_whole"
+        }
+      ]
+    },
+    "crown_wait": {
+      "text": "A sun half and a moon half, cleansed by your own hands. Buy them if you must; the rite must be yours."
+    },
+    "crown_done": {
+      "text": "Sun and moon. Look how they close on each other, as if they had only been waiting for a pair of hands. Saelred's crown, whole, clean and in a case. That is how a king should end. Here is your fee, and my thanks, which are worth more.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_crown_whole"
+        }
+      ]
     }
   }
 }

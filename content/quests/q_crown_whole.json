@@ -1,0 +1,54 @@
+{
+  "name": "The Crown Made Whole",
+  "description": "Every laying gives up half of Saelred's crown. Have a sun half and a moon half cleansed at the Saltwell with your own hands, and bring them both to Ilberd Quennell.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_the_laying"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Cleanse a sun half and a moon half of Saelred's crown.",
+      "objectives": [
+        {
+          "custom": "cleansed_crown_half_sun",
+          "count": 1,
+          "text": "The sun half cleansed"
+        },
+        {
+          "custom": "cleansed_crown_half_moon",
+          "count": 1,
+          "text": "The moon half cleansed"
+        }
+      ]
+    },
+    {
+      "text": "Bring both halves to Ilberd Quennell.",
+      "objectives": [
+        {
+          "collect": "barrowtakers:crown_half_sun_clean",
+          "count": 1,
+          "text": "The clean sun half",
+          "take": true
+        },
+        {
+          "collect": "barrowtakers:crown_half_moon_clean",
+          "count": 1,
+          "text": "The clean moon half",
+          "take": true
+        },
+        {
+          "talk": "barrowtakers:ilberd_quennell",
+          "text": "Talk to Ilberd Quennell"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 1000,
+    "xp": 2000,
+    "flags": {
+      "crown_whole": 1
+    }
+  }
+}

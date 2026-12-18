@@ -1,0 +1,59 @@
+{
+  "name": "Five Names Under the Lid",
+  "description": "Saelred hid nothing: the barrow-wives hid his names for him, one in each thing they buried with him. Cleanse his relics at the Saltwell until all five are yours, then go back down to Wenna.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_long_barrow"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Learn Saelred's five names by cleansing his relics.",
+      "objectives": [
+        {
+          "flag": "name_nail_bracelet",
+          "count": 1,
+          "text": "The name in the nail bracelet"
+        },
+        {
+          "flag": "name_lid_tablet",
+          "count": 1,
+          "text": "The name on the lid tablet"
+        },
+        {
+          "flag": "name_last_breath_flask",
+          "count": 1,
+          "text": "The name in the last-breath flask"
+        },
+        {
+          "flag": "name_unrung_bell",
+          "count": 1,
+          "text": "The name in the unrung bell"
+        },
+        {
+          "flag": "name_burial_chain",
+          "count": 1,
+          "text": "The name in the burial chain"
+        }
+      ]
+    },
+    {
+      "text": "Go back down to Wenna at the Lid.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:wenna",
+          "text": "Talk to Wenna"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "xp": 2000,
+    "items": [
+      {
+        "item": "barrowtakers:wax_plug",
+        "count": 1
+      }
+    ]
+  }
+}

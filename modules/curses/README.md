@@ -42,7 +42,8 @@ R42-R44). It grows issue by issue; what it does now:
   rewards that scale (Claimant Bounty: 100 XP x level; Cleansing
   Contract: 30 groats and 80 XP per tier of the lowest-tier relic
   counted, kept in the flag `contract_tier`). A finished rite on a relic
-  of a commissioned family also counts `cleansed_commissioned`.
+  of a commissioned family also counts `cleansed_commissioned`, and every
+  rite counts `cleansed_<item>` for the relic itself (`cleansed_crown_half_sun`).
 - **Catalogue:** each clean relic sold to Quennell sets the flag
   `cat_<relic>` and counts `sold_family_clean_<family>` (its cursed
   twin's family) for `q_catalogue`.

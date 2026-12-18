@@ -1,0 +1,44 @@
+{
+  "name": "Two Crowns, One Grave",
+  "description": "Twinbarrow holds Osred and Oswy, the twin kings who shared one throne and one grave. The Reeve wants its guardian dead and two pieces out by the mouth before anyone else gets there.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_who_whispers"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Kill the Twin Guardian in Twinbarrow.",
+      "objectives": [
+        {
+          "kill": "barrowtakers:twin_guardian",
+          "count": 1,
+          "text": "Twin Guardian killed"
+        }
+      ]
+    },
+    {
+      "text": "Carry relics out of Twinbarrow by its mouth.",
+      "objectives": [
+        {
+          "custom": "carry_out_twinbarrow",
+          "count": 2,
+          "text": "Relics carried out of Twinbarrow"
+        }
+      ]
+    },
+    {
+      "text": "Tell the Reeve.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:reeve_hasket",
+          "text": "Talk to Reeve Hasket"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 300,
+    "xp": 1500
+  }
+}
