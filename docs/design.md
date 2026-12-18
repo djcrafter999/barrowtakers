@@ -471,6 +471,17 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   is a three-taker barrow that a strong pair can still work, so hound
   speed, rising caps and king health stay as they are until playtests
   say otherwise.
+- **The Laying balance check (M5):** `tests/laying-balance.test.ts`
+  puts five level 14 takers (two Spades, a Bell, two Slings, in tier 3
+  gear, five Strong Tonics each; the Bell and a Sling know the names)
+  inside the Lid chamber door at Wrath, ten times. They fight whatever
+  comes, Saelred first, and when he kneels the nearest named taker walks
+  to the Lid and speaks. A taker who dies is out of the run. At least 6
+  of 10 runs must end in a laying. At health x8 every run laid him in
+  under two minutes, often in 25 s, without a death; at x30 (now) 9 of
+  10 lay him in 1-4 minutes, with a death in about half the runs, 5-15
+  tonics drunk and one or two kneels missed while the speaker walks to
+  the Lid; one run wipes.
 
 ## Multiplayer
 

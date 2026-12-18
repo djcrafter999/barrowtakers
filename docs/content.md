@@ -86,7 +86,7 @@ objects `objects` (hostile to nobody, attackable).
 | `barrowtakers:lid_crawler` | Lid-Crawler | barrow | Aggro 4, leash 12, speed 350 ms; skill hound_bite | L13, health x0.6, xp 45 | `barrowtakers:loot_critter` | Long Barrow | M5 |
 | `barrowtakers:unburied_courtier` | Unburied Courtier | barrow | Aggro 6, leash 14; skill wight_grasp | L15, xp 90 | `barrowtakers:loot_dead_long` | Long Barrow | M5 |
 | `barrowtakers:steward_shade` | The Steward's Shade | barrow | Aggro 8, leash 20; skills wight_grasp, saelred_knock | L16, health x3, xp 500 | `barrowtakers:loot_guardian_long` | Long Barrow guardian spot | M5 |
-| `barrowtakers:saelred_unburied` | Saelred the Unburied | barrow | Aggro 14, no leash; `saelred_think` (saelred_knock every 10 s, summons 2 courtiers at 75% and 50%, kneels at 25% per R46) | L18, health x8, xp 1500 | `barrowtakers:loot_saelred` | The Lid chamber (Wrath) | M5 |
+| `barrowtakers:saelred_unburied` | Saelred the Unburied | barrow | Aggro 14, no leash; `saelred_think` (saelred_knock every 10 s, summons 2 courtiers at 75% and 50%, kneels at 25% per R46) | L18, health x30, xp 1500 | `barrowtakers:loot_saelred` | The Lid chamber (Wrath) | M5 |
 | `barrowtakers:claimant` | The Claimant | barrow | No aggro radius; `claimant_think` chases its carrier only; walks at 1.25x a player's tile time; skill claimant_touch | Level carrier + 2, health x3 (set at spawn), xp 0 | `barrowtakers:loot_claimant` | Wherever a carrier's Ward hits 0 | M2 |
 
 ### Objects
