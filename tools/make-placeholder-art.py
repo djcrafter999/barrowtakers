@@ -268,6 +268,13 @@ ICONS = [
     ("crown_half_sun", "crown_half", "#e0c050"),
     ("crown_half_moon", "crown_half", "#c8c8e0"),
     ("kneeling", "mound", "#d8d0c0"),
+    # Tier 3 gear (M5)
+    ("kingsbane_spade", "spade", "#c8ccd4"),
+    ("tenor_bell", "bell", "#e0b040"),
+    ("bone_sling", "sling", "#e8e0c8"),
+    ("barrowmail", "jerkin", "#8a9098"),
+    ("gravewarden_helm", "helm", "#6a7a8a"),
+    ("wightwalker_boots", "boots", "#b8c4d0"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [

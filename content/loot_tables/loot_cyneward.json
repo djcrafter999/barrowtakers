@@ -3,6 +3,10 @@
   "always": [
     {
       "item": "barrowtakers:cyneward_spear"
+    },
+    {
+      "item": "barrowtakers:barrowmail",
+      "chance": 0.25
     }
   ],
   "currency": {

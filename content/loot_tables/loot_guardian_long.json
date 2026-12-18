@@ -1,5 +1,19 @@
 {
-  "rolls": 0,
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:barrowmail",
+      "weight": 30
+    },
+    {
+      "item": "barrowtakers:gravewarden_helm",
+      "weight": 35
+    },
+    {
+      "item": "barrowtakers:wightwalker_boots",
+      "weight": 35
+    }
+  ],
   "always": [
     {
       "item": "barrowtakers:burial_chain"

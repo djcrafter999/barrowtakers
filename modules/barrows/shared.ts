@@ -22,7 +22,7 @@ export const BarrowsConfigSchema = z.strictObject({
       names: z.array(z.string()).default(['name_nail_bracelet', 'name_lid_tablet', 'name_last_breath_flask', 'name_unrung_bell', 'name_burial_chain']),
       flag: z.string().default('laid_saelred'),
       status: z.string().default('barrowtakers:kneeling'),
-      loot: z.string().default('barrowtakers:loot_saelred'),
+      loot: z.array(z.string()).default(['barrowtakers:loot_saelred', 'barrowtakers:loot_saelred_gear']),
     })
     .prefault({})
     .describe('R46, the Laying: a barrow with a `lid` has a king who kneels below `kneelBelow` of his health for `kneelMs`, is laid by a taker with every flag in `names`, and otherwise rises at `riseAt`.'),

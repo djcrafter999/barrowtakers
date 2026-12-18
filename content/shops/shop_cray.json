@@ -27,6 +27,24 @@
     },
     {
       "item": "barrowtakers:hobnail_boots"
+    },
+    {
+      "item": "barrowtakers:kingsbane_spade"
+    },
+    {
+      "item": "barrowtakers:tenor_bell"
+    },
+    {
+      "item": "barrowtakers:bone_sling"
+    },
+    {
+      "item": "barrowtakers:barrowmail"
+    },
+    {
+      "item": "barrowtakers:gravewarden_helm"
+    },
+    {
+      "item": "barrowtakers:wightwalker_boots"
     }
   ],
   "buys": {

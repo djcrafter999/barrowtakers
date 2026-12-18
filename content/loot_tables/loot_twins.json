@@ -1,5 +1,19 @@
 {
-  "rolls": 0,
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:kingsbane_spade",
+      "weight": 1
+    },
+    {
+      "item": "barrowtakers:tenor_bell",
+      "weight": 1
+    },
+    {
+      "item": "barrowtakers:bone_sling",
+      "weight": 1
+    }
+  ],
   "always": [
     {
       "item": "barrowtakers:twin_circlets"

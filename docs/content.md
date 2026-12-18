@@ -256,14 +256,15 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 | `barrowtakers:loot_guardian_reed` | As `loot_guardian_t1` (always the silt_mirror) | Reed Guardian |
 | `barrowtakers:loot_guardian_t2` | always: hunt_horn (Houndbarrow's highest-value relic); 1 roll: barrow_mattock 20, lych_bell 20, gutstring_sling 20, coffin_lid_buckler 15, iron_cap 13, hobnail_boots 12; groats 40-80 | Kennel Guardian |
 | `barrowtakers:loot_guardian_ash` | always: smoke_glass (Ashbarrow's highest-value relic); 1 roll: barrow_mattock 20, lych_bell 20, gutstring_sling 20, coffin_lid_buckler 15, iron_cap 13, hobnail_boots 12; groats 40-80 | Hearth Guardian |
-| `barrowtakers:loot_guardian_t3` | always: brother_blade (Twinbarrow's grasping relic); 1 roll: barrowmail 30, gravewarden_helm 35, wightwalker_boots 35 (with tier 3 gear, #66); groats 80-150 | Twin Guardian |
+| `barrowtakers:loot_guardian_t3` | always: brother_blade (Twinbarrow's grasping relic); 1 roll: barrowmail 30, gravewarden_helm 35, wightwalker_boots 35; groats 80-150 | Twin Guardian |
 | `barrowtakers:loot_guardian_long` | As `loot_guardian_t3`, always the burial_chain | The Steward's Shade |
 | `barrowtakers:loot_hrothmund` | always: hrothmund_helm; takers_coat 50%; groats 60-100 | Hrothmund |
 | `barrowtakers:loot_aelfrun` | always: aelfrun_veil; takers_coat 50%; groats 60-100 | Aelfrun |
 | `barrowtakers:loot_cyneward` | always: cyneward_spear; barrowmail 25%; groats 120-200 | Cyneward |
 | `barrowtakers:loot_eadric` | always: eadric_gauntlet; barrowmail 25%; groats 120-200 | Eadric |
 | `barrowtakers:loot_twins` | dropped once, where the second twin dies (script `twin_fell`; neither twin has a `loot` of his own): twin_circlets; 1 roll: kingsbane_spade, tenor_bell, bone_sling equal; groats 200-300 | Osred and Oswy |
-| `barrowtakers:loot_saelred` | dropped by the barrows module when he is laid (he has no `loot` of his own and never dies): one of crown_half_sun or crown_half_moon (50/50); 1 roll: kingsbane_spade, tenor_bell, bone_sling, barrowmail equal; groats 300-400 | Saelred, when laid |
+| `barrowtakers:loot_saelred` | dropped by the barrows module when he is laid (he has no `loot` of his own and never dies): one of crown_half_sun or crown_half_moon (50/50); groats 300-400 | Saelred, when laid |
+| `barrowtakers:loot_saelred_gear` | dropped with `loot_saelred`: 1 roll: kingsbane_spade, tenor_bell, bone_sling, barrowmail equal | Saelred, when laid |
 | `barrowtakers:loot_claimant` | always: grave_salt 1 | The Claimant |
 
 Quest drops (hound_tooth, wenna_comb, hasket_ledger) are given by the
