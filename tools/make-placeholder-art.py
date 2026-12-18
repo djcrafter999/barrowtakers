@@ -339,6 +339,10 @@ CREATURES = [
     ("cray", "figure", "#6a3a2a"),
     ("gessop", "figure", "#8a6a9a"),
     ("claimant", "shade", "#2a1a2a"),
+    ("amis", "figure", "#3a3a4a"),
+    ("pell", "figure", "#8a8460"),
+    ("adder", "snake", "#6a6232"),
+    ("takers_stone", "standing", "#b8b2a0"),
 ]
 
 
@@ -367,6 +371,18 @@ def creature(d, x0, y0, kind, colour, frame):
         for i in range(3):
             x = 8 + i * 7 + (frame * 2)
             d.line([x0 + x, y0 + 26, x0 + x - 2, y0 + 31], fill="#5a4a5a")
+    elif kind == "snake":
+        wig = (0, 2, -2)[frame]
+        pts = [(x0 + 4, y0 + 24), (x0 + 10, y0 + 20 + wig), (x0 + 16, y0 + 24), (x0 + 22, y0 + 20 - wig), (x0 + 26, y0 + 16)]
+        d.line(pts, fill=k, width=6)
+        d.line(pts, fill=colour, width=4)
+        d.ellipse([x0 + 23, y0 + 12, x0 + 30, y0 + 19], fill=colour, outline=k)
+        for i in range(3):
+            d.point((x0 + 8 + i * 6, y0 + 22), fill="#2a2414")
+    elif kind == "standing":
+        d.polygon([(x0 + 10, y0 + 30), (x0 + 9, y0 + 8), (x0 + 13, y0 + 2), (x0 + 20, y0 + 3), (x0 + 23, y0 + 9), (x0 + 22, y0 + 30)], fill=colour, outline=k)
+        for i in range(4):
+            d.line([x0 + 12, y0 + 10 + i * 4, x0 + 20, y0 + 10 + i * 4], fill="#6a6458")
     elif kind == "box":
         d.rectangle([x0 + 5, y0 + 12, x0 + 27, y0 + 27], fill=colour, outline=k)
         d.rectangle([x0 + 4, y0 + 9, x0 + 28, y0 + 13], fill="#6a5a3a", outline=k)

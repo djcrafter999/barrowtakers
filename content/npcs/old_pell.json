@@ -1,0 +1,13 @@
+{
+  "name": "Old Pell",
+  "sprite": "barrowtakers:bt-pell",
+  "faction": "town",
+  "attackable": false,
+  "level": 1,
+  "speedMs": 700,
+  "behaviour": {
+    "wander": 2,
+    "wanderChance": 0.1,
+    "fightsBack": false
+  }
+}

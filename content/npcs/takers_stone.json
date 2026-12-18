@@ -1,0 +1,10 @@
+{
+  "name": "The Takers' Stone",
+  "sprite": "barrowtakers:bt-takers_stone",
+  "faction": "town",
+  "attackable": false,
+  "level": 1,
+  "behaviour": {
+    "fightsBack": false
+  }
+}

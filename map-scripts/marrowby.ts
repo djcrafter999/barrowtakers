@@ -1,12 +1,13 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
 
 /**
- * Builds Marrowby (docs/content.md, Maps): the M1 part. The Lychgate yard
+ * Builds Marrowby (docs/content.md, Maps). The Lychgate yard
  * (spawn and respawn) in the west, the Market Cross in the middle, the
  * Drowned Lamb north of it, Quennell's Antiquities north-east, the Saltwell
  * chapel south-west with its four cleansing circles, the Reeve's Hall
  * south-east, Cray's smithy north-east and the east gate to the Downs.
- * Gessop's stall is on the Cross; Amis's yard comes in M2. No hostile spawners (R41).
+ * Gessop's stall and Old Pell are on the Cross; Brother Amis keeps the
+ * graves of the Lychgate yard. No hostile spawners (R41).
  *
  * Rebuild: rm -r content/maps/marrowby && npx flagstone map script map-scripts/marrowby.ts
  */
@@ -21,6 +22,7 @@ const SCRUB = T(7);
 const CROSS = T(13);
 const COUNTER = T(14);
 const GATE = T(19);
+const GRAVE = T(10);
 const PATH = T(20);
 
 /** Where takers wake (spawn and respawn, R4). Keep in step with flagstone.config.ts. */
@@ -32,6 +34,8 @@ export const HESSEL = { x: 15, y: 42 };
 export const REEVE = { x: 47, y: 40 };
 export const CRAY = { x: 55, y: 7 };
 export const GESSOP = { x: 37, y: 22 };
+export const AMIS = { x: 7, y: 23 };
+export const PELL = { x: 26, y: 31 };
 /** The east gate: its portal leads to the Downs. */
 export const EAST_GATE = { x: 63, y: 27 };
 /** The four cleansing circles (R27). */
@@ -83,7 +87,11 @@ export default (b: MapBuilder): string => {
   m.rect(55, 11, 1, 15, PATH);
   // Gessop's charm stall on the north-east corner of the Cross: a counter with her behind it.
   m.rect(36, 23, 3, 1, COUNTER);
-  // Lot for M2: Amis's yard at the Lychgate.
+  // Brother Amis's yard: two rows of graves in the Lychgate yard, either side of the path.
+  for (let x = 4; x <= 10; x += 2) {
+    m.set(x, 23, GRAVE);
+    m.set(x, 31, GRAVE);
+  }
 
   // The east gate to the Downs.
   m.rect(63, 26, 1, 3, GATE);
@@ -94,6 +102,8 @@ export default (b: MapBuilder): string => {
   m.place({ id: 'reeve', type: 'npc_spawner', x: REEVE.x, y: REEVE.y, props: { npc: 'barrowtakers:reeve_hasket' } });
   m.place({ id: 'gessop', type: 'npc_spawner', x: GESSOP.x, y: GESSOP.y, props: { npc: 'barrowtakers:nan_gessop' } });
   m.place({ id: 'cray', type: 'npc_spawner', x: CRAY.x, y: CRAY.y, props: { npc: 'barrowtakers:tobin_cray' } });
+  m.place({ id: 'amis', type: 'npc_spawner', x: AMIS.x, y: AMIS.y, props: { npc: 'barrowtakers:brother_amis' } });
+  m.place({ id: 'pell', type: 'npc_spawner', x: PELL.x, y: PELL.y, props: { npc: 'barrowtakers:old_pell' } });
   m.place({ id: 'lychgate', type: 'spawn_point', x: LYCHGATE.x, y: LYCHGATE.y });
   m.place({
     id: 'to_downs',
@@ -102,5 +112,5 @@ export default (b: MapBuilder): string => {
     y: EAST_GATE.y,
     props: { to: { map: 'barrowtakers:downs', x: 2, y: 48 } },
   });
-  return 'Built Marrowby (M1 part).';
+  return 'Built Marrowby.';
 };
