@@ -116,6 +116,6 @@ export default (b: MapBuilder): string => {
     props: { to: { map: 'barrowtakers:marrowby', x: 61, y: 27 } },
   });
   // The charter tier of every mouth, so mouths of barrows not built yet still check the charter (R40).
-  m.props({ properties: { place: { name: 'the Downs', areas: [] }, mouths: { brinebarrow: 1, ...Object.fromEntries(Object.entries(MOUTHS).map(([name, at]) => [name, at.tier])) } } });
+  m.props({ properties: { music: 'barrowtakers:music_downs', place: { name: 'the Downs', areas: [] }, mouths: { brinebarrow: 1, ...Object.fromEntries(Object.entries(MOUTHS).map(([name, at]) => [name, at.tier])) } } });
   return 'Built the Downs.';
 };

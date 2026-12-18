@@ -161,6 +161,7 @@ export default (b: MapBuilder): string => {
   m.props({
     instancePolicy: 'perParty',
     properties: {
+      music: 'barrowtakers:music_barrow_a',
       barrow: {
         tier: 3,
         king: 'barrowtakers:osred_risen',

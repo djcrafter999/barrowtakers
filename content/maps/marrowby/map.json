@@ -1,12 +1,8 @@
 {
   "width": 64,
   "height": 56,
-  "floors": [
-    0
-  ],
-  "tilesets": [
-    "barrowtakers:bt-tiles"
-  ],
+  "floors": [0],
+  "tilesets": ["barrowtakers:bt-tiles"],
   "layers": [
     {
       "id": "ground",
@@ -14,6 +10,7 @@
     }
   ],
   "properties": {
+    "music": "barrowtakers:music_marrowby",
     "place": {
       "name": "Marrowby",
       "areas": [

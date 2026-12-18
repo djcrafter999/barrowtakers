@@ -335,6 +335,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
       if (ctx.has('quests')) ctx.use('quests').progress(p, 'custom', 'laid_saelred');
     }
     chat.system(`The last name is spoken. ${name} lies down under the Lid, and is still.`, inside);
+    sound(instance, 'music_laying');
     instance.events.emit(Kneeling, { npc: id, kneeling: false, laid: true });
     set(instance, config.wakeAfterKing);
     return 'laid';

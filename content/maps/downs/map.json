@@ -1,12 +1,8 @@
 {
   "width": 128,
   "height": 96,
-  "floors": [
-    0
-  ],
-  "tilesets": [
-    "barrowtakers:bt-tiles"
-  ],
+  "floors": [0],
+  "tilesets": ["barrowtakers:bt-tiles"],
   "layers": [
     {
       "id": "ground",
@@ -14,6 +10,11 @@
     }
   ],
   "properties": {
+    "music": "barrowtakers:music_downs",
+    "place": {
+      "name": "the Downs",
+      "areas": []
+    },
     "mouths": {
       "brinebarrow": 1,
       "reedbarrow": 1,
@@ -21,10 +22,6 @@
       "ashbarrow": 2,
       "twinbarrow": 3,
       "long_barrow": 3
-    },
-    "place": {
-      "name": "the Downs",
-      "areas": []
     }
   }
 }
