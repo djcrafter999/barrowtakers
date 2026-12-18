@@ -1,0 +1,15 @@
+{
+  "name": "Gnawing",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "gnawing"
+  },
+  "durationMs": 600000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "persist": false,
+  "periodic": {
+    "everyMs": 4000,
+    "damage": 1
+  }
+}

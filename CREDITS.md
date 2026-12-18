@@ -6,7 +6,7 @@ its license. Add a line whenever you import something.
 | What | Files in `content/` | Source | License |
 |------|---------------------|--------|---------|
 | Placeholder tiles and sprites | `tilesets/placeholder-tileset.png`, `sprites/placeholder-*.png` | Flagstone template | MIT |
-| Barrowtakers placeholder tiles | `tilesets/bt-tiles.png` | Drawn by `tools/make-placeholder-art.py` in this repository | Same as the game |
+| Barrowtakers placeholder tiles, icons and figures | `tilesets/bt-tiles.png`, `sprites/bt-*.png` | Drawn by `tools/make-placeholder-art.py` in this repository | Same as the game |
 
 A pack you paid for usually lets you ship it in a game but not share its
 files. If this repository holds such art, keep it private.

@@ -1,0 +1,17 @@
+{
+  "name": "Brine",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "brine"
+  },
+  "durationMs": 600000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "persist": false,
+  "modifiers": [
+    {
+      "target": "health",
+      "mul": -0.1
+    }
+  ]
+}

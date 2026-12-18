@@ -1,0 +1,35 @@
+import { fileURLToPath } from 'node:url';
+import type {} from '@flagstone-engine/inventory/shared';
+import { scenario } from '@flagstone-engine/testkit';
+import { expect } from 'vitest';
+
+const game = fileURLToPath(new URL('..', import.meta.url));
+
+// docs/content.md, Cursed relics (M1 rows).
+const RELICS = [
+  { id: 'brine_torc', family: 'brine', weight: 1, value: 40, grasping: false },
+  { id: 'gull_brooch', family: 'leaden', weight: 1, value: 35, grasping: false },
+  { id: 'whalebone_comb', family: 'gnawing', weight: 1, value: 30, grasping: false },
+  { id: 'drowned_cup', family: 'feeble', weight: 1, value: 45, grasping: false },
+  { id: 'sea_glass_eye', family: 'wightsworn', weight: 1, value: 50, grasping: false },
+  { id: 'hrothmund_helm', family: 'brine', weight: 3, value: 400, grasping: true },
+];
+
+scenario('Brinebarrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
+  const world = await t.startGame(game);
+  const inventory = world.server.modules.use('inventory');
+  for (const r of RELICS) {
+    const cursed = inventory.item(`barrowtakers:${r.id}`);
+    expect(cursed, r.id).toBeDefined();
+    const tags = ['relic', 'cursed', r.family, `weight${r.weight}`, ...(r.grasping ? ['grasping'] : [])];
+    expect([...(cursed?.tags ?? [])].sort()).toEqual(tags.sort());
+    expect(cursed?.value).toBe(r.value);
+    expect(cursed?.description).toContain('Hrothmund');
+    const clean = inventory.item(`barrowtakers:${r.id}_clean`);
+    expect(clean, `${r.id}_clean`).toBeDefined();
+    expect([...(clean?.tags ?? [])].sort()).toEqual(['clean', 'hrothmund', 'relic']);
+    expect(clean?.value).toBe(r.value);
+    expect(clean?.name).toBe(`${cursed?.name} (cleansed)`);
+    expect(clean?.description).toContain('Hrothmund');
+  }
+});

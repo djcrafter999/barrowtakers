@@ -1,0 +1,103 @@
+{
+  "image": "bt-icons.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "animations": {
+    "idle": {
+      "frames": [13],
+      "ms": 1000
+    },
+    "leaden": {
+      "frames": [0],
+      "ms": 1000
+    },
+    "brine": {
+      "frames": [1],
+      "ms": 1000
+    },
+    "gnawing": {
+      "frames": [2],
+      "ms": 1000
+    },
+    "feeble": {
+      "frames": [3],
+      "ms": 1000
+    },
+    "wightsworn": {
+      "frames": [4],
+      "ms": 1000
+    },
+    "whispering": {
+      "frames": [5],
+      "ms": 1000
+    },
+    "grasping": {
+      "frames": [6],
+      "ms": 1000
+    },
+    "brine_torc": {
+      "frames": [7],
+      "ms": 1000
+    },
+    "gull_brooch": {
+      "frames": [8],
+      "ms": 1000
+    },
+    "whalebone_comb": {
+      "frames": [9],
+      "ms": 1000
+    },
+    "drowned_cup": {
+      "frames": [10],
+      "ms": 1000
+    },
+    "sea_glass_eye": {
+      "frames": [11],
+      "ms": 1000
+    },
+    "hrothmund_helm": {
+      "frames": [12],
+      "ms": 1000
+    },
+    "tonic": {
+      "frames": [13],
+      "ms": 1000
+    },
+    "chilled": {
+      "frames": [14],
+      "ms": 1000
+    },
+    "grasp": {
+      "frames": [15],
+      "ms": 1000
+    },
+    "spray": {
+      "frames": [16],
+      "ms": 1000
+    },
+    "brine_torc_clean": {
+      "frames": [17],
+      "ms": 1000
+    },
+    "gull_brooch_clean": {
+      "frames": [18],
+      "ms": 1000
+    },
+    "whalebone_comb_clean": {
+      "frames": [19],
+      "ms": 1000
+    },
+    "drowned_cup_clean": {
+      "frames": [20],
+      "ms": 1000
+    },
+    "sea_glass_eye_clean": {
+      "frames": [21],
+      "ms": 1000
+    },
+    "hrothmund_helm_clean": {
+      "frames": [22],
+      "ms": 1000
+    }
+  }
+}
