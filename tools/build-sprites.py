@@ -261,59 +261,8 @@ def fade(img, f):
     return out
 
 
-def critter_sheet(img):
-    """A one-facing creature: four facings (east faces right, west is mirrored),
-    a two-frame walk bob, a lunge for the attack and a fade for the death.
-    Row per facing (south, west, east, north): idle, walk 1, walk 2, attack 1, attack 2;
-    last row: death 1, death 2."""
-    east = img
-    west = img.transpose(Image.FLIP_LEFT_RIGHT)
-    out = Image.new("RGBA", (5 * 32, 5 * 32))
-    for r, base in enumerate((east, west, east, west)):
-        dx = (0, -1, 1, 0)[r]
-        dy = (1, 0, 0, -1)[r]
-        frames = [base, shift(base, 0, -1), shift(base, 0, 1), shift(base, dx * 2, dy * 2), shift(base, dx * 4, dy * 4)]
-        for c, f in enumerate(frames):
-            out.alpha_composite(f, (c * 32, r * 32))
-    out.alpha_composite(fade(shift(east, 0, 2), 0.6), (0, 4 * 32))
-    out.alpha_composite(fade(shift(east, 0, 4), 0.25), (32, 4 * 32))
-    return out
-
-
-CRITTER_ANIMS = ";".join(
-    [f"idle_{d}={r * 5}" for r, d in enumerate(("south", "west", "east", "north"))]
-    + [f"walk_{d}={r * 5 + 1},{r * 5 + 2}@150" for r, d in enumerate(("south", "west", "east", "north"))]
-    + [f"attack_{d}={r * 5 + 3},{r * 5 + 4}@120" for r, d in enumerate(("south", "west", "east", "north"))]
-    + ["idle=0", "walk=1,2@150", "attack=3,4@120", "death=20,21@200"]
-)
-
-
-def lpc_four_way(name, tone):
-    """LPC base creatures (snake, bat): 3 frames x 4 rows (north, west, south, east)."""
-    img = mute(tint(lpc_base(name), *tone))
-    out = Image.new("RGBA", (5 * 32, 5 * 32))
-    order = {"south": 2, "west": 1, "east": 3, "north": 0}
-    for r, d in enumerate(("south", "west", "east", "north")):
-        src = order[d]
-        frames = [img.crop((c * 32, src * 32, c * 32 + 32, src * 32 + 32)) for c in range(3)]
-        lunge = (0, 2) if d == "south" else (-2, 0) if d == "west" else (2, 0) if d == "east" else (0, -2)
-        for c, f in enumerate([frames[0], frames[1], frames[2], shift(frames[1], *lunge), shift(frames[2], lunge[0] * 2, lunge[1] * 2)]):
-            out.alpha_composite(f, (c * 32, r * 32))
-    s = img.crop((0, 2 * 32, 32, 3 * 32))
-    out.alpha_composite(fade(shift(s, 0, 2), 0.6), (0, 4 * 32))
-    out.alpha_composite(fade(shift(s, 0, 4), 0.25), (32, 4 * 32))
-    return out
-
-
-CRITTERS = {
-    "rat": ("dc-mon/animals/grey_rat", ("#2a2622", "#9a9084", 0.1)),
-    "crab": ("dc-mon/animals/giant_scorpion", ("#1a2a34", "#7a9aa8", 0.1)),
-    "hound": ("dc-mon/animals/hound", ("#24160e", "#9a6a46", 0.15)),
-    "marsh_hound": ("dc-mon/animals/jackal", ("#22281a", "#8a946a", 0.15)),
-    "moth": ("dc-mon/animals/ghost_moth", ("#2a2826", "#b0aaa0", 0.1)),
-    "lid_crawler": ("dc-mon/animals/giant_centipede", ("#120e0a", "#6a5a3a", 0.1)),
-}
-FOUR_WAY = {"adder": ("snake", ("#22261a", "#8a8a5a", 0.2))}
+# The small creatures (rat, crab, hounds, moth, Lid crawler, adder) are drawn
+# in code by art-scripts/creatures.mjs, not built here.
 
 
 def stone(seed, w, h, tone=("#3a3833", "#a8a296")):
@@ -423,12 +372,6 @@ def main():
     for name, layers in RECIPES.items():
         figure(name, layers, used).save(os.path.join(OUT, f"{name}.png"))
         specs[name] = ("64x64", figure_anims(name))
-    for name, (path, tone) in CRITTERS.items():
-        critter_sheet(mute(tint(dc(path), *tone))).save(os.path.join(OUT, f"{name}.png"))
-        specs[name] = ("32x32", CRITTER_ANIMS)
-    for name, (base, tone) in FOUR_WAY.items():
-        lpc_four_way(base, tone).save(os.path.join(OUT, f"{name}.png"))
-        specs[name] = ("32x32", CRITTER_ANIMS)
     for name, draw in OBJECTS.items():
         object_sheet(draw).save(os.path.join(OUT, f"{name}.png"))
         specs[name] = ("32x32", OBJECT_ANIMS)

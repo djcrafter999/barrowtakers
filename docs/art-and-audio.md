@@ -43,15 +43,28 @@ tiles from the LPC base assets and the Dungeon Crawl 32x32 tiles
 (`tools/build-tiles.py`); figures from the Universal LPC Spritesheet
 Character Generator, 64 x 64 frames that stand about a tile and a half
 tall, with walk, attack (slash), death (hurt) and rise (death backwards)
-in four directions (`tools/build-sprites.py`); small creatures from
-Dungeon Crawl and LPC (one drawn facing, mirrored for the other side,
-with a two-frame step: no free 32 px set has four-way crabs, moths or
-rats). Icons are game-icons.net glyphs on a dark iron tile
+in four directions (`tools/build-sprites.py`); the small creatures (rat, crab, barrow hound, marsh-hound, moth, Lid
+crawler, adder) are drawn in code by `art-scripts/creatures.mjs` (below),
+since no free 32 px set has them four-way. Icons are game-icons.net glyphs on a dark iron tile
 (`tools/build-icons.py`): the six curse families differ by shape (anvil,
 drop, teeth, broken blade, eye, lips) as well as colour, cursed relics
 take their family's colour, and a clean twin shares its relic's glyph in
 bone with a salt-white rim. Everything is recoloured to the palette
 above.
+
+**Art drawn in code.** New art, and art redrawn to replace pack art, is
+drawn by scripts in `art-scripts/` with `art-scripts/lib/pixelkit.mjs`
+(copied from the `pixel-art` skill of the flagstone-studio plugin, no
+dependencies, the same PNG on every run). Shapes are rows of letters on
+a 16 px grid saved at scale 2; colours sit in a palette at the top of
+the script, so a variant (the marsh-hound) is a new palette on the same
+rows. Each creature sheet keeps the old layout, 5 x 5 frames of 32 px
+(south, west, east, north of idle, step, step, attack, attack, then two
+death frames), so its `.sprite.json` and animation names are unchanged.
+Render with `node art-scripts/creatures.mjs` into `data/art-out/`, look,
+then `npx flagstone art sprite data/art-out/bt-<name>.png --name
+bt-<name> --frame 32x32 --force` and `git checkout` the `.sprite.json`.
+The LPC figures, tiles and icons are next in line if these hold up.
 
 ## Asset list
 

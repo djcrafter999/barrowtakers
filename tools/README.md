@@ -19,7 +19,8 @@
   done
   ```
 
-- `build-sprites.py` builds every character, creature and object sheet
+- `build-sprites.py` builds every character and object sheet (the small
+  creatures are drawn by `art-scripts/creatures.mjs`)
   (M6, #76) into `art-source/sprites/`, with `credits.csv` (the
   generator's credits for exactly the layers used; copy it to
   `docs/credits/lpc-characters.csv`). It reads the LPC character
