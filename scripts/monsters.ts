@@ -8,7 +8,6 @@ import type {} from '@flagstone-engine/skills/shared';
 const SKILLS: Record<string, readonly string[]> = {
   'barrowtakers:brine_wight': ['barrowtakers:wight_grasp'],
   'barrowtakers:salt_guardian': ['barrowtakers:king_salt_spray', 'barrowtakers:wight_grasp'],
-  'barrowtakers:hrothmund_risen': ['barrowtakers:king_salt_spray'],
 };
 
 /** onThink of barrow monsters: while chasing, use the first ready skill that reaches the target. */

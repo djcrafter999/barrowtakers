@@ -3,7 +3,10 @@ import type {} from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/skills/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import type { Bot } from '@flagstone-engine/bots';
-import type { TestWorld } from '@flagstone-engine/testkit';
+import type { ScenarioContext, TestWorld } from '@flagstone-engine/testkit';
+import type { MapInstance } from '@flagstone-engine/sim';
+import type {} from '@flagstone-engine/stats/shared';
+import type {} from '../modules/barrows/shared.ts';
 
 /** Puts `others` in `leader`'s party (invite and accept). */
 export async function party(world: TestWorld, leader: Bot, ...others: Bot[]): Promise<void> {
@@ -54,3 +57,18 @@ export function stacks(world: TestWorld, bot: Bot, status: string): number {
       .find((s) => s.id === status)?.stacks ?? 0
   );
 }
+
+/** A taker the dead cannot kill, standing in Brinebarrow, so the rising can be counted. */
+export async function unkillable(t: ScenarioContext, game: string, seed = 5) {
+  const world = await t.startGame(game, { seed });
+  const stats = world.server.modules.use('stats');
+  const ann = await world.bot('ann');
+  await enterBrinebarrow(world, ann);
+  const id = ann.self().id as EntityId;
+  stats.addModifier(id, { source: 'test', target: 'health', add: 1_000_000 });
+  stats.addModifier(id, { source: 'test', target: 'defense', add: 1_000 });
+  stats.restore(id);
+  const instance = world.server.world.instanceOf(id) as MapInstance;
+  return { world, ann, instance, barrows: world.server.modules.use('barrows') };
+}
+

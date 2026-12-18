@@ -1,31 +1,14 @@
 import { fileURLToPath } from 'node:url';
 import type {} from '@flagstone-engine/npc/shared';
-import type { EntityId } from '@flagstone-engine/schema';
-import type { MapInstance } from '@flagstone-engine/sim';
-import type {} from '@flagstone-engine/stats/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import type {} from '../modules/barrows/shared.ts';
-import { enterBrinebarrow } from './helpers.ts';
+import { unkillable } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 
-/** A taker the dead cannot kill, standing in Brinebarrow, so the rising can be counted. */
-async function unkillable(t: Parameters<Parameters<typeof scenario>[1]>[0]) {
-  const world = await t.startGame(game, { seed: 5 });
-  const stats = world.server.modules.use('stats');
-  const ann = await world.bot('ann');
-  await enterBrinebarrow(world, ann);
-  const id = ann.self().id as EntityId;
-  stats.addModifier(id, { source: 'test', target: 'health', add: 1_000_000 });
-  stats.addModifier(id, { source: 'test', target: 'defense', add: 1_000 });
-  stats.restore(id);
-  const instance = world.server.world.instanceOf(id) as MapInstance;
-  return { world, ann, instance, barrows: world.server.modules.use('barrows') };
-}
-
 scenario('Stirring raises 2 wights every 45 s up to 12; Waking 3 per 30 s up to 18; Risen 4 per 20 s up to 24 (R34)', async (t) => {
-  const { world, instance, barrows } = await unkillable(t);
+  const { world, instance, barrows } = await unkillable(t, game);
   const risen = () => barrows.risen(instance).length;
   // Time inside raises Wake too: hold it in the stage under test.
   const hold = async (wake: number, seconds: number) => {
@@ -57,7 +40,7 @@ scenario('Stirring raises 2 wights every 45 s up to 12; Waking 3 per 30 s up to 
 });
 
 scenario('the Salt Guardian appears once at 75 and never again (R34)', async (t) => {
-  const { world, instance, barrows } = await unkillable(t);
+  const { world, instance, barrows } = await unkillable(t, game);
   const npc = world.server.modules.use('npc');
   const guardians = () => npc.list(instance).filter((e) => npc.npcOf(e) === 'barrowtakers:salt_guardian');
   barrows.set(instance, 74);

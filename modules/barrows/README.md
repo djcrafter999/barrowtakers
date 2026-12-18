@@ -24,12 +24,19 @@ R31-R41). It grows issue by issue; what it has now:
   to any player, up to 12, 18 or 24 risen alive, with a
   `barrowtakers:fx_grave_rise` burst. Reaching Risen spawns the guardian
   at its spot, once per instance.
+- **R35 Wrath:** reaching Wrath spawns the map's king at the throne spot
+  (once per instance) and puts the `earthfallTile` (default
+  `barrowtakers:bt-tiles/11`) on every earthfall tile as an instance tile
+  override for 90 s, then clears them; `barrows:earthfall` `{ sealed, x,
+  y, floor }` fires both times. The king's death sets Wake to 60 and he
+  never rises again in that instance. Kings fight with `king_think`
+  (`scripts/kings.ts`).
 - **Wake bar:** `barrows:wake` `{ wake, stage }` (stage -1 outside a
   barrow) goes to each player inside on change and on arrival.
 - Admin: `barrows:wake <player | instance key> <0-100>`.
 
 `ctx.use('barrows')`: `barrow(instance)`, `wake`, `stage`, `highest`,
-`risen(instance)`, `change(instance, delta)`, `set(instance, value)`.
+`king(instance)`, `sealed(instance)`, `risen(instance)`, `change(instance, delta)`, `set(instance, value)`.
 
 ## Config
 
@@ -38,4 +45,6 @@ R31-R41). It grows issue by issue; what it has now:
 | `wakeEveryMs` | 9000 | Time per +1 Wake while occupied. |
 | `wakePerRelic` | 2 | Wake per relic first lifted. |
 | `wakePerSeal` | 4 | Wake per seal-stone broken. |
+| `earthfallMs` | 90000 | How long earthfall seals the way out. |
+| `wakeAfterKing` | 60 | Wake after the king dies. |
 | `rising` | R34 | Per stage: `everyMs`, `graves`, `cap`. |

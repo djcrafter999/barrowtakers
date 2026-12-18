@@ -2,10 +2,11 @@ import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/particles/shared';
 import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shared';
 import { ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
-import type { EntityId } from '@flagstone-engine/schema';
+import { NpcKilled } from '@flagstone-engine/npc/shared';
+import { type EntityId, firstGids } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
-import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, STAGES, StageRisen, WakeChanged } from './shared.ts';
+import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, Earthfall, STAGES, StageRisen, WakeChanged } from './shared.ts';
 
 interface WakeState {
   wake: number;
@@ -19,9 +20,13 @@ interface WakeState {
   risen: number[];
   /** The guardian has spawned in this instance (once, R34). */
   guardian: boolean;
+  /** R35: the king has not risen yet, walks, or is dead for good. */
+  king: 'sleeping' | 'risen' | 'dead';
+  /** Tick when earthfall clears, while it seals the way out. */
+  sealedUntil: number;
 }
 
-const fresh = (): WakeState => ({ wake: 0, stage: 0, highest: 0, dropped: {}, lastRise: -1, risen: [], guardian: false });
+const fresh = (): WakeState => ({ wake: 0, stage: 0, highest: 0, dropped: {}, lastRise: -1, risen: [], guardian: false, king: 'sleeping', sealedUntil: -1 });
 
 export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   const { config, world } = ctx;
@@ -129,8 +134,62 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
       write(instance, { ...s, guardian: true });
       npc.spawn(instance, barrow.guardian, barrow.guardianSpot);
     }
+    if (stage === STAGES.length - 1) wrath(instance);
     rise(instance); // the first wights of a stage rise as it begins
   };
+
+  // ---- R35: Wrath. The king rises; earthfall seals the way out for 90 s ----
+
+  const earthfallGid = (instance: MapInstance, barrow: BarrowProperty): number => {
+    const cut = barrow.earthfallTile.lastIndexOf('/');
+    const tileset = barrow.earthfallTile.slice(0, cut);
+    const index = Number(barrow.earthfallTile.slice(cut + 1));
+    const sets = instance.map.meta.tilesets;
+    const at = sets.findIndex((id) => id === tileset);
+    if (at < 0) throw new Error(`${instance.mapId}: earthfallTile names ${tileset}, which the map does not use`);
+    return (firstGids(world.project, sets)[at] ?? 1) + index;
+  };
+  const layerOf = (instance: MapInstance) => instance.map.meta.layers[0]?.id ?? 'ground';
+
+  const wrath = (instance: MapInstance) => {
+    const barrow = barrowOf(instance);
+    const s = read(instance);
+    if (barrow === undefined || s === undefined || s.king !== 'sleeping') return;
+    const king = npc.spawn(instance, barrow.king, barrow.throneSpot);
+    const gid = earthfallGid(instance, barrow);
+    const layer = layerOf(instance);
+    for (const t of barrow.earthfall) instance.setTile(t.x, t.y, t.floor, layer, gid);
+    instance.evictFromBlocked(barrow.earthfall);
+    const mid = barrow.earthfall[Math.floor(barrow.earthfall.length / 2)] ?? barrow.earthfall[0];
+    if (mid !== undefined) instance.events.emit(Earthfall, { sealed: true, ...mid });
+    write(instance, { ...(read(instance) as WakeState), king: king === null ? 'sleeping' : 'risen', sealedUntil: instance.tick + instance.ticksFor(config.earthfallMs) });
+  };
+
+  ctx.system(
+    defineSystem({
+      id: 'barrows:earthfall',
+      run: (instance: MapInstance) => {
+        const s = read(instance);
+        if (s === undefined || s.sealedUntil < 0 || instance.tick < s.sealedUntil) return;
+        const barrow = barrowOf(instance);
+        if (barrow === undefined) return;
+        const layer = layerOf(instance);
+        for (const t of barrow.earthfall) instance.clearTile(t.x, t.y, t.floor, layer);
+        const mid = barrow.earthfall[Math.floor(barrow.earthfall.length / 2)] ?? barrow.earthfall[0];
+        if (mid !== undefined) instance.events.emit(Earthfall, { sealed: false, ...mid });
+        write(instance, { ...s, sealedUntil: -1 });
+      },
+    }),
+  );
+
+  // The king's death: Wake falls to 60, and he does not rise again in this instance.
+  ctx.on(NpcKilled, (instance, { npc: which }) => {
+    const barrow = barrowOf(instance);
+    const s = read(instance);
+    if (barrow === undefined || s === undefined || which !== barrow.king) return;
+    write(instance, { ...s, king: 'dead' });
+    set(instance, config.wakeAfterKing);
+  });
 
   ctx.system(
     defineSystem({
@@ -210,6 +269,8 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     wake: (i) => read(i)?.wake,
     stage: (i) => read(i)?.stage,
     highest: (i) => read(i)?.highest,
+    king: (i) => read(i)?.king,
+    sealed: (i) => (read(i)?.sealedUntil ?? -1) >= 0,
     risen: (i) => alive(i, read(i)?.risen ?? []) as EntityId[],
     change,
     set,
