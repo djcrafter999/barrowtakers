@@ -1,0 +1,24 @@
+{
+  "name": "Husk Flare",
+  "description": "The husk flares up like a dry log, and everything at its side catches.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "husk_flare"
+  },
+  "cooldownMs": 9000,
+  "targeting": "self",
+  "shape": {
+    "type": "circle",
+    "radius": 1
+  },
+  "affects": "enemies",
+  "effects": [
+    {
+      "damage": 5,
+      "scale": 0.5
+    },
+    {
+      "status": "barrowtakers:burning"
+    }
+  ]
+}

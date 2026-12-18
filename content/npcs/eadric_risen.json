@@ -1,0 +1,25 @@
+{
+  "name": "Eadric Ashhand",
+  "sprite": "barrowtakers:bt-eadric",
+  "faction": "barrow",
+  "level": 13,
+  "attributes": {
+    "might": 9,
+    "nerve": 11,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 1080
+  },
+  "speedMs": 500,
+  "xp": 800,
+  "loot": "barrowtakers:loot_eadric",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 12,
+    "leash": 100
+  },
+  "onThink": "barrowtakers:king_think"
+}

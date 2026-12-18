@@ -1,0 +1,12 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:smoke_glass"
+    }
+  ],
+  "currency": {
+    "min": 40,
+    "max": 80
+  }
+}

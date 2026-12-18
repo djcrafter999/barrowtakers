@@ -513,5 +513,180 @@
       "cyneward"
     ],
     "value": 420
+  },
+  {
+    "id": "ash_ring",
+    "name": "Ash Ring",
+    "description": "A finger-ring of blackened gold. Whatever finger wears it comes away grey with ash. From the barrow of Eadric Ashhand. Gnawing: it gnaws at your health. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "ash_ring",
+    "tags": [
+      "relic",
+      "cursed",
+      "gnawing",
+      "weight2",
+      "rank8",
+      "whispers:Ead"
+    ],
+    "value": 100
+  },
+  {
+    "id": "ash_ring_clean",
+    "name": "Ash Ring (cleansed)",
+    "description": "A finger-ring of blackened gold. Whatever finger wears it comes away grey with ash. Cleansed at the Saltwell; it was Eadric Ashhand's. It whispered the name Ead.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "ash_ring_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "eadric"
+    ],
+    "value": 100
+  },
+  {
+    "id": "ember_bowl",
+    "name": "Ember Bowl",
+    "description": "A shallow bronze bowl, warm to the hand, with a coal at the bottom that never quite goes out. From the barrow of Eadric Ashhand. Brine: your health is lower. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "ember_bowl",
+    "tags": [
+      "relic",
+      "cursed",
+      "brine",
+      "weight2",
+      "rank8",
+      "whispers:Hearth-Keeper"
+    ],
+    "value": 110
+  },
+  {
+    "id": "ember_bowl_clean",
+    "name": "Ember Bowl (cleansed)",
+    "description": "A shallow bronze bowl, warm to the hand, with a coal at the bottom that never quite goes out. Cleansed at the Saltwell; it was Eadric Ashhand's. It whispered the name Hearth-Keeper.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "ember_bowl_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "eadric"
+    ],
+    "value": 110
+  },
+  {
+    "id": "char_knife",
+    "name": "Charred Knife",
+    "description": "A carving knife burned black from tip to tang. The hilt is shaped for a hand that was not there. From the barrow of Eadric Ashhand. Feeble: your blows are weaker. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "char_knife",
+    "tags": [
+      "relic",
+      "cursed",
+      "feeble",
+      "weight2",
+      "rank8",
+      "whispers:Ashhand"
+    ],
+    "value": 120
+  },
+  {
+    "id": "char_knife_clean",
+    "name": "Charred Knife (cleansed)",
+    "description": "A carving knife burned black from tip to tang. The hilt is shaped for a hand that was not there. Cleansed at the Saltwell; it was Eadric Ashhand's. It whispered the name Ashhand.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "char_knife_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "eadric"
+    ],
+    "value": 120
+  },
+  {
+    "id": "cinder_beads",
+    "name": "Cinder Beads",
+    "description": "A string of cinders polished into beads. Counted through the fingers, they always come to one more than last time. From the barrow of Eadric Ashhand. Whispering: inside a barrow, the barrow wakes faster. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "cinder_beads",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight2",
+      "rank8",
+      "whispers:the Burned Oath"
+    ],
+    "value": 130
+  },
+  {
+    "id": "cinder_beads_clean",
+    "name": "Cinder Beads (cleansed)",
+    "description": "A string of cinders polished into beads. Counted through the fingers, they always come to one more than last time. Cleansed at the Saltwell; it was Eadric Ashhand's. It whispered the name the Burned Oath.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "cinder_beads_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "eadric"
+    ],
+    "value": 130
+  },
+  {
+    "id": "smoke_glass",
+    "name": "Smoke-Glass",
+    "description": "A disc of glass gone brown with smoke; held to the eye, it shows a hall on fire. From the barrow of Eadric Ashhand. Leaden: you walk slower. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "smoke_glass",
+    "tags": [
+      "relic",
+      "cursed",
+      "leaden",
+      "weight2",
+      "rank8",
+      "whispers:Eadric Unforgiven"
+    ],
+    "value": 140
+  },
+  {
+    "id": "smoke_glass_clean",
+    "name": "Smoke-Glass (cleansed)",
+    "description": "A disc of glass gone brown with smoke; held to the eye, it shows a hall on fire. Cleansed at the Saltwell; it was Eadric Ashhand's. It whispered the name Eadric Unforgiven.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "smoke_glass_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "eadric"
+    ],
+    "value": 140
+  },
+  {
+    "id": "eadric_gauntlet",
+    "name": "Ashhand Gauntlet",
+    "description": "Eadric's iron gauntlet, packed inside with ash where a hand should be. It wants to go back to his arm. From the barrow of Eadric Ashhand. Gnawing: it gnaws at your health. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "eadric_gauntlet",
+    "tags": [
+      "relic",
+      "cursed",
+      "gnawing",
+      "weight3",
+      "rank18",
+      "grasping",
+      "regalia"
+    ],
+    "value": 420
+  },
+  {
+    "id": "eadric_gauntlet_clean",
+    "name": "Ashhand Gauntlet (cleansed)",
+    "description": "Eadric's iron gauntlet, packed inside with ash where a hand should be. It wants to go back to his arm. Cleansed at the Saltwell; it was Eadric Ashhand's. It held no name.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "eadric_gauntlet_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "eadric"
+    ],
+    "value": 420
   }
 ]

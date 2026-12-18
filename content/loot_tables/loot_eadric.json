@@ -1,0 +1,12 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:eadric_gauntlet"
+    }
+  ],
+  "currency": {
+    "min": 120,
+    "max": 200
+  }
+}

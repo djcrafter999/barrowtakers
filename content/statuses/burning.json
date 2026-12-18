@@ -1,0 +1,13 @@
+{
+  "name": "Burning",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "burning"
+  },
+  "durationMs": 6000,
+  "stacking": "refresh",
+  "periodic": {
+    "everyMs": 2000,
+    "damage": 3
+  }
+}

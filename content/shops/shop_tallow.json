@@ -17,7 +17,12 @@
       "barrowtakers:fang_necklace",
       "barrowtakers:bone_whistle",
       "barrowtakers:iron_leash",
-      "barrowtakers:hunt_horn"
+      "barrowtakers:hunt_horn",
+      "barrowtakers:ash_ring",
+      "barrowtakers:ember_bowl",
+      "barrowtakers:char_knife",
+      "barrowtakers:cinder_beads",
+      "barrowtakers:smoke_glass"
     ]
   },
   "sellRate": 0.35

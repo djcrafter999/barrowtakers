@@ -75,8 +75,8 @@ objects `objects` (hostile to nobody, attackable).
 | `barrowtakers:kennel_guardian` | Kennel Guardian | barrow | Aggro 8, leash 20; skills hound_howl, hound_bite | L10, health x3, xp 220 | `barrowtakers:loot_guardian_t2` | Houndbarrow guardian spot | M4 |
 | `barrowtakers:cyneward_risen` | Cyneward the Hound-Lord | barrow | Aggro 12, no leash; `king_think` (hound_howl every 12 s; with each howl he leaps to the side of the living player with the least health within 12 tiles and fights them) | L12, health x6, xp 700 | `barrowtakers:loot_cyneward` | Kennel Throne (Wrath) | M4 |
 | `barrowtakers:ash_moth` | Ash Moth | barrow | Wander 4, aggro 3, flees at 30% | L7, health x0.5, xp 20 | `barrowtakers:loot_critter` | Ashbarrow | M4 |
-| `barrowtakers:ash_husk` | Ash Husk | barrow | Aggro 5, leash 14, speed 550 ms; skill husk_flare | L9, xp 50 | `barrowtakers:loot_dead_t2` | Ashbarrow | M4 |
-| `barrowtakers:hearth_guardian` | Hearth Guardian | barrow | Aggro 8, leash 20; skills husk_flare, ash_burst | L11, health x3, xp 250 | `barrowtakers:loot_guardian_t2` | Ashbarrow guardian spot | M4 |
+| `barrowtakers:ash_husk` | Ash Husk | barrow | Aggro 5, leash 14, speed 550 ms; skill husk_flare | L9, xp 50 | `barrowtakers:loot_dead_ash` | Ashbarrow | M4 |
+| `barrowtakers:hearth_guardian` | Hearth Guardian | barrow | Aggro 8, leash 20; skills husk_flare, ash_burst | L11, health x3, xp 250 | `barrowtakers:loot_guardian_ash` | Ashbarrow guardian spot | M4 |
 | `barrowtakers:eadric_risen` | Eadric Ashhand | barrow | Aggro 12, no leash; `king_think` (ash_burst every 9 s, leaves burning tiles as particles only) | L13, health x6, xp 800 | `barrowtakers:loot_eadric` | Hearth Throne (Wrath) | M4 |
 | `barrowtakers:twin_shade` | Twin Shade | barrow | Aggro 6, leash 14; on spawn a second twin shade spawns beside it (`shade_pair`) | L12, health x0.6, xp 40 | `barrowtakers:loot_critter` | Twinbarrow | M5 |
 | `barrowtakers:mirror_wight` | Mirror-Wight | barrow | Aggro 6, leash 14; skill wight_grasp | L13, xp 70 | `barrowtakers:loot_dead_t3` | Twinbarrow | M5 |
@@ -241,6 +241,7 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 | `barrowtakers:loot_dead_t1` | groats 3-8; tonic_small 15%; one Brinebarrow or Reedbarrow relic matching the map 4% | Brine-wights |
 | `barrowtakers:loot_dead_reed` | As `loot_dead_t1`, with Reedbarrow's relics | Reed drowners |
 | `barrowtakers:loot_dead_t2` | groats 8-16; tonic_small 20%; one Houndbarrow relic 4% | Hound-wights |
+| `barrowtakers:loot_dead_ash` | As `loot_dead_t2`, with Ashbarrow's relics | Ash husks |
 | `barrowtakers:loot_dead_t3` | groats 15-30; tonic_large 15%; one tier 3 relic of the map 4% | Mirror-wights, courtiers |
 | `barrowtakers:loot_cist_brine` | 1 roll: brine_torc 22, gull_brooch 22, whalebone_comb 22, drowned_cup 20, sea_glass_eye 14; groats 2-6 | Brinebarrow cists |
 | `barrowtakers:loot_cist_reed` | 1 roll: reed_circlet 18, otter_pin 22, eel_bangle 22, heron_quill 22, silt_mirror 16; groats 2-6 | Reedbarrow cists |
@@ -251,6 +252,7 @@ Equipment slots: head, chest, feet, main_hand, off_hand, neck (R14).
 | `barrowtakers:loot_guardian_t1` | always: the map's highest-value tier 1 relic; 1 roll: takers_coat 30, leather_cap 35, marsh_boots 35; groats 20-40 | Salt Guardian |
 | `barrowtakers:loot_guardian_reed` | As `loot_guardian_t1` (always the silt_mirror) | Reed Guardian |
 | `barrowtakers:loot_guardian_t2` | always: hunt_horn (Houndbarrow's highest-value relic); 1 roll: barrow_mattock 20, lych_bell 20, gutstring_sling 20, coffin_lid_buckler 15, iron_cap 13, hobnail_boots 12; groats 40-80 | Kennel Guardian |
+| `barrowtakers:loot_guardian_ash` | always: smoke_glass (Ashbarrow's highest-value relic); 1 roll: barrow_mattock 20, lych_bell 20, gutstring_sling 20, coffin_lid_buckler 15, iron_cap 13, hobnail_boots 12; groats 40-80 | Hearth Guardian |
 | `barrowtakers:loot_guardian_t3` | always: the map's grasping tier 3 relic; 1 roll: barrowmail 30, gravewarden_helm 35, wightwalker_boots 35; groats 80-150 | Twin Guardian, Steward's Shade |
 | `barrowtakers:loot_hrothmund` | always: hrothmund_helm; takers_coat 50%; groats 60-100 | Hrothmund |
 | `barrowtakers:loot_aelfrun` | always: aelfrun_veil; takers_coat 50%; groats 60-100 | Aelfrun |
@@ -413,6 +415,8 @@ Ids and summaries; stages, rewards and flags in full are in
 | `barrowtakers:fx_claimant` | Smoke trail behind a Claimant |
 | `barrowtakers:fx_seal_break` | Stone chips when a seal-stone breaks |
 | `barrowtakers:fx_wake_stage` | A short pulse from the throne when a stage rises |
+| `barrowtakers:fx_embers` | Embers on a taker who catches Burning (Eadric's ash burst leaves fire as particles only) |
+| `barrowtakers:fx_hearth` | Steady sparks over the hearth tiles of the Hearth Throne room |
 
 ### Sounds and music
 

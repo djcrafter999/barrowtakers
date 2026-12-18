@@ -1,0 +1,23 @@
+{
+  "rate": 14,
+  "lifetimeMs": 1100,
+  "speed": 0.8,
+  "direction": 0,
+  "spread": 40,
+  "gravity": -0.6,
+  "size": [
+    0.12,
+    0.02
+  ],
+  "colors": [
+    "#ffd080",
+    "#e07030",
+    "#3a2a22"
+  ],
+  "blend": "add",
+  "soft": true,
+  "area": {
+    "w": 0.6,
+    "h": 0.4
+  }
+}

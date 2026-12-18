@@ -65,7 +65,10 @@
       "moveCost": 1.25
     },
     "29": {
-      "blocksMove": true
+      "blocksMove": true,
+      "properties": {
+        "particles": "barrowtakers:fx_hearth"
+      }
     }
   }
 }

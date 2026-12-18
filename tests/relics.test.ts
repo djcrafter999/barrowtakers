@@ -34,10 +34,20 @@ const HOUND = [
   { id: 'cyneward_spear', family: 'wightsworn', weight: 3, value: 420, grasping: true, rank: 18, name: undefined },
 ].map((r) => ({ ...r, king: 'Cyneward' }));
 
+// docs/content.md, Cursed relics (Ashbarrow, M4).
+const ASH = [
+  { id: 'ash_ring', family: 'gnawing', weight: 2, value: 100, grasping: false, rank: 8, name: 'Ead' },
+  { id: 'ember_bowl', family: 'brine', weight: 2, value: 110, grasping: false, rank: 8, name: 'Hearth-Keeper' },
+  { id: 'char_knife', family: 'feeble', weight: 2, value: 120, grasping: false, rank: 8, name: 'Ashhand' },
+  { id: 'cinder_beads', family: 'whispering', weight: 2, value: 130, grasping: false, rank: 8, name: 'the Burned Oath' },
+  { id: 'smoke_glass', family: 'leaden', weight: 2, value: 140, grasping: false, rank: 8, name: 'Eadric Unforgiven' },
+  { id: 'eadric_gauntlet', family: 'gnawing', weight: 3, value: 420, grasping: true, rank: 18, name: undefined },
+].map((r) => ({ ...r, king: 'Eadric' }));
+
 scenario('barrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
   const world = await t.startGame(game);
   const inventory = world.server.modules.use('inventory');
-  for (const r of [...RELICS, ...REED, ...HOUND]) {
+  for (const r of [...RELICS, ...REED, ...HOUND, ...ASH]) {
     const cursed = inventory.item(`barrowtakers:${r.id}`);
     expect(cursed, r.id).toBeDefined();
     const tags = [

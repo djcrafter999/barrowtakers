@@ -1,0 +1,25 @@
+{
+  "name": "Ash Burst",
+  "description": "A gout of burning ash lands in a ring.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "ash_burst"
+  },
+  "cooldownMs": 9000,
+  "castMs": 1500,
+  "range": 6,
+  "targeting": "tile",
+  "shape": {
+    "type": "circle",
+    "radius": 2
+  },
+  "effects": [
+    {
+      "damage": 12,
+      "scale": 0.8
+    },
+    {
+      "status": "barrowtakers:burning"
+    }
+  ]
+}

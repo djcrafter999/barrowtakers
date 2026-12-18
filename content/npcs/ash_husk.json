@@ -1,0 +1,22 @@
+{
+  "name": "Ash Husk",
+  "sprite": "barrowtakers:bt-husk",
+  "faction": "barrow",
+  "level": 9,
+  "attributes": {
+    "might": 5,
+    "nerve": 6,
+    "wit": 0
+  },
+  "speedMs": 550,
+  "xp": 50,
+  "loot": "barrowtakers:loot_dead_ash",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 5,
+    "leash": 14
+  },
+  "onThink": "barrowtakers:monster_think"
+}
