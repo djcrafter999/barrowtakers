@@ -121,6 +121,8 @@ export interface CursesApi {
   contractOpen(entity: EntityId, quest: string, options: { everyMs?: number; perMarketDay?: boolean }): boolean;
   /** Records a contract's hand-in now (for `contractOpen` and the dialogue condition `contract_open`). */
   contractDone(entity: EntityId, quest: string): void;
+  /** The Cleansing Contract's tier: the lowest tier of the commissioned relics counted for it (0: none yet). */
+  contractTier(entity: EntityId): number;
   /** R26: today's market day (1 the first) and its two commissioned families. */
   market(): { readonly day: number; readonly families: readonly Family[]; readonly leftMs: number };
   /** Whether a family is commissioned this market day (R26). */

@@ -29,6 +29,15 @@
       "to": "salt_done"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_cleansing_contract",
+          "is": "ready"
+        }
+      ],
+      "to": "contract_done"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -98,6 +107,32 @@
             }
           ],
           "to": "salt_offer"
+        },
+        {
+          "text": "Is there contract work at the well?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_cleansing_contract"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_cleansing_contract",
+                "perMarketDay": true
+              }
+            }
+          ],
+          "to": "contract_offer"
+        },
+        {
+          "text": "About the contract.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_cleansing_contract",
+              "is": "active"
+            }
+          ],
+          "to": "contract_wait"
         },
         {
           "text": "Not today."
@@ -233,6 +268,26 @@
       "do": [
         {
           "completeQuest": "barrowtakers:q_salt_names"
+        }
+      ],
+      "next": "hello"
+    },
+    "contract_offer": {
+      "text": "Quennell's patrons pay me to see their sort of relic laid quiet before it reaches his cases. Put down two of what they want this market day, here at the well, and the fee is yours with something over. Ask Quennell which. One contract a market day; the salt needs its rest.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_cleansing_contract"
+        }
+      ]
+    },
+    "contract_wait": {
+      "text": "Two of the families his patrons named, cleansed here. Any other kind is good work, but it is not the contract."
+    },
+    "contract_done": {
+      "text": "Two laid quiet for the patrons. Here is the contract money, and something for the walk.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_cleansing_contract"
         }
       ],
       "next": "hello"

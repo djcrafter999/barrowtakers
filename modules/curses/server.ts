@@ -14,6 +14,10 @@ import type {} from '@flagstone-engine/stats/shared';
 import { curseStatus, FAMILIES, type Family, relicInfo } from './relics.ts';
 import { CleanseIntent, CleansingOffer, type CursesApi, cursesModule, RiteChanged, WardChanged } from './shared.ts';
 
+const CONTRACT = 'barrowtakers:q_cleansing_contract';
+/** A relic's tier from its cleanse rank (R28): 0 tier 1, 8 tier 2, 18 and up tier 3. */
+const tierOf = (rank: number) => (rank >= 18 ? 3 : rank >= 8 ? 2 : 1);
+
 const none = (): Record<Family, number> => Object.fromEntries(FAMILIES.map((f) => [f, 0])) as Record<Family, number>;
 
 export const curses = defineServer(cursesModule, (ctx): CursesApi => {
@@ -681,7 +685,20 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const at = now.findIndex((s) => s?.item === twinOf(r.item));
     if (at >= 0 && at !== r.slot && now[r.slot] === null)
       world.intents.handle(r.instance, { entity: id, seq: 0, name: 'inventory:move', data: { from: { bag: at }, to: { bag: r.slot } } });
-    if (ctx.has('quests')) ctx.use('quests').progress(id, 'custom', 'cleansed');
+    if (ctx.has('quests')) {
+      const quests = ctx.use('quests');
+      quests.progress(id, 'custom', 'cleansed');
+      // The Cleansing Contract: a relic of a commissioned family (R26). Its reward goes by the lowest tier counted.
+      const info = relicInfo(inventory.item(r.item)?.tags);
+      if (commissioned(info?.family)) {
+        if (quests.state(id, CONTRACT) === 'active') {
+          const tier = tierOf(info?.rank ?? 0);
+          const was = flags.get(id, 'contract_tier');
+          if (was === 0 || tier < was) flags.set(id, 'contract_tier', tier);
+        }
+        quests.progress(id, 'custom', 'cleansed_commissioned');
+      }
+    }
     const xp = config.cleanseXpPerWeight * r.weight;
     if (xp > 0) stats.addXp(id, xp);
     chat.system(`The salt takes the strings from the ${nameOfItem(r.item)}. It is clean.`, [id]);
@@ -847,6 +864,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   });
   const contractDone = (id: EntityId, quest: string) => {
     const name = questName(quest);
+    if (quest === CONTRACT) flags.set(id, 'contract_tier', 0);
     // Stored +1 s so a hand-in at server time 0 still counts as handed in (a flag of 0 is unset).
     flags.set(id, `contract_${name}`, Math.floor(clockMs() / 1000) + 1);
     flags.set(id, `contract_day_${name}`, market?.day ?? 0);
@@ -908,6 +926,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     clockMs: () => clockMs(),
     contractOpen: (id, quest, opts) => contractOpen(id, quest, opts.everyMs, opts.perMarketDay === true),
     contractDone: (id, quest) => contractDone(id, quest),
+    contractTier: (id) => flags.get(id, 'contract_tier'),
     market: () => ({ day: market?.day ?? 0, families: market?.families ?? [], leftMs: leftOfDay() }),
     commissioned: (family) => commissioned(family),
     rite: (id) => {

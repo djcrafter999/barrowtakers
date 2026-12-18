@@ -1,0 +1,33 @@
+{
+  "name": "Cleansing Contract",
+  "description": "Mother Hessel takes a contract from Quennell's patrons: two relics of a commissioned family put down at the Saltwell. Once per market day.",
+  "repeatable": true,
+  "requires": {
+    "quests": [
+      "barrowtakers:q_two_ways"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Cleanse two relics of a family Quennell's patrons want this market day.",
+      "objectives": [
+        {
+          "custom": "cleansed_commissioned",
+          "count": 2,
+          "text": "Commissioned relics cleansed"
+        }
+      ]
+    },
+    {
+      "text": "Tell Mother Hessel.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:mother_hessel",
+          "text": "Talk to Mother Hessel"
+        }
+      ]
+    }
+  ],
+  "rewards": {},
+  "onComplete": "barrowtakers:contract_done"
+}

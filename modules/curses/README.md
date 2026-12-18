@@ -39,7 +39,10 @@ R42-R44). It grows issue by issue; what it does now:
   `contract_open {quest, everyMs | perMarketDay}`; the quests'
   `onComplete` script `barrowtakers:contract_done` records the hand-in
   (flags `contract_<quest>`, `contract_day_<quest>`) and pays the
-  rewards that scale (Claimant Bounty: 100 XP x level).
+  rewards that scale (Claimant Bounty: 100 XP x level; Cleansing
+  Contract: 30 groats and 80 XP per tier of the lowest-tier relic
+  counted, kept in the flag `contract_tier`). A finished rite on a relic
+  of a commissioned family also counts `cleansed_commissioned`.
 - **R42 trade:** relics trade like any item (the kit's trade module with
   defaults). The swap's own bag changes re-evaluate both sides, and
   `trade:completed` evaluates both again, so statuses, Leaden walking
