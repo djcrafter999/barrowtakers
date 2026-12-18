@@ -35,6 +35,6 @@
   {"id":"wight_east","type":"npc_spawner","x":42,"y":19,"props":{"npc":"barrowtakers:brine_wight","count":1,"radius":2,"respawnMs":86400000}},
   {"id":"wights_guardian_hall","type":"npc_spawner","x":20,"y":21,"floor":-1,"props":{"npc":"barrowtakers:brine_wight","count":2,"radius":2,"respawnMs":86400000}},
   {"id":"wight_throne","type":"npc_spawner","x":28,"y":34,"floor":-1,"props":{"npc":"barrowtakers:brine_wight","count":1,"radius":2,"respawnMs":86400000}},
-  {"id":"mouth","type":"portal","x":24,"y":38,"props":{"to":{"map":"barrowtakers:downs","x":40,"y":31}}},
+  {"id":"mouth","type":"portal","x":24,"y":38,"props":{"to":{"map":"barrowtakers:downs","x":40,"y":32}}},
   {"id":"entry","type":"spawn_point","x":24,"y":36}
 ]

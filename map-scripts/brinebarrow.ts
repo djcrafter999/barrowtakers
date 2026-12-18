@@ -133,7 +133,8 @@ export default (b: MapBuilder): string => {
     type: 'portal',
     x: MOUTH_TILE.x,
     y: MOUTH_TILE.y,
-    props: { to: { map: 'barrowtakers:downs', x: 40, y: 31 } },
+    // Two tiles out: a crowd spilling from the arrival tile goes north first, and must not stand on the mouth.
+    props: { to: { map: 'barrowtakers:downs', x: 40, y: 32 } },
   });
   m.place({ id: 'entry', type: 'spawn_point', x: ENTRY.x, y: ENTRY.y });
 
