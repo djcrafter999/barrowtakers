@@ -1,0 +1,53 @@
+{
+  "width": 56,
+  "height": 48,
+  "floors": [0, -1],
+  "tilesets": ["barrowtakers:bt-tiles"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "instancePolicy": "perParty",
+  "properties": {
+    "barrow": {
+      "tier": 2,
+      "king": "barrowtakers:cyneward_risen",
+      "guardian": "barrowtakers:kennel_guardian",
+      "guardianSpot": {
+        "x": 28,
+        "y": 22,
+        "floor": -1
+      },
+      "throneSpot": {
+        "x": 28,
+        "y": 40,
+        "floor": -1
+      },
+      "entry": {
+        "x": 28,
+        "y": 43,
+        "floor": 0
+      },
+      "wight": "barrowtakers:hound_wight",
+      "earthfall": [
+        {
+          "x": 27,
+          "y": 34,
+          "floor": 0
+        },
+        {
+          "x": 28,
+          "y": 34,
+          "floor": 0
+        },
+        {
+          "x": 29,
+          "y": 34,
+          "floor": 0
+        }
+      ]
+    }
+  }
+}

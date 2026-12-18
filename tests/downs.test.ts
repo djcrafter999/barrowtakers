@@ -79,23 +79,27 @@ scenario('a taker without a charter is refused at the Brinebarrow mouth with the
   expect(world.server.modules.use('barrows').config.charterRefused).toBe('Your charter does not run that far, taker.');
 });
 
-scenario('a tier-1 taker is refused at the Houndbarrow mouth with the R40 line; a tier-2 taker hears it is not open yet (R40)', async (t) => {
+scenario('a tier-1 taker is refused at the Houndbarrow mouth with the R40 line; a tier-2 taker goes in (R40)', async (t) => {
   const world = await t.startGame(game);
   const flags = world.server.modules.use('flags');
   const [ann, bob] = await world.bots('ann', 'bob');
   flags.set(ann.self().id as EntityId, 'charter_tier', 1);
   flags.set(bob.self().id as EntityId, 'charter_tier', 2);
   const mouth = MOUTHS.houndbarrow;
-  for (const b of [ann, bob]) {
-    world.command(`teleport ${b.self().name} ${mouth.x} ${mouth.y + 1} 0 barrowtakers:downs`);
-    await b.waitFor(() => b.mapId() === R('downs'), { what: 'the Downs' });
-    await world.advance({ ticks: 2 });
-    await b.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });
-    await b.waitFor(() => b.heard().length > 0, { what: 'the mouth to answer', timeoutTicks: 40 });
-    await b.intent('core:moveTo', { x: mouth.x + 1, y: mouth.y + 2, floor: 0 });
-    await world.advance({ seconds: 1 });
-  }
+  world.command(`teleport ann ${mouth.x} ${mouth.y + 1} 0 barrowtakers:downs`);
+  await ann.waitFor(() => ann.mapId() === R('downs'), { what: 'the Downs' });
+  await world.advance({ ticks: 2 });
+  await ann.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });
+  await ann.waitFor(() => ann.heard().length > 0, { what: 'the mouth to answer', timeoutTicks: 40 });
+  await ann.intent('core:moveTo', { x: mouth.x + 1, y: mouth.y + 2, floor: 0 });
+  await world.advance({ seconds: 1 });
   expect(ann.heard().map((l) => l.text)).toContain('Your charter does not run that far, taker.');
-  expect(bob.heard().map((l) => l.text)).toContain('This barrow is not open.');
+  expect(ann.mapId()).toBe(R('downs'));
+
+  world.command(`teleport bob ${mouth.x} ${mouth.y + 1} 0 barrowtakers:downs`);
+  await bob.waitFor(() => bob.mapId() === R('downs'), { what: 'the Downs' });
+  await world.advance({ ticks: 2 });
+  await bob.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });
+  await bob.waitFor(() => bob.mapId() === R('houndbarrow'), { what: 'Houndbarrow', timeoutTicks: 40 });
   expect(bob.heard().map((l) => l.text)).not.toContain('Your charter does not run that far, taker.');
 });

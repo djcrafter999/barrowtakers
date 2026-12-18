@@ -35,6 +35,11 @@ TILES = [
     ("stairs_up", "#a8a296", "stairs"),
     ("water", "#3a5a7a", "waves"),
     ("shallows", "#4f7a7a", "waves"),
+    ("kennel_bars", "#6e6a62", "bars"),
+    ("straw", "#a08a50", "tufts"),
+    ("ash", "#7a746c", "ashes"),
+    ("charred_floor", "#4a4440", "flags"),
+    ("hearth", "#3a2a22", "embers"),
 ]
 
 
@@ -103,6 +108,21 @@ def draw(d, x0, y0, base, pattern, i):
     elif pattern == "stairs":
         for y in range(2, T, 6):
             d.line([x0 + 2, y0 + y, x0 + 29, y0 + y], fill=light if base < "#8" else dark, width=2)
+    elif pattern == "bars":
+        d.rectangle([x0, y0 + 2, x0 + T - 1, y0 + 5], fill="#3a3632")
+        d.rectangle([x0, y0 + 26, x0 + T - 1, y0 + 29], fill="#3a3632")
+        for x in range(3, T, 7):
+            d.rectangle([x0 + x, y0, x0 + x + 2, y0 + T - 1], fill="#2a2622")
+    elif pattern == "ashes":
+        for k in range(0, T * T, 23):
+            x, y = (k * 7) % T, (k * 11 // T) % T
+            if (x + 2 * y) % 5 == 0:
+                d.point([x0 + x, y0 + y], fill=light if (x % 3) else dark)
+        d.line([x0 + 4, y0 + 22, x0 + 12, y0 + 20, x0 + 20, y0 + 23, x0 + 28, y0 + 21], fill=light)
+    elif pattern == "embers":
+        d.ellipse([x0 + 4, y0 + 4, x0 + 27, y0 + 27], fill="#2a1a14", outline="#7a3a1a", width=2)
+        for x, y in ((10, 12), (18, 9), (14, 19), (21, 18)):
+            d.ellipse([x0 + x, y0 + y, x0 + x + 3, y0 + y + 3], fill="#e07030")
     elif pattern == "waves":
         for y in range(4, T, 8):
             d.arc([x0 + 2, y0 + y, x0 + 14, y0 + y + 6], 200, 340, fill=light)

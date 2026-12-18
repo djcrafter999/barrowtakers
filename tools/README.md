@@ -5,12 +5,12 @@
 
   ```
   python3 tools/make-placeholder-art.py
-  npx flagstone art tileset art-source/bt-tiles.png --name bt-tiles --blocking 13,14,23 --opaque 1,2,8,11,18
+  npx flagstone art tileset art-source/bt-tiles.png --name bt-tiles --blocking 13,14,23,25,29 --opaque 1,2,8,11,18
   ```
 
   Then put back the tags in `content/tilesets/bt-tiles.tileset.json`:
   3 `saltwell`; 4 `saltwell`, `saltwell_circle`; 15 `marsh` (moveCost 1.5);
-  24 `water` (moveCost 2).
+  24 `water` (moveCost 2); 27 `ash` (moveCost 1.25).
 
   The same script draws `art-source/bt-icons.png` (curse, relic and
   status icons; it prints the `--anims` list) and one sheet per figure

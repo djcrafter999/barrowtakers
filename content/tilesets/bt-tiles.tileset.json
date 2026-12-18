@@ -54,6 +54,18 @@
         "water"
       ],
       "moveCost": 2
+    },
+    "25": {
+      "blocksMove": true
+    },
+    "27": {
+      "tags": [
+        "ash"
+      ],
+      "moveCost": 1.25
+    },
+    "29": {
+      "blocksMove": true
     }
   }
 }
