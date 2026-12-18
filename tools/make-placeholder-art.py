@@ -174,7 +174,11 @@ ICONS = [
     ("grave_salt", "salt", "#f4f1e6"),
     ("salted", "salt", "#d8d0b0"),
     ("claim", "hand", "#3a2a3a"),
+    # Reedbarrow relics (M2)
+    ("reed_circlet", "circlet", FAMILY["whispering"]),
 ]
+# Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
+RELICS = ["brine_torc", "gull_brooch", "whalebone_comb", "drowned_cup", "sea_glass_eye", "hrothmund_helm", "reed_circlet"]
 
 
 def icon(d, x0, y0, kind, colour, ground=None):
@@ -309,6 +313,10 @@ def icon(d, x0, y0, kind, colour, ground=None):
         d.polygon([(x0 + 4, y0 + 27), (x0 + 16, y0 + 9), (x0 + 28, y0 + 27)], fill=c, outline=k)
         for x, y in ((12, 22), (17, 17), (20, 24)):
             d.point((x0 + x, y0 + y), fill=k)
+    elif kind == "circlet":
+        d.ellipse([x0 + 4, y0 + 10, x0 + 28, y0 + 24], outline=c, width=3)
+        for x in (8, 14, 20, 25):
+            d.line([x0 + x, y0 + 12, x0 + x - 1, y0 + 4], fill="#7a9a5a", width=2)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)
@@ -383,8 +391,9 @@ def main():
     frames = []
     for name, kind, colour in ICONS:
         frames.append((name, kind, colour, None))
-    for name, kind, colour in ICONS[7:13]:
-        frames.append((name + "_clean", kind, colour, "#f4f1e6"))
+    for name, kind, colour in ICONS:
+        if name in RELICS:
+            frames.append((name + "_clean", kind, colour, "#f4f1e6"))
     icons = Image.new("RGBA", (8 * T, ((len(frames) + 7) // 8) * T), (0, 0, 0, 0))
     d = ImageDraw.Draw(icons)
     for i, (name, kind, colour, ground) in enumerate(frames):
