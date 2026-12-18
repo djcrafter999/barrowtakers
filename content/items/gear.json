@@ -146,5 +146,147 @@
       }
     ],
     "value": 120
+  },
+  {
+    "id": "barrow_mattock",
+    "name": "Barrow Mattock",
+    "description": "A Spade's heavy mattock, for lintels and the things under them. Attack +8, might +1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "barrow_mattock",
+    "tags": [
+      "weapon",
+      "spade",
+      "tier2"
+    ],
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 8
+      },
+      {
+        "target": "might",
+        "add": 1
+      }
+    ],
+    "value": 150
+  },
+  {
+    "id": "lych_bell",
+    "name": "Lych Bell",
+    "description": "A Bell's lych-gate bell in a bronze cage. Its toll quiets more than the living. Attack +6, focus +25, nerve +1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "lych_bell",
+    "tags": [
+      "weapon",
+      "bell",
+      "tier2"
+    ],
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 6
+      },
+      {
+        "target": "focus",
+        "add": 25
+      },
+      {
+        "target": "nerve",
+        "add": 1
+      }
+    ],
+    "value": 150
+  },
+  {
+    "id": "gutstring_sling",
+    "name": "Gutstring Sling",
+    "description": "A Sling's sling strung with hound-gut, harder and quicker than leather. Attack +8, wit +1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "gutstring_sling",
+    "tags": [
+      "weapon",
+      "sling",
+      "tier2"
+    ],
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 8
+      },
+      {
+        "target": "wit",
+        "add": 1
+      }
+    ],
+    "value": 150
+  },
+  {
+    "id": "coffin_lid_buckler",
+    "name": "Coffin-Lid Buckler",
+    "description": "A round shield cut from a coffin lid, iron-bossed. The nail-holes still show. Defense +5.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "coffin_lid_buckler",
+    "tags": [
+      "armour",
+      "shield",
+      "tier2"
+    ],
+    "slot": "off_hand",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 5
+      }
+    ],
+    "value": 140
+  },
+  {
+    "id": "iron_cap",
+    "name": "Iron Cap",
+    "description": "Cray's iron cap, riveted over leather. Defense +3, health +15.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "iron_cap",
+    "tags": [
+      "armour",
+      "tier2"
+    ],
+    "slot": "head",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 3
+      },
+      {
+        "target": "health",
+        "add": 15
+      }
+    ],
+    "value": 120
+  },
+  {
+    "id": "hobnail_boots",
+    "name": "Hobnail Boots",
+    "description": "Boots shod with iron hobnails; they bite on wet stone and steady the nerve. Defense +3, nerve +1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hobnail_boots",
+    "tags": [
+      "armour",
+      "tier2"
+    ],
+    "slot": "feet",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 3
+      },
+      {
+        "target": "nerve",
+        "add": 1
+      }
+    ],
+    "value": 120
   }
 ]

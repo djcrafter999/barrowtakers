@@ -227,6 +227,14 @@ ICONS = [
     ("husk_flare", "flame", "#e07030"),
     ("ash_burst", "rings", "#e07030"),
     ("burning", "flame", "#f0a030"),
+    # Tier 2 gear and the strong tonic (M4)
+    ("barrow_mattock", "mattock", "#7a7a80"),
+    ("lych_bell", "bell", "#8a9aa0"),
+    ("gutstring_sling", "sling", "#c0a080"),
+    ("coffin_lid_buckler", "buckler", "#6a5038"),
+    ("iron_cap", "cap", "#8a8a90"),
+    ("hobnail_boots", "boots", "#3a3028"),
+    ("tonic_large", "flask", "#e02040"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [
@@ -433,6 +441,14 @@ def icon(d, x0, y0, kind, colour, ground=None):
     elif kind == "flame":
         d.polygon([(x0 + 16, y0 + 3), (x0 + 25, y0 + 18), (x0 + 22, y0 + 28), (x0 + 10, y0 + 28), (x0 + 7, y0 + 18)], fill=c, outline=k)
         d.polygon([(x0 + 16, y0 + 13), (x0 + 20, y0 + 22), (x0 + 16, y0 + 27), (x0 + 12, y0 + 22)], fill="#ffe0a0")
+    elif kind == "mattock":
+        d.line([x0 + 8, y0 + 29, x0 + 20, y0 + 7], fill="#7a5a3a", width=3)
+        d.polygon([(x0 + 10, y0 + 4), (x0 + 28, y0 + 9), (x0 + 27, y0 + 13), (x0 + 12, y0 + 9)], fill=c, outline=k)
+    elif kind == "buckler":
+        d.ellipse([x0 + 4, y0 + 4, x0 + 28, y0 + 28], fill=c, outline=k, width=2)
+        d.line([x0 + 8, y0 + 16, x0 + 24, y0 + 16], fill="#3a2a1a", width=2)
+        d.line([x0 + 16, y0 + 8, x0 + 16, y0 + 24], fill="#3a2a1a", width=2)
+        d.ellipse([x0 + 13, y0 + 13, x0 + 19, y0 + 19], fill="#9a9aa0", outline=k)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)

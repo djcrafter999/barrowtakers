@@ -11,3 +11,8 @@ export const drinkTonic = defineScript<{ user: EntityId }>('barrowtakers:drink_t
 export const drinkFocusDraught = defineScript<{ user: EntityId }>('barrowtakers:drink_focus_draught', (ctx, { user }) => {
   ctx.use('stats').change(user, 'focus', 40);
 });
+
+/** Hessel's Strong Tonic (`barrowtakers:tonic_large`, from Act 2): restores 120 health. */
+export const drinkStrongTonic = defineScript<{ user: EntityId }>('barrowtakers:drink_strong_tonic', (ctx, { user }) => {
+  ctx.use('stats').heal(user, 120);
+});

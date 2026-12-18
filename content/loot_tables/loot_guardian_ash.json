@@ -1,5 +1,31 @@
 {
-  "rolls": 0,
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:barrow_mattock",
+      "weight": 20
+    },
+    {
+      "item": "barrowtakers:lych_bell",
+      "weight": 20
+    },
+    {
+      "item": "barrowtakers:gutstring_sling",
+      "weight": 20
+    },
+    {
+      "item": "barrowtakers:coffin_lid_buckler",
+      "weight": 15
+    },
+    {
+      "item": "barrowtakers:iron_cap",
+      "weight": 13
+    },
+    {
+      "item": "barrowtakers:hobnail_boots",
+      "weight": 12
+    }
+  ],
   "always": [
     {
       "item": "barrowtakers:smoke_glass"
