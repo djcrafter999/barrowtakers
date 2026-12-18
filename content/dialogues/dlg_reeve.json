@@ -110,6 +110,24 @@
       "to": "twins_done"
     },
     {
+      "if": [
+        {
+          "flag": "ending_exposed",
+          "min": 1
+        }
+      ],
+      "to": "hello_exposed"
+    },
+    {
+      "if": [
+        {
+          "flag": "ending_silent",
+          "min": 1
+        }
+      ],
+      "to": "hello_silent"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -638,6 +656,426 @@
         },
         {
           "currency": 500
+        }
+      ]
+    },
+    "hello_exposed": {
+      "text": "Not the Reeve any more, {player}, not in name: I said it myself at the Cross. Mother Hessel keeps the charter now, and I keep the Hall's books, since I'm good at books. What can the Hall do for you?",
+      "choices": [
+        {
+          "text": "I want to be a taker.",
+          "if": [
+            {
+              "check": "has_calling"
+            },
+            {
+              "canStart": "barrowtakers:q_charter"
+            }
+          ],
+          "to": "charter_offer"
+        },
+        {
+          "text": "Is there a barrow for me?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_first_lift"
+            }
+          ],
+          "to": "lift_offer"
+        },
+        {
+          "text": "Could I take up another calling?",
+          "if": [
+            {
+              "check": "has_calling"
+            }
+          ],
+          "to": "rechoose"
+        },
+        {
+          "text": "How's the trade?",
+          "if": [
+            {
+              "flag": "charter_tier",
+              "min": 1
+            }
+          ],
+          "to": "trade"
+        },
+        {
+          "text": "Is there another barrow for me?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_reed_queen"
+            }
+          ],
+          "to": "reed_offer"
+        },
+        {
+          "text": "How do I go deeper?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_downs_remember"
+            }
+          ],
+          "to": "downs_offer"
+        },
+        {
+          "text": "About the Reed Queen.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_reed_queen",
+              "is": "active"
+            }
+          ],
+          "to": "reed_wait"
+        },
+        {
+          "text": "About the deeper barrows.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_downs_remember",
+              "is": "active"
+            }
+          ],
+          "to": "downs_wait"
+        },
+        {
+          "text": "What about Houndbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_hound_lord"
+            }
+          ],
+          "to": "hound_offer"
+        },
+        {
+          "text": "About the Hound-Lord.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_hound_lord",
+              "is": "active"
+            }
+          ],
+          "to": "hound_wait"
+        },
+        {
+          "text": "I read what your ledger says.",
+          "if": [
+            {
+              "flag": "read_ledger",
+              "min": 1
+            },
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active",
+              "not": true
+            },
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "done",
+              "not": true
+            }
+          ],
+          "to": "ledger_line"
+        },
+        {
+          "text": "Any bounties on Claimants?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_claimant_bounty"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_claimant_bounty",
+                "everyMs": 3600000
+              }
+            }
+          ],
+          "to": "bounty_claim_offer"
+        },
+        {
+          "text": "About the Claimant bounty.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_claimant_bounty",
+              "is": "active"
+            }
+          ],
+          "to": "bounty_claim_wait"
+        },
+        {
+          "text": "Any work for a taker who stays late?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_hush_bounty"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_hush_bounty",
+                "everyMs": 3600000
+              }
+            }
+          ],
+          "to": "bounty_risen_offer"
+        },
+        {
+          "text": "About Risen and Back.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_hush_bounty",
+              "is": "active"
+            }
+          ],
+          "to": "bounty_risen_wait"
+        },
+        {
+          "text": "What about Twinbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_twin_kings"
+            }
+          ],
+          "to": "twins_offer"
+        },
+        {
+          "text": "About the Twin Kings.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_twin_kings",
+              "is": "active"
+            }
+          ],
+          "to": "twins_wait"
+        },
+        {
+          "text": "About your family's ledger.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_reeves_secret",
+              "is": "active"
+            },
+            {
+              "flag": "ending_chosen",
+              "not": true
+            }
+          ],
+          "to": "secret"
+        },
+        {
+          "text": "Good day, Reeve."
+        }
+      ]
+    },
+    "hello_silent": {
+      "text": "Our practical taker. A charter, a tithe, and nothing said at the Cross that didn't need saying. What can the Hall do for you, {player}?",
+      "choices": [
+        {
+          "text": "I want to be a taker.",
+          "if": [
+            {
+              "check": "has_calling"
+            },
+            {
+              "canStart": "barrowtakers:q_charter"
+            }
+          ],
+          "to": "charter_offer"
+        },
+        {
+          "text": "Is there a barrow for me?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_first_lift"
+            }
+          ],
+          "to": "lift_offer"
+        },
+        {
+          "text": "Could I take up another calling?",
+          "if": [
+            {
+              "check": "has_calling"
+            }
+          ],
+          "to": "rechoose"
+        },
+        {
+          "text": "How's the trade?",
+          "if": [
+            {
+              "flag": "charter_tier",
+              "min": 1
+            }
+          ],
+          "to": "trade"
+        },
+        {
+          "text": "Is there another barrow for me?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_reed_queen"
+            }
+          ],
+          "to": "reed_offer"
+        },
+        {
+          "text": "How do I go deeper?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_downs_remember"
+            }
+          ],
+          "to": "downs_offer"
+        },
+        {
+          "text": "About the Reed Queen.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_reed_queen",
+              "is": "active"
+            }
+          ],
+          "to": "reed_wait"
+        },
+        {
+          "text": "About the deeper barrows.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_downs_remember",
+              "is": "active"
+            }
+          ],
+          "to": "downs_wait"
+        },
+        {
+          "text": "What about Houndbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_hound_lord"
+            }
+          ],
+          "to": "hound_offer"
+        },
+        {
+          "text": "About the Hound-Lord.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_hound_lord",
+              "is": "active"
+            }
+          ],
+          "to": "hound_wait"
+        },
+        {
+          "text": "I read what your ledger says.",
+          "if": [
+            {
+              "flag": "read_ledger",
+              "min": 1
+            },
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active",
+              "not": true
+            },
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "done",
+              "not": true
+            }
+          ],
+          "to": "ledger_line"
+        },
+        {
+          "text": "Any bounties on Claimants?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_claimant_bounty"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_claimant_bounty",
+                "everyMs": 3600000
+              }
+            }
+          ],
+          "to": "bounty_claim_offer"
+        },
+        {
+          "text": "About the Claimant bounty.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_claimant_bounty",
+              "is": "active"
+            }
+          ],
+          "to": "bounty_claim_wait"
+        },
+        {
+          "text": "Any work for a taker who stays late?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_hush_bounty"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_hush_bounty",
+                "everyMs": 3600000
+              }
+            }
+          ],
+          "to": "bounty_risen_offer"
+        },
+        {
+          "text": "About Risen and Back.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_hush_bounty",
+              "is": "active"
+            }
+          ],
+          "to": "bounty_risen_wait"
+        },
+        {
+          "text": "What about Twinbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_twin_kings"
+            }
+          ],
+          "to": "twins_offer"
+        },
+        {
+          "text": "About the Twin Kings.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_twin_kings",
+              "is": "active"
+            }
+          ],
+          "to": "twins_wait"
+        },
+        {
+          "text": "About your family's ledger.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_reeves_secret",
+              "is": "active"
+            },
+            {
+              "flag": "ending_chosen",
+              "not": true
+            }
+          ],
+          "to": "secret"
+        },
+        {
+          "text": "Good day, Reeve."
         }
       ]
     }

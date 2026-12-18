@@ -66,7 +66,7 @@ each overridden module's full config.
 
 | Id | What it does | Depends on | Milestone |
 |----|--------------|------------|-----------|
-| `callings` | Calling choice (dialogue action `choose_calling`, condition `has_calling`), the `calling` flag, starting kits, stat bonuses re-applied on entry, Sling range, skills learned at levels 1, 3, 6, 10. | stats, flags, inventory, combat, skills, dialogue | M2 |
+| `callings` | Calling choice (dialogue action `choose_calling`, condition `has_calling`), the `calling` flag, starting kits, stat bonuses re-applied on entry, Sling range, skills learned at levels 1, 3, 6, 10; titles ("Layer of Kings", "Keeper of the Catalogue") from flags onto the observed `callings:title` component, which colours the name tag. | stats, flags, inventory, combat, skills, dialogue | M2 |
 | `curses` | Curse evaluation and statuses; Leaden walking time; Wightsworn retargeting; Ward drain, regen and warning; the Claimant (spawn, combat rule, fade, outcomes, logout); grave-salt; Grasping return; cleansing panel and rite; names and name-rank; market days, commissions and the sale bonus; `/hawk` and `/commissions`; custom quest objectives (`sold_to_fence`, `cleansed`, `cleansed_item`, `cleansed_commissioned`, `sold_family_clean`, `claim_survived`, `claimant_helped`); the Ward HUD widget and the cleansing panel; key-value store for commissions. | stats, flags, inventory, combat, npc, skills, shops, trade, dialogue, quests, chat, particles | M1 (core), M2, M3 |
 | `barrows` | Wake per instance and its sources; stages; rising from graves; guardians; Wrath with king and earthfall (tile override layer); king death; party scaling; death drops; run summary and the `carried_out` event; charter check at mouths; Hush; the Laying window for Saelred (with `lay_saelred`); custom objectives `carry_out`, `carry_out_risen`, `laid_saelred`; the Wake HUD widget; key-value store keyed by instance. | stats, npc, combat, inventory, instances, parties, flags, quests, chat, audio, particles | M1 (core), M2, M3, M5 |
 
@@ -389,6 +389,26 @@ each overridden module's full config.
   Expected: spawners are filled after every module's API is enabled (or
   the npc API is enabled before `fill`). Engine 1.2.0
   (`@flagstone-engine/npc`, `@flagstone-engine/server` `module-host.ts`).
+
+### A title on a name tag
+
+- **Needed for:** the titles "Layer of Kings" and "Keeper of the
+  Catalogue" (#69, story.md: "a flag the name tag reads").
+- **Finding (1.2.0):** the name tag is the `core:name` component's
+  text. A client module's `decorate` can add bars, a highlight and a
+  label colour, but not text. Changing `core:name` itself would rename
+  the character everywhere (chat, `findPlayer`, trade requests, saves).
+- **In the game:** the `callings` module keeps the earned title on an
+  observed `callings:title` component and the client draws a titled
+  character's name tag in gold (`titleColor`). The title's words show in
+  the system line that grants it and in tests, not on the tag.
+- **Engine issue draft:** "client: let a decoration add a second line to
+  a name tag". Repro: a client module with
+  `ctx.decorate(() => ({ label: 'Layer of Kings' }))` fails to type-check
+  (`Decoration` has only `bars`, `labelColor`, `highlight`). Wanted: an
+  optional `subtitle` (or `labelSuffix`) on `Decoration`, drawn under or
+  after the name. Engine 1.2.0 (`@flagstone-engine/client`
+  `modules.ts`, `renderer.ts`).
 
 ### Captures cannot reach late-act dialogue
 

@@ -11,6 +11,24 @@
       "to": "fancy_done"
     },
     {
+      "if": [
+        {
+          "flag": "ending_exposed",
+          "min": 1
+        }
+      ],
+      "to": "hello_exposed"
+    },
+    {
+      "if": [
+        {
+          "flag": "ending_silent",
+          "min": 1
+        }
+      ],
+      "to": "hello_silent"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -174,6 +192,64 @@
     "gossip_none": {
       "text": "Nothing worth the breath, love.",
       "next": "hello"
+    },
+    "hello_exposed": {
+      "text": "Cursed? Love, everything's cursed, the Reeve included, now the whole Cross knows it. Bad for business, honesty. Got something heavy for me?",
+      "choices": [
+        {
+          "text": "Show me what you'd pay.",
+          "to": "shop"
+        },
+        {
+          "text": "What do you buy?",
+          "to": "what"
+        },
+        {
+          "text": "Anything you're after?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_tallows_fancy"
+            }
+          ],
+          "to": "fancy_offer"
+        },
+        {
+          "text": "Heard anything?",
+          "to": "gossip"
+        },
+        {
+          "text": "Not today."
+        }
+      ]
+    },
+    "hello_silent": {
+      "text": "Cursed? Love, everything's cursed. Funny how quiet the Hall's gone. Somebody got paid, and it wasn't me. Got something heavy for me?",
+      "choices": [
+        {
+          "text": "Show me what you'd pay.",
+          "to": "shop"
+        },
+        {
+          "text": "What do you buy?",
+          "to": "what"
+        },
+        {
+          "text": "Anything you're after?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_tallows_fancy"
+            }
+          ],
+          "to": "fancy_offer"
+        },
+        {
+          "text": "Heard anything?",
+          "to": "gossip"
+        },
+        {
+          "text": "Not today."
+        }
+      ]
     }
   }
 }

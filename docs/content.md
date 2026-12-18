@@ -365,7 +365,7 @@ Ids and summaries; stages, rewards and flags in full are in
 | `barrowtakers:q_long_barrow` | The Long Barrow | Mother Hessel | reach `lid_reached`; talk to Wenna | 1,500 XP | M5 |
 | `barrowtakers:q_reeves_secret` | The Reeve's Secret | Ilberd Quennell (needs `read_ledger`) | flag `ending_chosen` (the Reeve's choice: expose or keep silent); talk to Quennell | expose: `ending_exposed`, gravewarden_helm; silent: `ending_silent`, 500 groats; 1,000 XP either way | M5 |
 | `barrowtakers:q_names_of_saelred` | Five Names Under the Lid | Wenna | flag: all 5 of Saelred's names; talk to Wenna | wax_plug, 2,000 XP | M5 |
-| `barrowtakers:q_the_laying` | The Laying | Wenna | custom `laid_saelred`: be present when Saelred is laid (R46); talk to Wenna | 3,000 XP, `laid_saelred`, title "Layer of Kings" | M5 |
+| `barrowtakers:q_the_laying` | The Laying | Wenna | custom `laid_saelred`: be present when Saelred is laid (R46); talk to Wenna | 3,000 XP, `title_layer_of_kings` (title "Layer of Kings") | M5 |
 | `barrowtakers:q_crown_whole` | The Crown Made Whole | Ilberd Quennell | custom `cleansed_crown_half_sun` and `cleansed_crown_half_moon` (own rites); bring both clean halves (taken) and talk to Quennell | 1,000 groats, 2,000 XP, `crown_whole` | M5 |
 | `barrowtakers:q_tallows_fancy` | Tallow's Fancy | Corvin Tallow | collect sea_glass_eye (cursed) x1, handed over | 60 groats, lead_pin | M2 |
 | `barrowtakers:q_gessops_salt` | Salt for Salt | Nan Gessop | collect grave_salt x3, handed over | blind_eye | M3 |
