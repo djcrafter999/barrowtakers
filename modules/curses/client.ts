@@ -1,8 +1,91 @@
+import type {} from '@flagstone-engine/inventory/client';
 import { defineClient } from '@flagstone-engine/client';
+import { type Family, relicCard } from './relics.ts';
 import { CleanseIntent, CleansingOffer, cursesModule, RiteChanged, WardChanged } from './shared.ts';
+import { THEME_CSS } from './theme.ts';
+
+/** Each family's colour: the only saturated colours in the game (art-and-audio.md). */
+export const FAMILY_COLOUR: Record<Family, string> = {
+  leaden: '#b8bcc4',
+  brine: '#6ab0f0',
+  gnawing: '#f06050',
+  feeble: '#e09050',
+  wightsworn: '#c8f8c8',
+  whispering: '#c89af8',
+};
 
 /** The Ward bar (design.md, UI): salt-white, under the character frame, pulsing at 30 or less (R18). */
 export const curses = defineClient(cursesModule, (ctx) => {
+  // ---- The panel theme and the relic tooltip (#81) ----
+  const theme = document.createElement('style');
+  theme.dataset.theme = 'barrowtakers';
+  theme.textContent = THEME_CSS;
+  document.head.append(theme);
+  const items = { get: (id: string) => ctx.use('inventory').item(id) };
+  const tip = document.createElement('div');
+  tip.className = 'bt-tip';
+  tip.dataset.widget = 'relic-tooltip';
+  tip.hidden = true;
+  document.body.append(tip);
+  /** Fills the tooltip for one relic; false when the item is not a relic. */
+  const showCard = (item: string, x: number, y: number): boolean => {
+    const card = relicCard(items.get(item));
+    if (card === undefined) return false;
+    tip.replaceChildren();
+    const head = document.createElement('div');
+    head.className = 'bt-tip-head';
+    head.append(ctx.icon('barrowtakers:bt-icons', card.family ?? items.get(item)?.animation, 24));
+    const name = document.createElement('span');
+    name.className = 'bt-tip-name';
+    name.textContent = card.name;
+    head.append(name);
+    const effect = document.createElement('div');
+    effect.className = 'bt-tip-effect';
+    effect.textContent = card.clean ? `Cleansed. ${card.effect}.` : card.effect;
+    effect.style.color = card.family === undefined ? 'var(--bt-salt)' : FAMILY_COLOUR[card.family];
+    const flavour = document.createElement('div');
+    flavour.className = 'bt-tip-flavour';
+    flavour.textContent = card.flavour;
+    const grid = document.createElement('div');
+    grid.className = 'bt-tip-grid';
+    const row = (k: string, v: string, cls = '') => {
+      const a = document.createElement('span');
+      a.textContent = k;
+      const b = document.createElement('span');
+      b.textContent = v;
+      if (cls !== '') b.className = cls;
+      grid.append(a, b);
+    };
+    row('King', card.king);
+    if (!card.clean) row('Weight', `${card.weight} on your Ward`);
+    if (!card.clean) row('Cleanse', card.rank > 0 ? `name-rank ${card.rank}` : 'any rank');
+    row('Value', `${card.value} groats`, 'bt-tip-value');
+    tip.append(head, effect, flavour, grid);
+    tip.hidden = false;
+    const w = tip.offsetWidth;
+    const h = tip.offsetHeight;
+    tip.style.left = `${Math.min(x + 16, window.innerWidth - w - 4)}px`;
+    tip.style.top = `${Math.max(4, Math.min(y + 16, window.innerHeight - h - 4))}px`;
+    return true;
+  };
+  // Every slot that holds an item carries data-item; a relic's plain title gives way to the card.
+  let hovered: HTMLElement | null = null;
+  let title = '';
+  const leave = () => {
+    if (hovered !== null && title !== '') hovered.title = title;
+    hovered = null;
+    tip.hidden = true;
+  };
+  document.addEventListener('mouseover', (e) => {
+    const slot = (e.target as Element | null)?.closest?.('[data-item]') as HTMLElement | null;
+    if (slot === hovered) return;
+    leave();
+    if (slot === null || !showCard(slot.dataset.item ?? '', e.clientX, e.clientY)) return;
+    hovered = slot;
+    title = slot.title;
+    slot.title = '';
+  });
+  document.addEventListener('dragstart', leave);
   let ward: { current: number; max: number; thin: boolean; weight: number } | null = null;
   ctx.on(WardChanged, (e) => {
     ward = e;
@@ -71,10 +154,17 @@ export const curses = defineClient(cursesModule, (ctx) => {
         for (const o of offers) {
           const row = document.createElement('button');
           row.style.cssText =
-            'display:flex;justify-content:space-between;gap:16px;width:100%;margin:3px 0;padding:5px 8px;cursor:pointer;background:#1a1d27;color:#dde;border:1px solid #445;border-radius:4px';
-          row.innerHTML = '<span></span><span></span>';
-          (row.children[0] as HTMLElement).textContent = `${o.name} (weight ${o.weight}, ${o.weight * 10} s)`;
-          (row.children[1] as HTMLElement).textContent = o.needs > 0 ? `Needs ${o.needs} names` : `${o.fee} groats`;
+            'display:flex;align-items:center;gap:8px;width:100%;margin:3px 0;padding:4px 8px;cursor:pointer;text-align:left';
+          row.dataset.item = o.item;
+          const card = relicCard(items.get(o.item));
+          const icon = ctx.icon('barrowtakers:bt-icons', card?.family ?? items.get(o.item)?.animation, 24);
+          const label = document.createElement('span');
+          label.style.flex = '1';
+          label.textContent = `${o.name} (weight ${o.weight}, ${o.weight * 10} s)`;
+          const price = document.createElement('span');
+          price.style.color = o.needs > 0 ? 'var(--bt-faded)' : 'var(--bt-gold)';
+          price.textContent = o.needs > 0 ? `Needs ${o.needs} names` : `${o.fee} groats`;
+          row.append(icon, label, price);
           // R28: a relic above the player's name-rank is shown greyed and cannot be chosen.
           if (o.needs > 0) {
             row.disabled = true;

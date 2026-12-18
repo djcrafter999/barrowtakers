@@ -470,3 +470,27 @@ each overridden module's full config.
   `playOnce(entity, animation)`, falling back to the state animation
   when the one-shot ends. Engine 1.2.0 (`@flagstone-engine/client`
   `presentation.ts`, `client.ts`).
+
+### Theming panels and rich item tooltips
+
+- **Needed for:** #81, parchment-and-iron panels and relic tooltips
+  (design.md, UI and controls).
+- **Finding (1.2.0):** the UI kit's login screens read `--tw-ui-*`
+  variables, but in-game windows (`.tw-window`, `panels.ts`) and bag
+  and hotbar slots (inline `SLOT_CSS` in inventory and skills) have
+  fixed colours, and the bag's tooltip is the slot's plain `title`
+  (name and description). A capture script also cannot hover a DOM
+  element, so a tooltip cannot be shot with `flagstone capture`.
+- **In the game:** the curses client adds one stylesheet over those
+  class names and `[data-slot]` (with `!important` against the inline
+  styles), and draws its own relic card on `mouseover` of
+  `[data-item]`, blanking the slot's `title` while it shows.
+  `tools/shoot-tooltips.cjs` takes the tooltip shots with Playwright
+  against `flagstone dev`.
+- **Engine issue draft:** "client: theme variables for windows and
+  slots, and an item tooltip hook". Wanted: `--tw-window-*` and
+  `--tw-slot-*` variables in `panels.ts` and the slot styles, a client
+  API `inventory.tooltip((item, el) => HTMLElement | undefined)`, and a
+  capture `c.player.hover(selector)`. Engine 1.2.0
+  (`@flagstone-engine/client` `panels.ts`, `@flagstone-engine/inventory`
+  `client.ts`, `@flagstone-engine/cli` `capture.ts`).
