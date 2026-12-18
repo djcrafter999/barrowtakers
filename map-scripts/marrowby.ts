@@ -76,6 +76,12 @@ export default (b: MapBuilder): string => {
   // The east gate to the Downs.
   m.rect(63, 26, 1, 3, GATE);
   m.place({ id: 'lychgate', type: 'spawn_point', x: LYCHGATE.x, y: LYCHGATE.y });
-  // The portal to the Downs is placed with the Downs (#3).
+  m.place({
+    id: 'to_downs',
+    type: 'portal',
+    x: EAST_GATE.x,
+    y: EAST_GATE.y,
+    props: { to: { map: 'barrowtakers:downs', x: 2, y: 48 } },
+  });
   return 'Built Marrowby (M1 part).';
 };
