@@ -235,6 +235,10 @@ ICONS = [
     ("iron_cap", "cap", "#8a8a90"),
     ("hobnail_boots", "boots", "#3a3028"),
     ("tonic_large", "flask", "#e02040"),
+    # Act 2 quest items (M4)
+    ("hound_tooth", "tooth", "#f0e8d8"),
+    ("wenna_comb", "comb", "#c8c4d8"),
+    ("hasket_ledger", "book", "#5a3a7a"),
 ]
 # Relics with a clean twin (a `<name>_clean` frame with a salt-white ground).
 RELICS = [
@@ -449,6 +453,12 @@ def icon(d, x0, y0, kind, colour, ground=None):
         d.line([x0 + 8, y0 + 16, x0 + 24, y0 + 16], fill="#3a2a1a", width=2)
         d.line([x0 + 16, y0 + 8, x0 + 16, y0 + 24], fill="#3a2a1a", width=2)
         d.ellipse([x0 + 13, y0 + 13, x0 + 19, y0 + 19], fill="#9a9aa0", outline=k)
+    elif kind == "tooth":
+        d.polygon([(x0 + 10, y0 + 5), (x0 + 22, y0 + 5), (x0 + 19, y0 + 18), (x0 + 16, y0 + 29), (x0 + 13, y0 + 18)], fill=c, outline=k)
+    elif kind == "book":
+        d.rectangle([x0 + 6, y0 + 5, x0 + 26, y0 + 27], fill=c, outline=k)
+        d.rectangle([x0 + 8, y0 + 7, x0 + 24, y0 + 25], outline="#c9a54a")
+        d.line([x0 + 6, y0 + 5, x0 + 6, y0 + 27], fill=k, width=3)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)

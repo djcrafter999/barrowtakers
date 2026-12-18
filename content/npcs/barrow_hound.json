@@ -18,5 +18,6 @@
     "aggroRadius": 6,
     "leash": 16
   },
-  "onThink": "barrowtakers:monster_think"
+  "onThink": "barrowtakers:monster_think",
+  "onDeath": "barrowtakers:quest_drop"
 }

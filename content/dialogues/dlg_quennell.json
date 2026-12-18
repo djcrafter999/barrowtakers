@@ -4,6 +4,15 @@
     {
       "if": [
         {
+          "quest": "barrowtakers:q_hasket_ledger",
+          "is": "ready"
+        }
+      ],
+      "to": "ledger_done"
+    },
+    {
+      "if": [
+        {
           "quest": "barrowtakers:q_catalogue",
           "is": "ready"
         }
@@ -48,6 +57,25 @@
             }
           ],
           "to": "catalogue_wait"
+        },
+        {
+          "text": "You look like a man with a suspicion.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_hasket_ledger"
+            }
+          ],
+          "to": "ledger_offer"
+        },
+        {
+          "text": "About the Hasket ledger.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_hasket_ledger",
+              "is": "active"
+            }
+          ],
+          "to": "ledger_wait"
         },
         {
           "text": "Not today."
@@ -409,6 +437,29 @@
       "do": [
         {
           "completeQuest": "barrowtakers:q_catalogue"
+        }
+      ],
+      "next": "hello"
+    },
+    "ledger_offer": {
+      "text": "I have, and you will keep it to yourself. Two hundred years of Hasket reeves, and never a page of their own accounts in the town chest. A steward keeps books; that is what stewards are. I believe the first of them hid theirs in Ashbarrow, in a vault they sealed themselves. Break that seal and bring me what is behind it. Quietly.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_hasket_ledger"
+        }
+      ]
+    },
+    "ledger_wait": {
+      "text": "The sealed vault in Ashbarrow, below the burned hall, on the east side. The seal will have their mark on it. Bring me the book, and do not read it to anyone on the way."
+    },
+    "ledger_done": {
+      "text": "Let me see. Grain, wax, the king's plate, the king's horses... and here. 'The king laid in the long mound, while yet he breathed. The crown in two halves, one to each of us, against need.' While yet he breathed. Well. Now we know what the town is built on.",
+      "do": [
+        {
+          "take": "barrowtakers:hasket_ledger"
+        },
+        {
+          "completeQuest": "barrowtakers:q_hasket_ledger"
         }
       ],
       "next": "hello"
