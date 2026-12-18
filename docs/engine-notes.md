@@ -175,6 +175,21 @@ each overridden module's full config.
   `npc_spawner` for one-shot spawns (chests, bosses, breakables), and an
   optional `corpseMs` on the NPC content.
 
+### A private resource's maximum on the client
+
+- **Needed for:** the Ward bar (design.md, UI), M1.
+- **Finding (1.2.0):** the stats client's `own()` takes a resource's max
+  from `stats:vitals`, which carries public resources only, so a private
+  one (Ward) reports max = current. The engine's character frame shows
+  "Ward 28 / 28".
+- **Workaround in the game:** the curses module sends the carrier
+  `curses:ward` (current, max, thin, weight) and draws its own Ward bar.
+  The frame's own Ward line stays misleading until the engine fixes it.
+- **Engine issue draft:** "stats: own() reports max = current for
+  non-public resources". Sync the owner's resource maxima (for example on
+  `stats:stats` or a small owner-only component) so the frame and
+  `own()` are right for every resource.
+
 ### Refusing an item drop
 
 - **Needed for:** Grasping relics (R13), M3.
