@@ -68,7 +68,7 @@ scenario('a market day commissions two different families, keeps them over a res
   await world.advance({ ms: curses.market().leftMs + 1000 });
   expect(curses.market().day).toBe(3);
   expect(bob.heard().filter((l) => NEW_DAY.test(l.text))).toHaveLength(1);
-});
+}, 120_000); // simulates two hours of server time: about 20 s alone, past 30 s on a busy CI runner
 
 scenario("Quennell's dialogue names today's commissions", async (t) => {
   const world = await t.startGame(game);
