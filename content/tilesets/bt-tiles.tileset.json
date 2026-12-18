@@ -69,6 +69,9 @@
       "properties": {
         "particles": "barrowtakers:fx_hearth"
       }
+    },
+    "31": {
+      "blocksMove": true
     }
   }
 }

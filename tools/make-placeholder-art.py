@@ -41,6 +41,7 @@ TILES = [
     ("charred_floor", "#4a4440", "flags"),
     ("hearth", "#3a2a22", "embers"),
     ("mirror_floor", "#8c96a0", "flags"),
+    ("coffin", "#3a2e26", "coffin"),
 ]
 
 
@@ -120,6 +121,13 @@ def draw(d, x0, y0, base, pattern, i):
             if (x + 2 * y) % 5 == 0:
                 d.point([x0 + x, y0 + y], fill=light if (x % 3) else dark)
         d.line([x0 + 4, y0 + 22, x0 + 12, y0 + 20, x0 + 20, y0 + 23, x0 + 28, y0 + 21], fill=light)
+    elif pattern == "coffin":
+        d.rectangle([x0, y0, x0 + T - 1, y0 + T - 1], fill="#241c16")
+        d.rectangle([x0 + 2, y0, x0 + T - 3, y0 + T - 1], fill=base, outline="#1a1410")
+        for y in (8, 24):
+            d.line([x0 + 4, y0 + y, x0 + T - 5, y0 + y], fill=dark)
+        for x, y in ((6, 4), (25, 4), (6, 28), (25, 28)):
+            d.point((x0 + x, y0 + y), fill="#a8a296")
     elif pattern == "embers":
         d.ellipse([x0 + 4, y0 + 4, x0 + 27, y0 + 27], fill="#2a1a14", outline="#7a3a1a", width=2)
         for x, y in ((10, 12), (18, 9), (14, 19), (21, 18)):

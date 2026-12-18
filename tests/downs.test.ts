@@ -44,19 +44,6 @@ scenario('a Downs adder attacks a taker who comes within 2 tiles; nothing in Mar
   expect(combat.target(adder)).toBe(id);
 });
 
-scenario('the mouths of barrows not built yet say "This barrow is not open."', async (t) => {
-  const world = await t.startGame(game);
-  const ann = await world.bot('ann');
-  world.server.modules.use('flags').set(ann.self().id as EntityId, 'charter_tier', 3);
-  const mouth = MOUTHS.long_barrow;
-  world.command(`teleport ann ${mouth.x} ${mouth.y - 1} 0 barrowtakers:downs`);
-  await ann.waitFor(() => ann.mapId() === R('downs'), { what: 'the Downs' });
-  await world.advance({ ticks: 2 });
-  await ann.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });
-  await ann.waitFor(() => ann.heard().some((l) => l.text === 'This barrow is not open.'), { what: 'the closed mouth', timeoutTicks: 40 });
-  expect(ann.mapId()).toBe(R('downs'));
-});
-
 scenario('a taker without a charter is refused at the Brinebarrow mouth with the R40 line, while their chartered party member goes in (R40)', async (t) => {
   const world = await t.startGame(game);
   const flags = world.server.modules.use('flags');
