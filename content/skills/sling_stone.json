@@ -1,0 +1,25 @@
+{
+  "name": "Sling Stone",
+  "description": "A hard stone at your target, up to 6 tiles: 6 + 0.6 x attack.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "sling_stone"
+  },
+  "cost": {
+    "focus": 6
+  },
+  "cooldownMs": 3000,
+  "range": 6,
+  "targeting": "entity",
+  "projectile": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "sling_stone",
+    "speedMs": 70
+  },
+  "effects": [
+    {
+      "damage": 6,
+      "scale": 0.6
+    }
+  ]
+}

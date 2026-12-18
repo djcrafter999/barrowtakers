@@ -1,0 +1,27 @@
+{
+  "name": "Pepper Shot",
+  "description": "A pouch of grit in a cone 3 long: 4 + 0.3 x attack, and their attack is 20% lower for 6 s.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "pepper_shot"
+  },
+  "cost": {
+    "focus": 12
+  },
+  "cooldownMs": 10000,
+  "range": 3,
+  "targeting": "direction",
+  "shape": {
+    "type": "cone",
+    "length": 3
+  },
+  "effects": [
+    {
+      "damage": 4,
+      "scale": 0.3
+    },
+    {
+      "status": "barrowtakers:peppered"
+    }
+  ]
+}

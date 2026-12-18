@@ -153,6 +153,13 @@ ICONS = [
     ("hush", "hush", "#5a6a8a"),
     ("passing_bell", "bell", "#f0ece0"),
     ("knelled", "rings", "#a0a0a0"),
+    # Sling skills and statuses (M2)
+    ("sling_stone", "stone", "#a0a0a0"),
+    ("pepper_shot", "pepper", "#c04020"),
+    ("tripline", "rope", "#c8b890"),
+    ("volley", "volley", "#a0a0a0"),
+    ("peppered", "pepper", "#e07030"),
+    ("tripped", "rope", "#8a7a5a"),
 ]
 
 

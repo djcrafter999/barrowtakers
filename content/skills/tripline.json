@@ -1,0 +1,23 @@
+{
+  "name": "Tripline",
+  "description": "Snap a line across a tile up to 6 away: everything around it is tripped and cannot move for 3 s.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "tripline"
+  },
+  "cost": {
+    "focus": 14
+  },
+  "cooldownMs": 16000,
+  "range": 6,
+  "targeting": "tile",
+  "shape": {
+    "type": "circle",
+    "radius": 1
+  },
+  "effects": [
+    {
+      "status": "barrowtakers:tripped"
+    }
+  ]
+}

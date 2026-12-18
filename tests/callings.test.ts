@@ -61,7 +61,7 @@ scenario('a taker chooses the Sling at the Reeve, gets its kit and hits from 5 t
     expect(hits.length).toBeGreaterThan(0);
     expect(hits[0]?.ranged).toBe(true);
     expect(ann.self().x).toBe(20); // it never had to walk closer
-    world.command(`npc:despawn ${crab}`);
+    npc.despawn(crab as EntityId);
   };
   await shoot();
   world.command('teleport ann 40 31 0 barrowtakers:downs');

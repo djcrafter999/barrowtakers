@@ -1,0 +1,25 @@
+{
+  "name": "Volley",
+  "description": "A rain of stones on a tile up to 7 away: 10 + 0.7 x attack to everything within 2.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "volley"
+  },
+  "cost": {
+    "focus": 25
+  },
+  "cooldownMs": 14000,
+  "castMs": 1000,
+  "range": 7,
+  "targeting": "tile",
+  "shape": {
+    "type": "circle",
+    "radius": 2
+  },
+  "effects": [
+    {
+      "damage": 10,
+      "scale": 0.7
+    }
+  ]
+}
