@@ -1,0 +1,20 @@
+{
+  "name": "Claiming Touch",
+  "description": "It lays a hand on what it came for. Your Ward stays at nothing while it lives.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "claim"
+  },
+  "cooldownMs": 3000,
+  "range": 1,
+  "targeting": "entity",
+  "effects": [
+    {
+      "damage": 6,
+      "scale": 0.5
+    },
+    {
+      "script": "barrowtakers:claim_touch"
+    }
+  ]
+}

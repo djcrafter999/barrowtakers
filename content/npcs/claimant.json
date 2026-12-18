@@ -1,0 +1,18 @@
+{
+  "name": "The Claimant",
+  "sprite": "barrowtakers:bt-claimant",
+  "faction": "barrow",
+  "level": 1,
+  "speedMs": 250,
+  "xp": 0,
+  "loot": "barrowtakers:loot_claimant",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 0,
+    "fightsBack": false,
+    "leash": 1000
+  },
+  "onThink": "barrowtakers:claimant_think"
+}

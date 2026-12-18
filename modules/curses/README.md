@@ -45,6 +45,22 @@ R42-R44). It grows issue by issue; what it does now:
 - **R14 charms:** an equipped item tagged `ward_<family>` (the six
   charms, at the neck) wards that family: no status from it, no Leaden
   slowing, no Wightsworn pull, and its relics count half towards W.
+- **R19-R22 the Claim:** each second, a character in the world at Ward
+  0 with a cursed relic in the bag gets a Claimant (`claimant`, default
+  `barrowtakers:claimant`) on the nearest free tile within 4, raised to
+  their level + 2 with health x3. A combat rule lets it attack only its
+  carrier; anyone may attack it. While it lives Ward is held at 0 and
+  nothing restores it (`claimed(entity)`; salt and Passing Bell check
+  it). Killing the carrier takes the heaviest cursed relic (then the
+  most valuable, then the first) and leaves Ward 50 at respawn. Killed,
+  it drops grave-salt (its loot) and sets Ward 40; everyone else who hurt
+  it counts `claimant_helped`. With no cursed relic for 3 s it fades.
+  Logging out (or lingering disconnected) takes it away; coming back
+  online at Ward 0 brings one 10 s later. A carrier who changes map gets
+  a new one there. Its end while the carrier lives counts
+  `claim_survived`. Claims are kept by character, since entity ids
+  change with the map.
+- Admin: `curses:claim <player>` sets Ward 0 and sends the Claimant now.
 - R28 (rank gate) and R29 (names) come with M2.
 - Admin: `curses:cleansing <player>` opens the panel anywhere (captures).
 

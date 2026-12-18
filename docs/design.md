@@ -154,7 +154,8 @@ Each rule is enforced by config or a script and has a scenario test (see
 - **R18** When Ward falls to 30 or below, the player gets the system
   line "Your Ward is thin. Something has noticed." once per crossing,
   and the Ward widget pulses until Ward is above 30 again.
-- **R19** When Ward reaches 0, a Claimant spawns on the nearest free
+- **R19** When Ward reaches 0 while the character carries a cursed
+  relic, a Claimant spawns on the nearest free
   tile within 4 tiles of the carrier, in the carrier's instance. It is
   hostile, it attacks only its carrier (a combat rule forbids any other
   target), and anyone may attack it. It walks a tile in 1.25 times a

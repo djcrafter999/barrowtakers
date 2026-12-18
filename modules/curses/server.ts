@@ -215,7 +215,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (w > 0) {
       if (acc > 0) acc = 0;
       acc -= w * config.wardDrainPerWeight;
-    } else {
+    } else if (claimantOf(id) === undefined) {
       if (acc < 0) acc = 0;
       acc += onSaltwell(instance, id) ? 1 : 1000 / config.wardRegenEveryMs;
     }
@@ -237,10 +237,12 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
         if (instance.tick % instance.ticksFor(1000) !== 0) return;
         // R16: only characters in the world drain; one lingering after a disconnect does not.
         const online = new Set(ctx.players().filter((p) => p.online).map((p) => p.entity));
+        for (const p of ctx.players()) if (!p.online) present.delete(p.characterId);
         for (const id of instance.entities.with(PlayerControlled)) {
           if (!online.has(id) || combat.isDead(id)) continue;
           wardSecond(instance, id);
           checkThin(id);
+          checkClaim(instance, id);
           sendWard(id);
         }
       },
@@ -273,6 +275,187 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     stats.set(id, 'ward', ward);
   });
   ctx.onPlayerLeave((_instance, entity) => wardAtDeath.delete(entity));
+
+  // ---- R19-R22: the Claim ----
+
+  /** Claims by character (entity ids change with every map), each with its Claimant and the carrier's last relic time. */
+  interface Claim {
+    claimant: EntityId;
+    instance: MapInstance;
+    /** Tick since which the carrier has carried no cursed relic, or null while they carry one (R21). */
+    emptySince: number | null;
+  }
+  const claims = new Map<number, Claim>();
+  /** Characters who came online at Ward 0: no Claimant before this tick (R22). */
+  const claimNotBefore = new Map<number, number>();
+  /** Characters seen online by the claim check (a lingering, disconnected character is not). */
+  const present = new Set<number>();
+  const charOf = (id: EntityId) => ctx.players().find((p) => p.entity === id)?.characterId;
+  const entityOf = (char: number) => ctx.players().find((p) => p.characterId === char)?.entity;
+  const carrierOf = (claimant: EntityId): EntityId | undefined => {
+    for (const [char, c] of claims) if (c.claimant === claimant) return entityOf(char);
+    return undefined;
+  };
+  function claimantOf(id: EntityId): EntityId | undefined {
+    const char = charOf(id);
+    return char === undefined ? undefined : claims.get(char)?.claimant;
+  }
+
+  // R19: a Claimant attacks only its carrier. Anyone may attack it.
+  combat.addRule((attacker, target) => {
+    if (npc.npcOf(attacker) !== config.claimant) return true;
+    return carrierOf(attacker) === target;
+  });
+
+  const levelUp = (id: EntityId, level: number) => {
+    while (stats.level(id) < Math.min(level, stats.config.maxLevel)) stats.addXp(id, stats.xpToNext(stats.level(id)));
+  };
+
+  /** R19: the Claimant on the nearest free tile within 4 of the carrier, level +2, health x3, after its carrier. */
+  const spawnClaimant = (instance: MapInstance, id: EntityId): boolean => {
+    const char = charOf(id);
+    const at = posOf(instance, id);
+    if (char === undefined || at === undefined || claims.has(char)) return false;
+    const tile = instance.findFreeTile(at);
+    if (tile === null || Math.max(Math.abs(tile.x - at.x), Math.abs(tile.y - at.y)) > config.claimRadius) return false;
+    const claimant = npc.spawn(instance, config.claimant, { x: tile.x, y: tile.y, floor: at.floor });
+    if (claimant === null) return false;
+    levelUp(claimant, stats.level(id) + config.claimantLevels);
+    stats.addModifier(claimant, { source: 'curses:claim', target: 'health', mul: config.claimantHealth - 1 });
+    stats.restore(claimant);
+    claims.set(char, { claimant, instance, emptySince: null });
+    combat.setTarget(claimant, id);
+    chat.system('Your Ward breaks. Something has come to claim what you carry.', [id]);
+    return true;
+  };
+
+  /** Ends a claim; `how` says why, for the lines and the quest (claim_survived). */
+  const endClaim = (char: number, how: 'faded' | 'killed' | 'claimed' | 'gone') => {
+    const c = claims.get(char);
+    if (c === undefined) return;
+    claims.delete(char);
+    if (how !== 'killed' && c.instance.entities.exists(c.claimant) && npc.state(c.claimant) !== 'dead') npc.despawn(c.claimant);
+    const id = entityOf(char);
+    if (id === undefined) return;
+    if (how === 'faded') chat.system('With nothing left to claim, the Claimant loses your scent and fades.', [id]);
+    if ((how === 'faded' || how === 'killed') && !combat.isDead(id) && ctx.has('quests'))
+      ctx.use('quests').progress(id, 'custom', 'claim_survived');
+  };
+
+  /**
+   * Each second: Ward 0 with a cursed relic in the bag brings a Claimant (R19),
+   * unless one is coming after an entry (R22). With nothing cursed there is
+   * nothing to claim (and a Claimant would fade, R21).
+   */
+  function checkClaim(instance: MapInstance, id: EntityId) {
+    const char = charOf(id);
+    if (char === undefined) return;
+    const atZero = (stats.resource(id, 'ward')?.current ?? 1) <= 0;
+    if (!present.has(char)) {
+      // R22: back in the world (or back online) at Ward 0: the Claimant comes 10 s later.
+      present.add(char);
+      if (atZero) claimNotBefore.set(char, instance.tick + instance.ticksFor(config.claimReturnMs));
+    }
+    if (!atZero) claimNotBefore.delete(char);
+    if (!atZero || claims.has(char) || weight(id) <= 0) return;
+    if (instance.tick < (claimNotBefore.get(char) ?? 0)) return;
+    claimNotBefore.delete(char);
+    spawnClaimant(instance, id);
+  }
+
+  // R21 (fade), R19 (Ward held at 0), and a carrier who changed map gets a new Claimant there.
+  ctx.system(
+    defineSystem({
+      id: 'curses:claim',
+      run: (instance: MapInstance) => {
+        for (const [char, c] of [...claims]) {
+          const id = entityOf(char);
+          // R22: logged out (a character lingering after a disconnect counts as gone).
+          if (id === undefined || ctx.players().find((p) => p.characterId === char)?.online !== true) {
+            endClaim(char, 'gone');
+            present.delete(char);
+            continue;
+          }
+          const here = world.instanceOf(id);
+          if (here !== instance) continue;
+          if (c.instance !== instance || !instance.entities.exists(c.claimant) || npc.state(c.claimant) === 'dead') {
+            // The carrier left the Claimant's map (it cannot follow through portals): it comes again here.
+            if (c.instance.entities.exists(c.claimant) && npc.state(c.claimant) !== 'dead') npc.despawn(c.claimant);
+            claims.delete(char);
+            spawnClaimant(instance, id);
+            continue;
+          }
+          if (combat.target(c.claimant) !== id) combat.setTarget(c.claimant, id);
+          if ((stats.resource(id, 'ward')?.current ?? 0) > 0) stats.set(id, 'ward', 0);
+          if (weight(id) > 0) c.emptySince = null;
+          else if (c.emptySince === null) c.emptySince = instance.tick;
+          else if (instance.tick - c.emptySince >= instance.ticksFor(config.claimFadeMs)) endClaim(char, 'faded');
+        }
+      },
+    }),
+  );
+
+  // R20, R21: deaths of carriers and of Claimants.
+  ctx.on(Died, (instance, { entity, killer, attackers }) => {
+    const dead = entity as EntityId;
+    const carrier = carrierOf(dead);
+    if (carrier !== undefined) {
+      // R21: killed. Its loot (grave-salt) drops by the npc module, owned by those who damaged it.
+      const char = charOf(carrier);
+      if (char !== undefined) endClaim(char, 'killed');
+      stats.set(carrier, 'ward', config.wardAfterClaimantKilled);
+      chat.system('The Claimant comes apart into grave-dust. Your Ward steadies.', [carrier]);
+      for (const a of attackers as EntityId[])
+        if (a !== carrier && instance.entities.has(a, PlayerControlled) && ctx.has('quests'))
+          ctx.use('quests').progress(a, 'custom', 'claimant_helped');
+      return;
+    }
+    if (!instance.entities.has(dead, PlayerControlled)) return;
+    const char = charOf(dead);
+    const c = char === undefined ? undefined : claims.get(char);
+    if (char === undefined || c === undefined) return;
+    if (killer === c.claimant) {
+      // R20: the heaviest cursed relic (then the most valuable, then the first) goes back to the barrow.
+      let worst: { item: string; weight: number; value: number } | undefined;
+      for (const slot of slots(dead)) {
+        if (slot === null) continue;
+        const def = inventory.item(slot.item);
+        const info = relicInfo(def?.tags);
+        if (info?.cursed !== true) continue;
+        const value = def?.value ?? 0;
+        if (worst === undefined || info.weight > worst.weight || (info.weight === worst.weight && value > worst.value))
+          worst = { item: slot.item, weight: info.weight, value };
+      }
+      if (worst !== undefined && inventory.take(dead, worst.item, 1))
+        chat.system(`The Claimant takes the ${nameOfItem(worst.item)} back to the barrow.`, [dead]);
+      wardAtDeath.set(dead, config.wardAfterClaimed);
+    }
+    endClaim(char, 'claimed');
+  });
+
+  // R22: logging out takes the Claimant away; entering at Ward 0 brings one after 10 s.
+  ctx.onPlayerLeave((_i, id) => {
+    const char = charOf(id);
+    if (char === undefined) return;
+    endClaim(char, 'gone');
+    present.delete(char);
+    claimNotBefore.delete(char);
+  });
+
+  ctx.command({
+    name: 'curses:claim',
+    role: 'admin',
+    usage: '<player>',
+    description: "Sets a character's Ward to 0 and sends their Claimant now (testing).",
+    run: ([who = '']) => {
+      const p = ctx.findPlayer(who);
+      const instance = p === undefined ? undefined : world.instanceOf(p.entity);
+      if (p === undefined || instance === undefined) return { ok: false, output: `No playing character named '${who}'.` };
+      stats.set(p.entity, 'ward', 0);
+      claimNotBefore.delete(p.characterId);
+      return spawnClaimant(instance, p.entity) ? { ok: true, output: 'The Claimant comes.' } : { ok: false, output: 'No Claimant could come.' };
+    },
+  });
 
   // ---- R27, R30: the cleansing rite ----
 
@@ -449,7 +632,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     weight,
     warded: (id) => [...warded(id)],
     evaluate: (id) => evaluate(id),
-    claimed: () => false, // the Claimant comes with #24
+    claimed: (id) => claimantOf(id) !== undefined,
+    claimant: (id) => claimantOf(id),
     rite: (id) => {
       const r = rites.get(id);
       return r === undefined ? undefined : { item: r.item, slot: r.slot, fee: r.fee, circle: r.circle };
