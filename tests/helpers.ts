@@ -183,3 +183,36 @@ export async function sell(world: TestWorld, bot: Bot, item: string) {
   const r = await bot.intent('shops:sell', { slot });
   return r.ok ? { paid: inventory.currency(id) - before } : { refused: true, kept: inventory.count(id, item) };
 }
+
+/**
+ * Marks a quest done the short way, its prerequisites first: start, every objective counted
+ * (items given, flags set), then complete. For tests about what comes after a quest, not the quest.
+ */
+export function finishQuest(world: TestWorld, id: EntityId, quest: string): void {
+  const quests = world.server.modules.use('quests');
+  if (quests.state(id, quest) === 'done') return;
+  const def = quests.quest(quest);
+  if (def === undefined) throw new Error(`no quest ${quest}`);
+  for (const q of def.requires?.quests ?? []) finishQuest(world, id, q);
+  const flags = world.server.modules.use('flags');
+  for (const [flag, min] of Object.entries(def.requires?.flags ?? {})) if (flags.get(id, flag) < Number(min)) flags.set(id, flag, Number(min));
+  const stats = world.server.modules.use('stats');
+  while (stats.level(id) < (def.requires?.level ?? 1)) stats.addXp(id, stats.xpToNext(stats.level(id)));
+  if (quests.state(id, quest) !== 'active') {
+    const r = quests.start(id, quest);
+    if (!r.ok) throw new Error(`could not start ${quest}: ${JSON.stringify(r)}`);
+  }
+  for (const stage of def.stages) {
+    for (const o of stage.objectives) {
+      const count = 'count' in o && typeof o.count === 'number' ? o.count : 1;
+      if ('custom' in o) quests.progress(id, 'custom', o.custom, count);
+      else if ('talk' in o) quests.progress(id, 'talk', o.talk);
+      else if ('kill' in o) quests.progress(id, 'kill', o.kill, count);
+      else if ('collect' in o) world.server.modules.use('inventory').give(id, o.collect, count);
+      else if ('flag' in o) flags.set(id, o.flag, count);
+      else throw new Error(`finishQuest cannot do ${JSON.stringify(o)} in ${quest}`);
+    }
+  }
+  const done = quests.complete(id, quest);
+  if (!done.ok) throw new Error(`could not complete ${quest}: ${JSON.stringify(done)}`);
+}

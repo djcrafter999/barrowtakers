@@ -115,6 +115,12 @@ export interface CursesApi {
   claimed(entity: EntityId): boolean;
   /** The character's Claimant, if one is after them. */
   claimant(entity: EntityId): EntityId | undefined;
+  /** Server time counted while the server runs, kept across restarts (ms). */
+  clockMs(): number;
+  /** Whether a repeatable contract may be taken again: its wait since the last hand-in has passed. */
+  contractOpen(entity: EntityId, quest: string, options: { everyMs?: number; perMarketDay?: boolean }): boolean;
+  /** Records a contract's hand-in now (for `contractOpen` and the dialogue condition `contract_open`). */
+  contractDone(entity: EntityId, quest: string): void;
   /** R26: today's market day (1 the first) and its two commissioned families. */
   market(): { readonly day: number; readonly families: readonly Family[]; readonly leftMs: number };
   /** Whether a family is commissioned this market day (R26). */

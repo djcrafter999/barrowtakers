@@ -65,6 +65,15 @@
       "to": "downs_done"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_claimant_bounty",
+          "is": "ready"
+        }
+      ],
+      "to": "bounty_claim_done"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -149,6 +158,32 @@
             }
           ],
           "to": "downs_wait"
+        },
+        {
+          "text": "Any bounties on Claimants?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_claimant_bounty"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_claimant_bounty",
+                "everyMs": 3600000
+              }
+            }
+          ],
+          "to": "bounty_claim_offer"
+        },
+        {
+          "text": "About the Claimant bounty.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_claimant_bounty",
+              "is": "active"
+            }
+          ],
+          "to": "bounty_claim_wait"
         },
         {
           "text": "Good day, Reeve."
@@ -328,6 +363,26 @@
         {
           "setFlag": "charter_tier",
           "value": 2
+        }
+      ],
+      "next": "hello"
+    },
+    "bounty_claim_offer": {
+      "text": "When a taker's Ward breaks, something comes up out of the ground for them, and it doesn't care whose street it's in. Help put one down that isn't yours and the Hall pays: groats, a twist of salt, and my thanks. Once an hour; I'm not made of salt.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_claimant_bounty"
+        }
+      ]
+    },
+    "bounty_claim_wait": {
+      "text": "Somebody else's Claimant, mind. Killing your own is just staying alive."
+    },
+    "bounty_claim_done": {
+      "text": "I heard. Grave-dust all over the Cross and nobody dead. Here's the Hall's bounty.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_claimant_bounty"
         }
       ],
       "next": "hello"
