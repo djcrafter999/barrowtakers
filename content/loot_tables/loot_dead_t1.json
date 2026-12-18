@@ -1,0 +1,33 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:tonic_small",
+      "chance": 0.15
+    },
+    {
+      "item": "barrowtakers:brine_torc",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:gull_brooch",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:whalebone_comb",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:drowned_cup",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:sea_glass_eye",
+      "chance": 0.008
+    }
+  ],
+  "currency": {
+    "min": 3,
+    "max": 8
+  }
+}

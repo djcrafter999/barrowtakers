@@ -1,0 +1,25 @@
+{
+  "name": "Hrothmund the Salt-King",
+  "sprite": "barrowtakers:bt-king",
+  "faction": "barrow",
+  "level": 7,
+  "attributes": {
+    "might": 6,
+    "nerve": 8,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 720
+  },
+  "speedMs": 500,
+  "xp": 300,
+  "loot": "barrowtakers:loot_hrothmund",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 10,
+    "leash": 100
+  },
+  "onThink": "barrowtakers:monster_think"
+}

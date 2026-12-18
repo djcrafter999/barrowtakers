@@ -1,0 +1,29 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:brine_torc",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:gull_brooch",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:whalebone_comb",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:drowned_cup",
+      "weight": 20
+    },
+    {
+      "item": "barrowtakers:sea_glass_eye",
+      "weight": 14
+    }
+  ],
+  "currency": {
+    "min": 2,
+    "max": 6
+  }
+}

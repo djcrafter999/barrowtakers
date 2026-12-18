@@ -159,6 +159,20 @@ each overridden module's full config.
   hunger, a curse meter). A `respawn.resources` list (or a per-resource
   `restore` map) would replace the listener pair.
 
+### Spawners that never refill
+
+- **Needed for:** cists, seal-stones and the Sleeping creatures of a
+  barrow, which stay dead for the instance's life (M1).
+- **Finding (1.2.0):** `npc_spawner` always replaces a dead NPC after
+  `respawnMs`; 0 means at once. Corpse time is one config for all NPCs,
+  so cists cannot have 1 s while wights have 3 s.
+- **Workaround in the game:** barrow spawners use `respawnMs` of one day,
+  far longer than any instance lives. Cists keep the 3 s corpse.
+- **Engine issue draft:** "npc: spawners that do not respawn, and corpse
+  time per NPC". A `respawn: false` (or `respawnMs: null`) on
+  `npc_spawner` for one-shot spawns (chests, bosses, breakables), and an
+  optional `corpseMs` on the NPC content.
+
 ### Refusing an item drop
 
 - **Needed for:** Grasping relics (R13), M3.

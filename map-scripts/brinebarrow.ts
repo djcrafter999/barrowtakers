@@ -45,14 +45,14 @@ export const GRAVES: Spot[] = [
   // floor -1: west gallery, guardian hall (two), throne room
   at(5, 10, -1), at(28, 17, -1), at(20, 35, -1),
 ];
-/** Cist spots (spawners are placed with the cists, #5). */
+/** Cist spots, one cist each. */
 export const CISTS: Spot[] = [
   at(3, 22), at(45, 22), at(20, 23),
   at(3, 3), at(10, 9),
   at(45, 3), at(38, 9),
   at(3, 4, -1), at(44, 9, -1),
 ];
-/** Seal-stones stand in the one-tile doorways of the side vaults (spawners placed with #5). */
+/** Seal-stones stand in the one-tile doorways of the side vaults. */
 export const SEALS: Spot[] = [at(7, 13), at(41, 13), at(39, 9, -1)];
 
 const hall = (m: MapEditor, x: number, y: number, w: number, h: number, floor: number, tile = FLOOR) =>
@@ -105,6 +105,28 @@ export default (b: MapBuilder): string => {
     m.set(g.x, g.y, GRAVE, { floor: g.floor });
     m.place({ id: `grave_${g.floor === 0 ? '' : 'b'}${g.x}_${g.y}`, type: 'grave', x: g.x, y: g.y, floor: g.floor });
   }
+
+  // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
+  const NEVER = 86_400_000;
+  CISTS.forEach((c, i) =>
+    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_brine', respawnMs: NEVER } }),
+  );
+  SEALS.forEach((c, i) =>
+    m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }),
+  );
+  // The barrow at Sleeping: crabs in the halls, a few wights already about.
+  const SLEEPING: [string, string, Spot, number][] = [
+    ['crabs_entry', 'shore_crab', at(24, 33), 2],
+    ['crabs_hall', 'shore_crab', at(20, 18), 2],
+    ['crabs_gallery', 'shore_crab', at(8, 8, -1), 2],
+    ['wights_hall', 'brine_wight', at(28, 18), 2],
+    ['wight_west', 'brine_wight', at(6, 19), 1],
+    ['wight_east', 'brine_wight', at(42, 19), 1],
+    ['wights_guardian_hall', 'brine_wight', at(20, 21, -1), 2],
+    ['wight_throne', 'brine_wight', at(28, 34, -1), 1],
+  ];
+  for (const [id, npc, c, count] of SLEEPING)
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
 
   m.place({
     id: 'mouth',

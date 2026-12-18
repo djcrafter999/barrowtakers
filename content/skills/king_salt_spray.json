@@ -1,0 +1,21 @@
+{
+  "name": "Salt Spray",
+  "description": "A blast of stinging brine.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "spray"
+  },
+  "cooldownMs": 8000,
+  "range": 3,
+  "targeting": "direction",
+  "shape": {
+    "type": "cone",
+    "length": 3
+  },
+  "effects": [
+    {
+      "damage": 10,
+      "scale": 0.8
+    }
+  ]
+}

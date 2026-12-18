@@ -1,0 +1,12 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:hrothmund_helm"
+    }
+  ],
+  "currency": {
+    "min": 60,
+    "max": 100
+  }
+}

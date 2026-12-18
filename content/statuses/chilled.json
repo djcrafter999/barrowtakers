@@ -1,0 +1,15 @@
+{
+  "name": "Chilled",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "chilled"
+  },
+  "durationMs": 4000,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "target": "attack",
+      "add": -2
+    }
+  ]
+}
