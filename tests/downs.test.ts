@@ -48,8 +48,8 @@ scenario('the mouths of barrows not built yet say "This barrow is not open."', a
   const world = await t.startGame(game);
   const ann = await world.bot('ann');
   world.server.modules.use('flags').set(ann.self().id as EntityId, 'charter_tier', 3);
-  const mouth = MOUTHS.twinbarrow;
-  world.command(`teleport ann ${mouth.x} ${mouth.y + 1} 0 barrowtakers:downs`);
+  const mouth = MOUTHS.long_barrow;
+  world.command(`teleport ann ${mouth.x} ${mouth.y - 1} 0 barrowtakers:downs`);
   await ann.waitFor(() => ann.mapId() === R('downs'), { what: 'the Downs' });
   await world.advance({ ticks: 2 });
   await ann.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });

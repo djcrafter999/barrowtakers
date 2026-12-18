@@ -40,6 +40,7 @@ TILES = [
     ("ash", "#7a746c", "ashes"),
     ("charred_floor", "#4a4440", "flags"),
     ("hearth", "#3a2a22", "embers"),
+    ("mirror_floor", "#8c96a0", "flags"),
 ]
 
 
