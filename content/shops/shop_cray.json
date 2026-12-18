@@ -1,0 +1,21 @@
+{
+  "name": "Cray's Smithy",
+  "stock": [
+    {
+      "item": "barrowtakers:leather_cap"
+    },
+    {
+      "item": "barrowtakers:marsh_boots"
+    },
+    {
+      "item": "barrowtakers:takers_coat"
+    }
+  ],
+  "buys": {
+    "tags": [
+      "weapon",
+      "armour"
+    ]
+  },
+  "sellRate": 0.5
+}

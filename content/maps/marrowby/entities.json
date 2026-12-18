@@ -3,6 +3,7 @@
   {"id":"quennell","type":"npc_spawner","x":46,"y":17,"props":{"npc":"barrowtakers:ilberd_quennell"}},
   {"id":"hessel","type":"npc_spawner","x":15,"y":42,"props":{"npc":"barrowtakers:mother_hessel"}},
   {"id":"reeve","type":"npc_spawner","x":47,"y":40,"props":{"npc":"barrowtakers:reeve_hasket"}},
+  {"id":"cray","type":"npc_spawner","x":55,"y":7,"props":{"npc":"barrowtakers:tobin_cray"}},
   {"id":"lychgate","type":"spawn_point","x":7,"y":27},
   {"id":"to_downs","type":"portal","x":63,"y":27,"props":{"to":{"map":"barrowtakers:downs","x":2,"y":48}}}
 ]

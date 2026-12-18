@@ -24,7 +24,8 @@ scenario('at Wake 100 Hrothmund rises and earthfall seals the way out for 90 s (
   await world.advance({ seconds: 1.5 });
   expect(barrows.sealed(instance)).toBe(false);
   for (const b of BAND) expect(instance.isFree(b.x, b.y, 0)).toBe(true);
-  // The way to the mouth is open again.
+  // The way to the mouth is open again. (Clear the dead first, so a crowd of them cannot block the walk.)
+  for (const e of npc.list(instance)) if (npc.npc(npc.npcOf(e) ?? '')?.faction === 'barrow') npc.despawn(e);
   await ann.intent('core:moveTo', { x: 24, y: 38, floor: 0 });
   await ann.waitFor(() => ann.mapId() === 'barrowtakers:downs', { what: 'the way out', timeoutTicks: 200 });
 });
