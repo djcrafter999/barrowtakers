@@ -1,0 +1,23 @@
+{
+  "name": "Bury",
+  "description": "Shovel earth over the dead: 6 + 0.5 x attack, and it cannot move or act for 2 s.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "bury"
+  },
+  "cost": {
+    "focus": 15
+  },
+  "cooldownMs": 18000,
+  "range": 1,
+  "targeting": "entity",
+  "effects": [
+    {
+      "damage": 6,
+      "scale": 0.5
+    },
+    {
+      "status": "barrowtakers:buried"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Shored Up",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "shored"
+  },
+  "durationMs": 8000,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "target": "defense",
+      "add": 6
+    }
+  ]
+}

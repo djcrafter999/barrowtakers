@@ -1,0 +1,20 @@
+{
+  "name": "Shore Up",
+  "description": "Brace like a pit prop: +6 defense for 8 s.",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "shore_up"
+  },
+  "cost": {
+    "focus": 12
+  },
+  "cooldownMs": 15000,
+  "range": 0,
+  "targeting": "self",
+  "affects": "allies",
+  "effects": [
+    {
+      "status": "barrowtakers:shored"
+    }
+  ]
+}

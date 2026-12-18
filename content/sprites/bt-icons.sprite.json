@@ -91,28 +91,52 @@
       "frames": [20],
       "ms": 1000
     },
-    "brine_torc_clean": {
+    "spadework": {
       "frames": [21],
       "ms": 1000
     },
-    "gull_brooch_clean": {
+    "shore_up": {
       "frames": [22],
       "ms": 1000
     },
-    "whalebone_comb_clean": {
+    "bury": {
       "frames": [23],
       "ms": 1000
     },
-    "drowned_cup_clean": {
+    "earthbreaker": {
       "frames": [24],
       "ms": 1000
     },
-    "sea_glass_eye_clean": {
+    "shored": {
       "frames": [25],
       "ms": 1000
     },
-    "hrothmund_helm_clean": {
+    "buried": {
       "frames": [26],
+      "ms": 1000
+    },
+    "brine_torc_clean": {
+      "frames": [27],
+      "ms": 1000
+    },
+    "gull_brooch_clean": {
+      "frames": [28],
+      "ms": 1000
+    },
+    "whalebone_comb_clean": {
+      "frames": [29],
+      "ms": 1000
+    },
+    "drowned_cup_clean": {
+      "frames": [30],
+      "ms": 1000
+    },
+    "sea_glass_eye_clean": {
+      "frames": [31],
+      "ms": 1000
+    },
+    "hrothmund_helm_clean": {
+      "frames": [32],
       "ms": 1000
     }
   }
