@@ -5,7 +5,7 @@ import type { EntityId } from '@flagstone-engine/schema';
 import { type MapInstance, Position } from '@flagstone-engine/sim';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { ADDER_PATCHES, BEFORE_BRINEBARROW, BRINEBARROW_MOUTH, MOUTHS } from '../map-scripts/downs.ts';
+import { ADDER_PATCHES, BEFORE_BRINEBARROW, BRINEBARROW_MOUTH, MARSH_HOUNDS, MOUTHS } from '../map-scripts/downs.ts';
 import type {} from '../modules/barrows/shared.ts';
 import { party } from './helpers.ts';
 
@@ -102,4 +102,47 @@ scenario('a tier-1 taker is refused at the Houndbarrow mouth with the R40 line; 
   await bob.intent('core:moveTo', { x: mouth.x, y: mouth.y, floor: 0 });
   await bob.waitFor(() => bob.mapId() === R('houndbarrow'), { what: 'Houndbarrow', timeoutTicks: 40 });
   expect(bob.heard().map((l) => l.text)).not.toContain('Your charter does not run that far, taker.');
+});
+
+scenario('a marsh-hound runs at a taker who comes within 5 tiles and gives up the chase 12 tiles from home (R41)', async (t) => {
+  const world = await t.startGame(game, { seed: 3 });
+  const npc = world.server.modules.use('npc');
+  const combat = world.server.modules.use('combat');
+  const stats = world.server.modules.use('stats');
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  stats.addModifier(id, { source: 'test', target: 'health', add: 1_000_000 });
+  stats.restore(id);
+  const pack = MARSH_HOUNDS[0];
+  if (pack === undefined) throw new Error('no marsh-hounds');
+  world.command(`teleport ann ${pack.x} ${pack.y - 12} 0 barrowtakers:downs`);
+  await ann.waitFor(() => ann.mapId() === R('downs'), { what: 'the Downs' });
+  await world.advance({ ticks: 2 });
+  const downs = world.server.world.instanceOf(id) as MapInstance;
+  const hounds = npc.list(downs).filter((e) => npc.npcOf(e) === R('marsh_hound'));
+  expect(hounds.length).toBe(MARSH_HOUNDS.length * 2);
+  for (const e of hounds) expect(downs.entities.get(e, NpcTag)?.hostile).toBe(true);
+  const near = (e: EntityId) => {
+    const p = downs.entities.get(e, Position);
+    return p !== undefined && Math.abs(p.x - pack.x) <= 8 && Math.abs(p.y - pack.y) <= 8;
+  };
+  const hound = hounds.find(near);
+  if (hound === undefined) throw new Error('no hound at the first pack');
+  // Hold the pack still: one hound, no wandering, so the distances are exact.
+  for (const e of hounds) if (e !== hound) npc.despawn(e);
+  const home = { ...(downs.entities.get(hound, Position) as { x: number; y: number }) };
+
+  // Six tiles off it has not noticed her; at five it runs at her.
+  world.command(`teleport ann ${home.x} ${home.y - 6} 0`);
+  await world.advance({ ms: 600 });
+  expect(combat.target(hound)).toBeNull();
+  world.command(`teleport ann ${home.x} ${home.y - 5} 0`);
+  await world.advance({ seconds: 2 });
+  expect(combat.target(hound)).toBe(id);
+
+  // Led well past 12 tiles from home, it gives up and goes back.
+  world.command(`teleport ann ${home.x} ${home.y - 20} 0`);
+  await world.advance({ seconds: 6 });
+  expect(combat.target(hound)).toBeNull();
+  expect(npc.state(hound)).not.toBe('chase');
 });

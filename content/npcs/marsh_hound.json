@@ -1,0 +1,21 @@
+{
+  "name": "Marsh-Hound",
+  "sprite": "barrowtakers:bt-marsh_hound",
+  "faction": "wild",
+  "level": 6,
+  "attributes": {
+    "might": 4,
+    "nerve": 3,
+    "wit": 0
+  },
+  "speedMs": 300,
+  "xp": 35,
+  "loot": "barrowtakers:loot_downs",
+  "behaviour": {
+    "aggroRadius": 5,
+    "wander": 6,
+    "wanderChance": 0.15,
+    "leash": 12,
+    "fightsBack": true
+  }
+}

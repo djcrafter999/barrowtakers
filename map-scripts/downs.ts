@@ -6,7 +6,8 @@ import type { MapBuilder } from '@flagstone-engine/schema';
  * Brinebarrow and on east past Houndbarrow and Ashbarrow to Twinbarrow.
  * Causeways cross the salt marsh in the south (tag `marsh`, move cost 1.5)
  * to Reedbarrow and the Long Barrow. Adders lie on chalk patches off the
- * eastern road, away from the way to Brinebarrow. Mouths of barrows not
+ * eastern road, away from the way to Brinebarrow; marsh-hounds run in pairs
+ * in the open marsh. Mouths of barrows not
  * built yet say "This barrow is not open."; the others check the charter (R40).
  *
  * Rebuild: rm -r content/maps/downs && npx flagstone map script map-scripts/downs.ts
@@ -38,6 +39,13 @@ export const MOUTHS = {
   long_barrow: { x: 86, y: 70, tier: 3 },
 } as const;
 /** Where the adders lie: chalk patches off the eastern road. */
+/** Where the marsh-hounds run: the open salt marsh, away from the causeways. */
+export const MARSH_HOUNDS = [
+  { x: 12, y: 80 },
+  { x: 56, y: 84 },
+  { x: 70, y: 76 },
+  { x: 110, y: 82 },
+];
 export const ADDER_PATCHES = [
   { x: 58, y: 40 },
   { x: 80, y: 54 },
@@ -95,6 +103,9 @@ export default (b: MapBuilder): string => {
   m.place({ id: 'takers_stone', type: 'npc_spawner', x: TAKERS_STONE.x, y: TAKERS_STONE.y, props: { npc: 'barrowtakers:takers_stone' } });
   for (const [i, p] of ADDER_PATCHES.entries())
     m.place({ id: `adders_${i + 1}`, type: 'npc_spawner', x: p.x, y: p.y, props: { npc: 'barrowtakers:downs_adder', count: 2, radius: 2, respawnMs: 60000 } });
+  // Marsh-hounds in pairs in the south marsh (M4).
+  for (const [i, p] of MARSH_HOUNDS.entries())
+    m.place({ id: `marsh_hounds_${i + 1}`, type: 'npc_spawner', x: p.x, y: p.y, props: { npc: 'barrowtakers:marsh_hound', count: 2, radius: 3, respawnMs: 90000 } });
 
   m.rect(MARROWBY_GATE.x, 47, 1, 3, GATE);
   m.place({
