@@ -1,0 +1,11 @@
+{
+  "name": "Whispering",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "whispering"
+  },
+  "durationMs": 600000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "persist": false
+}

@@ -7,6 +7,10 @@ R42-R44). It grows issue by issue; what it does now:
   each map arrival, counts cursed relics per family (tags, R5) and sets
   the family's status (`barrowtakers:curse_<family>`) to that many stacks,
   at most 3. Curses about to run out are refreshed every 10 s.
+- **R44:** when a bag or equipment change gives a family its first
+  stack, the carrier hears "The <relic>'s curse settles on you:
+  <Family>."; when it takes the last, "<Family> lifts.". Map changes and
+  respawns re-make the statuses silently.
 - **R7 Leaden:** sets the carrier's `Movement.speedMs` to the game's
   walking time x (1 + 0.2 per stack), again after every map change.
 - **R8, R10, R11 (attack):** Brine, Feeble and Wightsworn work through

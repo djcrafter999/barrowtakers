@@ -14,6 +14,9 @@ R31-R41). It grows issue by issue; what it has now:
   (relics a player dropped in the instance count once: the module keeps
   a per-item tally of relics that left a bag there); +4 per seal-stone
   (`barrowtakers:seal_broken`, the seal's onDeath). Capped at 100.
+- **R12 Whispering:** every 15 s (on the instance's beat), +1 per stack
+  of `barrowtakers:curse_whispering` on the players inside. The curses
+  module keeps those stacks (none under a Wax Plug).
 - **R33 stages:** Sleeping 0, Stirring 25, Waking 50, Risen 75, Wrath 100.
   The stage only rises; each stage entered sends its system line to
   everyone inside and the broadcast `barrows:stage` `{ stage, name }`
@@ -55,6 +58,7 @@ R31-R41). It grows issue by issue; what it has now:
 | Field | Default | Meaning |
 |-------|---------|---------|
 | `wakeEveryMs` | 9000 | Time per +1 Wake while occupied. |
+| `whisperEveryMs` | 15000 | Time per +1 Wake per Whispering stack inside (R12). |
 | `wakePerRelic` | 2 | Wake per relic first lifted. |
 | `wakePerSeal` | 4 | Wake per seal-stone broken. |
 | `earthfallMs` | 90000 | How long earthfall seals the way out. |

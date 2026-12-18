@@ -38,6 +38,19 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     return out;
   };
 
+  /** The first cursed relic of a family in the bag (for R44's line). */
+  const relicOf = (id: EntityId, family: Family): string | undefined => {
+    const bag = world.instanceOf(id)?.entities.get(id, Bag);
+    for (const slot of bag?.slots ?? []) {
+      if (slot === null) continue;
+      const info = relicInfo(inventory.item(slot.item)?.tags);
+      if (info?.cursed === true && info.family === family) return slot.item;
+    }
+    return undefined;
+  };
+
+  const familyName = (family: Family) => family.charAt(0).toUpperCase() + family.slice(1);
+
   const statusOf = (id: EntityId, status: string) => skills.statuses(id).find((s) => s.id === status);
 
   /** R14: the families warded by what the character wears (a charm's `ward_<family>` tag). */
@@ -88,7 +101,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
    * statuses last 10 minutes; re-applying more often would restart
    * Gnawing's 4 s beat).
    */
-  const evaluate = (id: EntityId, refresh = false) => {
+  const evaluate = (id: EntityId, refresh = false, announce = false) => {
     if (!isPlayer(id)) return;
     const counts = carried(id);
     const ward = warded(id);
@@ -96,15 +109,22 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
       const want = ward.has(family) ? 0 : Math.min(config.maxStacks, counts[family]);
       const status = curseStatus(family);
       const now = statusOf(id, status);
+      const had = (now?.stacks ?? 0) > 0;
       const stale = refresh && want > 0 && (now?.leftMs ?? 0) < config.refreshMs * 6;
       if (stale || (now?.stacks ?? 0) !== want) setStacks(id, status, want);
+      // R44: only a change to the bag or what is worn speaks, not a map change or a respawn.
+      if (announce && !had && want > 0) {
+        const relic = relicOf(id, family);
+        const name = relic === undefined ? 'relic' : nameOfItem(relic);
+        chat.system(`The ${name}'s curse settles on you: ${familyName(family)}.`, [id]);
+      } else if (announce && had && want === 0) chat.system(`${familyName(family)} lifts.`, [id]);
     }
     applyWalk(id, ward.has('leaden') ? 0 : Math.min(config.maxStacks, counts.leaden));
   };
 
-  ctx.on(ItemAdded, (_i, { entity }) => evaluate(entity as EntityId));
-  ctx.on(ItemRemoved, (_i, { entity }) => evaluate(entity as EntityId));
-  ctx.on(EquipmentChanged, (_i, { entity }) => evaluate(entity as EntityId));
+  ctx.on(ItemAdded, (_i, { entity }) => evaluate(entity as EntityId, false, true));
+  ctx.on(ItemRemoved, (_i, { entity }) => evaluate(entity as EntityId, false, true));
+  ctx.on(EquipmentChanged, (_i, { entity }) => evaluate(entity as EntityId, false, true));
   ctx.onPlayerEnter((_i, entity) => evaluate(entity));
   ctx.onPlayerArrive((_i, entity) => evaluate(entity));
   ctx.on(Respawned, (_i, { entity }) => evaluate(entity as EntityId));

@@ -161,5 +161,32 @@
       "hrothmund"
     ],
     "value": 400
+  },
+  {
+    "id": "reed_circlet",
+    "name": "Reed Circlet",
+    "description": "A circlet of braided reed bound in silver wire, still green, still growing. From the barrow of Aelfrun the Reed Queen. Whispering: inside a barrow, the barrow wakes faster. Weight 1.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "reed_circlet",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight1"
+    ],
+    "value": 45
+  },
+  {
+    "id": "reed_circlet_clean",
+    "name": "Reed Circlet (cleansed)",
+    "description": "A circlet of braided reed bound in silver wire, still green, still growing. Cleansed at the Saltwell; it was Aelfrun the Reed Queen's. It whispered the name Aelf.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "reed_circlet_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "aelfrun"
+    ],
+    "value": 45
   }
 ]

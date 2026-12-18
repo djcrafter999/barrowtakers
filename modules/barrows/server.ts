@@ -5,6 +5,7 @@ import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shar
 import { Died } from '@flagstone-engine/combat/shared';
 import { Bag, ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/parties/shared';
+import type {} from '@flagstone-engine/skills/shared';
 import { NpcKilled } from '@flagstone-engine/npc/shared';
 import { type EntityId, firstGids } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
@@ -41,6 +42,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   const inventory = ctx.use('inventory');
   const chat = ctx.use('chat');
   const npc = ctx.use('npc');
+  const skills = ctx.use('skills');
   const particles = ctx.has('particles') ? ctx.use('particles') : undefined;
 
   const barrowOf = (instance: MapInstance): BarrowProperty | undefined => {
@@ -230,6 +232,21 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
         if (barrowOf(instance) === undefined || players(instance).length === 0) return;
         if (instance.tick % instance.ticksFor(config.wakeEveryMs) !== 0) return;
         change(instance, 1);
+      },
+    }),
+  );
+
+  // R12: Whispering carriers inside add 1 per stack every 15 s. The curses module keeps the
+  // stacks (a Wax Plug leaves none), so the barrow reads them off each player's status.
+  ctx.system(
+    defineSystem({
+      id: 'barrows:whispering',
+      run: (instance: MapInstance) => {
+        if (barrowOf(instance) === undefined) return;
+        if (instance.tick % instance.ticksFor(config.whisperEveryMs) !== 0) return;
+        let stacks = 0;
+        for (const id of players(instance)) stacks += skills.statuses(id).find((s) => s.id === 'barrowtakers:curse_whispering')?.stacks ?? 0;
+        if (stacks > 0) change(instance, stacks);
       },
     }),
   );

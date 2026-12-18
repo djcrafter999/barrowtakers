@@ -127,7 +127,8 @@ Each rule is enforced by config or a script and has a scenario test (see
   nearest). The carrier's attack is 10% higher per stack. It is the one
   curse some players want.
 - **R12** **Whispering** (open mouth): while the carrier is inside a
-  barrow, the barrow's Wake rises by 1 every 15 s per stack. Outside
+  barrow, the barrow's Wake rises by 1 every 15 s per stack (counted
+  on the barrow's own 15 s beat, over everyone inside). Outside
   barrows it does nothing but weigh.
 - **R13** **Grasping** (a hand, drawn on top of the family icon): the
   relic cannot be sold to the fence or dropped. If it leaves the bag in
@@ -275,7 +276,9 @@ Each rule is enforced by config or a script and has a scenario test (see
   items, and allowed once per 60 s per player.
 - **R44** Gaining or losing a curse family shows a system line to the
   carrier ("The Gull Brooch's curse settles on you: Leaden." /
-  "Leaden lifts.").
+  "Leaden lifts."). Only a change to the bag or to what is worn speaks
+  (a charm put on lifts its family too); a map change or a respawn,
+  which re-make the curse statuses, says nothing.
 
 ### Story and progression
 
@@ -332,8 +335,8 @@ choice. Sling players have basic attack range 5.
 Owns R5-R30, R42-R44. Watches bag and equipment changes; keeps one
 status per family (`barrowtakers:curse_<family>`) with stacks equal to
 the carried count; changes walking time for Leaden; retargets barrow
-creatures for Wightsworn; tells the barrows module about Whispering
-carriers; drains and restores Ward each second; spawns and drives the
+creatures for Wightsworn; keeps the Whispering stacks that the
+barrows module reads for R12; shows the R44 lines; drains and restores Ward each second; spawns and drives the
 Claimant; runs the cleansing panel and rite; keeps commissions and
 market days in its key-value store; adds the `/hawk` command; pays the
 commission bonus on `shops:sold`.

@@ -5,6 +5,7 @@ import { defineEvent, defineModule } from '@flagstone-engine/sim';
 /** The module's config, given next to it in flagstone.config.ts: [barrows, {}]. */
 export const BarrowsConfigSchema = z.strictObject({
   wakeEveryMs: z.number().int().min(100).default(9000).describe('Wake +1 this often while a player is inside (R32).'),
+  whisperEveryMs: z.number().int().min(100).default(15000).describe('Wake +1 per Whispering stack carried inside, this often (R12).'),
   wakePerRelic: z.number().int().min(0).default(2).describe('Wake per relic first lifted from the barrow floor (R32).'),
   wakePerSeal: z.number().int().min(0).default(4).describe('Wake per seal-stone broken (R32).'),
   earthfallMs: z.number().int().min(1000).default(90_000).describe('How long earthfall seals the way out (R35).'),
@@ -82,7 +83,7 @@ export const StageRisen = defineEvent({
 export const barrowsModule = defineModule({
   id: 'barrows',
   version: '0.1.0',
-  dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat', 'parties'],
+  dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat', 'parties', 'skills'],
   optionalDependsOn: ['particles', 'quests'],
   configSchema: BarrowsConfigSchema,
   entityTypes: {
