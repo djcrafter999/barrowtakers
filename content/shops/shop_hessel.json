@@ -1,0 +1,5 @@
+{
+  "name": "The Saltwell (tonics)",
+  "stock": [{ "item": "barrowtakers:tonic_small", "price": 12 }],
+  "buys": "none"
+}

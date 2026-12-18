@@ -1,6 +1,6 @@
 import { z } from '@flagstone-engine/schema';
 import type { EntityId } from '@flagstone-engine/schema';
-import { defineEvent, defineModule } from '@flagstone-engine/sim';
+import { defineEvent, defineIntent, defineModule } from '@flagstone-engine/sim';
 import type { Family } from './relics.ts';
 
 /** The module's config, given next to it in flagstone.config.ts: [curses, {}]. */
@@ -14,6 +14,12 @@ export const CursesConfigSchema = z.strictObject({
   wardThin: z.number().int().min(0).default(30).describe('At or below this, the warning line and the pulsing bar (R18).'),
   wightswornRadius: z.number().int().min(1).default(8).describe('Barrow creatures this close (with sight) turn on a Wightsworn carrier (R11).'),
   wightswornEveryMs: z.number().int().min(50).default(500).describe('How often Wightsworn retargeting runs.'),
+  cleanser: z.string().default('barrowtakers:mother_hessel').describe('The NPC who offers the cleansing rite (R27).'),
+  cleanserRange: z.number().int().min(1).default(3).describe('How close (tiles, any direction) a player must be to the cleanser to start a rite.'),
+  cleanseFee: z.number().min(0).max(1).default(0.4).describe("The rite's fee: this share of the relic's value, rounded down (R27)."),
+  riteReachMs: z.number().int().min(1000).default(60_000).describe('Time to step onto a free circle once paid (R27).'),
+  riteMsPerWeight: z.number().int().min(100).default(10_000).describe('Time on the circle per weight point (R27).'),
+  cleanseXpPerWeight: z.number().int().min(0).default(15).describe('XP per weight point for a finished rite (R30).'),
 });
 export type CursesConfig = z.output<typeof CursesConfigSchema>;
 
@@ -24,12 +30,40 @@ export const WardChanged = defineEvent({
   broadcast: false,
 });
 
+/** Hessel's cleansing panel: the cursed relics in the player's bag and what each costs (R27). */
+export const CleansingOffer = defineEvent({
+  name: 'curses:cleansing',
+  schema: z.strictObject({
+    relics: z.array(z.strictObject({ slot: z.number(), item: z.string(), name: z.string(), weight: z.number(), fee: z.number() })),
+  }),
+  broadcast: false,
+});
+
+/** A rite's progress, for the player's own client: walking to a circle, standing on one, or over. */
+export const RiteChanged = defineEvent({
+  name: 'curses:rite',
+  schema: z.strictObject({
+    state: z.enum(['reach', 'stand', 'done', 'cancelled']),
+    item: z.string(),
+    /** Ms left: to reach a circle, or on it. */
+    leftMs: z.number(),
+  }),
+  broadcast: false,
+});
+
+/** Pays for the rite on the relic in bag slot `slot` (R27). */
+export const CleanseIntent = defineIntent({
+  name: 'curses:cleanse',
+  schema: z.strictObject({ slot: z.number().int().min(0).max(255) }),
+});
+
 export const cursesModule = defineModule({
   id: 'curses',
   version: '0.1.0',
-  dependsOn: ['stats', 'combat', 'inventory', 'skills', 'npc', 'chat'],
+  dependsOn: ['stats', 'combat', 'inventory', 'skills', 'npc', 'chat', 'dialogue'],
   configSchema: CursesConfigSchema,
-  events: { WardChanged },
+  intents: { CleanseIntent },
+  events: { WardChanged, CleansingOffer, RiteChanged },
 });
 
 /** What other modules and scripts get from ctx.use('curses'). */
@@ -41,6 +75,8 @@ export interface CursesApi {
   weight(entity: EntityId): number;
   /** Re-reads the bag and sets curse statuses and walking time now (R6). */
   evaluate(entity: EntityId): void;
+  /** The player's rite in progress, if any (R27). */
+  rite(entity: EntityId): { item: string; slot: number; fee: number; circle: { x: number; y: number; floor: number } | null } | undefined;
 }
 
 declare module '@flagstone-engine/sim' {

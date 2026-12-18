@@ -27,6 +27,7 @@ export const LYCHGATE = { x: 7, y: 27 };
 /** Where the townsfolk stand. */
 export const TALLOW = { x: 31, y: 13 };
 export const QUENNELL = { x: 46, y: 17 };
+export const HESSEL = { x: 15, y: 42 };
 /** The east gate: its portal leads to the Downs. */
 export const EAST_GATE = { x: 63, y: 27 };
 /** The four cleansing circles (R27). */
@@ -78,9 +79,10 @@ export default (b: MapBuilder): string => {
 
   // The east gate to the Downs.
   m.rect(63, 26, 1, 3, GATE);
-  // Townsfolk: Tallow behind the Lamb's counter, Quennell among his cases.
+  // Townsfolk: Tallow behind the Lamb's counter, Quennell among his cases, Hessel between her circles.
   m.place({ id: 'tallow', type: 'npc_spawner', x: TALLOW.x, y: TALLOW.y, props: { npc: 'barrowtakers:corvin_tallow' } });
   m.place({ id: 'quennell', type: 'npc_spawner', x: QUENNELL.x, y: QUENNELL.y, props: { npc: 'barrowtakers:ilberd_quennell' } });
+  m.place({ id: 'hessel', type: 'npc_spawner', x: HESSEL.x, y: HESSEL.y, props: { npc: 'barrowtakers:mother_hessel' } });
   m.place({ id: 'lychgate', type: 'spawn_point', x: LYCHGATE.x, y: LYCHGATE.y });
   m.place({
     id: 'to_downs',

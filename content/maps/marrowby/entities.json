@@ -1,6 +1,7 @@
 [
   {"id":"tallow","type":"npc_spawner","x":31,"y":13,"props":{"npc":"barrowtakers:corvin_tallow"}},
   {"id":"quennell","type":"npc_spawner","x":46,"y":17,"props":{"npc":"barrowtakers:ilberd_quennell"}},
+  {"id":"hessel","type":"npc_spawner","x":15,"y":42,"props":{"npc":"barrowtakers:mother_hessel"}},
   {"id":"lychgate","type":"spawn_point","x":7,"y":27},
   {"id":"to_downs","type":"portal","x":63,"y":27,"props":{"to":{"map":"barrowtakers:downs","x":2,"y":48}}}
 ]

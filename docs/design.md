@@ -198,6 +198,8 @@ Each rule is enforced by config or a script and has a scenario test (see
   60 s running out cancels the rite and refunds the fee in full. On
   completion the cursed relic is replaced in the same bag slot by its
   clean twin. One rite per player at a time; one player per circle.
+  (M1: the rite is paid in Hessel's cleansing panel; the four circles
+  are the `saltwell_circle` tiles of the chapel. A Drowned Cup costs 18.)
 - **R28** A relic can be cleansed only if the player's name-rank is at
   least the relic's cleanse rank: 0 for tier 1, 8 for tier 2, 18 for
   tier 3 and regalia, 28 for crown halves. Hessel's panel shows
