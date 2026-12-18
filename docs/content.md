@@ -367,7 +367,7 @@ Ids and summaries; stages, rewards and flags in full are in
 | `barrowtakers:q_gessops_salt` | Salt for Salt | Nan Gessop | collect grave_salt x3, handed over | blind_eye | M3 |
 | `barrowtakers:q_amis_rest` | Brother Amis's Rest | Brother Amis | kill brine_wight x12 | tonic_small x5, 200 XP | M2 |
 | `barrowtakers:q_pells_last_run` | Pell's Last Run | Old Pell | reach Pell's mark (trigger `pell_mark`, Reedbarrow -1); talk to Pell | 80 groats, 250 XP | M2 |
-| `barrowtakers:q_crays_iron` | Teeth for the Forge | Tobin Cray | collect hound_tooth x8 | iron_cap, 400 XP | M4 |
+| `barrowtakers:q_crays_iron` | Teeth for the Forge | Tobin Cray | collect hound_tooth x8 (one a barrow-hound, through `quest_drop`); talk to Cray, who takes them | iron_cap, 400 XP | M4 |
 | `barrowtakers:q_catalogue` | Quennell's Catalogue | Ilberd Quennell | custom: sell one clean relic of each of the six families to Quennell | 300 groats, 800 XP, catalogue started | M3 |
 | `barrowtakers:q_claimant_bounty` | Claimant Bounty (repeatable, 1 per hour) | Reeve Hasket | custom: help kill another taker's Claimant (R21) | 40 groats, grave_salt, 100 XP x level | M3 |
 | `barrowtakers:q_cleansing_contract` | Cleansing Contract (repeatable, 1 per market day) | Mother Hessel | custom: cleanse 2 relics of a commissioned family | 30 groats x tier, 80 XP x tier | M3 |

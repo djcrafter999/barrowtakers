@@ -1,0 +1,16 @@
+{
+  "name": "Teeth for the Forge",
+  "description": "Tobin Cray says hound teeth temper well. Bring him eight from Houndbarrow's hounds and he'll forge you something.",
+  "requires": { "quests": ["barrowtakers:q_downs_remember"] },
+  "stages": [
+    {
+      "text": "Take eight teeth from Houndbarrow's hounds.",
+      "objectives": [{ "collect": "barrowtakers:hound_tooth", "count": 8, "text": "Hound teeth", "take": false }]
+    },
+    {
+      "text": "Bring them to Tobin Cray.",
+      "objectives": [{ "talk": "barrowtakers:tobin_cray", "text": "Talk to Tobin Cray" }]
+    }
+  ],
+  "rewards": { "items": [{ "item": "barrowtakers:iron_cap", "count": 1 }], "xp": 400 }
+}

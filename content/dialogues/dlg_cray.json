@@ -1,6 +1,19 @@
 {
   "npc": "barrowtakers:tobin_cray",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_crays_iron",
+          "is": "ready"
+        }
+      ],
+      "to": "teeth_done"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "Mind the sparks. You want iron, or you want to stand there looking like wight-bait?",
@@ -16,6 +29,25 @@
         {
           "text": "Where does your iron come from?",
           "to": "iron"
+        },
+        {
+          "text": "You said hound teeth temper well.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_crays_iron"
+            }
+          ],
+          "to": "teeth_offer"
+        },
+        {
+          "text": "About the teeth.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_crays_iron",
+              "is": "active"
+            }
+          ],
+          "to": "teeth_wait"
         },
         {
           "text": "Just looking."
@@ -37,6 +69,30 @@
           "openShop": "barrowtakers:shop_cray"
         }
       ]
+    },
+    "teeth_offer": {
+      "text": "They do. Quench a blade with a barrow-hound's tooth in the trough and it holds an edge like it's angry about something. Bring me eight from Houndbarrow and I'll knock you up a cap out of the first batch. Eight, mind. The forge eats them.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_crays_iron"
+        }
+      ]
+    },
+    "teeth_wait": {
+      "text": "Eight teeth. The barrow-hounds, not the marsh ones: those are just dogs."
+    },
+    "teeth_done": {
+      "text": "Eight. Still warm, some of them. Here: a cap, tempered with their brothers. It'll take a bite.",
+      "do": [
+        {
+          "take": "barrowtakers:hound_tooth",
+          "count": 8
+        },
+        {
+          "completeQuest": "barrowtakers:q_crays_iron"
+        }
+      ],
+      "next": "hello"
     }
   }
 }
