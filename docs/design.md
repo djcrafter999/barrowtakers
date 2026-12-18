@@ -194,7 +194,9 @@ Each rule is enforced by config or a script and has a scenario test (see
   the seeded RNG and kept across restarts. Selling a clean relic of a
   commissioned family to Quennell pays a bonus of 50% of its value on
   top. The new commissions are announced on the global channel as a
-  system line, and Quennell's dialogue names them.
+  system line, and Quennell's dialogue names them. (Server time is
+  counted while the server runs; a restart keeps the day, its families
+  and the time already spent. Tallow's gossip names one of them.)
 - **R27** Cleansing: a player asks Mother Hessel, chooses a cursed relic
   from their bag in the cleansing panel, and pays 40% of its value
   (rounded down). They then have 60 s to step onto a free Saltwell
@@ -479,7 +481,9 @@ overrides), lighting and weather (not added). Game-local modules:
 - **Item tooltips** for relics show family icon, one-line effect,
   weight, king, cleanse rank and value.
 - Commands: `/hawk <slot> <price>`, `/commissions` (prints today's two
-  families and time left).
+  families and time left). Until the engine lets a module register a
+  short command name, players type `/curses:hawk` and
+  `/curses:commissions` (engine-notes.md, Engine gaps).
 
 ## Out of scope
 

@@ -36,6 +36,10 @@
           "to": "fancy_offer"
         },
         {
+          "text": "Heard anything?",
+          "to": "gossip"
+        },
+        {
           "text": "Not today."
         }
       ]
@@ -67,6 +71,108 @@
           "completeQuest": "barrowtakers:q_tallows_fancy"
         }
       ],
+      "next": "hello"
+    },
+    "gossip": {
+      "text": "Depends who's asking, and who's paying.",
+      "next": [
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "leaden"
+              }
+            }
+          ],
+          "to": "gossip_leaden"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "brine"
+              }
+            }
+          ],
+          "to": "gossip_brine"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "gnawing"
+              }
+            }
+          ],
+          "to": "gossip_gnawing"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "feeble"
+              }
+            }
+          ],
+          "to": "gossip_feeble"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "wightsworn"
+              }
+            }
+          ],
+          "to": "gossip_wightsworn"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "whispering"
+              }
+            }
+          ],
+          "to": "gossip_whispering"
+        },
+        {
+          "to": "gossip_none"
+        }
+      ]
+    },
+    "gossip_leaden": {
+      "text": "Quennell wants Leaden today. Let his patrons carry it, then.",
+      "next": "hello"
+    },
+    "gossip_brine": {
+      "text": "Quennell wants Brine today. I don't. Funny, that.",
+      "next": "hello"
+    },
+    "gossip_gnawing": {
+      "text": "Quennell wants Gnawing today. Chews through the case, I'd think.",
+      "next": "hello"
+    },
+    "gossip_feeble": {
+      "text": "Quennell wants Feeble today. Suits his patrons.",
+      "next": "hello"
+    },
+    "gossip_wightsworn": {
+      "text": "Quennell wants Wightsworn today. Half the Downs will follow it in.",
+      "next": "hello"
+    },
+    "gossip_whispering": {
+      "text": "Quennell wants Whispering today. Ask it what it says to him.",
+      "next": "hello"
+    },
+    "gossip_none": {
+      "text": "Nothing worth the breath, love.",
       "next": "hello"
     }
   }

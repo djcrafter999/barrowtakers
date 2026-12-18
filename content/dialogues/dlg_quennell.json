@@ -5,9 +5,21 @@
     "hello": {
       "text": "Good day. Clean, catalogued and in a case: that is how a king should end. Have you brought me something laid to rest?",
       "choices": [
-        { "text": "I have clean relics to sell.", "to": "shop" },
-        { "text": "What do you buy?", "to": "what" },
-        { "text": "Not today." }
+        {
+          "text": "I have clean relics to sell.",
+          "to": "shop"
+        },
+        {
+          "text": "What do you buy?",
+          "to": "what"
+        },
+        {
+          "text": "What are your patrons after this market day?",
+          "to": "market"
+        },
+        {
+          "text": "Not today."
+        }
       ]
     },
     "what": {
@@ -16,7 +28,338 @@
     },
     "shop": {
       "text": "Let us see it in the light.",
-      "do": [{ "openShop": "barrowtakers:shop_quennell" }]
+      "do": [
+        {
+          "openShop": "barrowtakers:shop_quennell"
+        }
+      ]
+    },
+    "market_leaden_brine": {
+      "text": "This market day my patrons want Leaden and Brine. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_leaden_gnawing": {
+      "text": "This market day my patrons want Leaden and Gnawing. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_leaden_feeble": {
+      "text": "This market day my patrons want Leaden and Feeble. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_leaden_wightsworn": {
+      "text": "This market day my patrons want Leaden and Wightsworn. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_leaden_whispering": {
+      "text": "This market day my patrons want Leaden and Whispering. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_brine_gnawing": {
+      "text": "This market day my patrons want Brine and Gnawing. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_brine_feeble": {
+      "text": "This market day my patrons want Brine and Feeble. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_brine_wightsworn": {
+      "text": "This market day my patrons want Brine and Wightsworn. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_brine_whispering": {
+      "text": "This market day my patrons want Brine and Whispering. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_gnawing_feeble": {
+      "text": "This market day my patrons want Gnawing and Feeble. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_gnawing_wightsworn": {
+      "text": "This market day my patrons want Gnawing and Wightsworn. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_gnawing_whispering": {
+      "text": "This market day my patrons want Gnawing and Whispering. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_feeble_wightsworn": {
+      "text": "This market day my patrons want Feeble and Wightsworn. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_feeble_whispering": {
+      "text": "This market day my patrons want Feeble and Whispering. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market_wightsworn_whispering": {
+      "text": "This market day my patrons want Wightsworn and Whispering. Bring me those cleansed and I pay half their worth again on top of the price.",
+      "next": "hello"
+    },
+    "market": {
+      "text": "Let me look at the letters.",
+      "next": [
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "leaden"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "brine"
+              }
+            }
+          ],
+          "to": "market_leaden_brine"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "leaden"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "gnawing"
+              }
+            }
+          ],
+          "to": "market_leaden_gnawing"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "leaden"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "feeble"
+              }
+            }
+          ],
+          "to": "market_leaden_feeble"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "leaden"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "wightsworn"
+              }
+            }
+          ],
+          "to": "market_leaden_wightsworn"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "leaden"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "whispering"
+              }
+            }
+          ],
+          "to": "market_leaden_whispering"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "brine"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "gnawing"
+              }
+            }
+          ],
+          "to": "market_brine_gnawing"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "brine"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "feeble"
+              }
+            }
+          ],
+          "to": "market_brine_feeble"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "brine"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "wightsworn"
+              }
+            }
+          ],
+          "to": "market_brine_wightsworn"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "brine"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "whispering"
+              }
+            }
+          ],
+          "to": "market_brine_whispering"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "gnawing"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "feeble"
+              }
+            }
+          ],
+          "to": "market_gnawing_feeble"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "gnawing"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "wightsworn"
+              }
+            }
+          ],
+          "to": "market_gnawing_wightsworn"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "gnawing"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "whispering"
+              }
+            }
+          ],
+          "to": "market_gnawing_whispering"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "feeble"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "wightsworn"
+              }
+            }
+          ],
+          "to": "market_feeble_wightsworn"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "feeble"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "whispering"
+              }
+            }
+          ],
+          "to": "market_feeble_whispering"
+        },
+        {
+          "if": [
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "wightsworn"
+              }
+            },
+            {
+              "check": "commissioned",
+              "args": {
+                "family": "whispering"
+              }
+            }
+          ],
+          "to": "market_wightsworn_whispering"
+        },
+        {
+          "to": "market_none"
+        }
+      ]
+    },
+    "market_none": {
+      "text": "No letters from my patrons yet. Ask me again when the market bell has rung.",
+      "next": "hello"
     }
   }
 }

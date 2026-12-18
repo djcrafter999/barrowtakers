@@ -17,6 +17,16 @@ R42-R44). It grows issue by issue; what it does now:
   into your pack." Trade, cleansing and the Claim take it without a
   ground item, and R38's death drop is owned, so those keep it gone.
   Tallow's shop lists every non-grasping cursed relic by id.
+- **R26 market days:** the store's `market` key holds the day number,
+  its two families and the server time spent in it (counted each second,
+  saved every 10 s and on a roll), so a day survives restarts. A day
+  lasts 2 hours; the first rolls on the first tick. Families come from
+  an RNG seeded from the world's seed and the day number (not the
+  world's own stream). A roll sends a global line. `shops:sold` of a
+  clean relic to Quennell whose cursed twin's family is commissioned
+  adds half its value. Dialogue condition `commissioned {family}`
+  (Quennell's and Tallow's lines). Commands: `curses:commissions`
+  (player) and `curses:market roll` (admin).
 - **R42 trade:** relics trade like any item (the kit's trade module with
   defaults). The swap's own bag changes re-evaluate both sides, and
   `trade:completed` evaluates both again, so statuses, Leaden walking

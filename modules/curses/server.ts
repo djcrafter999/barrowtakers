@@ -6,7 +6,7 @@ import { Bag, EquipmentChanged, GroundItem, ItemAdded, ItemRemoved } from '@flag
 import type {} from '@flagstone-engine/npc/shared';
 import { type EntityId, tileProperties } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
-import { defineSystem, type MapInstance, Movement, OK, PlayerControlled, Position, reject } from '@flagstone-engine/sim';
+import { defineSystem, type MapInstance, Movement, OK, PlayerControlled, Position, Rng, reject } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/skills/shared';
@@ -739,6 +739,93 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     ctx.use('quests').progress(player as EntityId, 'custom', 'sold_to_fence', count);
   });
 
+  // ---- R26: market days and commissions ----
+  // Server time is counted in the module's store a second at a time, so a market day runs on across
+  // restarts (the world's tick starts again at 0) and its commissions are kept.
+  interface Market {
+    day: number;
+    families: Family[];
+    elapsedMs: number;
+  }
+  let market = ctx.store.get('market') as Market | undefined;
+  const saveMarket = () => ctx.store.set('market', market);
+  const familiesText = (fs: readonly Family[]) => fs.map(familyName).join(' and ');
+  const leftOfDay = () => Math.max(0, config.marketDayMs - (market?.elapsedMs ?? 0));
+  const hours = (msLeft: number) => {
+    const m = Math.ceil(msLeft / 60_000);
+    return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+  };
+  // Its own stream from the world's seed, so rolling a day does not shift the world's other rolls.
+  const marketSeed = world.rng.state()[0];
+  const rollMarket = () => {
+    const day = (market?.day ?? 0) + 1;
+    const rng = new Rng((marketSeed + day * 0x9e3779b1) >>> 0);
+    const first = FAMILIES[rng.int(0, FAMILIES.length - 1)] as Family;
+    const rest = FAMILIES.filter((f) => f !== first);
+    const second = rest[rng.int(0, rest.length - 1)] as Family;
+    market = { day, families: [first, second], elapsedMs: 0 };
+    saveMarket();
+    chat.system(
+      `A new market day. Ilberd Quennell's patrons want ${familiesText(market.families)} relics: he pays half again for them cleansed.`,
+      'all',
+    );
+  };
+  let marketTick = -1;
+  ctx.system(
+    defineSystem({
+      id: 'curses:market',
+      run: (instance: MapInstance) => {
+        // Once per world tick, whichever instance runs first.
+        if (marketTick === world.tick) return;
+        marketTick = world.tick;
+        if (market === undefined) return rollMarket();
+        if (instance.tick % instance.ticksFor(1000) !== 0) return;
+        market.elapsedMs += 1000;
+        if (market.elapsedMs >= config.marketDayMs) rollMarket();
+        else if (market.elapsedMs % 10_000 === 0) saveMarket();
+      },
+    }),
+  );
+  /** The family of a clean relic: its cursed twin's (R15). */
+  const familyOfClean = (item: string) => relicInfo(inventory.item(item.replace(/_clean$/, ''))?.tags)?.family;
+  const commissioned = (family: Family | undefined) => family !== undefined && (market?.families.includes(family) ?? false);
+
+  // The bonus: half the value again for each commissioned clean relic sold to Quennell.
+  ctx.on(ItemSold, (_instance, { player, shop, item, count }) => {
+    if (shop !== config.antiquarian || relicInfo(inventory.item(item)?.tags)?.clean !== true) return;
+    if (!commissioned(familyOfClean(item))) return;
+    const bonus = Math.floor((inventory.item(item)?.value ?? 0) * config.commissionBonus) * count;
+    if (bonus <= 0) return;
+    inventory.addCurrency(player as EntityId, bonus);
+    chat.system(`Quennell adds ${bonus} groats: the ${nameOfItem(item)} is on commission.`, [player as EntityId]);
+  });
+
+  dialogue.condition('commissioned', ({ args }) => commissioned((args as { family?: Family }).family));
+
+  const commissionsLine = () =>
+    market === undefined
+      ? 'No market day has begun yet.'
+      : `Market day ${market.day}: Quennell's patrons want ${familiesText(market.families)}. The day turns in ${hours(leftOfDay())}.`;
+  // R26's `/commissions` (command names must start with the module's id: engine-notes.md, Engine gaps).
+  ctx.command({
+    name: 'curses:commissions',
+    role: 'player',
+    usage: '',
+    description: "Prints today's two commissioned curse families and the time left in the market day.",
+    run: () => ({ ok: true, output: commissionsLine() }),
+  });
+  ctx.command({
+    name: 'curses:market',
+    role: 'admin',
+    usage: 'roll',
+    description: 'Starts a new market day now, with new commissions (testing).',
+    run: ([what = '']) => {
+      if (what !== 'roll') return { ok: false, output: 'Usage: curses:market roll' };
+      rollMarket();
+      return { ok: true, output: commissionsLine() };
+    },
+  });
+
   return {
     config,
     carried,
@@ -747,6 +834,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     evaluate: (id) => evaluate(id),
     claimed: (id) => claimantOf(id) !== undefined,
     claimant: (id) => claimantOf(id),
+    market: () => ({ day: market?.day ?? 0, families: market?.families ?? [], leftMs: leftOfDay() }),
+    commissioned: (family) => commissioned(family),
     rite: (id) => {
       const r = rites.get(id);
       return r === undefined ? undefined : { item: r.item, slot: r.slot, fee: r.fee, circle: r.circle };

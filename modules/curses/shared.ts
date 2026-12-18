@@ -29,6 +29,9 @@ export const CursesConfigSchema = z.strictObject({
   claimReturnMs: z.number().int().min(0).default(10_000).describe('After entering the world at Ward 0, the Claimant comes this much later (R22).'),
   wardAfterClaimantKilled: z.number().int().min(0).default(40).describe("The carrier's Ward when their Claimant is killed (R21)."),
   wardAfterClaimed: z.number().int().min(0).default(50).describe("The carrier's Ward on respawn after their Claimant killed them (R20)."),
+  antiquarian: z.string().default('barrowtakers:shop_quennell').describe('The shop that pays the commission bonus on clean relics (R26).'),
+  marketDayMs: z.number().int().min(1000).default(7_200_000).describe('A market day: this much server time (R26).'),
+  commissionBonus: z.number().min(0).default(0.5).describe("On top of the sale, this share of a commissioned clean relic's value (R26)."),
 });
 export type CursesConfig = z.output<typeof CursesConfigSchema>;
 
@@ -101,6 +104,10 @@ export interface CursesApi {
   claimed(entity: EntityId): boolean;
   /** The character's Claimant, if one is after them. */
   claimant(entity: EntityId): EntityId | undefined;
+  /** R26: today's market day (1 the first) and its two commissioned families. */
+  market(): { readonly day: number; readonly families: readonly Family[]; readonly leftMs: number };
+  /** Whether a family is commissioned this market day (R26). */
+  commissioned(family: Family): boolean;
   /** The player's rite in progress, if any (R27). */
   rite(entity: EntityId): { item: string; slot: number; fee: number; circle: { x: number; y: number; floor: number } | null } | undefined;
 }

@@ -340,3 +340,27 @@ each overridden module's full config.
   player whenever `trade:window` appears). Engine 1.2.0
   (`@flagstone-engine/trade`, `src/client.ts`, the `trade:requests`
   panel).
+
+### Player commands without the module's prefix
+
+- **Needed for:** `/commissions` (R26) and `/hawk` (R43), M3.
+- **Finding (1.2.0):** a module's `ctx.command` name must start with
+  `<module id>:` or `<module id>-` (`module-host.js`, `own()`), and
+  `AdminCommands.run` looks a typed name up exactly. A game-local
+  module therefore cannot give players `/hawk`; the nearest is
+  `/curses:hawk`. Nothing else (game config, scripts, the chat module)
+  registers commands.
+- **In the game:** the commands are `curses:commissions` and
+  `curses:hawk`, role `player`; players type `/curses:commissions` and
+  `/curses:hawk <slot> <price>`. design.md's UI section says so. When
+  the engine allows it, rename them to the design's `/commissions` and
+  `/hawk`.
+- **Engine issue draft:** "server: let modules register player commands
+  with short names". Repro: a game-local module `curses` calls
+  `ctx.command({ name: 'hawk', role: 'player', ... })`; the server
+  throws "Module 'curses' registers command 'hawk'; its name must start
+  with 'curses:'." Player-facing commands want short names (`/hawk`,
+  `/roll`, `/who`). Either an `aliases` list on the command (checked for
+  clashes at boot), or allowing unprefixed names for `role: 'player'`
+  commands with a clash check, would do it. Engine 1.2.0
+  (`@flagstone-engine/server`, `src/module-host.ts`).
