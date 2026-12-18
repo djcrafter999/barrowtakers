@@ -13,6 +13,9 @@ import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
 import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, CarriedOut, Earthfall, STAGES, StageRisen, WakeChanged } from './shared.ts';
 
+/** The Risen stage's index in STAGES. */
+const RISEN = STAGES.findIndex((st) => st.name === 'Risen');
+
 interface WakeState {
   wake: number;
   stage: number;
@@ -347,9 +350,14 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
           if (slot !== null && isRelic(slot.item)) for (let i = 0; i < slot.count; i++) items.push(slot.item);
         if (items.length > 0) {
           write(was.instance, { ...s, carried: { ...s.carried, [name]: [...(s.carried[name] ?? []), ...items] } });
-          instance.events.emit(CarriedOut, { barrow: was.instance.mapId, player: id, relics: items.length, items });
-          // Quests count it as `carry_out_<barrow>` (q_first_lift: carry_out_brinebarrow).
-          if (ctx.has('quests')) ctx.use('quests').progress(id, 'custom', `carry_out_${was.instance.mapId.split(':')[1] ?? was.instance.mapId}`, items.length);
+          instance.events.emit(CarriedOut, { barrow: was.instance.mapId, player: id, relics: items.length, items, stage: s.stage });
+          if (ctx.has('quests')) {
+            const quests = ctx.use('quests');
+            // Quests count it as `carry_out_<barrow>` (q_first_lift: carry_out_brinebarrow).
+            quests.progress(id, 'custom', `carry_out_${was.instance.mapId.split(':')[1] ?? was.instance.mapId}`, items.length);
+            // Risen and Back (q_hush_bounty): relics out of a run whose barrow reached Risen.
+            if (s.stage >= RISEN) quests.progress(id, 'custom', 'carry_out_risen');
+          }
         }
       }
       maybeEndRun(was.instance);

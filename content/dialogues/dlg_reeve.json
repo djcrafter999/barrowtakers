@@ -74,6 +74,15 @@
       "to": "bounty_claim_done"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_hush_bounty",
+          "is": "ready"
+        }
+      ],
+      "to": "bounty_risen_done"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -184,6 +193,32 @@
             }
           ],
           "to": "bounty_claim_wait"
+        },
+        {
+          "text": "Any work for a taker who stays late?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_hush_bounty"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_hush_bounty",
+                "everyMs": 3600000
+              }
+            }
+          ],
+          "to": "bounty_risen_offer"
+        },
+        {
+          "text": "About Risen and Back.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_hush_bounty",
+              "is": "active"
+            }
+          ],
+          "to": "bounty_risen_wait"
         },
         {
           "text": "Good day, Reeve."
@@ -383,6 +418,26 @@
       "do": [
         {
           "completeQuest": "barrowtakers:q_claimant_bounty"
+        }
+      ],
+      "next": "hello"
+    },
+    "bounty_risen_offer": {
+      "text": "The Hall's insurers want to know what a barrow gives up when it's properly awake. Stay until the dead are Risen, then walk something out by the mouth. Do that and live, and there's a purse in it. Once an hour; they don't pay twice for the same nerve.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_hush_bounty"
+        }
+      ]
+    },
+    "bounty_risen_wait": {
+      "text": "Risen, mind. Not Waking, not nearly. Then out by the mouth with something in your pack."
+    },
+    "bounty_risen_done": {
+      "text": "Risen, and back with goods. The insurers will weep. Here's the purse.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_hush_bounty"
         }
       ],
       "next": "hello"

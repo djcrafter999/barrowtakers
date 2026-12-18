@@ -49,11 +49,13 @@ R31-R41). It grows issue by issue; what it has now:
   adds no Wake (they count as dropped).
 - **R39 run summary:** a taker who leaves by the mouth (not by dying)
   with relics fires `barrows:carriedOut` `{ barrow, player, relics,
-  items }` on the instance they arrive in. When the last taker is out,
+  items, stage }` (the run's highest stage) on the instance they arrive in. When the last taker is out,
   everyone who took part gets one summary in chat (each member's relics
   and groats value, highest Wake, length), if anything came out.
   With the quests module, each carry-out also counts the relics on the
-  custom objective `carry_out_<barrow>` (`carry_out_brinebarrow`).
+  custom objective `carry_out_<barrow>` (`carry_out_brinebarrow`), and
+  once on `carry_out_risen` when the run's barrow reached Risen
+  (q_hush_bounty).
 - **Wake bar:** `barrows:wake` `{ wake, stage }` (stage -1 outside a
   barrow) goes to each player inside on change and on arrival.
 - Admin: `barrows:wake <player | instance key> <0-100>`.
