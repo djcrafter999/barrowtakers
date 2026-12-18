@@ -1,9 +1,10 @@
 import type {} from '@flagstone-engine/chat/shared';
+import type {} from '@flagstone-engine/particles/shared';
 import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shared';
 import { ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
-import { defineSystem, type MapInstance, PlayerControlled } from '@flagstone-engine/sim';
+import { defineSystem, type MapInstance, PlayerControlled, Position } from '@flagstone-engine/sim';
 import { type BarrowProperty, BarrowPropertySchema, type BarrowsApi, barrowsModule, STAGES, StageRisen, WakeChanged } from './shared.ts';
 
 interface WakeState {
@@ -12,12 +13,22 @@ interface WakeState {
   highest: number;
   /** Relics dropped in this instance by players, by item: picking them up again adds no Wake (R32). */
   dropped: Record<string, number>;
+  /** Tick of the last rising (R34). */
+  lastRise: number;
+  /** Wights that rose and may still be alive. */
+  risen: number[];
+  /** The guardian has spawned in this instance (once, R34). */
+  guardian: boolean;
 }
+
+const fresh = (): WakeState => ({ wake: 0, stage: 0, highest: 0, dropped: {}, lastRise: -1, risen: [], guardian: false });
 
 export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   const { config, world } = ctx;
   const inventory = ctx.use('inventory');
   const chat = ctx.use('chat');
+  const npc = ctx.use('npc');
+  const particles = ctx.has('particles') ? ctx.use('particles') : undefined;
 
   const barrowOf = (instance: MapInstance): BarrowProperty | undefined => {
     const raw = instance.map.meta.properties?.barrow;
@@ -32,9 +43,9 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     if (barrowOf(instance) === undefined) return undefined;
     const s = ctx.store.get(key(instance)) as WakeState | undefined;
     if (s !== undefined) return s;
-    const fresh: WakeState = { wake: 0, stage: 0, highest: 0, dropped: {} };
-    ctx.store.set(key(instance), fresh);
-    return fresh;
+    const made = fresh();
+    ctx.store.set(key(instance), made);
+    return made;
   };
   const write = (instance: MapInstance, s: WakeState) => ctx.store.set(key(instance), s);
   // Instances do not survive a restart: forget what the store kept from before.
@@ -66,16 +77,80 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
       if (stage === undefined) continue;
       chat.system(stage.line, players(instance));
       instance.events.emit(StageRisen, { stage: st, name: stage.name });
+      onStage(instance, st);
     }
     if (next.wake !== s.wake || next.stage !== s.stage) send(instance, next);
   };
+  // ---- R34: the dead rise; the guardian walks at Risen ----
+
+  const RISEN = 3;
+  const graves = (instance: MapInstance) => ctx.placed('grave').filter((g) => g.mapId === instance.mapId);
+  const alive = (instance: MapInstance, ids: readonly number[]) =>
+    ids.filter((id) => instance.entities.exists(id as EntityId) && npc.state(id as EntityId) !== 'dead');
+
+  /** One rising: a wight from each of the N graves nearest to any player, up to the stage's cap. */
+  const rise = (instance: MapInstance) => {
+    const s = read(instance);
+    const barrow = barrowOf(instance);
+    if (s === undefined || barrow === undefined) return;
+    const rule = config.rising[s.stage];
+    if (rule === undefined || s.stage === 0) return;
+    const living = alive(instance, s.risen);
+    const room = Math.max(0, rule.cap - living.length);
+    const people = players(instance)
+      .map((p) => instance.entities.get(p, Position))
+      .filter((p) => p !== undefined);
+    const nearest = graves(instance)
+      .map((g) => {
+        const f = g.entity.floor ?? 0;
+        const d = Math.min(
+          ...people.map((p) => (p.floor === f ? Math.max(Math.abs(p.x - g.entity.x), Math.abs(p.y - g.entity.y)) : 1000 + Math.abs(p.floor - f))),
+        );
+        return { x: g.entity.x, y: g.entity.y, floor: f, d, id: g.entity.id };
+      })
+      .sort((a, b) => a.d - b.d || a.id.localeCompare(b.id))
+      .slice(0, Math.min(rule.graves, room));
+    const risen = [...living];
+    for (const g of nearest) {
+      const id = npc.spawn(instance, barrow.wight, g);
+      if (id === null) continue;
+      risen.push(id);
+      particles?.burst('barrowtakers:fx_grave_rise', { x: g.x, y: g.y, floor: g.floor, map: instance.mapId, instance: instance.instanceKey });
+    }
+    write(instance, { ...(read(instance) as WakeState), risen, lastRise: instance.tick });
+  };
+
+  const onStage = (instance: MapInstance, stage: number) => {
+    const barrow = barrowOf(instance);
+    const s = read(instance);
+    if (barrow === undefined || s === undefined) return;
+    particles?.burst('barrowtakers:fx_wake_stage', { ...barrow.throneSpot, map: instance.mapId, instance: instance.instanceKey });
+    if (stage >= RISEN && !s.guardian) {
+      write(instance, { ...s, guardian: true });
+      npc.spawn(instance, barrow.guardian, barrow.guardianSpot);
+    }
+    rise(instance); // the first wights of a stage rise as it begins
+  };
+
+  ctx.system(
+    defineSystem({
+      id: 'barrows:rising',
+      run: (instance: MapInstance) => {
+        const s = read(instance);
+        if (s === undefined || s.stage === 0 || players(instance).length === 0) return;
+        const rule = config.rising[s.stage];
+        if (rule !== undefined && instance.tick - s.lastRise >= instance.ticksFor(rule.everyMs)) rise(instance);
+      },
+    }),
+  );
+
   const change = (instance: MapInstance, delta: number) => {
     const s = read(instance);
     if (s !== undefined) set(instance, s.wake + delta);
   };
 
   ctx.on(InstanceOpened, (instance) => {
-    if (barrowOf(instance) !== undefined) write(instance, { wake: 0, stage: 0, highest: 0, dropped: {} });
+    if (barrowOf(instance) !== undefined) write(instance, fresh());
   });
   ctx.on(InstanceClosed, (instance) => ctx.store.delete(key(instance)));
   ctx.onInstanceReleased((instance) => ctx.store.delete(key(instance)));
@@ -135,6 +210,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     wake: (i) => read(i)?.wake,
     stage: (i) => read(i)?.stage,
     highest: (i) => read(i)?.highest,
+    risen: (i) => alive(i, read(i)?.risen ?? []) as EntityId[],
     change,
     set,
   };

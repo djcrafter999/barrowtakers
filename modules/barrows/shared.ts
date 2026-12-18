@@ -1,4 +1,4 @@
-import { z } from '@flagstone-engine/schema';
+import { type EntityId, z } from '@flagstone-engine/schema';
 import type { MapInstance } from '@flagstone-engine/sim';
 import { defineEvent, defineModule } from '@flagstone-engine/sim';
 
@@ -7,6 +7,17 @@ export const BarrowsConfigSchema = z.strictObject({
   wakeEveryMs: z.number().int().min(100).default(9000).describe('Wake +1 this often while a player is inside (R32).'),
   wakePerRelic: z.number().int().min(0).default(2).describe('Wake per relic first lifted from the barrow floor (R32).'),
   wakePerSeal: z.number().int().min(0).default(4).describe('Wake per seal-stone broken (R32).'),
+  rising: z
+    .array(z.strictObject({ everyMs: z.number().int().min(1000), graves: z.number().int().min(1), cap: z.number().int().min(1) }))
+    .length(5)
+    .default([
+      { everyMs: 1_000_000_000, graves: 1, cap: 1 },
+      { everyMs: 45_000, graves: 2, cap: 12 },
+      { everyMs: 30_000, graves: 3, cap: 18 },
+      { everyMs: 20_000, graves: 4, cap: 24 },
+      { everyMs: 20_000, graves: 4, cap: 24 },
+    ])
+    .describe('Per stage (Sleeping first, unused): how often wights rise, from how many graves, and the most risen alive (R34).'),
 });
 export type BarrowsConfig = z.output<typeof BarrowsConfigSchema>;
 
@@ -52,6 +63,7 @@ export const barrowsModule = defineModule({
   id: 'barrows',
   version: '0.1.0',
   dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat'],
+  optionalDependsOn: ['particles'],
   configSchema: BarrowsConfigSchema,
   entityTypes: {
     /** A grave: wights rise here (R34). Drawn as a grave-slab tile under it. */
@@ -72,6 +84,8 @@ export interface BarrowsApi {
   stage(instance: MapInstance): number | undefined;
   /** Highest Wake the instance reached. */
   highest(instance: MapInstance): number | undefined;
+  /** Risen wights alive in the instance. */
+  risen(instance: MapInstance): readonly EntityId[];
   /** Changes Wake by `delta` (0..100). Raising it may raise the stage; lowering never lowers it (R33). */
   change(instance: MapInstance, delta: number): void;
   /** Sets Wake (0..100), as `change`. */
