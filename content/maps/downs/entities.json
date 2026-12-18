@@ -1,3 +1,4 @@
 [
-  {"id":"to_marrowby","type":"portal","x":0,"y":48,"props":{"to":{"map":"barrowtakers:marrowby","x":61,"y":27}}}
+  {"id":"to_marrowby","type":"portal","x":0,"y":48,"props":{"to":{"map":"barrowtakers:marrowby","x":61,"y":27}}},
+  {"id":"brinebarrow_mouth","type":"portal","x":40,"y":30,"props":{"to":{"map":"barrowtakers:brinebarrow","x":24,"y":36}}}
 ]

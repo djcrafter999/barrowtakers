@@ -3,6 +3,7 @@ import { kitRpg } from '@flagstone-engine/kit-rpg';
 import { particles } from '@flagstone-engine/particles';
 import { defineGame } from '@flagstone-engine/schema';
 import { curses } from '#curses';
+import { barrows } from '#barrows';
 
 // Module config as docs/engine-notes.md (Modules) describes it. An override
 // replaces a module's whole config, so each one here is complete.
@@ -76,5 +77,6 @@ export default defineGame({
     [particles, { maxParticles: 2000 }],
     [audio, { musicVolume: 0.4 }],
     [curses, {}],
+    [barrows, {}],
   ],
 });

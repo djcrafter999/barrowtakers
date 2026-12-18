@@ -1,0 +1,48 @@
+{
+  "width": 48,
+  "height": 40,
+  "floors": [0, -1],
+  "tilesets": ["barrowtakers:bt-tiles"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "instancePolicy": "perParty",
+  "properties": {
+    "barrow": {
+      "tier": 1,
+      "king": "barrowtakers:hrothmund_risen",
+      "guardian": "barrowtakers:salt_guardian",
+      "guardianSpot": {
+        "x": 24,
+        "y": 20,
+        "floor": -1
+      },
+      "throneSpot": {
+        "x": 24,
+        "y": 33,
+        "floor": -1
+      },
+      "wight": "barrowtakers:brine_wight",
+      "earthfall": [
+        {
+          "x": 23,
+          "y": 27,
+          "floor": 0
+        },
+        {
+          "x": 24,
+          "y": 27,
+          "floor": 0
+        },
+        {
+          "x": 25,
+          "y": 27,
+          "floor": 0
+        }
+      ]
+    }
+  }
+}
