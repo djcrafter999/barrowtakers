@@ -31,9 +31,19 @@ export const CursesConfigSchema = z.strictObject({
   wardAfterClaimed: z.number().int().min(0).default(50).describe("The carrier's Ward on respawn after their Claimant killed them (R20)."),
   antiquarian: z.string().default('barrowtakers:shop_quennell').describe('The shop that pays the commission bonus on clean relics (R26).'),
   marketDayMs: z.number().int().min(1000).default(7_200_000).describe('A market day: this much server time (R26).'),
+  hawkEveryMs: z.number().int().min(0).default(60_000).describe('One /hawk per player this often (R43).'),
   commissionBonus: z.number().min(0).default(0.5).describe("On top of the sale, this share of a commissioned clean relic's value (R26)."),
 });
 export type CursesConfig = z.output<typeof CursesConfigSchema>;
+
+/** Map property `place`: what `/hawk` calls the map, and named areas on it (R43: "at Market Cross"). */
+export const PlacePropertySchema = z.strictObject({
+  name: z.string().describe('What the map is called in hawk lines.'),
+  areas: z
+    .array(z.strictObject({ name: z.string(), x: z.number().int(), y: z.number().int(), width: z.number().int().min(1), height: z.number().int().min(1) }))
+    .default([])
+    .describe('Named rectangles; a player standing in one is "at" it.'),
+});
 
 /** The carrier's Ward, sent to its own client when it changes (the Ward bar). */
 export const WardChanged = defineEvent({
@@ -86,6 +96,7 @@ export const cursesModule = defineModule({
   optionalDependsOn: ['shops', 'quests', 'trade'],
   configSchema: CursesConfigSchema,
   intents: { CleanseIntent },
+  mapProperties: { place: PlacePropertySchema },
   events: { WardChanged, CleansingOffer, RiteChanged },
 });
 
