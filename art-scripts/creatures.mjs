@@ -1,429 +1,352 @@
 /**
  * The small creatures of the barrows and the Downs, drawn in code:
- * rat, crab, hound, marsh-hound, moth, Lid crawler and adder.
+ * rat, crab, barrow hound, marsh-hound, moth, Lid crawler and adder.
  *
  *   node art-scripts/creatures.mjs [out-folder]     (default data/art-out)
  *
- * Every sheet is 5 x 5 frames of 16 px drawn, saved at scale 2 (32 px
- * frames), in the layout content/sprites/bt-<name>.sprite.json reads:
- * rows south, west, east, north of [idle, step, step, attack, attack],
- * then a last row of [death, death]. Shapes are rows of letters, colours
- * live in each palette; every frame gets a one-pixel outline in OUTLINE.
+ * Drawn on the game's 32 px grid and saved at 1x, the same pixel size as
+ * the LPC tiles and figures (docs/art-and-audio.md). Shapes are shaded
+ * ellipses and lines lit from the top left, outlined in a darker shade of
+ * whatever they touch, as LPC art is.
+ *
+ * Every sheet is 5 x 5 frames of 32 px, in the layout
+ * content/sprites/bt-<name>.sprite.json reads: rows south, west, east,
+ * north of [idle, step, step, attack, attack], then [death, death].
  */
 import { join } from 'node:path';
-import { Canvas, mirror, scaleFor } from './lib/pixelkit.mjs';
+import { Canvas, scaleFor } from './lib/pixelkit.mjs';
 
 const out = process.argv[2] ?? 'data/art-out';
 const TILE = 32; // flagstone.config.ts tileSize
-const S = 16; // the grid we draw on
-const SCALE = scaleFor(TILE, S); // 2
-const OUTLINE = '#1a1416';
+const S = 32; // the grid we draw on: the tile itself
+const SCALE = scaleFor(TILE, S); // 1
 
-// ---- helpers ---------------------------------------------------------------
+// ---- colour ----------------------------------------------------------------
 
-/** A symmetric row from its left half (8 letters). */
-const sym = (half) => half + [...half].reverse().join('');
-/** Pad a list of rows to 16 rows, starting at row `top`. */
-const at = (top, rows) => [...Array(top).fill('.'.repeat(S)), ...rows, ...Array(Math.max(0, S - top - rows.length)).fill('.'.repeat(S))];
-/** Rows with every `letter` pixel moved by dx, dy (legs stepping). */
-const shiftLetter = (rows, letter, dx, dy) => {
-  const grid = rows.map((r) => [...r.padEnd(S, '.')]);
-  const moved = [];
-  grid.forEach((r, y) => r.forEach((c, x) => { if (c === letter) { moved.push([x + dx, y + dy]); r[x] = '.'; } }));
-  for (const [x, y] of moved) if (grid[y]?.[x] === '.') grid[y][x] = letter;
-  return grid.map((r) => r.join(''));
-};
-/** Lay `part` rows over `rows` from row `y` ('.' keeps what is under). */
-const over = (rows, y, part) => rows.map((r, j) => {
-  const p = part[j - y];
-  return p === undefined ? r : [...r].map((c, i) => (p[i] && p[i] !== '.' ? p[i] : c)).join('');
-});
-const flipV = (rows) => [...rows].reverse();
+const rgb = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+const hex = (c) => `#${c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')}`;
+const mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
+const LIGHT = '#fff4dc';
+const DEEP = '#120c10';
+/** Four tones of a material: dark, base, light, highlight. */
+const ramp = (base) => [mix(base, DEEP, 0.38), base, mix(base, LIGHT, 0.22), mix(base, LIGHT, 0.42)];
 
-/** One 16 x 16 frame from rows, moved by dx, dy, with extra points, then outlined. */
-function frame(rows, palette, { dx = 0, dy = 0, points = [] } = {}) {
-  const c = new Canvas(S, S);
-  c.art(dx, dy, rows, palette);
-  for (const [x, y, l] of points) c.set(x + dx, y + dy, palette[l]);
-  const solid = (x, y) => c.get(x, y)[3] > 0;
+// ---- drawing ---------------------------------------------------------------
+
+/** A shaded ellipse: lit from the top left, darker toward the bottom-right rim. */
+function blob(c, cx, cy, rx, ry, base) {
+  const [dark, mid, light, high] = ramp(base);
+  for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+      const nx = (x + 0.5 - cx) / rx;
+      const ny = (y + 0.5 - cy) / ry;
+      const d = nx * nx + ny * ny;
+      if (d > 1) continue;
+      const lit = -(0.55 * nx + 0.83 * ny);
+      c.set(x, y, lit > 0.5 && d < 0.45 ? high : lit > 0.12 ? light : lit < -0.4 || (d > 0.7 && lit < 0) ? dark : mid);
+    }
+}
+/** A line `w` pixels thick. */
+function line(c, x0, y0, x1, y1, color, w = 1) {
+  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+  for (let i = 0; i <= n; i++) {
+    const x = Math.round(x0 + ((x1 - x0) * i) / n);
+    const y = Math.round(y0 + ((y1 - y0) * i) / n);
+    for (let j = 0; j < w; j++) c.set(x + (Math.abs(x1 - x0) > Math.abs(y1 - y0) ? 0 : j), y + (Math.abs(x1 - x0) > Math.abs(y1 - y0) ? j : 0), color);
+  }
+}
+/** A path of points as a line. */
+const path = (c, pts, color, w = 1) => pts.slice(1).forEach((p, i) => line(c, pts[i][0], pts[i][1], p[0], p[1], color, w));
+/** An eye: a bright pixel with a lighter glint above it. */
+const eye = (c, x, y, color) => { c.set(x, y, color); c.set(x, y - 1, mix(color, LIGHT, 0.6)); };
+
+/** Outline every empty pixel that touches the figure, in a deep shade of what it touches. */
+function outline(c) {
+  const at = (x, y) => (x < 0 || y < 0 || x >= S || y >= S ? null : c.get(x, y));
   const edge = [];
   for (let y = 0; y < S; y++)
-    for (let x = 0; x < S; x++)
-      if (!solid(x, y) && (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) edge.push([x, y]);
-  for (const [x, y] of edge) c.set(x, y, OUTLINE);
+    for (let x = 0; x < S; x++) {
+      if (at(x, y)[3] > 0) continue;
+      const n = [at(x, y + 1), at(x + 1, y), at(x - 1, y), at(x, y - 1)].find((p) => p && p[3] === 255);
+      if (n) edge.push([x, y, mix(hex(n.slice(0, 3)), DEEP, 0.62)]);
+    }
+  for (const [x, y, col] of edge) c.set(x, y, col);
   return c;
 }
-
-/** Grey a frame toward stone, and fade it (death). */
+/** A copy of `c` moved by dx, dy. */
+function moved(c, dx, dy) {
+  const m = new Canvas(S, S);
+  m.blit(c, 0, 0, S, S, dx, dy);
+  return m;
+}
+/** Mirror left to right. */
+function flipX(c) {
+  const m = new Canvas(S, S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) m.data.set(c.get(x, y), (y * S + S - 1 - x) * 4);
+  return m;
+}
+/** On its back: upside down, resting on the floor. */
+function onBack(c) {
+  const m = new Canvas(S, S);
+  let top = S;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (c.get(x, y)[3] > 0) top = Math.min(top, y);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const ty = S - 1 - y + top - 1;
+    if (ty >= 0 && ty < S) m.data.set(c.get(x, y), (ty * S + x) * 4);
+  }
+  return m;
+}
+/** Grey toward stone and fade (death). */
 function ashen(c, fade) {
   for (let i = 0; i < c.data.length; i += 4) {
     if (c.data[i + 3] === 0) continue;
-    const g = Math.round(0.3 * c.data[i] + 0.59 * c.data[i + 1] + 0.11 * c.data[i + 2]);
-    c.data[i] = c.data[i + 1] = c.data[i + 2] = Math.round(g * 0.8 + 30);
+    const g = 0.3 * c.data[i] + 0.59 * c.data[i + 1] + 0.11 * c.data[i + 2];
+    c.data[i] = c.data[i + 1] = c.data[i + 2] = Math.round(g * 0.75 + 28);
     c.data[i + 3] = Math.round(255 * fade);
   }
   return c;
 }
 
 /**
- * A creature: palette and, per facing (south, west, north), three bodies
- * [idle, step, step] and the points its attack flashes. East mirrors west.
+ * A sheet from `draw(c, dir, step, bite)`: dir is south, west or north
+ * (east mirrors west), step 0 (stand), 1 or 2 (the two steps), bite true
+ * on the lunge frame.
  */
-function sheet(name, { palette, south, west, north }) {
-  const facings = {
-    south: { ...south, fwd: [0, 1] },
-    west: { ...west, fwd: [-1, 0] },
-    east: {
-      bodies: west.bodies.map(mirror),
-      bite: west.bite.map(([x, y, l]) => [S - 1 - x, y, l]),
-      fwd: [1, 0],
-    },
-    north: { ...north, fwd: [0, -1] },
+function sheet(name, draw) {
+  const one = (dir, step, bite = false, dead = false) => {
+    const c = new Canvas(S, S);
+    draw(c, dir === 'east' ? 'west' : dir, step, bite, dead);
+    return outline(dir === 'east' ? flipX(c) : c);
   };
-  const c = new Canvas(S * 5, S * 5);
+  const fwd = { south: [0, 1], west: [-1, 0], east: [1, 0], north: [0, -1] };
+  const sheet = new Canvas(S * 5, S * 5);
   ['south', 'west', 'east', 'north'].forEach((dir, row) => {
-    const { bodies, bite, fwd } = facings[dir];
-    const frames = [
-      frame(bodies[0], palette),
-      frame(bodies[1], palette),
-      frame(bodies[2], palette),
-      frame(bodies[0], palette, { dx: -fwd[0], dy: -fwd[1] }),
-      frame(bodies[0], palette, { dx: fwd[0], dy: fwd[1], points: bite }),
-    ];
-    frames.forEach((f, i) => c.blit(f, 0, 0, S, S, i * S, row * S));
+    const [fx, fy] = fwd[dir];
+    const frames = [one(dir, 0), one(dir, 1), one(dir, 2), moved(one(dir, 0), -fx, -fy), moved(one(dir, 0, true), 2 * fx, 2 * fy)];
+    frames.forEach((f, i) => sheet.blit(f, 0, 0, S, S, i * S, row * S));
   });
-  // Death: the west body on its back, then fading into the floor.
-  const dead = flipV(west.bodies[0]);
-  const low = dead.findIndex((r) => /[^.]/.test(r));
-  const lying = at(S - (S - low) , dead.slice(low)).slice(0, S);
-  c.blit(ashen(frame(lying, palette), 0.85), 0, 0, S, S, 0, 4 * S);
-  c.blit(ashen(frame(at(2, lying.slice(0, S - 2)).slice(1), palette, { dy: 1 }), 0.45), 0, 0, S, S, S, 4 * S);
-  c.save(join(out, `bt-${name}.png`), SCALE);
+  const dead = onBack(one('west', 0, false, true));
+  sheet.blit(ashen(dead, 0.85), 0, 0, S, S, 0, 4 * S);
+  sheet.blit(ashen(moved(onBack(one('west', 0, false, true)), 0, 2), 0.4), 0, 0, S, S, S, 4 * S);
+  sheet.save(join(out, `bt-${name}.png`), SCALE);
 }
+
+/** A leg's swing for a step: legs of set 0 go one way, set 1 the other. */
+const swing = (step, set, amount) => (step === 0 ? 0 : (step === 1) === (set === 0) ? amount : -amount);
 
 // ---- rat (mound rat) -------------------------------------------------------
 
-const ratWest = at(8, [
-  '.....d.d........',
-  '....dbdbddd.....',
-  '...bbbbbbbbbd...',
-  '..ebbbbbgbbbbd..',
-  '.nbbbbbbbbgbbbt.',
-  '..bbbbbgbbbbbt..',
-]);
-const ratSouth = at(6, [
-  sym('...dd...'),
-  sym('...dbd..'),
-  sym('....dbbb'),
-  sym('....bebb'),
-  sym('....bbbn'),
-  sym('...dbbbb'),
-  sym('...bbbgb'),
-  sym('...dbbbb'),
-]);
-const ratNorth = at(6, [
-  sym('...dd...'),
-  sym('...dbd..'),
-  sym('....dbbb'),
-  sym('....bbbb'),
-  sym('...dbbbb'),
-  sym('...bbgbb'),
-  sym('...dbbbb'),
-  sym('....dbbt'),
-]);
-sheet('rat', {
-  palette: { b: '#7b7066', d: '#53493f', g: '#9c9085', e: '#f0b848', n: '#c09088', t: '#a68276', w: '#efe6d2' },
-  west: {
-    bodies: [
-      over(ratWest, 14, ['...dd...dd...t..', '...n....n.......']),
-      over(ratWest, 14, ['..dd.....dd..t..', '..n.......n.....']),
-      over(ratWest, 14, ['....dd.dd....t..', '....n..n........']),
-    ],
-    bite: [[1, 13, 'w'], [2, 13, 'w']],
-  },
-  south: {
-    bodies: [
-      over(ratSouth, 14, ['....n......n....']),
-      over(ratSouth, 14, ['....n...........', '...........n....']),
-      over(ratSouth, 14, ['...........n....', '....n...........']),
-    ],
-    bite: [[7, 11, 'w'], [8, 11, 'w']],
-  },
-  north: {
-    bodies: [
-      over(ratNorth, 14, ['....n..t...n....', '........t.......']),
-      over(ratNorth, 14, ['....n..t........', '........t..n....']),
-      over(ratNorth, 14, ['.......t...n....', '....n...t.......']),
-    ],
-    bite: [[5, 5, 'w'], [10, 5, 'w']],
-  },
+sheet('rat', (c, dir, step, bite) => {
+  const fur = '#7b7066';
+  const [dark] = ramp(fur);
+  const pink = '#c4948a';
+  const eyeC = '#f0b848';
+  if (dir === 'west') {
+    for (const [x, set] of [[12, 1], [21, 0]]) line(c, x, 25, x + swing(step, set, 2), 29, dark, 2);
+    path(c, [[24, 25], [27, 27], [30, 27], [31, 25]], mix(pink, DEEP, 0.2));
+    blob(c, 19, 22, 6.5, 5.5, fur);
+    blob(c, 15, 23, 7, 4.5, fur);
+    blob(c, 9, 22, 4.5, 3.6, fur);
+    blob(c, 5.5, 23.5, 2.6, 2, fur);
+    blob(c, 10.5, 18.5, 2, 2.2, fur);
+    c.set(10, 18, pink);
+    eye(c, 7, 22, eyeC);
+    c.set(3, 23, pink);
+    for (const [x, set] of [[10, 0], [19, 1]]) { line(c, x, 25, x + swing(step, set, 2), 29, fur, 2); c.set(x + swing(step, set, 2) - 1, 29, pink); }
+    if (bite) { c.set(3, 25, '#efe6d2'); c.set(4, 25, '#efe6d2'); }
+  } else if (dir === 'south') {
+    blob(c, 16, 20, 7.5, 6, fur);
+    blob(c, 10.5, 15.5, 2.6, 2.6, fur);
+    blob(c, 21.5, 15.5, 2.6, 2.6, fur);
+    c.set(10, 15, pink); c.set(21, 15, pink);
+    blob(c, 16, 21, 5, 4.2, fur);
+    blob(c, 16, 25, 2.6, 2, fur);
+    eye(c, 13, 21, eyeC); eye(c, 19, 21, eyeC);
+    c.set(15, 26, pink); c.set(16, 26, pink);
+    for (const [x, set] of [[11, 0], [21, 1]]) { const lift = Math.max(0, swing(step, set, 1)); line(c, x, 26, x, 29 - lift, fur, 2); c.set(x, 29 - lift, pink); c.set(x + 1, 29 - lift, pink); }
+    if (bite) { c.set(15, 27, '#efe6d2'); c.set(16, 27, '#efe6d2'); }
+  } else {
+    path(c, [[16, 26], [17, 28], [15, 30], [16, 31]], mix(pink, DEEP, 0.2));
+    for (const [x, set] of [[11, 0], [21, 1]]) { const lift = Math.max(0, swing(step, set, 1)); line(c, x, 24, x, 29 - lift, dark, 2); }
+    blob(c, 16, 21, 7.5, 6.2, fur);
+    blob(c, 16, 14, 4.5, 3.5, fur);
+    blob(c, 11.5, 11.5, 2.4, 2.4, fur);
+    blob(c, 20.5, 11.5, 2.4, 2.4, fur);
+    if (bite) { c.set(12, 10, '#efe6d2'); c.set(20, 10, '#efe6d2'); }
+  }
 });
 
 // ---- crab (shore crab) -----------------------------------------------------
 
-const crabSouth = at(5, [
-  sym('..cc....'),
-  sym('.cbbc...'),
-  sym('.cbbc...'),
-  sym('..cc..e.'),
-  sym('....dbbb'),
-  sym('.llldbgb'),
-  sym('l...dbbb'),
-  sym('.llldbbb'),
-  sym('l...dbbb'),
-  sym('.....ddd'),
-]);
-const crabWest = at(7, [
-  '..cc............',
-  '.cbbc.e.e.......',
-  '.cbbcdbbbbbd....',
-  '..ccdbbgbbbbd...',
-  '....dbbbbbbbd...',
-  '.....dbbbbbd....',
-  '.....l..l..l....',
-  '....l..l..l.....',
-]);
-const crabNorth = crabSouth.map((r) => r.replaceAll('e', '.'));
-sheet('crab', {
-  palette: { b: '#7a6a4e', d: '#4e4434', g: '#a08c64', c: '#a8603e', l: '#5e5040', e: '#f2c858', w: '#efe6d2' },
-  west: {
-    bodies: [crabWest, shiftLetter(crabWest, 'l', -1, 0), shiftLetter(crabWest, 'l', 1, 0)],
-    bite: [[0, 8, 'w'], [0, 9, 'w']],
-  },
-  south: {
-    bodies: [crabSouth, shiftLetter(crabSouth, 'l', 0, 1), shiftLetter(crabSouth, 'l', 0, -1)],
-    bite: [[3, 6, 'w'], [12, 6, 'w']],
-  },
-  north: {
-    bodies: [crabNorth, shiftLetter(crabNorth, 'l', 0, 1), shiftLetter(crabNorth, 'l', 0, -1)],
-    bite: [[3, 4, 'w'], [12, 4, 'w']],
-  },
-});
-
-// ---- hounds (barrow hound, marsh-hound): one shape, two palettes ---------------
-
-const houndWest = at(4, [
-  '...d............',
-  '..ddb...........',
-  '.dbbbd..........',
-  '.bebbbd.........',
-  'nbbbbbbdddddd...',
-  '...bbbbbbbbbbbt.',
-  '....bbbbbgbbbb.t',
-  '....dbbbbbbbbd..',
-]);
-const houndSouth = at(3, [
-  sym('....d...'),
-  sym('....dd..'),
-  sym('....dbbb'),
-  sym('....bebb'),
-  sym('.....bbb'),
-  sym('.....bbn'),
-  sym('....dbbb'),
-  sym('....dbgb'),
-  sym('....dbbb'),
-]);
-const houndNorth = at(3, [
-  sym('....d...'),
-  sym('....dd..'),
-  sym('....dbbb'),
-  sym('....dbbb'),
-  sym('....dddd'),
-  sym('...dbbbb'),
-  sym('...dbbgb'),
-  sym('...dbbbt'),
-  sym('....dbbb'),
-]);
-const hound = {
-  west: {
-    bodies: [
-      over(houndWest, 12, ['....bd....bd....', '....bd....bd....', '....bd....bd....', '....nn....nn....']),
-      over(houndWest, 12, ['....bd....bd....', '...bd......bd...', '...d........d...', '..nn........nn..']),
-      over(houndWest, 12, ['....bd....bd....', '.....bd..bd.....', '......d..d......', '......nn.nn.....']),
-    ],
-    bite: [[0, 9, 'w'], [1, 9, 'w'], [2, 9, 'w']],
-  },
-  south: {
-    bodies: [
-      over(houndSouth, 12, ['.....bd..db.....', '.....bd..db.....', '.....bd..db.....', '.....nn..nn.....']),
-      over(houndSouth, 12, ['.....bd..db.....', '.....bd..db.....', '.....nn..db.....', '.........nn.....']),
-      over(houndSouth, 12, ['.....bd..db.....', '.....bd..db.....', '.....bd..nn.....', '.....nn.........']),
-    ],
-    bite: [[6, 9, 'w'], [7, 9, 'w'], [8, 9, 'w'], [9, 9, 'w']],
-  },
-  north: {
-    bodies: [
-      over(houndNorth, 12, ['....bd....db....', '....bd....db....', '....nn....nn....']),
-      over(houndNorth, 12, ['....bd....db....', '....nn....db....', '..........nn....']),
-      over(houndNorth, 12, ['....bd....db....', '....bd....nn....', '....nn..........']),
-    ],
-    bite: [[5, 2, 'w'], [10, 2, 'w']],
-  },
-};
-sheet('hound', {
-  palette: { b: '#7a4a30', d: '#4c2c1e', g: '#9c6446', n: '#2c1c16', e: '#f29a3c', t: '#6a3e28', w: '#efe6d2' },
-  ...hound,
-});
-sheet('marsh_hound', {
-  palette: { b: '#5c6844', d: '#38422e', g: '#7c885a', n: '#24281c', e: '#dfe676', t: '#4c5838', w: '#efe6d2' },
-  ...hound,
-});
-
-// ---- moth (ash moth): flies, so its "steps" are wingbeats ------------------
-
-const mothSouthOpen = at(3, [
-  sym('.....d..'),
-  sym('......d.'),
-  sym('.......e'),
-  sym('..www..b'),
-  sym('.wwgww.b'),
-  sym('.wgwwwdb'),
-  sym('..wwwwdb'),
-  sym('...wwwdb'),
-  sym('..wwww.b'),
-  sym('..www..b'),
-]);
-const mothSouthUp = at(2, [
-  sym('.....d..'),
-  sym('......d.'),
-  sym('...ww..e'),
-  sym('..wgww.b'),
-  sym('..wwwwdb'),
-  sym('...wwwdb'),
-  sym('....wwdb'),
-  sym('.....w.b'),
-  sym('....ww.b'),
-  sym('.......b'),
-]);
-const mothWestOpen = at(3, [
-  '..d.............',
-  '...d..wwww......',
-  '...e.wwgwww.....',
-  '..bbbwwwwwww....',
-  '...bbbbbbbbb....',
-  '......wwwwbbb...',
-  '.....wwwww......',
-  '......www.......',
-]);
-const mothWestUp = at(1, [
-  '.......ww.......',
-  '......wgww......',
-  '..d...wwwww.....',
-  '...d..wwgww.....',
-  '...e..wwwww.....',
-  '..bbbbwwwwb.....',
-  '...bbbbbbbbb....',
-  '..........bbb...',
-]);
-const noEyes = (rows) => rows.map((r) => r.replaceAll('e', 'b'));
-sheet('moth', {
-  palette: { b: '#625a52', d: '#3e3834', g: '#dcd4c0', w: '#ada595', e: '#ff9a3a' },
-  west: { bodies: [mothWestOpen, mothWestUp, mothWestOpen], bite: [[1, 6, 'e'], [2, 7, 'e']] },
-  south: { bodies: [mothSouthOpen, mothSouthUp, mothSouthOpen], bite: [[5, 6, 'e'], [10, 6, 'e']] },
-  north: { bodies: [noEyes(mothSouthOpen), noEyes(mothSouthUp), noEyes(mothSouthOpen)], bite: [[5, 4, 'e'], [10, 4, 'e']] },
-});
-
-// ---- Lid crawler: black and old gold, many legs ----------------------------
-
-const crawlerWest = at(9, [
-  '..dbbdbbdbbdbb..',
-  '.mbbgbbgbbgbbgd.',
-  'mebbbbbbbbbbbbd.',
-  '..dbbdbbdbbdbb..',
-  '..l.l.l.l.l.l...',
-  '.l.l.l.l.l.l....',
-]);
-const crawlerSouth = at(2, [
-  sym('.......d'),
-  sym('....l.db'),
-  sym('.....lbg'),
-  sym('....l.db'),
-  sym('.....lbg'),
-  sym('....l.db'),
-  sym('.....lbg'),
-  sym('....l.db'),
-  sym('.....lbg'),
-  sym('......bb'),
-  sym('......eb'),
-  sym('.....m..'),
-  sym('......m.'),
-]);
-const crawlerNorth = flipV(crawlerSouth.slice(0, 15)).concat(['.'.repeat(S)]).map((r) => r.replaceAll('e', 'b'));
-sheet('lid_crawler', {
-  palette: { b: '#2c2826', d: '#161312', g: '#6a5634', e: '#f0c850', l: '#8e7444', m: '#d4ac4c', w: '#f4e6b0' },
-  west: {
-    bodies: [crawlerWest, shiftLetter(crawlerWest, 'l', 1, 0), shiftLetter(crawlerWest, 'l', -1, 0)],
-    bite: [[0, 10, 'w'], [0, 12, 'w']],
-  },
-  south: {
-    bodies: [crawlerSouth, shiftLetter(crawlerSouth, 'l', 0, 1), shiftLetter(crawlerSouth, 'l', 0, -1)],
-    bite: [[6, 15, 'w'], [9, 15, 'w']],
-  },
-  north: {
-    bodies: [crawlerNorth, shiftLetter(crawlerNorth, 'l', 0, 1), shiftLetter(crawlerNorth, 'l', 0, -1)],
-    bite: [[6, 1, 'w'], [9, 1, 'w']],
-  },
-});
-
-// ---- adder: a body laid along a wave, so slithering is a phase shift ---------
-
-/** Snake rows: a 2 px body along a wave, head first ('h'), along x (west) or y. */
-function snake(axis, phase, headFirst) {
-  const g = Array.from({ length: S }, () => [...'.'.repeat(S)]);
-  const put = (x, y, l) => { if (g[y]?.[x] === '.' || (g[y]?.[x] !== undefined && l === 'h')) g[y][x] = l; };
-  const len = 12;
-  let prev = null;
-  for (let i = 0; i < len; i++) {
-    const wave = Math.round(1.5 * Math.sin((i + phase) * 0.8));
-    const along = headFirst ? 2 + i : 13 - i;
-    const thin = i >= len - 2;
-    const zig = (i + wave) % 2 === 0 ? 'z' : 'b';
-    const from = prev ?? wave;
-    for (let w = Math.min(from, wave); w <= Math.max(from, wave); w++) {
-      const l = i === 0 ? 'h' : zig;
-      if (axis === 'x') { put(along, 11 + w, l); if (!thin) put(along, 12 + w, i === 0 ? 'h' : 'g'); }
-      else { put(7 + w, along, l); if (!thin) put(8 + w, along, i === 0 ? 'h' : 'g'); }
+sheet('crab', (c, dir, step, bite) => {
+  const shell = '#8a6a48';
+  const claw = '#a85c3c';
+  const leg = mix(shell, DEEP, 0.25);
+  const eyeC = '#f2c858';
+  if (dir === 'west') {
+    for (let i = 0; i < 4; i++) { const x = 13 + i * 4; const s = swing(step, i % 2, 1); line(c, x, 25, x - 2 + s, 29, leg); }
+    blob(c, 18, 22, 8.5, 5, shell);
+    line(c, 11, 22, 8, 21, claw, 2);
+    blob(c, 5.5, 20, 3.4, 3, claw);
+    c.set(3, 19, bite ? '#efe6d2' : mix(claw, DEEP, 0.5));
+    if (bite) c.set(2, 20, '#efe6d2');
+    line(c, 12, 18, 12, 16, leg); eye(c, 12, 15, eyeC);
+    line(c, 15, 18, 15, 16, leg); eye(c, 15, 15, eyeC);
+  } else {
+    const north = dir === 'north';
+    for (const side of [-1, 1])
+      for (let i = 0; i < 3; i++) {
+        const lift = swing(step, (i + (side > 0 ? 1 : 0)) % 2, 1);
+        const x0 = 16 + side * 8;
+        const y0 = 21 + i * 2;
+        path(c, [[x0, y0], [x0 + side * 4, y0 - 1 + lift], [x0 + side * 6, y0 + 3 + lift]], leg);
+      }
+    for (const side of [-1, 1]) {
+      line(c, 16 + side * 6, 19, 16 + side * 9, 15, claw, 2);
+      blob(c, 16 + side * 10, 12, 3.4, 3.2, claw);
+      c.set(16 + side * 10, 9 + (bite ? 1 : 0), bite ? '#efe6d2' : mix(claw, DEEP, 0.5));
     }
-    prev = wave;
+    blob(c, 16, 21, 9, 5.5, shell);
+    if (!north) { eye(c, 13, 17, eyeC); eye(c, 19, 17, eyeC); }
   }
-  return g.map((r) => r.join(''));
+});
+
+// ---- hounds: one shape, two coats ------------------------------------------
+
+function hound(coat, eyeC) {
+  return (c, dir, step, bite) => {
+    const [dark] = ramp(coat);
+    const paw = mix(coat, DEEP, 0.55);
+    if (dir === 'west') {
+      for (const [x, set] of [[11, 1], [24, 0]]) { const s = swing(step, set, 3); path(c, [[x, 20], [x + s / 2, 25], [x + s, 30]], dark, 2); }
+      path(c, [[27, 15], [29, 12], [31, 9]], coat, 2);
+      blob(c, 23, 16.5, 5, 5, coat);
+      blob(c, 17, 17, 8, 4.5, coat);
+      blob(c, 10, 16.5, 5, 5.5, coat);
+      blob(c, 7, 11, 4.2, 3.6, coat);
+      blob(c, 3.5, 12.5, 2.8, 1.9, coat);
+      line(c, 8, 8, 9, 5, dark, 2);
+      eye(c, 6, 11, eyeC);
+      c.set(1, 12, paw);
+      for (const [x, set] of [[9, 0], [22, 1]]) { const s = swing(step, set, 3); path(c, [[x, 20], [x + s / 2, 25], [x + s, 30]], coat, 2); c.set(x + s - 1, 30, paw); }
+      if (bite) { c.set(2, 14, '#efe6d2'); c.set(3, 14, '#efe6d2'); c.set(4, 14, '#efe6d2'); }
+    } else if (dir === 'south') {
+      blob(c, 16, 19, 6.5, 6.5, coat);
+      for (const [x, set] of [[13, 0], [19, 1]]) { const lift = Math.max(0, swing(step, set, 2)); line(c, x, 23, x, 30 - lift, coat, 2); c.set(x, 30 - lift, paw); c.set(x + 1, 30 - lift, paw); }
+      line(c, 11, 8, 10, 4, dark, 2); line(c, 21, 8, 22, 4, dark, 2);
+      blob(c, 16, 10, 5.2, 4.6, coat);
+      blob(c, 16, 14, 2.8, 2.2, coat);
+      eye(c, 13, 10, eyeC); eye(c, 19, 10, eyeC);
+      c.set(15, 15, paw); c.set(16, 15, paw);
+      if (bite) for (let x = 14; x <= 17; x++) c.set(x, 17, '#efe6d2');
+    } else {
+      for (const [x, set] of [[12, 0], [20, 1]]) { const lift = Math.max(0, swing(step, set, 2)); line(c, x, 23, x, 30 - lift, dark, 2); }
+      blob(c, 16, 18, 7.5, 7, coat);
+      path(c, [[16, 22], [17, 26], [16, 29]], coat, 2);
+      line(c, 12, 6, 11, 2, dark, 2); line(c, 20, 6, 21, 2, dark, 2);
+      blob(c, 16, 8, 4.6, 4, coat);
+      if (bite) { c.set(14, 3, '#efe6d2'); c.set(18, 3, '#efe6d2'); }
+    }
+  };
 }
-function adderFacing(axis, headFirst, head, eyes) {
-  return [0, 1.7, 3.4].map((p) => {
-    const rows = snake(axis, p, headFirst);
-    // The head: a broad diamond around the first body pixel, with eyes.
-    const grid = rows.map((r) => [...r]);
-    let hx = 0;
-    let hy = 0;
-    grid.forEach((r, y) => r.forEach((c, x) => { if (c === 'h' && !(hx || hy)) { hx = x; hy = y; } }));
-    for (const [dx, dy] of head) if (grid[hy + dy]?.[hx + dx] !== undefined) grid[hy + dy][hx + dx] = 'h';
-    for (const [dx, dy] of eyes) if (grid[hy + dy]?.[hx + dx] !== undefined) grid[hy + dy][hx + dx] = 'e';
-    return grid.map((r) => r.join(''));
-  });
-}
-const adderWest = adderFacing('x', true, [[-1, 0], [-1, 1], [0, -1], [1, -1], [0, 2], [1, 2], [1, 0], [1, 1], [-2, 0], [-2, 1]], [[-1, 0]]);
-const adderSouth = adderFacing('y', false, [[0, 1], [1, 1], [-1, 0], [2, 0], [-1, -1], [2, -1], [0, 2], [1, 2]], [[-1, 0], [2, 0]]);
-const adderNorth = adderFacing('y', true, [[0, -1], [1, -1], [-1, 0], [2, 0], [-1, 1], [2, 1], [0, -2], [1, -2]], []);
-const tongue = (rows) => {
-  let hx = 99;
-  let hy = 0;
-  rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'h' && x < hx) { hx = x; hy = y; } }));
-  return [[hx - 1, hy, 'r'], [hx - 2, hy - 1, 'r'], [hx - 2, hy + 1, 'r']];
-};
-const lowest = (rows) => {
-  let best = [0, 0];
-  rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'h') best = [x, y]; }));
-  return best;
-};
-const highest = (rows) => {
-  for (let y = 0; y < S; y++) { const x = rows[y].indexOf('h'); if (x >= 0) return [x, y]; }
-  return [0, 0];
-};
-const [sx, sy] = lowest(adderSouth[0]);
-const [nx, ny] = highest(adderNorth[0]);
-sheet('adder', {
-  palette: { b: '#7c7448', z: '#2e2a1c', g: '#a89c66', h: '#6a6240', e: '#e8503a', r: '#c03a3a' },
-  west: { bodies: adderWest, bite: tongue(adderWest[0]) },
-  south: { bodies: adderSouth, bite: [[sx, sy + 1, 'r'], [sx - 1, sy + 2, 'r'], [sx + 1, sy + 2, 'r']] },
-  north: { bodies: adderNorth, bite: [[nx, ny - 1, 'r'], [nx - 1, ny - 2, 'r'], [nx + 1, ny - 2, 'r']] },
+sheet('hound', hound('#7a4a30', '#f29a3c'));
+sheet('marsh_hound', hound('#5c6844', '#dfe676'));
+
+// ---- moth (ash moth): flies, so its steps are wingbeats ---------------------
+
+sheet('moth', (c, dir, step, bite, dead) => {
+  const wing = '#b0a898';
+  const body = '#5e564e';
+  const eyeC = '#ff9a3a';
+  const up = step === 1;
+  const lift = up ? -2 : 0;
+  // A soft shadow on the floor: the moth hovers.
+  if (!dead) for (let x = 12; x <= 20; x++) c.set(x, 30, '#00000040');
+  if (dir === 'west') {
+    if (up) blob(c, 18, 12 + lift, 4, 5, wing);
+    else blob(c, 19, 21, 5.5, 3, wing);
+    c.set(18, up ? 11 + lift : 21, mix(eyeC, DEEP, 0.3));
+    blob(c, 17, 18 + lift, 6, 2.6, body);
+    blob(c, 10, 17 + lift, 2.6, 2.4, body);
+    path(c, [[9, 15 + lift], [7, 11 + lift], [5, 10 + lift]], body);
+    eye(c, 9, 17 + lift, eyeC);
+    if (bite) { c.set(7, 19 + lift, eyeC); c.set(6, 20 + lift, mix(eyeC, LIGHT, 0.5)); }
+  } else {
+    const ry = up ? 3.5 : 5.5;
+    for (const side of [-1, 1]) {
+      blob(c, 16 + side * (up ? 6 : 8), 13 + lift, up ? 5 : 7, ry, wing);
+      blob(c, 16 + side * 6, 21 + lift, 4.5, up ? 3 : 4, wing);
+      c.set(16 + side * (up ? 6 : 8), 13 + lift, mix(eyeC, DEEP, 0.35));
+    }
+    blob(c, 16, 17 + lift, 2.2, 6.5, body);
+    blob(c, 16, 10 + lift, 2.6, 2.2, body);
+    path(c, [[15, 9 + lift], [13, 5 + lift], [11, 4 + lift]], body);
+    path(c, [[17, 9 + lift], [19, 5 + lift], [21, 4 + lift]], body);
+    if (dir === 'south') { eye(c, 15, 11 + lift, eyeC); eye(c, 17, 11 + lift, eyeC); }
+    if (bite) { c.set(15, 13 + lift, eyeC); c.set(17, 13 + lift, eyeC); }
+  }
+});
+
+// ---- Lid crawler: a black and old-gold centipede ---------------------------
+
+sheet('lid_crawler', (c, dir, step, bite) => {
+  const shell = '#2c2826';
+  const gold = '#b08a40';
+  const eyeC = '#f0c850';
+  const n = 7;
+  if (dir === 'west') {
+    for (let i = 0; i < n; i++) {
+      const x = 8 + i * 3.4;
+      const y = 24 + Math.round(Math.sin(i * 0.9 + step) * 0.6);
+      const s = (i + step) % 2 === 0 ? 1 : -1;
+      line(c, Math.round(x), y + 2, Math.round(x) + s, y + 5, gold);
+      blob(c, x, y, 2.4, 2.8, shell);
+      c.set(Math.round(x) - 1, y - 2, gold);
+    }
+    blob(c, 5, 23, 3.4, 3, shell);
+    eye(c, 4, 22, eyeC);
+    line(c, 2, 25, 1, 27, gold); line(c, 3, 26, 3, 28, gold);
+    if (bite) { c.set(0, 26, '#f4e6b0'); c.set(2, 29, '#f4e6b0'); }
+  } else {
+    const south = dir === 'south';
+    for (let i = 0; i < n; i++) {
+      const y = south ? 6 + i * 3.3 : 26 - i * 3.3;
+      const x = 16 + Math.round(Math.sin(i * 0.9 + step) * 0.6);
+      const s = (i + step) % 2 === 0 ? 1 : -1;
+      line(c, x - 3, Math.round(y), x - 6, Math.round(y) + s, gold);
+      line(c, x + 3, Math.round(y), x + 6, Math.round(y) - s, gold);
+      blob(c, x, y, 3, 2.2, shell);
+      c.set(x, Math.round(y) - 1, gold);
+    }
+    const hy = south ? 28 : 3;
+    blob(c, 16, hy, 3.4, 2.6, shell);
+    const m = south ? 1 : -1;
+    line(c, 13, hy + m, 12, hy + 3 * m, gold); line(c, 19, hy + m, 20, hy + 3 * m, gold);
+    if (south) { eye(c, 14, hy, eyeC); eye(c, 18, hy, eyeC); }
+    if (bite) { c.set(13, hy + 3 * m, '#f4e6b0'); c.set(19, hy + 3 * m, '#f4e6b0'); }
+  }
+});
+
+// ---- adder: a body laid along a wave, so slithering is a phase shift -------
+
+sheet('adder', (c, dir, step, bite) => {
+  const scale = '#80784a';
+  const zig = '#2e2a1c';
+  const eyeC = '#e8503a';
+  const phase = step * 1.7;
+  const len = 13;
+  const pts = [];
+  for (let i = 0; i < len; i++) {
+    const wave = 2.2 * Math.sin((i + phase) * 0.75);
+    if (dir === 'west') pts.push([6 + i * 1.9, 24 + wave]);
+    else if (dir === 'south') pts.push([16 + wave, 27 - i * 1.9]);
+    else pts.push([16 + wave, 5 + i * 1.9]);
+  }
+  for (let i = len - 1; i >= 0; i--) { const r = i > len - 4 ? 1.2 + (len - 1 - i) * 0.3 : 2.1; blob(c, pts[i][0], pts[i][1], r, r, scale); }
+  for (let i = 1; i < len - 2; i++) if (i % 2 === 0) { const [x, y] = pts[i]; c.set(Math.round(x), Math.round(y), zig); c.set(Math.round(x) + (dir === 'west' ? 1 : 0), Math.round(y) + (dir === 'west' ? 0 : 1), zig); }
+  const [hx, hy] = pts[0];
+  blob(c, hx + (dir === 'west' ? -1.5 : 0), hy + (dir === 'south' ? 1.5 : dir === 'north' ? -1.5 : 0), 3, 2.4, scale);
+  if (dir === 'west') { eye(c, Math.round(hx) - 2, Math.round(hy) - 1, eyeC); if (bite) path(c, [[Math.round(hx) - 5, Math.round(hy)], [Math.round(hx) - 7, Math.round(hy) - 1]], '#c03a3a'); }
+  if (dir === 'south') { eye(c, Math.round(hx) - 2, Math.round(hy) + 1, eyeC); eye(c, Math.round(hx) + 2, Math.round(hy) + 1, eyeC); if (bite) path(c, [[Math.round(hx), Math.round(hy) + 4], [Math.round(hx), Math.round(hy) + 6]], '#c03a3a'); }
+  if (dir === 'north' && bite) path(c, [[Math.round(hx), Math.round(hy) - 4], [Math.round(hx), Math.round(hy) - 6]], '#c03a3a');
 });
