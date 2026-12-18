@@ -11,6 +11,15 @@
       "to": "first"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_amis_rest",
+          "is": "ready"
+        }
+      ],
+      "to": "rest_done"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -40,6 +49,15 @@
           "to": "yard"
         },
         {
+          "text": "Can I help you, Brother?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_amis_rest"
+            }
+          ],
+          "to": "rest_offer"
+        },
+        {
           "text": "I'm fine, Brother."
         }
       ]
@@ -54,6 +72,23 @@
     },
     "yard": {
       "text": "Takers, mostly. The ones who went back for one more piece. I keep their stones straight. It's what there is to do."
+    },
+    "rest_offer": {
+      "text": "Brinebarrow's dead get up too easily these days, and takers come back on my slab. Put twelve of the wights down for me, and I'll sleep. I'll give you tonics: you'll be on my slab less.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_amis_rest"
+        }
+      ]
+    },
+    "rest_done": {
+      "text": "Twelve. I heard every one. Take these, and come back to me less often.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_amis_rest"
+        }
+      ],
+      "next": "hello"
     }
   }
 }

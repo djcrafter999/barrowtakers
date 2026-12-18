@@ -1,0 +1,30 @@
+{
+  "name": "Brother Amis's Rest",
+  "description": "Brother Amis would like fewer takers on his slab. Put down twelve of Brinebarrow's wights.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_charter"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Put twelve brine-wights back in the ground.",
+      "objectives": [
+        {
+          "kill": "barrowtakers:brine_wight",
+          "count": 12,
+          "text": "Brine-wights laid"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "xp": 200,
+    "items": [
+      {
+        "item": "barrowtakers:tonic_small",
+        "count": 5
+      }
+    ]
+  }
+}

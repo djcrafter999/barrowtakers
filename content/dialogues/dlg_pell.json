@@ -1,6 +1,19 @@
 {
   "npc": "barrowtakers:old_pell",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_pells_last_run",
+          "is": "ready"
+        }
+      ],
+      "to": "run_done"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "The bar at the top's the one to watch. When it goes red, you go home. New, are you?",
@@ -18,6 +31,15 @@
           "to": "past"
         },
         {
+          "text": "Is your mark still down there?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_pells_last_run"
+            }
+          ],
+          "to": "run_offer"
+        },
+        {
           "text": "Just passing, Pell."
         }
       ]
@@ -32,6 +54,23 @@
     },
     "past": {
       "text": "Thirty years. Brinebarrow, Reedbarrow, the little mounds. Lost my partner in the Reed Queen's water and never went back down. Carved my mark where I turned round. Still there, I expect.",
+      "next": "hello"
+    },
+    "run_offer": {
+      "text": "A P, cut in the wall of the flooded gallery, west, below. Where I turned round and Edwin didn't. Go and see if it's still there. I can't.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_pells_last_run"
+        }
+      ]
+    },
+    "run_done": {
+      "text": "Still there. Course it is. Water doesn't take stone. Thank you, taker. Here: everything I didn't spend getting out.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_pells_last_run"
+        }
+      ],
       "next": "hello"
     }
   }
