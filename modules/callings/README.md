@@ -45,3 +45,12 @@ modules: [[callings, {}]]
 ## Admin commands
 
 - `callings:choose <player> <spade|bell|sling>` (admin): as the Reeve.
+
+## Titles
+
+`titles` (config) maps flags to titles: `title_layer_of_kings` gives
+"Layer of Kings", `title_keeper` "Keeper of the Catalogue". Every 10
+ticks, and on entry, each player's first earned title goes on the
+`callings:title` component (synced to observers; an empty title is
+none). The client colours a titled name tag `titleColor`. API:
+`title(entity)`.

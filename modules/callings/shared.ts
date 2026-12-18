@@ -1,5 +1,5 @@
 import { type EntityId, z } from '@flagstone-engine/schema';
-import { defineEvent, defineModule } from '@flagstone-engine/sim';
+import { defineComponent, defineEvent, defineModule } from '@flagstone-engine/sim';
 
 export const CALLINGS = ['spade', 'bell', 'sling'] as const;
 export type CallingId = (typeof CALLINGS)[number];
@@ -24,6 +24,14 @@ export const CallingsConfigSchema = z.strictObject({
     .default([{ item: 'barrowtakers:waxed_jerkin', count: 1, equip: true }])
     .describe('Starting kit given to every calling, besides its weapon.'),
   currency: z.number().int().min(0).default(20).describe('Groats in the starting kit.'),
+  titles: z
+    .array(z.strictObject({ flag: z.string(), title: z.string() }))
+    .default([
+      { flag: 'title_layer_of_kings', title: 'Layer of Kings' },
+      { flag: 'title_keeper', title: 'Keeper of the Catalogue' },
+    ])
+    .describe('Titles a character has earned, by the flag that grants each; the first earned one is shown.'),
+  titleColor: z.string().default('#e8c547').describe("Name-tag colour of a titled character."),
   callings: z
     .record(z.enum(CALLINGS), Calling)
     .default({
@@ -79,12 +87,22 @@ export const CallingChosen = defineEvent({
   broadcast: true,
 });
 
+/** The character's shown title (Layer of Kings...; empty for none), seen by everyone around: the client colours the name tag. */
+export const Title = defineComponent({
+  id: 'callings:title',
+  schema: z.strictObject({ title: z.string() }),
+  version: 1,
+  persist: false,
+  sync: 'observers',
+});
+
 export const callingsModule = defineModule({
   id: 'callings',
   version: '0.1.0',
   dependsOn: ['stats', 'flags', 'inventory', 'combat', 'skills', 'dialogue', 'chat'],
   configSchema: CallingsConfigSchema,
   events: { CallingChosen },
+  components: { Title },
 });
 
 /** What other modules and scripts get from ctx.use('callings'). */
@@ -98,6 +116,8 @@ export interface CallingsApi {
    * calling is already chosen.
    */
   choose(entity: EntityId, calling: CallingId): boolean;
+  /** The title the character shows, or undefined. Read from the title flags (config `titles`). */
+  title(entity: EntityId): string | undefined;
 }
 
 declare module '@flagstone-engine/sim' {

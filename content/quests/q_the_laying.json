@@ -28,6 +28,9 @@
     }
   ],
   "rewards": {
-    "xp": 3000
+    "xp": 3000,
+    "flags": {
+      "title_layer_of_kings": 1
+    }
   }
 }

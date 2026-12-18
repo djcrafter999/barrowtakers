@@ -580,6 +580,12 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     }
     return namesPerKing.get(king) ?? 0;
   };
+  /** How many clean relics there are to catalogue (37), counted once from content. */
+  let cleanCount: number | undefined;
+  const cleanRelics = () => {
+    cleanCount ??= [...(world.project.content.get('items')?.keys() ?? [])].filter((i) => relicInfo(inventory.item(i)?.tags)?.clean === true).length;
+    return cleanCount;
+  };
   /** "Hrothmund's", or for the two kings of Twinbarrow (tag `twins`), "the Twin Kings'". */
   const possessive = (king: string) => (king === 'twins' ? "the Twin Kings'" : `${king.charAt(0).toUpperCase() + king.slice(1)}'s`);
 
@@ -828,6 +834,11 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (shop !== config.antiquarian || relicInfo(inventory.item(item)?.tags)?.clean !== true || count <= 0) return;
     const id = player as EntityId;
     flags.set(id, `cat_${(item.split(':')[1] ?? item).replace(/_clean$/, '')}`, 1);
+    // Every clean relic there is, catalogued: the title "Keeper of the Catalogue".
+    if (!flags.is(id, config.catalogueTitle) && Object.keys(flags.all(id, 'cat_')).length >= cleanRelics()) {
+      flags.set(id, config.catalogueTitle, 1);
+      chat.system('Every piece in Quennell\'s catalogue has your name beside it. You are a Keeper of the Catalogue.', [id]);
+    }
     const family = familyOfClean(item);
     if (family !== undefined && ctx.has('quests')) ctx.use('quests').progress(id, 'custom', `sold_family_clean_${family}`, count);
   });

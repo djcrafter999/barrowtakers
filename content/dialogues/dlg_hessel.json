@@ -73,6 +73,24 @@
       "to": "whispers_reveal"
     },
     {
+      "if": [
+        {
+          "flag": "ending_exposed",
+          "min": 1
+        }
+      ],
+      "to": "hello_exposed"
+    },
+    {
+      "if": [
+        {
+          "flag": "ending_silent",
+          "min": 1
+        }
+      ],
+      "to": "hello_silent"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -514,6 +532,416 @@
     },
     "long_after": {
       "text": "Wenna. So she never left him. The barrow-wives were the Saltwell before there was a Saltwell, {player}. Whatever she asks of you down there, do it, and bring me what you lift: his names won't wash out of his things by themselves."
+    },
+    "hello_exposed": {
+      "text": "Something to put down, {player}? I keep the salt and the charter both now, so mind you pay the Hall's tithe to me. Salt, bell, and patience.",
+      "choices": [
+        {
+          "text": "I have something to put down.",
+          "to": "cleanse"
+        },
+        {
+          "text": "I need tonics.",
+          "to": "tonics"
+        },
+        {
+          "text": "Is there anything you need?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_two_ways"
+            }
+          ],
+          "to": "two_ways_offer"
+        },
+        {
+          "text": "How does the rite go?",
+          "to": "how"
+        },
+        {
+          "text": "You look troubled, Mother.",
+          "if": [
+            {
+              "flag": "name_rank",
+              "min": 3
+            }
+          ],
+          "to": "knocking"
+        },
+        {
+          "text": "What are the names the relics whisper?",
+          "to": "names"
+        },
+        {
+          "text": "You said the greedy have something to learn.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_the_claim"
+            }
+          ],
+          "to": "claim_offer"
+        },
+        {
+          "text": "Test my Ward again.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_the_claim",
+              "is": "active"
+            }
+          ],
+          "to": "claim_again"
+        },
+        {
+          "text": "Whose names are these?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_salt_names"
+            }
+          ],
+          "to": "salt_offer"
+        },
+        {
+          "text": "Is there contract work at the well?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_cleansing_contract"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_cleansing_contract",
+                "perMarketDay": true
+              }
+            }
+          ],
+          "to": "contract_offer"
+        },
+        {
+          "text": "About the contract.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_cleansing_contract",
+              "is": "active"
+            }
+          ],
+          "to": "contract_wait"
+        },
+        {
+          "text": "The deeper pieces want a stronger rite.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_rank_eight"
+            }
+          ],
+          "to": "rank_offer"
+        },
+        {
+          "text": "About the second rite.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_rank_eight",
+              "is": "active"
+            }
+          ],
+          "to": "rank_wait"
+        },
+        {
+          "text": "Have you heard of a shrine in Ashbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_ash_and_oath"
+            }
+          ],
+          "to": "oath_offer"
+        },
+        {
+          "text": "About the shrine.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_ash_and_oath",
+              "is": "active"
+            }
+          ],
+          "to": "oath_wait"
+        },
+        {
+          "text": "Who is calling the names?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_who_whispers"
+            }
+          ],
+          "to": "whispers_offer"
+        },
+        {
+          "text": "About the knocking.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active"
+            },
+            {
+              "flag": "heard_saelred",
+              "not": true
+            }
+          ],
+          "to": "whispers_wait"
+        },
+        {
+          "text": "About the knocking.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active"
+            },
+            {
+              "flag": "heard_saelred",
+              "min": 1
+            }
+          ],
+          "to": "whispers_told"
+        },
+        {
+          "text": "Where is the knocking coming from?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_long_barrow"
+            }
+          ],
+          "to": "long_offer"
+        },
+        {
+          "text": "About the Long Barrow.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_long_barrow",
+              "is": "active"
+            }
+          ],
+          "to": "long_wait"
+        },
+        {
+          "text": "I found Wenna at the Lid.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_long_barrow",
+              "is": "done"
+            },
+            {
+              "flag": "laid_saelred",
+              "not": true
+            }
+          ],
+          "to": "long_after"
+        },
+        {
+          "text": "Not today."
+        }
+      ]
+    },
+    "hello_silent": {
+      "text": "Something to put down, {player}? You took his money, I hear. The salt doesn't care whose groats pay for it. I do, a little. Salt, bell, and patience.",
+      "choices": [
+        {
+          "text": "I have something to put down.",
+          "to": "cleanse"
+        },
+        {
+          "text": "I need tonics.",
+          "to": "tonics"
+        },
+        {
+          "text": "Is there anything you need?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_two_ways"
+            }
+          ],
+          "to": "two_ways_offer"
+        },
+        {
+          "text": "How does the rite go?",
+          "to": "how"
+        },
+        {
+          "text": "You look troubled, Mother.",
+          "if": [
+            {
+              "flag": "name_rank",
+              "min": 3
+            }
+          ],
+          "to": "knocking"
+        },
+        {
+          "text": "What are the names the relics whisper?",
+          "to": "names"
+        },
+        {
+          "text": "You said the greedy have something to learn.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_the_claim"
+            }
+          ],
+          "to": "claim_offer"
+        },
+        {
+          "text": "Test my Ward again.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_the_claim",
+              "is": "active"
+            }
+          ],
+          "to": "claim_again"
+        },
+        {
+          "text": "Whose names are these?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_salt_names"
+            }
+          ],
+          "to": "salt_offer"
+        },
+        {
+          "text": "Is there contract work at the well?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_cleansing_contract"
+            },
+            {
+              "check": "contract_open",
+              "args": {
+                "quest": "barrowtakers:q_cleansing_contract",
+                "perMarketDay": true
+              }
+            }
+          ],
+          "to": "contract_offer"
+        },
+        {
+          "text": "About the contract.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_cleansing_contract",
+              "is": "active"
+            }
+          ],
+          "to": "contract_wait"
+        },
+        {
+          "text": "The deeper pieces want a stronger rite.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_rank_eight"
+            }
+          ],
+          "to": "rank_offer"
+        },
+        {
+          "text": "About the second rite.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_rank_eight",
+              "is": "active"
+            }
+          ],
+          "to": "rank_wait"
+        },
+        {
+          "text": "Have you heard of a shrine in Ashbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_ash_and_oath"
+            }
+          ],
+          "to": "oath_offer"
+        },
+        {
+          "text": "About the shrine.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_ash_and_oath",
+              "is": "active"
+            }
+          ],
+          "to": "oath_wait"
+        },
+        {
+          "text": "Who is calling the names?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_who_whispers"
+            }
+          ],
+          "to": "whispers_offer"
+        },
+        {
+          "text": "About the knocking.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active"
+            },
+            {
+              "flag": "heard_saelred",
+              "not": true
+            }
+          ],
+          "to": "whispers_wait"
+        },
+        {
+          "text": "About the knocking.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active"
+            },
+            {
+              "flag": "heard_saelred",
+              "min": 1
+            }
+          ],
+          "to": "whispers_told"
+        },
+        {
+          "text": "Where is the knocking coming from?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_long_barrow"
+            }
+          ],
+          "to": "long_offer"
+        },
+        {
+          "text": "About the Long Barrow.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_long_barrow",
+              "is": "active"
+            }
+          ],
+          "to": "long_wait"
+        },
+        {
+          "text": "I found Wenna at the Lid.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_long_barrow",
+              "is": "done"
+            },
+            {
+              "flag": "laid_saelred",
+              "not": true
+            }
+          ],
+          "to": "long_after"
+        },
+        {
+          "text": "Not today."
+        }
+      ]
     }
   }
 }

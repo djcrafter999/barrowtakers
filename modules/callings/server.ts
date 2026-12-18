@@ -7,7 +7,8 @@ import type { EntityId } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import type {} from '@flagstone-engine/skills/shared';
 import { LeveledUp } from '@flagstone-engine/stats/shared';
-import { CALLINGS, CallingChosen, type CallingId, type CallingsApi, callingsModule } from './shared.ts';
+import { defineSystem, type MapInstance, PlayerControlled } from '@flagstone-engine/sim';
+import { CALLINGS, CallingChosen, type CallingId, type CallingsApi, callingsModule, Title } from './shared.ts';
 
 const SOURCE = 'callings';
 export const REFUSED = 'Your calling is written, taker. The Hall does not unwrite its ink.';
@@ -77,7 +78,29 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
     return true;
   };
 
-  ctx.onPlayerEnter((_i, id) => apply(id));
+  // Titles: the first earned title in config order, kept on the Title component for the name tag.
+  const title = (id: EntityId) => config.titles.find((t) => flags.is(id, t.flag))?.title;
+  const showTitle = (instance: MapInstance, id: EntityId) => {
+    // The store cannot drop a component, so an untitled character that had one keeps an empty title.
+    const t = title(id) ?? '';
+    const was = instance.entities.get(id, Title)?.title;
+    if (t === (was ?? '')) return;
+    instance.entities.set(id, Title, { title: t });
+  };
+  ctx.system(
+    defineSystem({
+      id: 'callings:titles',
+      run: (instance: MapInstance) => {
+        if (instance.tick % 10 !== 0) return;
+        for (const id of instance.entities.with(PlayerControlled)) showTitle(instance, id as EntityId);
+      },
+    }),
+  );
+
+  ctx.onPlayerEnter((instance, id) => {
+    apply(id);
+    showTitle(instance, id);
+  });
   // Each map change makes the character anew, and combat arms it with the default range.
   ctx.onPlayerArrive((_i, id) => {
     const mine = calling(id);
@@ -116,5 +139,5 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
     },
   });
 
-  return { config, calling, choose };
+  return { config, calling, choose, title };
 });

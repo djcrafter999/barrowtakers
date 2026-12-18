@@ -368,6 +368,17 @@ one line each, then a confirm. The `calling` flag holds 1 (Spade), 2
 both equipped, and 20 groats. The charter is offered only after the
 choice. Sling players have basic attack range 5.
 
+Titles: the flag `title_layer_of_kings` (a reward of q_the_laying) gives
+"Layer of Kings"; `title_keeper` (set by the curses module when the
+37th clean relic is catalogued, with the line "...You are a Keeper of
+the Catalogue.") gives "Keeper of the Catalogue". The first earned in
+that order is shown: the name tag turns gold (the engine draws no title
+text yet, docs/engine-notes.md).
+
+Endings: with `ending_exposed` or `ending_silent` the Reeve, Tallow and
+Hessel greet the taker with that ending's line (`hello_exposed`,
+`hello_silent`: the same answers as `hello`).
+
 ### Curses (game-local `curses`)
 
 Owns R5-R30, R42-R44. Watches bag and equipment changes; keeps one

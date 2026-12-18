@@ -29,6 +29,7 @@ export const CursesConfigSchema = z.strictObject({
   claimReturnMs: z.number().int().min(0).default(10_000).describe('After entering the world at Ward 0, the Claimant comes this much later (R22).'),
   wardAfterClaimantKilled: z.number().int().min(0).default(40).describe("The carrier's Ward when their Claimant is killed (R21)."),
   wardAfterClaimed: z.number().int().min(0).default(50).describe("The carrier's Ward on respawn after their Claimant killed them (R20)."),
+  catalogueTitle: z.string().default('title_keeper').describe('The flag set when every clean relic is catalogued (title "Keeper of the Catalogue").'),
   antiquarian: z.string().default('barrowtakers:shop_quennell').describe('The shop that pays the commission bonus on clean relics (R26).'),
   marketDayMs: z.number().int().min(1000).default(7_200_000).describe('A market day: this much server time (R26).'),
   hawkEveryMs: z.number().int().min(0).default(60_000).describe('One /hawk per player this often (R43).'),
