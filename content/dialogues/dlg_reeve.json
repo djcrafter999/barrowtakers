@@ -1,43 +1,222 @@
 {
   "npc": "barrowtakers:reeve_hasket",
   "start": [
-    { "if": [{ "quest": "barrowtakers:q_charter", "is": "ready" }], "to": "charter_done" },
-    { "if": [{ "quest": "barrowtakers:q_first_lift", "is": "ready" }], "to": "lift_done" },
-    { "if": [{ "quest": "barrowtakers:q_charter", "is": "active" }], "to": "charter_wait" },
-    { "if": [{ "quest": "barrowtakers:q_first_lift", "is": "active" }], "to": "lift_wait" },
-    { "to": "hello" }
+    {
+      "if": [
+        {
+          "check": "has_calling",
+          "not": true
+        }
+      ],
+      "to": "calling"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_charter",
+          "is": "ready"
+        }
+      ],
+      "to": "charter_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_first_lift",
+          "is": "ready"
+        }
+      ],
+      "to": "lift_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_charter",
+          "is": "active"
+        }
+      ],
+      "to": "charter_wait"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_first_lift",
+          "is": "active"
+        }
+      ],
+      "to": "lift_wait"
+    },
+    {
+      "to": "hello"
+    }
   ],
   "nodes": {
     "hello": {
       "text": "A charter, a tithe, and don't bring anything back that bites. Mostly. What can the Hall do for you, {player}?",
       "choices": [
-        { "text": "I want to be a taker.", "if": [{ "canStart": "barrowtakers:q_charter" }], "to": "charter_offer" },
-        { "text": "Is there a barrow for me?", "if": [{ "canStart": "barrowtakers:q_first_lift" }], "to": "lift_offer" },
-        { "text": "Good day, Reeve." }
+        {
+          "text": "I want to be a taker.",
+          "if": [
+            {
+              "check": "has_calling"
+            },
+            {
+              "canStart": "barrowtakers:q_charter"
+            }
+          ],
+          "to": "charter_offer"
+        },
+        {
+          "text": "Is there a barrow for me?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_first_lift"
+            }
+          ],
+          "to": "lift_offer"
+        },
+        {
+          "text": "Could I take up another calling?",
+          "if": [
+            {
+              "check": "has_calling"
+            }
+          ],
+          "to": "rechoose"
+        },
+        {
+          "text": "Good day, Reeve."
+        }
       ]
     },
     "charter_offer": {
       "text": "Everyone does, the first week. Before I put your name on a charter, go and meet the three people you'll need: Mother Hessel at the Saltwell, Tallow at the Lamb, and Quennell up the street. Then come back.",
-      "do": [{ "startQuest": "barrowtakers:q_charter" }]
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_charter"
+        }
+      ]
     },
     "charter_wait": {
       "text": "Hessel, Tallow, Quennell. All three, then me. They don't bite either. Mostly."
     },
     "charter_done": {
       "text": "Good. Your name, your charter: tier one, Brinebarrow and the little mounds. The tithe comes out of what you sell. Don't make me regret the ink.",
-      "do": [{ "completeQuest": "barrowtakers:q_charter" }],
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_charter"
+        }
+      ],
       "next": "hello"
     },
     "lift_offer": {
       "text": "Brinebarrow, out past the east gate on the chalk road. Hrothmund the Salt-King's mound. Bring three pieces out by the mouth, on your own legs, and the Hall will call you a taker.",
-      "do": [{ "startQuest": "barrowtakers:q_first_lift" }]
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_first_lift"
+        }
+      ]
     },
     "lift_wait": {
       "text": "Three pieces, out by the mouth. Dying in there doesn't count, whatever the wights tell you."
     },
     "lift_done": {
       "text": "Three out and you're still pink. The Hall thanks you, and takes its share.",
-      "do": [{ "completeQuest": "barrowtakers:q_first_lift" }]
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_first_lift"
+        }
+      ]
+    },
+    "calling": {
+      "text": "New face. Before the Hall writes your name anywhere, tell me what you dig with. Takers come in three kinds, and you only get to be one.",
+      "choices": [
+        {
+          "text": "The Spade: I go in first and dig.",
+          "to": "confirm_spade"
+        },
+        {
+          "text": "The Bell: I keep the barrow quiet and the others standing.",
+          "to": "confirm_bell"
+        },
+        {
+          "text": "The Sling: I hit things from where they can't hit back.",
+          "to": "confirm_sling"
+        },
+        {
+          "text": "Let me think on it."
+        }
+      ]
+    },
+    "confirm_spade": {
+      "text": "A Spade. Strong back, short temper, first through the door and first to the cists. Iron spade, waxed jerkin, twenty groats. Written once and never again. Sure?",
+      "choices": [
+        {
+          "text": "Yes. The Spade.",
+          "do": [
+            {
+              "run": "choose_calling",
+              "args": {
+                "calling": "spade"
+              }
+            }
+          ],
+          "to": "chosen"
+        },
+        {
+          "text": "Let me think again.",
+          "to": "calling"
+        }
+      ]
+    },
+    "confirm_bell": {
+      "text": "A Bell. You'll ring the dead back to sleep and the living back to their feet, and nobody will thank you. Handbell, waxed jerkin, twenty groats. Written once and never again. Sure?",
+      "choices": [
+        {
+          "text": "Yes. The Bell.",
+          "do": [
+            {
+              "run": "choose_calling",
+              "args": {
+                "calling": "bell"
+              }
+            }
+          ],
+          "to": "chosen"
+        },
+        {
+          "text": "Let me think again.",
+          "to": "calling"
+        }
+      ]
+    },
+    "confirm_sling": {
+      "text": "A Sling. Stones from five paces, and a fondness for running. Leather sling, waxed jerkin, twenty groats. Written once and never again. Sure?",
+      "choices": [
+        {
+          "text": "Yes. The Sling.",
+          "do": [
+            {
+              "run": "choose_calling",
+              "args": {
+                "calling": "sling"
+              }
+            }
+          ],
+          "to": "chosen"
+        },
+        {
+          "text": "Let me think again.",
+          "to": "calling"
+        }
+      ]
+    },
+    "chosen": {
+      "text": "Done. The ink's dry. Now, if you want to be a taker and not just dressed like one, ask me for a charter.",
+      "next": "hello"
+    },
+    "rechoose": {
+      "text": "Your calling is written, taker. The Hall does not unwrite its ink."
     }
   }
 }

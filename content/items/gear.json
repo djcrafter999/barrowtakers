@@ -1,0 +1,46 @@
+[
+  {
+    "id": "iron_spade",
+    "name": "Iron Spade",
+    "description": "A Spade's tool and weapon. Digs graves open; shuts wights up.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "iron_spade",
+    "tags": ["weapon", "spade", "tier1"],
+    "slot": "main_hand",
+    "modifiers": [{ "target": "attack", "add": 3 }],
+    "value": 10
+  },
+  {
+    "id": "handbell",
+    "name": "Handbell",
+    "description": "A Bell's handbell. Its note carries further underground than it should.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "handbell",
+    "tags": ["weapon", "bell", "tier1"],
+    "slot": "main_hand",
+    "modifiers": [{ "target": "attack", "add": 2 }, { "target": "focus", "add": 10 }],
+    "value": 10
+  },
+  {
+    "id": "leather_sling",
+    "name": "Leather Sling",
+    "description": "A Sling's sling. Stones from five paces.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "leather_sling",
+    "tags": ["weapon", "sling", "tier1"],
+    "slot": "main_hand",
+    "modifiers": [{ "target": "attack", "add": 3 }],
+    "value": 10
+  },
+  {
+    "id": "waxed_jerkin",
+    "name": "Waxed Jerkin",
+    "description": "Every new taker's jerkin. Keeps out the damp, and a little of the dead.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "waxed_jerkin",
+    "tags": ["armour", "tier1"],
+    "slot": "chest",
+    "modifiers": [{ "target": "defense", "add": 2 }, { "target": "health", "add": 10 }],
+    "value": 8
+  }
+]

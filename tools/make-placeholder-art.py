@@ -135,6 +135,11 @@ ICONS = [
     ("chilled", "flake", "#a0d8f0"),
     ("grasp", "hand", "#b8f0b0"),
     ("spray", "drop", "#e8f4ff"),
+    # Gear (M2)
+    ("iron_spade", "spade", "#9aa0a8"),
+    ("handbell", "bell", "#c9a54a"),
+    ("leather_sling", "sling", "#8a5a34"),
+    ("waxed_jerkin", "jerkin", "#7a6a48"),
 ]
 
 
@@ -190,6 +195,22 @@ def icon(d, x0, y0, kind, colour, ground=None):
     elif kind == "flask":
         d.rectangle([x0 + 13, y0 + 4, x0 + 19, y0 + 11], fill="#d8d0c0", outline=k)
         d.ellipse([x0 + 7, y0 + 10, x0 + 25, y0 + 28], fill=c, outline=k)
+    elif kind == "spade":
+        d.line([x0 + 16, y0 + 3, x0 + 16, y0 + 18], fill="#7a5a3a", width=3)
+        d.rectangle([x0 + 12, y0 + 3, x0 + 20, y0 + 6], fill="#7a5a3a", outline=k)
+        d.polygon([(x0 + 10, y0 + 17), (x0 + 22, y0 + 17), (x0 + 21, y0 + 26), (x0 + 16, y0 + 30), (x0 + 11, y0 + 26)], fill=c, outline=k)
+    elif kind == "bell":
+        d.rectangle([x0 + 14, y0 + 3, x0 + 18, y0 + 9], fill="#7a5a3a", outline=k)
+        d.polygon([(x0 + 11, y0 + 9), (x0 + 21, y0 + 9), (x0 + 25, y0 + 24), (x0 + 7, y0 + 24)], fill=c, outline=k)
+        d.ellipse([x0 + 14, y0 + 23, x0 + 18, y0 + 28], fill=k)
+    elif kind == "sling":
+        d.line([x0 + 4, y0 + 6, x0 + 13, y0 + 20], fill=c, width=2)
+        d.line([x0 + 28, y0 + 6, x0 + 19, y0 + 20], fill=c, width=2)
+        d.ellipse([x0 + 11, y0 + 17, x0 + 21, y0 + 26], fill=c, outline=k)
+        d.ellipse([x0 + 14, y0 + 19, x0 + 18, y0 + 23], fill="#a0a0a0")
+    elif kind == "jerkin":
+        d.polygon([(x0 + 6, y0 + 8), (x0 + 12, y0 + 5), (x0 + 16, y0 + 9), (x0 + 20, y0 + 5), (x0 + 26, y0 + 8), (x0 + 24, y0 + 14), (x0 + 23, y0 + 28), (x0 + 9, y0 + 28), (x0 + 8, y0 + 14)], fill=c, outline=k)
+        d.line([x0 + 16, y0 + 9, x0 + 16, y0 + 28], fill=k)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)
