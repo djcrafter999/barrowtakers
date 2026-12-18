@@ -104,8 +104,10 @@ Each rule is enforced by config or a script and has a scenario test (see
 
 - **R5** Every cursed relic is an item tagged `relic`, `cursed`, one
   family tag (`leaden`, `brine`, `gnawing`, `feeble`, `wightsworn`,
-  `whispering`), one weight tag (`weight1` to `weight4`), and
-  `grasping` if it grasps. Its family, weight, king, value and cleanse
+  `whispering`), one weight tag (`weight1` to `weight4`),
+  `grasping` if it grasps, `rank<N>` when its cleanse rank is above 0
+  (R28), `whispers:<name>` for the king's name it holds (R29), and
+  `regalia` or `crown` for the relics that hold none. Its family, weight, king, value and cleanse
   rank are listed in `docs/content.md` and never change. Two copies of
   the same relic are always identical.
 - **R6** While a character has one or more cursed relics of a family
@@ -206,10 +208,12 @@ Each rule is enforced by config or a script and has a scenario test (see
 - **R28** A relic can be cleansed only if the player's name-rank is at
   least the relic's cleanse rank: 0 for tier 1, 8 for tier 2, 18 for
   tier 3 and regalia, 28 for crown halves. Hessel's panel shows
-  ineligible relics greyed, with the rank needed.
+  ineligible relics greyed, with the rank needed ("Needs 18 names"),
+  and refuses to begin their rite.
 - **R29** The first time a character cleanses a given barrow relic,
   they learn the king's name it holds (flag `name_<relic>` set to 1) and
-  see it as a whisper line. Name-rank is the number of such flags
+  see it as a whisper line ("As the strings leave it, the Tide-Torc
+  whispers a name: Saltfather."). Name-rank is the number of such flags
   (0-30), kept in the flag `name_rank` for dialogue and quests. Cleansing the same relic again gives no name. Regalia and
   crown halves hold no names.
 - **R30** Cleansing a relic gives 15 XP per weight point.

@@ -44,7 +44,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
     },
   });
   // ---- R27: Hessel's cleansing panel, and the rite's progress under the Ward bar ----
-  type Offer = { slot: number; item: string; name: string; weight: number; fee: number };
+  type Offer = { slot: number; item: string; name: string; weight: number; fee: number; needs: number };
   let offers: Offer[] = [];
   let rite: { state: string; item: string; leftMs: number; at: number } | null = null;
 
@@ -74,7 +74,13 @@ export const curses = defineClient(cursesModule, (ctx) => {
             'display:flex;justify-content:space-between;gap:16px;width:100%;margin:3px 0;padding:5px 8px;cursor:pointer;background:#1a1d27;color:#dde;border:1px solid #445;border-radius:4px';
           row.innerHTML = '<span></span><span></span>';
           (row.children[0] as HTMLElement).textContent = `${o.name} (weight ${o.weight}, ${o.weight * 10} s)`;
-          (row.children[1] as HTMLElement).textContent = `${o.fee} groats`;
+          (row.children[1] as HTMLElement).textContent = o.needs > 0 ? `Needs ${o.needs} names` : `${o.fee} groats`;
+          // R28: a relic above the player's name-rank is shown greyed and cannot be chosen.
+          if (o.needs > 0) {
+            row.disabled = true;
+            row.style.cursor = 'default';
+            row.style.opacity = '0.45';
+          }
           row.onclick = () => {
             void ctx.send(CleanseIntent, { slot: o.slot });
             panel.close();

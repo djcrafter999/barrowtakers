@@ -9,6 +9,10 @@ export interface RelicInfo {
   readonly family: Family | undefined;
   readonly weight: number;
   readonly grasping: boolean;
+  /** R28: the name-rank needed to cleanse it (tag `rank<N>`; none: 0). */
+  readonly rank: number;
+  /** R29: the king's name it whispers when first cleansed (tag `whispers:<name>`); regalia and crown halves hold none. */
+  readonly whispers: string | undefined;
 }
 
 export function relicInfo(tags: readonly string[] | undefined): RelicInfo | undefined {
@@ -20,6 +24,8 @@ export function relicInfo(tags: readonly string[] | undefined): RelicInfo | unde
     family: FAMILIES.find((f) => tags.includes(f)),
     weight: weightTag === undefined ? 0 : Number(weightTag.slice(6)),
     grasping: tags.includes('grasping'),
+    rank: Number(tags.find((t) => /^rank\d+$/.test(t))?.slice(4) ?? 0),
+    whispers: tags.find((t) => t.startsWith('whispers:'))?.slice(9),
   };
 }
 

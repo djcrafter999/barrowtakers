@@ -7,12 +7,12 @@ const game = fileURLToPath(new URL('..', import.meta.url));
 
 // docs/content.md, Cursed relics (M1 rows).
 const RELICS = [
-  { id: 'brine_torc', family: 'brine', weight: 1, value: 40, grasping: false },
-  { id: 'gull_brooch', family: 'leaden', weight: 1, value: 35, grasping: false },
-  { id: 'whalebone_comb', family: 'gnawing', weight: 1, value: 30, grasping: false },
-  { id: 'drowned_cup', family: 'feeble', weight: 1, value: 45, grasping: false },
-  { id: 'sea_glass_eye', family: 'wightsworn', weight: 1, value: 50, grasping: false },
-  { id: 'hrothmund_helm', family: 'brine', weight: 3, value: 400, grasping: true },
+  { id: 'brine_torc', family: 'brine', weight: 1, value: 40, grasping: false, rank: 0, name: 'Saltfather' },
+  { id: 'gull_brooch', family: 'leaden', weight: 1, value: 35, grasping: false, rank: 0, name: 'Gull-Counter' },
+  { id: 'whalebone_comb', family: 'gnawing', weight: 1, value: 30, grasping: false, rank: 0, name: 'Hroth' },
+  { id: 'drowned_cup', family: 'feeble', weight: 1, value: 45, grasping: false, rank: 0, name: 'Wavebreaker' },
+  { id: 'sea_glass_eye', family: 'wightsworn', weight: 1, value: 50, grasping: false, rank: 0, name: 'First of the Shore' },
+  { id: 'hrothmund_helm', family: 'brine', weight: 3, value: 400, grasping: true, rank: 18, name: undefined },
 ];
 
 scenario('Brinebarrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
@@ -21,7 +21,15 @@ scenario('Brinebarrow relics carry exactly R5 tags; clean twins carry R15 tags',
   for (const r of RELICS) {
     const cursed = inventory.item(`barrowtakers:${r.id}`);
     expect(cursed, r.id).toBeDefined();
-    const tags = ['relic', 'cursed', r.family, `weight${r.weight}`, ...(r.grasping ? ['grasping'] : [])];
+    const tags = [
+      'relic',
+      'cursed',
+      r.family,
+      `weight${r.weight}`,
+      ...(r.grasping ? ['grasping'] : []),
+      ...(r.rank > 0 ? [`rank${r.rank}`] : []),
+      ...(r.name === undefined ? ['regalia'] : [`whispers:${r.name}`]),
+    ];
     expect([...(cursed?.tags ?? [])].sort()).toEqual(tags.sort());
     expect(cursed?.value).toBe(r.value);
     expect(cursed?.description).toContain('Hrothmund');

@@ -7,6 +7,7 @@ import { type EntityId, tileProperties } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, Movement, OK, PlayerControlled, Position, reject } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/dialogue/shared';
+import type {} from '@flagstone-engine/flags/shared';
 import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { curseStatus, FAMILIES, type Family, relicInfo } from './relics.ts';
@@ -511,14 +512,31 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const ms = (instance: MapInstance, ticks: number) => Math.max(0, Math.round((ticks * 1000) / world.tickRate));
   const nameOfItem = (item: string) => inventory.item(item)?.name ?? item;
 
-  /** The relics a player may put down now: cursed, with a clean twin (R28's rank gate comes with names, M2). */
-  const cleansable = (id: EntityId) =>
-    slots(id).flatMap((slot, i) => {
+  // ---- R28, R29: names and name-rank ----
+  const flags = ctx.use('flags');
+  const nameFlag = (item: string) => `name_${item.split(':')[1] ?? item}`;
+  /** Name-rank: how many kings' names the character has learned (R29). */
+  const nameRank = (id: EntityId) => Object.keys(flags.all(id, 'name_')).filter((f) => f !== 'name_rank').length;
+
+  /** On the first cleanse of a relic that holds a name: the flag, the rank and the whisper (R29). */
+  const learnName = (id: EntityId, item: string) => {
+    const whispers = relicInfo(inventory.item(item)?.tags)?.whispers;
+    if (whispers === undefined || flags.is(id, nameFlag(item))) return;
+    flags.set(id, nameFlag(item), 1);
+    flags.set(id, 'name_rank', nameRank(id));
+    chat.system(`As the strings leave it, the ${nameOfItem(item)} whispers a name: ${whispers}.`, [id]);
+  };
+
+  /** The relics a player can put down: cursed, with a clean twin; `needs` > 0 when their name-rank is too low (R28). */
+  const cleansable = (id: EntityId) => {
+    const rank = nameRank(id);
+    return slots(id).flatMap((slot, i) => {
       if (slot === null) return [];
       const info = relicInfo(inventory.item(slot.item)?.tags);
       if (info?.cursed !== true || inventory.item(twinOf(slot.item)) === undefined) return [];
-      return [{ slot: i, item: slot.item, name: nameOfItem(slot.item), weight: info.weight, fee: feeOf(slot.item) }];
+      return [{ slot: i, item: slot.item, name: nameOfItem(slot.item), weight: info.weight, fee: feeOf(slot.item), needs: info.rank > rank ? info.rank : 0 }];
     });
+  };
 
   const nearCleanser = (instance: MapInstance, id: EntityId) => {
     const me = posOf(instance, id);
@@ -564,6 +582,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (!nearCleanser(instance, id)) return reject('too_far');
     const offer = cleansable(id).find((o) => o.slot === slot);
     if (offer === undefined) return reject('not_cleansable');
+    if (offer.needs > 0) return reject('needs_names');
     if (offer.fee > 0 && !inventory.addCurrency(id, -offer.fee)) return reject('no_money');
     rites.set(id, {
       instance,
@@ -593,6 +612,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const xp = config.cleanseXpPerWeight * r.weight;
     if (xp > 0) stats.addXp(id, xp);
     chat.system(`The salt takes the strings from the ${nameOfItem(r.item)}. It is clean.`, [id]);
+    learnName(id, r.item);
     ctx.notify(RiteChanged, { state: 'done', item: r.item, leftMs: 0 }, [id]);
   };
 
