@@ -1,13 +1,43 @@
 {
   "npc": "barrowtakers:corvin_tallow",
-  "start": "hello",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_tallows_fancy",
+          "is": "ready"
+        }
+      ],
+      "to": "fancy_done"
+    },
+    {
+      "to": "hello"
+    }
+  ],
   "nodes": {
     "hello": {
       "text": "Cursed? Love, everything's cursed. I just pay less for the honest ones. Got something heavy for me?",
       "choices": [
-        { "text": "Show me what you'd pay.", "to": "shop" },
-        { "text": "What do you buy?", "to": "what" },
-        { "text": "Not today." }
+        {
+          "text": "Show me what you'd pay.",
+          "to": "shop"
+        },
+        {
+          "text": "What do you buy?",
+          "to": "what"
+        },
+        {
+          "text": "Anything you're after?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_tallows_fancy"
+            }
+          ],
+          "to": "fancy_offer"
+        },
+        {
+          "text": "Not today."
+        }
       ]
     },
     "what": {
@@ -16,7 +46,28 @@
     },
     "shop": {
       "text": "Don't tell me what it does. It's cheaper if I don't know.",
-      "do": [{ "openShop": "barrowtakers:shop_tallow" }]
+      "do": [
+        {
+          "openShop": "barrowtakers:shop_tallow"
+        }
+      ]
+    },
+    "fancy_offer": {
+      "text": "Since you ask. A Sea-Glass Eye, out of Brinebarrow, strings and all. I've a buyer who likes to be looked at. Don't clean it, don't tell me what it does, and I'll make it worth your while.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_tallows_fancy"
+        }
+      ]
+    },
+    "fancy_done": {
+      "text": "Ooh, it's watching me. Lovely. Sixty, and a lead pin for your trouble: you'll want it for the heavy ones.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_tallows_fancy"
+        }
+      ],
+      "next": "hello"
     }
   }
 }

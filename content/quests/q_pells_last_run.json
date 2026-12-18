@@ -1,0 +1,24 @@
+{
+  "name": "Pell's Last Run",
+  "description": "Old Pell carved his mark where he turned back in Reedbarrow, the day he lost his partner. Find it, and tell him it's still there.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_first_lift"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Find Pell's mark in Reedbarrow's flooded west gallery, below.",
+      "objectives": [
+        {
+          "custom": "reach_pell_mark",
+          "text": "Find Pell's mark"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 80,
+    "xp": 250
+  }
+}

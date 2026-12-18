@@ -1,0 +1,30 @@
+{
+  "name": "Tallow's Fancy",
+  "description": "Corvin Tallow wants a Sea-Glass Eye, still cursed, for a buyer who doesn't ask questions.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_charter"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Bring Tallow a cursed Sea-Glass Eye from Brinebarrow.",
+      "objectives": [
+        {
+          "collect": "barrowtakers:sea_glass_eye",
+          "count": 1,
+          "text": "Sea-Glass Eye (cursed)"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "currency": 60,
+    "items": [
+      {
+        "item": "barrowtakers:lead_pin",
+        "count": 1
+      }
+    ]
+  }
+}
