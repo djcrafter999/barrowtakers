@@ -147,6 +147,18 @@ each overridden module's full config.
   entity's walking time (for example a `moveSpeed` stat that movement
   reads) would cover snares, curses and mounts.
 
+### Keeping a resource through respawn
+
+- **Needed for:** R4 (Ward is not changed by death), M1.
+- **Finding (1.2.0):** combat's respawn sets every stats resource to
+  `restore` x max, Ward included; there is no per-resource choice.
+- **Workaround in the game:** the curses module keeps each player's Ward
+  on `combat:died` and sets it back on `combat:respawned`.
+- **Engine issue draft:** "combat: choose which resources respawn
+  restores". Games keep some resources through death (sanity, corruption,
+  hunger, a curse meter). A `respawn.resources` list (or a per-resource
+  `restore` map) would replace the listener pair.
+
 ### Refusing an item drop
 
 - **Needed for:** Grasping relics (R13), M3.
