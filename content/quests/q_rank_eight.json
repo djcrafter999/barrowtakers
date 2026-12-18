@@ -1,0 +1,16 @@
+{
+  "name": "The Second Rite",
+  "description": "The deeper pieces need a stronger rite. Mother Hessel will teach it to a taker who knows eight kings' names.",
+  "requires": { "quests": ["barrowtakers:q_downs_remember"] },
+  "stages": [
+    {
+      "text": "Learn eight names (name-rank 8).",
+      "objectives": [{ "flag": "name_rank", "count": 8, "text": "Names learned" }]
+    },
+    {
+      "text": "Go back to Mother Hessel.",
+      "objectives": [{ "talk": "barrowtakers:mother_hessel", "text": "Talk to Mother Hessel" }]
+    }
+  ],
+  "rewards": { "items": [{ "item": "barrowtakers:iron_nail", "count": 1 }], "xp": 400 }
+}

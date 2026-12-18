@@ -38,6 +38,41 @@
       "to": "contract_done"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_rank_eight",
+          "is": "ready"
+        }
+      ],
+      "to": "rank_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_wennas_comb",
+          "is": "ready"
+        }
+      ],
+      "to": "comb_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_who_whispers",
+          "is": "active"
+        },
+        {
+          "flag": "name_rank",
+          "min": 12
+        },
+        {
+          "flag": "heard_saelred",
+          "not": true
+        }
+      ],
+      "to": "whispers_reveal"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -133,6 +168,81 @@
             }
           ],
           "to": "contract_wait"
+        },
+        {
+          "text": "The deeper pieces want a stronger rite.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_rank_eight"
+            }
+          ],
+          "to": "rank_offer"
+        },
+        {
+          "text": "About the second rite.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_rank_eight",
+              "is": "active"
+            }
+          ],
+          "to": "rank_wait"
+        },
+        {
+          "text": "Have you heard of a shrine in Ashbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_ash_and_oath"
+            }
+          ],
+          "to": "oath_offer"
+        },
+        {
+          "text": "About the shrine.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_ash_and_oath",
+              "is": "active"
+            }
+          ],
+          "to": "oath_wait"
+        },
+        {
+          "text": "Who is calling the names?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_who_whispers"
+            }
+          ],
+          "to": "whispers_offer"
+        },
+        {
+          "text": "About the knocking.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active"
+            },
+            {
+              "flag": "heard_saelred",
+              "not": true
+            }
+          ],
+          "to": "whispers_wait"
+        },
+        {
+          "text": "About the knocking.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active"
+            },
+            {
+              "flag": "heard_saelred",
+              "min": 1
+            }
+          ],
+          "to": "whispers_told"
         },
         {
           "text": "Not today."
@@ -291,6 +401,72 @@
         }
       ],
       "next": "hello"
+    },
+    "rank_offer": {
+      "text": "They do. A Houndbarrow piece has teeth in its strings, and my salt alone won't pull them. There's a second rite, older, and I'll teach it to a taker who knows eight names. Not before: it uses the names, and it uses you.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_rank_eight"
+        }
+      ]
+    },
+    "rank_wait": {
+      "text": "Eight names. Cleanse, and listen. Then come back and I'll teach you the rest of the song."
+    },
+    "rank_done": {
+      "text": "Eight. Sit. Salt first, then the bell, then a name said backwards, the way the barrow-wives said them going in. That's the second rite. Now the heavier pieces will come off you. Take this nail; it was my teacher's.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_rank_eight"
+        }
+      ],
+      "next": "hello"
+    },
+    "oath_offer": {
+      "text": "The old takers talked about a shrine below Ashbarrow's burned hall, west of the throne, where the ash won't settle. They said a woman kept it. They said it the way you'd say a thing you'd rather not have seen. Go and look, and tell me who.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_ash_and_oath"
+        }
+      ]
+    },
+    "oath_wait": {
+      "text": "Below the burned hall, the west side. If someone's there, be polite. Be very polite."
+    },
+    "comb_done": {
+      "text": "Her comb. Give it here, gently. On the altar it goes, under the salt, where a barrow-wife's things belong. Hear that? The well's quieter. Take this rowan tooth; she'd want you to have something that bites back.",
+      "do": [
+        {
+          "take": "barrowtakers:wenna_comb"
+        },
+        {
+          "completeQuest": "barrowtakers:q_wennas_comb"
+        }
+      ],
+      "next": "hello"
+    },
+    "whispers_offer": {
+      "text": "Wenna says someone is calling. Quennell's ledger says a king went into the ground breathing. I can almost hear the shape of it. Learn twelve names, and stand in my circles while I listen, and I think I'll be able to say who.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_who_whispers"
+        }
+      ]
+    },
+    "whispers_wait": {
+      "text": "Twelve names. The knocking is louder every time. I'm nearly sure."
+    },
+    "whispers_reveal": {
+      "text": "Twelve. Listen with me. There: three knocks, from under the Long Barrow, and every name you've freed went down to it. Saelred, {player}. The king the Haskets buried alive. Each name the salt washes loose loosens his lid. We have been digging him out, one cleansing at a time. Go and tell the Reeve. Watch his face.",
+      "do": [
+        {
+          "setFlag": "heard_saelred"
+        }
+      ],
+      "next": "hello"
+    },
+    "whispers_told": {
+      "text": "Saelred. Tell the Reeve, and watch his face."
     }
   }
 }

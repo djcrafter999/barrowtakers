@@ -356,7 +356,7 @@ Ids and summaries; stages, rewards and flags in full are in
 | `barrowtakers:q_ash_and_oath` | Ash and Oath | Mother Hessel | reach `wenna_shrine` in Ashbarrow; talk to Wenna | 500 XP, `met_wenna` | M4 |
 | `barrowtakers:q_wennas_comb` | Wenna's Comb | Wenna | collect wenna_comb; talk to Hessel | rowan_tooth, 600 XP | M4 |
 | `barrowtakers:q_hasket_ledger` | The Hasket Ledger | Ilberd Quennell | collect hasket_ledger; talk to Quennell | 200 groats, 700 XP, `read_ledger` | M4 |
-| `barrowtakers:q_who_whispers` | Who Whispers Through the Curses | Mother Hessel | flag: name-rank 12; talk to Hessel; talk to the Reeve | `charter_tier` 3, 1,000 XP | M4 |
+| `barrowtakers:q_who_whispers` | Who Whispers Through the Curses | Mother Hessel | flag: name-rank 12; talk to Hessel (she names Saelred and sets `heard_saelred`); talk to the Reeve | `charter_tier` 3, 1,000 XP | M4 |
 | `barrowtakers:q_twin_kings` | Two Crowns, One Grave | Reeve Hasket | kill twin_guardian; custom: carry 2 relics out of Twinbarrow | 300 groats, 1,500 XP | M5 |
 | `barrowtakers:q_long_barrow` | The Long Barrow | Mother Hessel | reach `lid_reached`; talk to Wenna | 1,500 XP | M5 |
 | `barrowtakers:q_reeves_secret` | The Reeve's Secret | Ilberd Quennell | talk to the Reeve (choice: expose or keep silent) | expose: `ending_exposed`, gravewarden_helm; silent: `ending_silent`, 500 groats; 1,000 XP either way | M5 |

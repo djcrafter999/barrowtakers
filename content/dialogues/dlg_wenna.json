@@ -4,6 +4,15 @@
     {
       "if": [
         {
+          "quest": "barrowtakers:q_ash_and_oath",
+          "is": "ready"
+        }
+      ],
+      "to": "oath_done"
+    },
+    {
+      "if": [
+        {
           "flag": "wenna_seen",
           "not": true
         }
@@ -44,6 +53,25 @@
           "to": "comb"
         },
         {
+          "text": "I'll find your comb.",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_wennas_comb"
+            }
+          ],
+          "to": "comb_offer"
+        },
+        {
+          "text": "About your comb.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_wennas_comb",
+              "is": "active"
+            }
+          ],
+          "to": "comb_wait"
+        },
+        {
           "text": "I'll leave you to your fire."
         }
       ]
@@ -63,6 +91,29 @@
     "comb": {
       "text": "My comb. I lost it in Eadric's hearth, the night he burned his hall around his own guests. A barrow-wife does not finish a binding with her hair down. It is in his throne room still, among his grave-goods.",
       "next": "hello"
+    },
+    "oath_done": {
+      "text": "You walked through Eadric's fire to get here, {player}. It is still burning, for him. Sit, if the ash lets you. I am Wenna. I was the last of the barrow-wives: we put the kings down, and we tied them there. Your Hessel sent you. Good. Then she is listening too.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_ash_and_oath"
+        },
+        {
+          "setFlag": "wenna_seen"
+        }
+      ],
+      "next": "hello"
+    },
+    "comb_offer": {
+      "text": "Will you. It is in the cist by Eadric's throne, with his cups and his rings. Do not bring it to me: I cannot leave this fire. Take it to your Hessel's well and lay it on the altar, under the salt. That is where it can still do some good.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_wennas_comb"
+        }
+      ]
+    },
+    "comb_wait": {
+      "text": "Eadric's throne room, the cist beside his hearth. Then your Hessel's altar. He will not like you taking it."
     }
   }
 }

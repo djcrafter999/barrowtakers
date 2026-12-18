@@ -63,7 +63,7 @@ scenario('quests start only from dialogue: each has exactly one starting dialogu
     const s = story.get(id);
     // story.md may shorten a name ("Reeve Hasket" for "Reeve Osric Hasket").
     const name = npcs.npc(by[0] ?? '')?.name ?? '';
-    expect([id, (s?.giver ?? '?').split(' ').every((w) => name.split(' ').includes(w))]).toEqual([id, true]);
+    expect([id, (s?.giver ?? '?').split(' ').every((w) => name.split(/[\s,]+/).includes(w))]).toEqual([id, true]);
     expect([id, [...(quests.quest(id)?.requires?.quests ?? [])].sort()]).toEqual([id, [...(s?.requires ?? [])].sort()]);
   }
 

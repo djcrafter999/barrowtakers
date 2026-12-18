@@ -1,0 +1,16 @@
+{
+  "name": "Wenna's Comb",
+  "description": "Wenna lost her comb in Eadric's hearth. It lies among his grave-goods in the Hearth Throne room. Bring it out, and lay it on the Saltwell altar.",
+  "requires": { "quests": ["barrowtakers:q_ash_and_oath"] },
+  "stages": [
+    {
+      "text": "Find Wenna's comb in the Hearth Throne room's cist.",
+      "objectives": [{ "collect": "barrowtakers:wenna_comb", "count": 1, "text": "Wenna's comb", "take": false }]
+    },
+    {
+      "text": "Bring it to Mother Hessel, for the Saltwell altar.",
+      "objectives": [{ "talk": "barrowtakers:mother_hessel", "text": "Talk to Mother Hessel" }]
+    }
+  ],
+  "rewards": { "items": [{ "item": "barrowtakers:rowan_tooth", "count": 1 }], "xp": 600 }
+}

@@ -67,6 +67,24 @@
     {
       "if": [
         {
+          "quest": "barrowtakers:q_hound_lord",
+          "is": "ready"
+        }
+      ],
+      "to": "hound_done"
+    },
+    {
+      "if": [
+        {
+          "quest": "barrowtakers:q_who_whispers",
+          "is": "ready"
+        }
+      ],
+      "to": "whispers_done"
+    },
+    {
+      "if": [
+        {
           "quest": "barrowtakers:q_claimant_bounty",
           "is": "ready"
         }
@@ -167,6 +185,45 @@
             }
           ],
           "to": "downs_wait"
+        },
+        {
+          "text": "What about Houndbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_hound_lord"
+            }
+          ],
+          "to": "hound_offer"
+        },
+        {
+          "text": "About the Hound-Lord.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_hound_lord",
+              "is": "active"
+            }
+          ],
+          "to": "hound_wait"
+        },
+        {
+          "text": "I read what your ledger says.",
+          "if": [
+            {
+              "flag": "read_ledger",
+              "min": 1
+            },
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "active",
+              "not": true
+            },
+            {
+              "quest": "barrowtakers:q_who_whispers",
+              "is": "done",
+              "not": true
+            }
+          ],
+          "to": "ledger_line"
         },
         {
           "text": "Any bounties on Claimants?",
@@ -438,6 +495,43 @@
       "do": [
         {
           "completeQuest": "barrowtakers:q_hush_bounty"
+        }
+      ],
+      "next": "hello"
+    },
+    "hound_offer": {
+      "text": "Houndbarrow, under the north chalk. Cyneward the Hound-Lord kept his dogs closer than his sons, and they went into the ground with him. Something big minds his kennels. Kill it, bring two pieces out by the mouth, and the Hall will know the kennels can be worked.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_hound_lord"
+        }
+      ]
+    },
+    "hound_wait": {
+      "text": "The Kennel-Guardian, and two pieces out. Don't run from the hounds: they're faster than you, and they like it."
+    },
+    "hound_done": {
+      "text": "The kennels are open for business. The Hall thanks you, and takes its share. Mind your hands; the pieces from down there bite.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_hound_lord"
+        }
+      ],
+      "next": "hello"
+    },
+    "ledger_line": {
+      "text": "Did you. Every town is built on something buried, taker. Ours just keeps better books.",
+      "next": "hello"
+    },
+    "whispers_done": {
+      "text": "Hessel sent you. I know what you're going to say, so let me. He was alive. My forefathers put him in the long mound breathing, split his crown between them, and built a town on the lid. I won't deny it. I'll do better: tier three, Twinbarrow and beyond. Find both halves of that crown before anyone else does. Before he does.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_who_whispers"
+        },
+        {
+          "setFlag": "charter_tier",
+          "value": 3
         }
       ],
       "next": "hello"
