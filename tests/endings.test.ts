@@ -10,8 +10,8 @@ import type { MapInstance } from '@flagstone-engine/sim';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import { Title } from '../modules/callings/shared.ts';
-import { HESSEL, QUENNELL, REEVE, TALLOW } from '../map-scripts/marrowby.ts';
-import { finishQuest, openShopOf, sell, talkTo } from './helpers.ts';
+import { HESSEL, PELL, QUENNELL, REEVE, TALLOW } from '../map-scripts/marrowby.ts';
+import { answer, finishQuest, openShopOf, sell, talkTo } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const R = (n: string) => `barrowtakers:${n}`;
@@ -97,4 +97,27 @@ scenario('selling Quennell the 37th clean relic gives the title Keeper of the Ca
   await world.advance({ ticks: 11 });
   expect(flags.get(id, 'title_layer_of_kings')).toBe(1);
   expect(instance.entities.get(id, Title)).toEqual({ title: 'Layer of Kings' });
+});
+
+scenario('after the Laying, Pell and Quennell point a taker at Wrath runs, the catalogue and carrying newer takers; before it they do not', async (t) => {
+  const world = await t.startGame(game);
+  const flags = world.server.modules.use('flags');
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  world.server.modules.use('callings').choose(id, 'spade');
+  finishQuest(world, id, R('q_charter'));
+  const asks: [string, { x: number; y: number }, string, string[]][] = [
+    ['old_pell', PELL, "Saelred's laid. What now?", ['Wrath', 'take the new ones down']],
+    ['ilberd_quennell', QUENNELL, 'What is left for a taker now?', ['catalogue', 'Wrath runs']],
+  ];
+  for (const [npc, at, ask] of asks) expect((await greeting(world, ann, npc, at)).choices).not.toContain(ask);
+  flags.set(id, 'laid_saelred', 1);
+  for (const [npc, at, ask, says] of asks) {
+    expect((await greeting(world, ann, npc, at)).choices).toContain(ask);
+    await talkTo(world, ann, R(npc), at);
+    await answer(world, ann, ask);
+    const text = world.server.world.instanceOf(id)?.entities.get(id, OpenDialogue)?.text ?? '';
+    for (const s of says) expect([npc, text.includes(s)]).toEqual([npc, true]);
+    await ann.intent('dialogue:close', {});
+  }
 });

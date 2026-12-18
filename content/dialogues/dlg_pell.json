@@ -40,6 +40,16 @@
           "to": "run_offer"
         },
         {
+          "text": "Saelred's laid. What now?",
+          "if": [
+            {
+              "flag": "laid_saelred",
+              "min": 1
+            }
+          ],
+          "to": "after_laying"
+        },
+        {
           "text": "Just passing, Pell."
         }
       ]
@@ -72,6 +82,9 @@
         }
       ],
       "next": "hello"
+    },
+    "after_laying": {
+      "text": "Now? Now you're the old hand, and I'm the old man who told you so. The barrows don't stop waking because one king lay down. Stay in till Wrath and the kings come up with their regalia, and every laying gives up another half of that crown. And take the new ones down the Long Barrow with you: a taker can stand at a laying without knowing a single name. Somebody stood with me, once."
     }
   }
 }
