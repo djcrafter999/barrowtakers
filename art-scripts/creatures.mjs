@@ -11,10 +11,12 @@
  * live in each palette; every frame gets a one-pixel outline in OUTLINE.
  */
 import { join } from 'node:path';
-import { Canvas, mirror } from './lib/pixelkit.mjs';
+import { Canvas, mirror, scaleFor } from './lib/pixelkit.mjs';
 
 const out = process.argv[2] ?? 'data/art-out';
-const S = 16;
+const TILE = 32; // flagstone.config.ts tileSize
+const S = 16; // the grid we draw on
+const SCALE = scaleFor(TILE, S); // 2
 const OUTLINE = '#1a1416';
 
 // ---- helpers ---------------------------------------------------------------
@@ -96,7 +98,7 @@ function sheet(name, { palette, south, west, north }) {
   const lying = at(S - (S - low) , dead.slice(low)).slice(0, S);
   c.blit(ashen(frame(lying, palette), 0.85), 0, 0, S, S, 0, 4 * S);
   c.blit(ashen(frame(at(2, lying.slice(0, S - 2)).slice(1), palette, { dy: 1 }), 0.45), 0, 0, S, S, S, 4 * S);
-  c.save(join(out, `bt-${name}.png`), 2);
+  c.save(join(out, `bt-${name}.png`), SCALE);
 }
 
 // ---- rat (mound rat) -------------------------------------------------------
