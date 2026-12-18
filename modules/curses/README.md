@@ -31,6 +31,12 @@ R42-R44). It grows issue by issue; what it does now:
   character frame and pulses it while thin.
 - **R4:** death does not change Ward (combat's respawn refills every
   resource, so the module puts Ward back).
+- **R28, R29 names:** a relic's `rank<N>` tag is the name-rank its rite
+  needs; the panel lists relics above the player's rank greyed with
+  "Needs N names" and `curses:cleanse` refuses them (`needs_names`). The
+  first cleanse of a relic with a `whispers:<name>` tag sets the flag
+  `name_<relic>`, sets `name_rank` to the count of such flags and sends
+  the whisper line.
 - **R27 cleansing rite:** Hessel's dialogue runs the action
   `curses:cleansing`, which sends `curses:cleansing` `{ relics }` (each
   cursed relic in the bag with a `_clean` twin: slot, name, weight, fee)

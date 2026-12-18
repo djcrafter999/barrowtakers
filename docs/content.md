@@ -109,8 +109,10 @@ relic's description names its king. Tier and cleanse rank per
 
 ### Cursed relics
 
-Tags on every row: `relic`, `cursed`, the family, `weight<N>`, and
-`grasping` where marked. "Name" is the king's name the relic whispers
+Tags on every row: `relic`, `cursed`, the family, `weight<N>`,
+`grasping` where marked, `rank<N>` where the rank is above 0,
+`whispers:<Name>` where it holds a name, and `regalia` (or `crown` for
+crown halves) where it holds none. "Name" is the king's name the relic whispers
 when first cleansed (R29); its flag is `name_<relic>`.
 
 | Id | Name | Family | Weight | Rank | Grasping | Value | Whispered name | Source | Milestone |

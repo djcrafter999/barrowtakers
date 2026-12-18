@@ -9,7 +9,8 @@
       "relic",
       "cursed",
       "brine",
-      "weight1"
+      "weight1",
+      "whispers:Saltfather"
     ],
     "value": 40
   },
@@ -23,7 +24,8 @@
       "relic",
       "cursed",
       "leaden",
-      "weight1"
+      "weight1",
+      "whispers:Gull-Counter"
     ],
     "value": 35
   },
@@ -37,7 +39,8 @@
       "relic",
       "cursed",
       "gnawing",
-      "weight1"
+      "weight1",
+      "whispers:Hroth"
     ],
     "value": 30
   },
@@ -51,7 +54,8 @@
       "relic",
       "cursed",
       "feeble",
-      "weight1"
+      "weight1",
+      "whispers:Wavebreaker"
     ],
     "value": 45
   },
@@ -65,7 +69,8 @@
       "relic",
       "cursed",
       "wightsworn",
-      "weight1"
+      "weight1",
+      "whispers:First of the Shore"
     ],
     "value": 50
   },
@@ -80,7 +85,9 @@
       "cursed",
       "brine",
       "weight3",
-      "grasping"
+      "rank18",
+      "grasping",
+      "regalia"
     ],
     "value": 400
   },
@@ -172,7 +179,8 @@
       "relic",
       "cursed",
       "whispering",
-      "weight1"
+      "weight1",
+      "whispers:Aelf"
     ],
     "value": 45
   },

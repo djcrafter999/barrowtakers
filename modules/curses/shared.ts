@@ -43,7 +43,17 @@ export const WardChanged = defineEvent({
 export const CleansingOffer = defineEvent({
   name: 'curses:cleansing',
   schema: z.strictObject({
-    relics: z.array(z.strictObject({ slot: z.number(), item: z.string(), name: z.string(), weight: z.number(), fee: z.number() })),
+    relics: z.array(
+      z.strictObject({
+        slot: z.number(),
+        item: z.string(),
+        name: z.string(),
+        weight: z.number(),
+        fee: z.number(),
+        /** R28: the name-rank it needs, when the player's is lower (0: they may cleanse it). */
+        needs: z.number(),
+      }),
+    ),
   }),
   broadcast: false,
 });
@@ -69,7 +79,7 @@ export const CleanseIntent = defineIntent({
 export const cursesModule = defineModule({
   id: 'curses',
   version: '0.1.0',
-  dependsOn: ['stats', 'combat', 'inventory', 'skills', 'npc', 'chat', 'dialogue'],
+  dependsOn: ['stats', 'combat', 'inventory', 'skills', 'npc', 'chat', 'dialogue', 'flags'],
   optionalDependsOn: ['shops', 'quests'],
   configSchema: CursesConfigSchema,
   intents: { CleanseIntent },
