@@ -2,7 +2,7 @@ import type {} from '@flagstone-engine/quests/shared';
 import { ItemSold } from '@flagstone-engine/shops/shared';
 import { TradeCompleted } from '@flagstone-engine/trade/shared';
 import { CombatState, Died, Respawned } from '@flagstone-engine/combat/shared';
-import { Bag, EquipmentChanged, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
+import { Bag, EquipmentChanged, GroundItem, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import { type EntityId, tileProperties } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
@@ -159,6 +159,42 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
         for (const id of instance.entities.with(PlayerControlled)) {
           const stacks = stacksOf(id, curseStatus('gnawing'));
           if (stacks > 0 && !combat.isDead(id)) combat.damage(null, id, stacks);
+        }
+      },
+    }),
+  );
+
+  // ---- R13: Grasping relics crawl back ----
+  // The engine cannot refuse one item's drop (engine-notes.md, Engine gaps), so a dropped grasping relic
+  // is taken off the ground and given back in the same tick. Trade, cleansing and the Claim take it with
+  // inventory.take and leave nothing on the ground, and R38's death drop is owned, so neither crawls back.
+  const grasped: { instance: MapInstance; entity: EntityId; item: string; count: number }[] = [];
+  ctx.on(ItemRemoved, (instance, { entity, item, count }) => {
+    const id = entity as EntityId;
+    if (relicInfo(inventory.item(item)?.tags)?.grasping !== true || !isPlayer(id) || combat.isDead(id)) return;
+    grasped.push({ instance, entity: id, item, count });
+  });
+  ctx.system(
+    defineSystem({
+      id: 'curses:grasping',
+      run: (instance: MapInstance) => {
+        if (grasped.length === 0) return;
+        for (const g of grasped.filter((x) => x.instance === instance)) {
+          grasped.splice(grasped.indexOf(g), 1);
+          const at = instance.entities.get(g.entity, Position);
+          if (at === undefined) continue;
+          let back = 0;
+          for (const e of instance.entities.with(GroundItem)) {
+            const ground = instance.entities.get(e, GroundItem);
+            const p = instance.entities.get(e, Position);
+            if (ground?.item !== g.item || ground.owners.length > 0 || p === undefined) continue;
+            if (p.x !== at.x || p.y !== at.y || p.floor !== at.floor || back >= g.count) continue;
+            back += ground.count;
+            instance.entities.destroy(e);
+          }
+          if (back === 0) continue;
+          inventory.give(g.entity, g.item, back);
+          chat.system(`The ${nameOfItem(g.item)} crawls back into your pack.`, [g.entity]);
         }
       },
     }),

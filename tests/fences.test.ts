@@ -8,37 +8,11 @@ import type { Bot } from '@flagstone-engine/bots';
 import { scenario } from '@flagstone-engine/testkit';
 import type { TestWorld } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
+import { openShopOf, sell } from './helpers.ts';
 import { QUENNELL, TALLOW } from '../map-scripts/marrowby.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
 const R = (n: string) => `barrowtakers:${n}`;
-
-/** Walks up to a townsperson, talks, and takes the first answer (which opens their shop). */
-async function openShopOf(world: TestWorld, bot: Bot, npcId: string, at: { x: number; y: number }) {
-  const id = bot.self().id as EntityId;
-  const instance = world.server.world.instanceOf(id);
-  if (instance === undefined) throw new Error('bot is nowhere');
-  const npc = world.server.modules.use('npc');
-  const keeper = npc.list(instance).find((e) => npc.npcOf(e) === npcId);
-  if (keeper === undefined) throw new Error(`${npcId} is not in Marrowby`);
-  world.command(`teleport ${bot.self().name} ${at.x} ${at.y + 1}`);
-  await world.advance({ ticks: 2 });
-  expect((await bot.intent('dialogue:talk', { entity: keeper })).ok).toBe(true);
-  expect((await bot.intent('dialogue:choose', { choice: 0 })).ok).toBe(true);
-  await world.advance({ ticks: 1 });
-}
-
-/** Sells one of an item from the open shop as the player would: the groats it paid, or the refusal. */
-async function sell(world: TestWorld, bot: Bot, item: string) {
-  const id = bot.self().id as EntityId;
-  const inventory = world.server.modules.use('inventory');
-  const instance = world.server.world.instanceOf(id);
-  const slot = instance?.entities.get(id, Bag)?.slots.findIndex((s) => s?.item === item) ?? -1;
-  if (slot < 0) throw new Error(`no ${item} in the bag`);
-  const before = inventory.currency(id);
-  const r = await bot.intent('shops:sell', { slot });
-  return r.ok ? { paid: inventory.currency(id) - before } : { refused: true, kept: inventory.count(id, item) };
-}
 
 scenario('Tallow buys cursed relics at 35% and refuses clean ones; Quennell buys clean ones at full value and refuses cursed ones (R24, R25)', async (t) => {
   const world = await t.startGame(game);
