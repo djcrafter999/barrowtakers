@@ -1,0 +1,46 @@
+{
+  "npc": "barrowtakers:mother_hessel",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "Something to put down, {player}? Salt, bell, and patience. You've brought one of the three. Pay me for the other two.",
+      "choices": [
+        {
+          "text": "I have something to put down.",
+          "to": "cleanse"
+        },
+        {
+          "text": "I need tonics.",
+          "to": "tonics"
+        },
+        {
+          "text": "How does the rite go?",
+          "to": "how"
+        },
+        {
+          "text": "Not today."
+        }
+      ]
+    },
+    "how": {
+      "text": "Pick the piece and pay me two parts in five of what it's worth. Then step onto a circle, any free one, within the minute, and stand. Ten breaths for each weight it has on you. Step off, die on me, or let go of it, and you get your money back and your strings too.",
+      "next": "hello"
+    },
+    "cleanse": {
+      "text": "Show me. Slowly.",
+      "do": [
+        {
+          "run": "curses:cleansing"
+        }
+      ]
+    },
+    "tonics": {
+      "text": "Salt and something worse. It helps.",
+      "do": [
+        {
+          "openShop": "barrowtakers:shop_hessel"
+        }
+      ]
+    }
+  }
+}

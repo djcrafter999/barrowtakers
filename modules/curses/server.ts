@@ -3,11 +3,12 @@ import { Bag, EquipmentChanged, ItemAdded, ItemRemoved } from '@flagstone-engine
 import type {} from '@flagstone-engine/npc/shared';
 import { type EntityId, tileProperties } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
-import { defineSystem, type MapInstance, Movement, PlayerControlled, Position } from '@flagstone-engine/sim';
+import { defineSystem, type MapInstance, Movement, OK, PlayerControlled, Position, reject } from '@flagstone-engine/sim';
+import type {} from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { curseStatus, FAMILIES, type Family, relicInfo } from './relics.ts';
-import { type CursesApi, cursesModule, WardChanged } from './shared.ts';
+import { CleanseIntent, CleansingOffer, type CursesApi, cursesModule, RiteChanged, WardChanged } from './shared.ts';
 
 const none = (): Record<Family, number> => Object.fromEntries(FAMILIES.map((f) => [f, 0])) as Record<Family, number>;
 
@@ -256,5 +257,176 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   });
   ctx.onPlayerLeave((_instance, entity) => wardAtDeath.delete(entity));
 
-  return { config, carried, weight, evaluate: (id) => evaluate(id) };
+  // ---- R27, R30: the cleansing rite ----
+
+  type Spot = { x: number; y: number; floor: number };
+  interface Rite {
+    instance: MapInstance;
+    item: string;
+    slot: number;
+    fee: number;
+    weight: number;
+    /** Tick by which a circle must be reached. */
+    reachBy: number;
+    circle: Spot | null;
+    /** Tick the player stepped onto the circle. */
+    since: number;
+  }
+  const rites = new Map<EntityId, Rite>();
+  const dialogue = ctx.use('dialogue');
+
+  const posOf = (instance: MapInstance, id: EntityId): Spot | undefined => {
+    const p = instance.entities.get(id, Position);
+    return p === undefined ? undefined : { x: p.x, y: p.y, floor: p.floor ?? 0 };
+  };
+  const onCircle = (instance: MapInstance, at: Spot): boolean =>
+    instance.map.meta.layers.some((layer) => {
+      const gid = instance.tileAt(at.x, at.y, at.floor, layer.id);
+      return gid !== 0 && tileProperties(world.project, instance.map, gid).tags.includes('saltwell_circle');
+    });
+  const same = (a: Spot | null, b: Spot | null) => a !== null && b !== null && a.x === b.x && a.y === b.y && a.floor === b.floor;
+  const slots = (id: EntityId) => world.instanceOf(id)?.entities.get(id, Bag)?.slots ?? [];
+  const twinOf = (item: string) => `${item}_clean`;
+  const feeOf = (item: string) => Math.floor((inventory.item(item)?.value ?? 0) * config.cleanseFee);
+  const ms = (instance: MapInstance, ticks: number) => Math.max(0, Math.round((ticks * 1000) / world.tickRate));
+  const nameOfItem = (item: string) => inventory.item(item)?.name ?? item;
+
+  /** The relics a player may put down now: cursed, with a clean twin (R28's rank gate comes with names, M2). */
+  const cleansable = (id: EntityId) =>
+    slots(id).flatMap((slot, i) => {
+      if (slot === null) return [];
+      const info = relicInfo(inventory.item(slot.item)?.tags);
+      if (info?.cursed !== true || inventory.item(twinOf(slot.item)) === undefined) return [];
+      return [{ slot: i, item: slot.item, name: nameOfItem(slot.item), weight: info.weight, fee: feeOf(slot.item) }];
+    });
+
+  const nearCleanser = (instance: MapInstance, id: EntityId) => {
+    const me = posOf(instance, id);
+    if (me === undefined) return false;
+    return npc.list(instance).some((e) => {
+      if (npc.npcOf(e) !== config.cleanser) return false;
+      const p = posOf(instance, e);
+      return p !== undefined && p.floor === me.floor && Math.max(Math.abs(p.x - me.x), Math.abs(p.y - me.y)) <= config.cleanserRange;
+    });
+  };
+
+  // Hessel's dialogue runs this to open the panel.
+  dialogue.action('curses:cleansing', ({ player }) => {
+    ctx.notify(CleansingOffer, { relics: cleansable(player) }, [player]);
+  });
+
+  ctx.command({
+    name: 'curses:cleansing',
+    role: 'admin',
+    usage: '<player>',
+    description: "Opens Hessel's cleansing panel for a player, wherever they stand.",
+    run: ([who = '']) => {
+      const p = ctx.findPlayer(who);
+      if (p === undefined) return { ok: false, output: `No playing character named '${who}'.` };
+      const relics = cleansable(p.entity);
+      ctx.notify(CleansingOffer, { relics }, [p.entity]);
+      return { ok: true, output: `Offered ${relics.length} relics.` };
+    },
+  });
+
+  const endRite = (id: EntityId, why: string | null) => {
+    const r = rites.get(id);
+    if (r === undefined) return;
+    rites.delete(id);
+    if (why === null) return;
+    inventory.addCurrency(id, r.fee);
+    chat.system(`The rite is broken: ${why}. Mother Hessel returns your ${r.fee} groats.`, [id]);
+    ctx.notify(RiteChanged, { state: 'cancelled', item: r.item, leftMs: 0 }, [id]);
+  };
+
+  ctx.intent(CleanseIntent, (instance, id, { slot }) => {
+    if (rites.has(id)) return reject('rite_in_progress');
+    if (!nearCleanser(instance, id)) return reject('too_far');
+    const offer = cleansable(id).find((o) => o.slot === slot);
+    if (offer === undefined) return reject('not_cleansable');
+    if (offer.fee > 0 && !inventory.addCurrency(id, -offer.fee)) return reject('no_money');
+    rites.set(id, {
+      instance,
+      item: offer.item,
+      slot,
+      fee: offer.fee,
+      weight: offer.weight,
+      reachBy: instance.tick + instance.ticksFor(config.riteReachMs),
+      circle: null,
+      since: 0,
+    });
+    chat.system(`You pay ${offer.fee} groats. Step onto a free circle within ${Math.round(config.riteReachMs / 1000)} seconds with the ${offer.name}.`, [id]);
+    ctx.notify(RiteChanged, { state: 'reach', item: offer.item, leftMs: config.riteReachMs }, [id]);
+    return OK;
+  });
+
+  /** Swaps the cursed relic for its clean twin, in the same bag slot when it can (R27), and pays the XP (R30). */
+  const finish = (id: EntityId, r: Rite) => {
+    rites.delete(id);
+    if (!inventory.take(id, r.item, 1)) return;
+    inventory.give(id, twinOf(r.item), 1);
+    const now = slots(id);
+    const at = now.findIndex((s) => s?.item === twinOf(r.item));
+    if (at >= 0 && at !== r.slot && now[r.slot] === null)
+      world.intents.handle(r.instance, { entity: id, seq: 0, name: 'inventory:move', data: { from: { bag: at }, to: { bag: r.slot } } });
+    const xp = config.cleanseXpPerWeight * r.weight;
+    if (xp > 0) stats.addXp(id, xp);
+    chat.system(`The salt takes the strings from the ${nameOfItem(r.item)}. It is clean.`, [id]);
+    ctx.notify(RiteChanged, { state: 'done', item: r.item, leftMs: 0 }, [id]);
+  };
+
+  ctx.system(
+    defineSystem({
+      id: 'curses:rite',
+      run: (instance: MapInstance) => {
+        for (const [id, r] of [...rites]) {
+          if (r.instance !== instance) continue;
+          // The relic must still be in the bag; follow it if it moved slots.
+          const bag = slots(id);
+          if (bag[r.slot]?.item !== r.item) {
+            const moved = bag.findIndex((s) => s?.item === r.item);
+            if (moved < 0) {
+              endRite(id, 'the relic left your bag');
+              continue;
+            }
+            r.slot = moved;
+          }
+          const at = posOf(instance, id);
+          if (at === undefined) continue;
+          if (r.circle === null) {
+            const taken = [...rites.values()].some((o) => o !== r && o.instance === instance && same(o.circle, at));
+            if (onCircle(instance, at) && !taken) {
+              r.circle = at;
+              r.since = instance.tick;
+              const need = config.riteMsPerWeight * r.weight;
+              chat.system(`Mother Hessel rings the bell. Stand still for ${Math.round(need / 1000)} seconds.`, [id]);
+              ctx.notify(RiteChanged, { state: 'stand', item: r.item, leftMs: need }, [id]);
+            } else if (instance.tick >= r.reachBy) endRite(id, 'you did not reach a circle in time');
+            continue;
+          }
+          if (!same(r.circle, at)) {
+            endRite(id, 'you stepped off the circle');
+            continue;
+          }
+          const need = instance.ticksFor(config.riteMsPerWeight * r.weight);
+          if (instance.tick - r.since >= need) finish(id, r);
+          else if ((instance.tick - r.since) % instance.ticksFor(1000) === 0)
+            ctx.notify(RiteChanged, { state: 'stand', item: r.item, leftMs: ms(instance, need - (instance.tick - r.since)) }, [id]);
+        }
+      },
+    }),
+  );
+  ctx.on(Died, (_instance, { entity }) => endRite(entity as EntityId, 'you died'));
+  ctx.onPlayerLeave((_instance, id) => endRite(id, 'you left'));
+
+  return {
+    config,
+    carried,
+    weight,
+    evaluate: (id) => evaluate(id),
+    rite: (id) => {
+      const r = rites.get(id);
+      return r === undefined ? undefined : { item: r.item, slot: r.slot, fee: r.fee, circle: r.circle };
+    },
+  };
 });

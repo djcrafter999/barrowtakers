@@ -27,9 +27,23 @@ R42-R44). It grows issue by issue; what it does now:
   character frame and pulses it while thin.
 - **R4:** death does not change Ward (combat's respawn refills every
   resource, so the module puts Ward back).
+- **R27 cleansing rite:** Hessel's dialogue runs the action
+  `curses:cleansing`, which sends `curses:cleansing` `{ relics }` (each
+  cursed relic in the bag with a `_clean` twin: slot, name, weight, fee)
+  and opens the panel. Choosing one sends the intent `curses:cleanse
+  { slot }` (refused: `rite_in_progress`, `too_far` from the cleanser,
+  `not_cleansable`, `no_money`). The fee is paid, then the player has
+  60 s to step onto a free `saltwell_circle` tile and stands there 10 s
+  per weight. Stepping off, dying, leaving, the relic leaving the bag or
+  the time running out cancel with a full refund. When done, the relic
+  becomes its clean twin in the same slot. `curses:rite` `{ state, item,
+  leftMs }` drives the Rite line under the Ward bar.
+- **R30:** a finished rite gives 15 XP per weight point.
+- R28 (rank gate) and R29 (names) come with M2.
+- Admin: `curses:cleansing <player>` opens the panel anywhere (captures).
 
 `ctx.use('curses')`: `carried(entity)` (relics per family), `weight(entity)`,
-`evaluate(entity)`.
+`evaluate(entity)`, `rite(entity)` (the rite in progress).
 
 ## Config
 
@@ -44,3 +58,9 @@ R42-R44). It grows issue by issue; what it does now:
 | `wardThin` | 30 | The warning line. |
 | `wightswornRadius` | 8 | Reach of Wightsworn's pull. |
 | `wightswornEveryMs` | 500 | How often it pulls. |
+| `cleanser` | `barrowtakers:mother_hessel` | Who offers the rite. |
+| `cleanserRange` | 3 | How close to her a rite can be paid for. |
+| `cleanseFee` | 0.4 | Fee as a share of the relic's value. |
+| `riteReachMs` | 60000 | Time to reach a circle. |
+| `riteMsPerWeight` | 10000 | Time on the circle per weight. |
+| `cleanseXpPerWeight` | 15 | XP per weight (R30). |

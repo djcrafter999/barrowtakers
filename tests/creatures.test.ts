@@ -27,7 +27,7 @@ scenario('a brine-wight aggroes at 5 tiles, casts Grasp, and its killer gets 18 
   if (wight === null) throw new Error('no room for the wight');
   await world.advance({ seconds: 2 });
   expect(npc.state(wight)).not.toBe('chase');
-  expect(await ann.moveTo(24, 35)).toEqual({ ok: true });
+  world.command('teleport ann 24 35 0'); // a step closer (a walk can be cut short by a crab)
   await ann.waitFor(() => npc.state(wight) === 'chase', { what: 'the wight to aggro', timeoutTicks: 40 });
   expect(instance.entities.get(wight, Target)?.entity).toBe(me);
   await ann.waitFor(() => skills.statuses(me).some((s) => s.id === 'barrowtakers:chilled'), {
