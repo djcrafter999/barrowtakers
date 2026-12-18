@@ -689,6 +689,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (ctx.has('quests')) {
       const quests = ctx.use('quests');
       quests.progress(id, 'custom', 'cleansed');
+      // Per relic too, for quests that want one piece cleansed by the taker's own rite (q_crown_whole).
+      quests.progress(id, 'custom', `cleansed_${r.item.split(':')[1] ?? r.item}`);
       // The Cleansing Contract: a relic of a commissioned family (R26). Its reward goes by the lowest tier counted.
       const info = relicInfo(inventory.item(r.item)?.tags);
       if (commissioned(info?.family)) {

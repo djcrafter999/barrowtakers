@@ -101,6 +101,15 @@
       "to": "bounty_risen_done"
     },
     {
+      "if": [
+        {
+          "quest": "barrowtakers:q_twin_kings",
+          "is": "ready"
+        }
+      ],
+      "to": "twins_done"
+    },
+    {
       "to": "hello"
     }
   ],
@@ -276,6 +285,39 @@
             }
           ],
           "to": "bounty_risen_wait"
+        },
+        {
+          "text": "What about Twinbarrow?",
+          "if": [
+            {
+              "canStart": "barrowtakers:q_twin_kings"
+            }
+          ],
+          "to": "twins_offer"
+        },
+        {
+          "text": "About the Twin Kings.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_twin_kings",
+              "is": "active"
+            }
+          ],
+          "to": "twins_wait"
+        },
+        {
+          "text": "About your family's ledger.",
+          "if": [
+            {
+              "quest": "barrowtakers:q_reeves_secret",
+              "is": "active"
+            },
+            {
+              "flag": "ending_chosen",
+              "not": true
+            }
+          ],
+          "to": "secret"
         },
         {
           "text": "Good day, Reeve."
@@ -535,6 +577,69 @@
         }
       ],
       "next": "hello"
+    },
+    "twins_offer": {
+      "text": "Twinbarrow, on the west Downs where the road forks. Osred and Oswy: two kings, one throne, one grave, and they never could agree which of them was in charge. Everything in it comes in pairs, taker, including the trouble. Kill whatever guards the parting of the ways, and bring me two pieces out by the mouth.",
+      "do": [
+        {
+          "startQuest": "barrowtakers:q_twin_kings"
+        }
+      ]
+    },
+    "twins_wait": {
+      "text": "The Twin Guardian, then two pieces out. When you see one of something in there, look for the other."
+    },
+    "twins_done": {
+      "text": "Twinbarrow's open. The Hall thanks you, and takes its share. Grandfathers to the one under the Lid, they say. I'd rather not know whose grandfathers.",
+      "do": [
+        {
+          "completeQuest": "barrowtakers:q_twin_kings"
+        }
+      ]
+    },
+    "secret": {
+      "text": "Quennell sent you. Of course he did. Yes, my forefathers buried a living king and built this town on his plate. What do you want, {player}? The Cross to know it? Or a purse, and the Hall's gratitude, and a quiet life for all of us?",
+      "choices": [
+        {
+          "text": "The town should know. Tell them at the Cross.",
+          "to": "secret_expose"
+        },
+        {
+          "text": "Keep your secret. I'll take the purse.",
+          "to": "secret_silent"
+        },
+        {
+          "text": "Let me think."
+        }
+      ]
+    },
+    "secret_expose": {
+      "text": "Then I'll say it myself, at the Cross, before Quennell can. The Hall keeps a reeve; it doesn't need to keep a Hasket. Mother Hessel can hold the charter until the town picks someone with cleaner hands. Here: the helm my grandfather took off a gravewarden. It was never ours.",
+      "do": [
+        {
+          "setFlag": "ending_exposed"
+        },
+        {
+          "setFlag": "ending_chosen"
+        },
+        {
+          "give": "barrowtakers:gravewarden_helm"
+        }
+      ]
+    },
+    "secret_silent": {
+      "text": "Five hundred groats, and the ledger stays in Quennell's head where it belongs. You're a practical taker. Marrowby runs on practical people.",
+      "do": [
+        {
+          "setFlag": "ending_silent"
+        },
+        {
+          "setFlag": "ending_chosen"
+        },
+        {
+          "currency": 500
+        }
+      ]
     }
   }
 }

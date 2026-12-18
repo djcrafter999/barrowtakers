@@ -1,0 +1,33 @@
+{
+  "name": "The Laying",
+  "description": "Saelred was never dead, so he cannot be killed. Wake the Long Barrow until he comes up, beat him down until he kneels at the Lid, and be there when someone speaks all five of his names.",
+  "requires": {
+    "quests": [
+      "barrowtakers:q_long_barrow"
+    ]
+  },
+  "stages": [
+    {
+      "text": "Be in the Long Barrow when Saelred is laid.",
+      "objectives": [
+        {
+          "custom": "laid_saelred",
+          "count": 1,
+          "text": "Saelred laid"
+        }
+      ]
+    },
+    {
+      "text": "Tell Wenna.",
+      "objectives": [
+        {
+          "talk": "barrowtakers:wenna",
+          "text": "Talk to Wenna"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "xp": 3000
+  }
+}

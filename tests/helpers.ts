@@ -198,7 +198,7 @@ export function finishQuest(world: TestWorld, id: EntityId, quest: string): void
   if (def === undefined) throw new Error(`no quest ${quest}`);
   for (const q of def.requires?.quests ?? []) finishQuest(world, id, q);
   const flags = world.server.modules.use('flags');
-  for (const [flag, min] of Object.entries(def.requires?.flags ?? {})) if (flags.get(id, flag) < Number(min)) flags.set(id, flag, Number(min));
+  for (const flag of def.requires?.flags ?? []) if (flags.get(id, flag) < 1) flags.set(id, flag, 1);
   const stats = world.server.modules.use('stats');
   while (stats.level(id) < (def.requires?.level ?? 1)) stats.addXp(id, stats.xpToNext(stats.level(id)));
   if (quests.state(id, quest) !== 'active') {
