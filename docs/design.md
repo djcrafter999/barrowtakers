@@ -580,10 +580,19 @@ overrides), lighting and weather (not added). Game-local modules:
   name and its colour; **curse icons** come from the engine's status
   icons, one per family with its stack count.
 - **Cleansing panel**, opened from Hessel's dialogue: each cursed relic
-  in the bag with fee, time, rank needed, and a Begin button; then a
+  in the bag with its family icon, fee, time and rank needed (chosen by
+  clicking the row); then a
   countdown while the rite runs.
-- **Item tooltips** for relics show family icon, one-line effect,
-  weight, king, cleanse rank and value.
+- **Item tooltips** for relics show family icon, one-line effect (in
+  the family colour), the relic's own lines, king, weight, cleanse rank
+  and value; a cleansed relic shows the name it whispered instead of an
+  effect. The card is built from the item's tags and description
+  (`relicCard` in `modules/curses/relics.ts`), so relic text keeps the
+  form "From the barrow of <king>. <Family>: <effect>. Weight <n>."
+- **Look:** every window is dark parchment in an iron frame with rivets
+  at the corners, a small-caps iron title bar, bone text, salt-white
+  highlights and gold for prices; slots are iron-rimmed. The theme is
+  one stylesheet in `modules/curses/theme.ts`.
 - Commands: `/hawk <slot> <price>`, `/commissions` (prints today's two
   families and time left). Until the engine lets a module register a
   short command name, players type `/curses:hawk` and

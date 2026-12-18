@@ -140,3 +140,7 @@ change and going quiet when the player leaves or Saelred is laid; the
 server plays `music_laying` once when he is. The CC-BY tracks the plan
 named (Kevin MacLeod, Alexander Nakarada) and a recorded choir can
 replace these under the same file names.
+
+The UI theme (M6, #81) is CSS only, no art: `modules/curses/theme.ts`
+draws the parchment gradient, iron border and corner rivets, and the
+relic tooltip reuses the curse family icons from `bt-icons`.
