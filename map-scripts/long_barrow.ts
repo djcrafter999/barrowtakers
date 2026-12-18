@@ -23,7 +23,7 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * Rebuild: rm -r content/maps/long_barrow && npx flagstone map script map-scripts/long_barrow.ts
  */
 
-const T = (i: number) => `bt-tiles/${i}`;
+const T = (i: number) => `bt-tiles-long/${i}`;
 const WALL = T(8);
 const FLOOR = T(9);
 const GRAVE = T(10);
@@ -80,7 +80,7 @@ export default (b: MapBuilder): string => {
     width: 32,
     height: 96,
     floors: [0, -1, -2],
-    tilesets: ['barrowtakers:bt-tiles'],
+    tilesets: ['barrowtakers:bt-tiles-long'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   for (const f of [0, -1, -2]) m.fill(WALL, { floor: f });
@@ -179,6 +179,7 @@ export default (b: MapBuilder): string => {
         lid: LID_SPOT,
         entry: ENTRY,
         wight: 'barrowtakers:unburied_courtier',
+        earthfallTile: 'barrowtakers:bt-tiles-long/11',
         earthfall: EARTHFALL,
       },
     },

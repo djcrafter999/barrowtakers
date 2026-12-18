@@ -530,6 +530,14 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 Renders of the built maps are in `docs/maps/` (refreshed when a map
 changes); the map scripts in `map-scripts/` build them.
 
+Town and the Downs use the tileset `bt-tiles`; each barrow uses its own
+copy with the same 32 tiles in the same order and its accent on the
+barrow tiles (`bt-tiles-brine`, `-reed`, `-hound`, `-ash`, `-twin`,
+`-long`), so a map script draws every barrow with the same tile numbers.
+A barrow names its earthfall tile in its own tileset (`earthfallTile`).
+`tools/build-tiles.py` builds all seven sheets from the M6 art packs
+(LPC and Dungeon Crawl tiles, recoloured; see `CREDITS.md`).
+
 Every barrow has the same grammar so players learn it once: the mouth
 and an entry hall on floor 0, side vaults behind seal-stones, graves in
 every room (where wights rise), cists with relics, stairs down, a

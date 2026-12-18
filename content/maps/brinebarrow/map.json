@@ -2,7 +2,7 @@
   "width": 48,
   "height": 40,
   "floors": [0, -1],
-  "tilesets": ["barrowtakers:bt-tiles"],
+  "tilesets": ["barrowtakers:bt-tiles-brine"],
   "layers": [
     {
       "id": "ground",
@@ -31,6 +31,7 @@
         "floor": 0
       },
       "wight": "barrowtakers:brine_wight",
+      "earthfallTile": "barrowtakers:bt-tiles-brine/11",
       "earthfall": [
         {
           "x": 23,

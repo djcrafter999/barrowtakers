@@ -1,5 +1,24 @@
 # Tools
 
+- `build-tiles.py` builds the real tilesets (M6, #75) from two packs in
+  `art-source/` (git-ignored, see `CREDITS.md` for licenses):
+  `art-source/lpc-base/` (the `sprites/` folder of
+  https://github.com/stefanbeller/lpc, the LPC base assets) and
+  `art-source/dcss/` (`releases/Ancient/Oct-5-2010` of
+  https://github.com/crawl/tiles, the CC0 Dungeon Crawl 32x32 tiles).
+  It keeps the 32 slots of the placeholder sheet below, so maps are not
+  repainted, and writes one accent copy per barrow:
+
+  ```
+  python3 tools/build-tiles.py
+  npx flagstone art tileset art-source/bt-tiles.png --name bt-tiles --force
+  git checkout content/tilesets/bt-tiles.tileset.json   # keep the tags below
+  for a in brine reed hound ash twin long; do
+    npx flagstone art tileset art-source/bt-tiles-$a.png --name bt-tiles-$a --force
+    sed "s/bt-tiles.png/bt-tiles-$a.png/" content/tilesets/bt-tiles.tileset.json > content/tilesets/bt-tiles-$a.tileset.json
+  done
+  ```
+
 - `make-placeholder-art.py` draws the game's own placeholder tiles
   (`art-source/bt-tiles.png`) until M6 brings real art. Rebuild and import:
 

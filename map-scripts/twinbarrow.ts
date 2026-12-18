@@ -24,7 +24,7 @@ import type { MapBuilder, MapEditor } from '@flagstone-engine/schema';
  * Rebuild: rm -r content/maps/twinbarrow && npx flagstone map script map-scripts/twinbarrow.ts
  */
 
-const T = (i: number) => `bt-tiles/${i}`;
+const T = (i: number) => `bt-tiles-twin/${i}`;
 const WALL = T(8);
 const FLOOR = T(9);
 const GRAVE = T(10);
@@ -72,7 +72,7 @@ export default (b: MapBuilder): string => {
     width: 64,
     height: 48,
     floors: [0, -1],
-    tilesets: ['barrowtakers:bt-tiles'],
+    tilesets: ['barrowtakers:bt-tiles-twin'],
     layers: [{ id: 'ground', pass: 'ground' }],
   });
   m.fill(WALL, { floor: 0 }).fill(WALL, { floor: -1 });
@@ -170,6 +170,7 @@ export default (b: MapBuilder): string => {
         twin: { king: 'barrowtakers:oswy_risen', throneSpot: OSWY_THRONE },
         entry: ENTRY,
         wight: 'barrowtakers:mirror_wight',
+        earthfallTile: 'barrowtakers:bt-tiles-twin/11',
         earthfall: EARTHFALL,
       },
     },
