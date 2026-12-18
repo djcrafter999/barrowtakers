@@ -134,6 +134,16 @@
           "to": "crown_wait"
         },
         {
+          "text": "What is left for a taker now?",
+          "if": [
+            {
+              "flag": "laid_saelred",
+              "min": 1
+            }
+          ],
+          "to": "after_laying"
+        },
+        {
           "text": "Not today."
         }
       ]
@@ -557,6 +567,9 @@
           "completeQuest": "barrowtakers:q_crown_whole"
         }
       ]
+    },
+    "after_laying": {
+      "text": "The catalogue, first: thirty-seven clean pieces, and a page that is not finished until every one is in a case. Then the halves. Every laying gives up one, and only a taker of twenty-eight names can have one cleansed, so my patrons pay what I ask. Wrath runs, taker. The kings come up wearing their best, and somebody has to bring it out."
     }
   }
 }
