@@ -1,7 +1,9 @@
 import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/particles/shared';
 import { InstanceClosed, InstanceOpened } from '@flagstone-engine/instances/shared';
-import { ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
+import { Died } from '@flagstone-engine/combat/shared';
+import { Bag, ItemRemoved, PickedUp } from '@flagstone-engine/inventory/shared';
+import type {} from '@flagstone-engine/parties/shared';
 import { NpcKilled } from '@flagstone-engine/npc/shared';
 import { type EntityId, firstGids } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
@@ -241,6 +243,24 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     if (again > 0) write(instance, { ...s, dropped: { ...s.dropped, [item]: (s.dropped[item] ?? 0) - again } });
     const fresh = count - again;
     if (fresh > 0) change(instance, config.wakePerRelic * fresh);
+  });
+
+  // ---- R38: a taker who dies in a barrow drops every relic on the death tile ----
+  ctx.on(Died, (instance, { entity, x, y, floor }) => {
+    const id = entity as EntityId;
+    if (barrowOf(instance) === undefined || !instance.entities.has(id, PlayerControlled)) return;
+    const party = ctx.use('parties').members(id);
+    const owners = ctx
+      .players()
+      .filter((p) => party.includes(p.entity))
+      .map((p) => p.name);
+    const relics = new Map<string, number>();
+    for (const slot of instance.entities.get(id, Bag)?.slots ?? [])
+      if (slot !== null && isRelic(slot.item)) relics.set(slot.item, (relics.get(slot.item) ?? 0) + slot.count);
+    for (const [item, count] of relics) {
+      if (!inventory.take(id, item, count)) continue;
+      for (let i = 0; i < count; i++) inventory.spawnGround(instance, { x, y, floor }, item, 1, owners);
+    }
   });
 
   // The Wake bar: tell a player what they walked into (or that they left).

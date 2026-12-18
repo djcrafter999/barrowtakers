@@ -75,7 +75,7 @@ export const StageRisen = defineEvent({
 export const barrowsModule = defineModule({
   id: 'barrows',
   version: '0.1.0',
-  dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat'],
+  dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat', 'parties'],
   optionalDependsOn: ['particles'],
   configSchema: BarrowsConfigSchema,
   entityTypes: {

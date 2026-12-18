@@ -31,6 +31,11 @@ R31-R41). It grows issue by issue; what it has now:
   y, floor }` fires both times. The king's death sets Wake to 60 and he
   never rises again in that instance. Kings fight with `king_think`
   (`scripts/kings.ts`).
+- **R38 death drops:** when a player dies in a barrow, every relic in
+  their bag goes to the ground on the death tile, owned by their party
+  (or them alone) for the ownership window; ground items decay after 10
+  minutes (inventory config). Nothing else drops. Picking them up again
+  adds no Wake (they count as dropped).
 - **Wake bar:** `barrows:wake` `{ wake, stage }` (stage -1 outside a
   barrow) goes to each player inside on change and on arrival.
 - Admin: `barrows:wake <player | instance key> <0-100>`.
