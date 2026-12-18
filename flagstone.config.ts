@@ -1,6 +1,11 @@
+import { audio } from '@flagstone-engine/audio';
 import { kitRpg } from '@flagstone-engine/kit-rpg';
+import { particles } from '@flagstone-engine/particles';
 import { defineGame } from '@flagstone-engine/schema';
+import { curses } from '#curses';
 
+// Module config as docs/engine-notes.md (Modules) describes it. An override
+// replaces a module's whole config, so each one here is complete.
 export default defineGame({
   id: 'barrowtakers',
   name: 'Barrowtakers',
@@ -10,10 +15,66 @@ export default defineGame({
   startPosition: { x: 6, y: 9 },
   player: { sprite: 'barrowtakers:character', speedMs: 200 },
   modules: [
-    // Every RPG module (`npx flagstone docs modules`); override a module's config by its ID, `false` drops one.
     ...kitRpg({
-      inventory: { currency: { name: 'gold', sprite: 'barrowtakers:items' }, groundSprite: 'barrowtakers:items' },
-      skills: { startingSkills: ['barrowtakers:firebolt'] },
+      // R3 (calling bonuses come with the callings module in M2).
+      stats: {
+        attributes: ['might', 'nerve', 'wit'],
+        startAttribute: 5,
+        attributePerLevel: 1,
+        resources: {
+          health: { base: 60, perLevel: 10, from: { might: 4 }, regenPerSecond: 1, public: true, color: '#c0392b' },
+          focus: { base: 40, perLevel: 3, from: { wit: 3 }, regenPerSecond: 3, color: '#3d7cc9' },
+          // The curses module drains and restores Ward (R16, R17); no engine regen.
+          ward: { base: 100, perLevel: 0, from: { nerve: 2 }, regenPerSecond: 0, color: '#d8d2b0' },
+        },
+        derived: {
+          attack: { base: 4, perLevel: 1.5, from: { might: 1, wit: 0.5 } },
+          defense: { base: 2, perLevel: 1, from: { nerve: 0.5 } },
+        },
+        maxLevel: 15,
+      },
+      flags: {},
+      inventory: {
+        bagSlots: 20,
+        equipSlots: ['head', 'chest', 'feet', 'main_hand', 'off_hand', 'neck'],
+        ownershipMs: 30_000,
+        decayMs: 600_000, // relics dropped on death lie 10 minutes (R38)
+        pickupRange: 1,
+        currency: { name: 'groats', sprite: 'barrowtakers:items' },
+        groundSprite: 'barrowtakers:items',
+      },
+      // R4: back at the Lychgate after 5 s, health and focus full (Ward is kept by the curses module).
+      combat: {
+        swingMs: 1500,
+        range: 1,
+        regenInCombat: false,
+        respawn: { delayMs: 5000, map: 'barrowtakers:town', x: 6, y: 9, floor: 0, restore: 1 },
+      },
+      npc: {
+        factions: {
+          barrow: { hostileTo: ['players'] },
+          wild: { hostileTo: ['players'] },
+          town: { hostileTo: [] },
+          objects: { hostileTo: [] },
+          monsters: { hostileTo: ['players'] }, // the scaffold's rat until it is removed
+        },
+        thinkMs: 500,
+        corpseMs: 3000,
+      },
+      chat: {},
+      quests: {},
+      shops: { range: 2, buyBackSlots: 6 },
+      dialogue: {},
+      skills: { startingSkills: ['barrowtakers:firebolt'], hotbarSize: 9, globalCooldownMs: 500, powerStat: 'attack' },
+      trade: {},
+      parties: { maxSize: 5, shareRange: 12, xp: 'full', loot: 'roundRobin' },
+      guilds: false,
+      pvp: false,
+      instances: { emptyLifetimeMs: 300_000, maxInstances: 30 },
+      building: false,
     }),
+    [particles, { maxParticles: 2000 }],
+    [audio, { musicVolume: 0.4 }],
+    [curses, {}],
   ],
 });
