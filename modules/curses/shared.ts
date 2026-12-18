@@ -73,7 +73,9 @@ export interface CursesApi {
   readonly config: CursesConfig;
   /** Cursed relics carried per family (not capped; warded families included). */
   carried(entity: EntityId): Readonly<Record<Family, number>>;
-  /** W: summed weight of carried cursed relics (R16). */
+  /** Families warded by the charm the character wears (R14). */
+  warded(entity: EntityId): readonly Family[];
+  /** W: summed weight of carried cursed relics, warded families at half (R16, R14). */
   weight(entity: EntityId): number;
   /** Re-reads the bag and sets curse statuses and walking time now (R6). */
   evaluate(entity: EntityId): void;

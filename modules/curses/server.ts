@@ -39,14 +39,28 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   };
 
   const statusOf = (id: EntityId, status: string) => skills.statuses(id).find((s) => s.id === status);
-  /** W (R16): summed weight of cursed relics in the bag. Warded families count half (charms, M2). */
+
+  /** R14: the families warded by what the character wears (a charm's `ward_<family>` tag). */
+  const warded = (id: EntityId): Set<Family> => {
+    const out = new Set<Family>();
+    for (const item of Object.values(inventory.equipped(id))) {
+      for (const tag of inventory.item(item)?.tags ?? []) {
+        const family = FAMILIES.find((f) => tag === `ward_${f}`);
+        if (family !== undefined) out.add(family);
+      }
+    }
+    return out;
+  };
+
+  /** W (R16): summed weight of cursed relics in the bag. Warded families count half (R14). */
   const weight = (id: EntityId): number => {
     let w = 0;
+    const ward = warded(id);
     const bag = world.instanceOf(id)?.entities.get(id, Bag);
     for (const slot of bag?.slots ?? []) {
       if (slot === null) continue;
       const info = relicInfo(inventory.item(slot.item)?.tags);
-      if (info?.cursed === true) w += info.weight * slot.count;
+      if (info?.cursed === true) w += info.weight * slot.count * (info.family !== undefined && ward.has(info.family) ? 0.5 : 1);
     }
     return w;
   };
@@ -77,14 +91,15 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const evaluate = (id: EntityId, refresh = false) => {
     if (!isPlayer(id)) return;
     const counts = carried(id);
+    const ward = warded(id);
     for (const family of FAMILIES) {
-      const want = Math.min(config.maxStacks, counts[family]);
+      const want = ward.has(family) ? 0 : Math.min(config.maxStacks, counts[family]);
       const status = curseStatus(family);
       const now = statusOf(id, status);
       const stale = refresh && want > 0 && (now?.leftMs ?? 0) < config.refreshMs * 6;
       if (stale || (now?.stacks ?? 0) !== want) setStacks(id, status, want);
     }
-    applyWalk(id, Math.min(config.maxStacks, counts.leaden));
+    applyWalk(id, ward.has('leaden') ? 0 : Math.min(config.maxStacks, counts.leaden));
   };
 
   ctx.on(ItemAdded, (_i, { entity }) => evaluate(entity as EntityId));
@@ -432,6 +447,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     config,
     carried,
     weight,
+    warded: (id) => [...warded(id)],
     evaluate: (id) => evaluate(id),
     claimed: () => false, // the Claimant comes with #24
     rite: (id) => {

@@ -1,0 +1,95 @@
+{
+  "npc": "barrowtakers:nan_gessop",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "A charm for everything, dear, and everything wants a charm. What's hanging on you?",
+      "choices": [
+        {
+          "text": "Show me your charms.",
+          "to": "shop"
+        },
+        {
+          "text": "What does each one ward?",
+          "to": "charms"
+        },
+        {
+          "text": "What's grave-salt for?",
+          "to": "salt"
+        },
+        {
+          "text": "Nothing, thank you."
+        }
+      ]
+    },
+    "charms": {
+      "text": "One at your neck, and only one, mind. It takes that strings' curse off you and halves what those pieces cost your Ward.",
+      "choices": [
+        {
+          "text": "The Lead Pin?",
+          "to": "lead_pin"
+        },
+        {
+          "text": "The Salt Knot?",
+          "to": "salt_knot"
+        },
+        {
+          "text": "The Rowan Tooth?",
+          "to": "rowan_tooth"
+        },
+        {
+          "text": "The Iron Nail?",
+          "to": "iron_nail"
+        },
+        {
+          "text": "The Blind Eye?",
+          "to": "blind_eye"
+        },
+        {
+          "text": "The Wax Plug?",
+          "to": "wax_plug"
+        },
+        {
+          "text": "That's enough charms.",
+          "to": "hello"
+        }
+      ]
+    },
+    "lead_pin": {
+      "text": "A lead pin for the heavy ones, dear. Heavier than you think. Your feet'll thank me.",
+      "next": "charms"
+    },
+    "salt_knot": {
+      "text": "The Salt Knot. For Brine: keeps the sea in the barrow and out of your blood.",
+      "next": "charms"
+    },
+    "rowan_tooth": {
+      "text": "Rowan Tooth, for the Gnawing ones. Rowan bites back. Nobody knows why. I don't ask.",
+      "next": "charms"
+    },
+    "iron_nail": {
+      "text": "Iron Nail, for Feeble. A bent coffin nail. Iron holds when your arm won't.",
+      "next": "charms"
+    },
+    "blind_eye": {
+      "text": "The Blind Eye. For Wightsworn: the dead stop looking at you. Some of the Spade lot won't wear it. They like being looked at.",
+      "next": "charms"
+    },
+    "wax_plug": {
+      "text": "Wax Plug, for the Whispering pieces. Stops your ears, and the barrow stops hearing you. Dearest of the lot, and worth it.",
+      "next": "charms"
+    },
+    "salt": {
+      "text": "Eat a pinch when your Ward runs thin: it puts a quarter back. Once in ten minutes, mind. After that the salt's got nothing more to give you.",
+      "next": "hello"
+    },
+    "shop": {
+      "text": "Take your time. Not too much: I've seen your Ward.",
+      "do": [
+        {
+          "openShop": "barrowtakers:shop_gessop"
+        }
+      ]
+    }
+  }
+}

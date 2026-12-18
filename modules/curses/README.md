@@ -42,10 +42,13 @@ R42-R44). It grows issue by issue; what it does now:
 - **Quests:** a finished rite counts the custom objective `cleansed`; a
   cursed relic sold to the fence (`fence`, default `shop_tallow`) counts
   `sold_to_fence`.
+- **R14 charms:** an equipped item tagged `ward_<family>` (the six
+  charms, at the neck) wards that family: no status from it, no Leaden
+  slowing, no Wightsworn pull, and its relics count half towards W.
 - R28 (rank gate) and R29 (names) come with M2.
 - Admin: `curses:cleansing <player>` opens the panel anywhere (captures).
 
-`ctx.use('curses')`: `carried(entity)` (relics per family), `weight(entity)`,
+`ctx.use('curses')`: `carried(entity)` (relics per family), `warded(entity)`, `weight(entity)`, `claimed(entity)`,
 `evaluate(entity)`, `rite(entity)` (the rite in progress).
 
 ## Config

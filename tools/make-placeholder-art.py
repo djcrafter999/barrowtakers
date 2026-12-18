@@ -164,6 +164,15 @@ ICONS = [
     ("leather_cap", "cap", "#8a5a34"),
     ("marsh_boots", "boots", "#5a4a30"),
     ("takers_coat", "jerkin", "#4a5a6a"),
+    # Charms and grave-salt (M2): a cord and the family colour
+    ("lead_pin", "charm_pin", FAMILY["leaden"]),
+    ("salt_knot", "charm_knot", FAMILY["brine"]),
+    ("rowan_tooth", "charm_tooth", FAMILY["gnawing"]),
+    ("iron_nail", "charm_nail", FAMILY["feeble"]),
+    ("blind_eye", "charm_eye", FAMILY["wightsworn"]),
+    ("wax_plug", "charm_plug", FAMILY["whispering"]),
+    ("grave_salt", "salt", "#f4f1e6"),
+    ("salted", "salt", "#d8d0b0"),
 ]
 
 
@@ -276,6 +285,29 @@ def icon(d, x0, y0, kind, colour, ground=None):
         for x in (5, 17):
             d.rectangle([x0 + x, y0 + 6, x0 + x + 7, y0 + 22], fill=c, outline=k)
             d.rectangle([x0 + x, y0 + 20, x0 + x + 10, y0 + 26], fill=c, outline=k)
+    elif kind.startswith("charm_"):
+        d.arc([x0 + 6, y0 + 2, x0 + 26, y0 + 22], 0, 180, fill="#5a4a30", width=2)
+        part = kind[6:]
+        if part == "pin":
+            d.line([x0 + 16, y0 + 12, x0 + 16, y0 + 29], fill=c, width=3)
+            d.ellipse([x0 + 12, y0 + 10, x0 + 20, y0 + 18], fill=c, outline=k)
+        elif part == "knot":
+            d.ellipse([x0 + 9, y0 + 14, x0 + 19, y0 + 24], outline=c, width=3)
+            d.ellipse([x0 + 14, y0 + 17, x0 + 24, y0 + 27], outline=c, width=3)
+        elif part == "tooth":
+            d.polygon([(x0 + 11, y0 + 13), (x0 + 21, y0 + 13), (x0 + 16, y0 + 29)], fill="#f0e8e0", outline=c)
+        elif part == "nail":
+            d.rectangle([x0 + 11, y0 + 12, x0 + 21, y0 + 15], fill=c, outline=k)
+            d.polygon([(x0 + 14, y0 + 15), (x0 + 18, y0 + 15), (x0 + 16, y0 + 30)], fill=c, outline=k)
+        elif part == "eye":
+            d.ellipse([x0 + 7, y0 + 14, x0 + 25, y0 + 26], fill=c, outline=k)
+            d.line([x0 + 8, y0 + 20, x0 + 24, y0 + 20], fill=k, width=2)
+        elif part == "plug":
+            d.rounded_rectangle([x0 + 10, y0 + 13, x0 + 22, y0 + 28], radius=4, fill=c, outline=k)
+    elif kind == "salt":
+        d.polygon([(x0 + 4, y0 + 27), (x0 + 16, y0 + 9), (x0 + 28, y0 + 27)], fill=c, outline=k)
+        for x, y in ((12, 22), (17, 17), (20, 24)):
+            d.point((x0 + x, y0 + y), fill=k)
     elif kind == "flake":
         for a, b in (((16, 4), (16, 28)), ((5, 10), (27, 22)), ((5, 22), (27, 10))):
             d.line([x0 + a[0], y0 + a[1], x0 + b[0], y0 + b[1]], fill=c, width=3)
@@ -295,6 +327,7 @@ CREATURES = [
     ("tallow", "figure", "#5a5040"),
     ("quennell", "figure", "#3a5a4a"),
     ("cray", "figure", "#6a3a2a"),
+    ("gessop", "figure", "#8a6a9a"),
 ]
 
 

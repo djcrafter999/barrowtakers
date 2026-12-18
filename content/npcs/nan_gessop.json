@@ -1,0 +1,10 @@
+{
+  "name": "Nan Gessop",
+  "sprite": "barrowtakers:bt-gessop",
+  "faction": "town",
+  "attackable": false,
+  "level": 1,
+  "behaviour": {
+    "fightsBack": false
+  }
+}
