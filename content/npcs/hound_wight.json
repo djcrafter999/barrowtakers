@@ -1,0 +1,22 @@
+{
+  "name": "Hound-Wight",
+  "sprite": "barrowtakers:bt-hound_wight",
+  "faction": "barrow",
+  "level": 8,
+  "attributes": {
+    "might": 4,
+    "nerve": 6,
+    "wit": 0
+  },
+  "speedMs": 500,
+  "xp": 45,
+  "loot": "barrowtakers:loot_dead_t2",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 14
+  },
+  "onThink": "barrowtakers:monster_think"
+}

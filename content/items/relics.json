@@ -338,5 +338,180 @@
       "aelfrun"
     ],
     "value": 400
+  },
+  {
+    "id": "hound_collar",
+    "name": "Hound-Lord's Collar",
+    "description": "A wide collar of studded bronze, made for a hound the size of a pony. Its buckle is worn bright from use. From the barrow of Cyneward the Hound-Lord. Wightsworn: the dead come for you, and you hit harder. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hound_collar",
+    "tags": [
+      "relic",
+      "cursed",
+      "wightsworn",
+      "weight2",
+      "rank8",
+      "whispers:Cyne"
+    ],
+    "value": 120
+  },
+  {
+    "id": "hound_collar_clean",
+    "name": "Hound-Lord's Collar (cleansed)",
+    "description": "A wide collar of studded bronze, made for a hound the size of a pony. Its buckle is worn bright from use. Cleansed at the Saltwell; it was Cyneward the Hound-Lord's. It whispered the name Cyne.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hound_collar_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "cyneward"
+    ],
+    "value": 120
+  },
+  {
+    "id": "fang_necklace",
+    "name": "Fang Necklace",
+    "description": "A string of hound fangs on gut, every one of them still sharp enough to draw blood. From the barrow of Cyneward the Hound-Lord. Gnawing: it gnaws at your health. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "fang_necklace",
+    "tags": [
+      "relic",
+      "cursed",
+      "gnawing",
+      "weight2",
+      "rank8",
+      "whispers:Pack-Father"
+    ],
+    "value": 100
+  },
+  {
+    "id": "fang_necklace_clean",
+    "name": "Fang Necklace (cleansed)",
+    "description": "A string of hound fangs on gut, every one of them still sharp enough to draw blood. Cleansed at the Saltwell; it was Cyneward the Hound-Lord's. It whispered the name Pack-Father.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "fang_necklace_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "cyneward"
+    ],
+    "value": 100
+  },
+  {
+    "id": "bone_whistle",
+    "name": "Bone Whistle",
+    "description": "A whistle cut from a thigh-bone. Nobody has blown it, and yet it has been heard. From the barrow of Cyneward the Hound-Lord. Whispering: inside a barrow, the barrow wakes faster. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "bone_whistle",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight2",
+      "rank8",
+      "whispers:Caller of Nine"
+    ],
+    "value": 110
+  },
+  {
+    "id": "bone_whistle_clean",
+    "name": "Bone Whistle (cleansed)",
+    "description": "A whistle cut from a thigh-bone. Nobody has blown it, and yet it has been heard. Cleansed at the Saltwell; it was Cyneward the Hound-Lord's. It whispered the name Caller of Nine.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "bone_whistle_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "cyneward"
+    ],
+    "value": 110
+  },
+  {
+    "id": "iron_leash",
+    "name": "Iron Leash",
+    "description": "A leash of black iron links with a ring at the end, as if something is still pulling on it. From the barrow of Cyneward the Hound-Lord. Leaden: you walk slower. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "iron_leash",
+    "tags": [
+      "relic",
+      "cursed",
+      "leaden",
+      "weight2",
+      "rank8",
+      "whispers:Warden of the Gate"
+    ],
+    "value": 130
+  },
+  {
+    "id": "iron_leash_clean",
+    "name": "Iron Leash (cleansed)",
+    "description": "A leash of black iron links with a ring at the end, as if something is still pulling on it. Cleansed at the Saltwell; it was Cyneward the Hound-Lord's. It whispered the name Warden of the Gate.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "iron_leash_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "cyneward"
+    ],
+    "value": 130
+  },
+  {
+    "id": "hunt_horn",
+    "name": "Hunting Horn",
+    "description": "An ox-horn bound in silver, its mouthpiece bitten through. From the barrow of Cyneward the Hound-Lord. Feeble: your blows are weaker. Weight 2.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hunt_horn",
+    "tags": [
+      "relic",
+      "cursed",
+      "feeble",
+      "weight2",
+      "rank8",
+      "whispers:Cyneward Who Ran"
+    ],
+    "value": 140
+  },
+  {
+    "id": "hunt_horn_clean",
+    "name": "Hunting Horn (cleansed)",
+    "description": "An ox-horn bound in silver, its mouthpiece bitten through. Cleansed at the Saltwell; it was Cyneward the Hound-Lord's. It whispered the name Cyneward Who Ran.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hunt_horn_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "cyneward"
+    ],
+    "value": 140
+  },
+  {
+    "id": "cyneward_spear",
+    "name": "Hound-Lord's Spear",
+    "description": "The Hound-Lord's boar-spear, its crossbar hung with collar-tags. It wants to go back to his hand. From the barrow of Cyneward the Hound-Lord. Wightsworn: the dead come for you, and you hit harder. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "cyneward_spear",
+    "tags": [
+      "relic",
+      "cursed",
+      "wightsworn",
+      "weight3",
+      "rank18",
+      "grasping",
+      "regalia"
+    ],
+    "value": 420
+  },
+  {
+    "id": "cyneward_spear_clean",
+    "name": "Hound-Lord's Spear (cleansed)",
+    "description": "The Hound-Lord's boar-spear, its crossbar hung with collar-tags. It wants to go back to his hand. Cleansed at the Saltwell; it was Cyneward the Hound-Lord's. It held no name.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "cyneward_spear_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "cyneward"
+    ],
+    "value": 420
   }
 ]

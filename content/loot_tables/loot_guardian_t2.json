@@ -1,0 +1,12 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:hunt_horn"
+    }
+  ],
+  "currency": {
+    "min": 40,
+    "max": 80
+  }
+}

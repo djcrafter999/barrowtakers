@@ -1,0 +1,22 @@
+{
+  "name": "Barrow Hound",
+  "sprite": "barrowtakers:bt-hound",
+  "faction": "barrow",
+  "level": 7,
+  "attributes": {
+    "might": 4,
+    "nerve": 4,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -41
+  },
+  "speedMs": 300,
+  "xp": 30,
+  "loot": "barrowtakers:loot_critter",
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 16
+  },
+  "onThink": "barrowtakers:monster_think"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Kennel Guardian",
+  "sprite": "barrowtakers:bt-kennel_guardian",
+  "faction": "barrow",
+  "level": 10,
+  "attributes": {
+    "might": 6,
+    "nerve": 8,
+    "wit": 0
+  },
+  "bonus": {
+    "health": 348
+  },
+  "speedMs": 500,
+  "xp": 220,
+  "loot": "barrowtakers:loot_guardian_t2",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 8,
+    "leash": 20
+  },
+  "onThink": "barrowtakers:monster_think"
+}

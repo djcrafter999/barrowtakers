@@ -10,7 +10,16 @@ const SKILLS: Record<string, readonly string[]> = {
   'barrowtakers:salt_guardian': ['barrowtakers:king_salt_spray', 'barrowtakers:wight_grasp'],
   'barrowtakers:reed_drowner': ['barrowtakers:drowner_pull'],
   'barrowtakers:reed_guardian': ['barrowtakers:drowner_pull', 'barrowtakers:wight_grasp'],
+  'barrowtakers:barrow_hound': ['barrowtakers:hound_bite'],
+  'barrowtakers:hound_wight': ['barrowtakers:wight_grasp'],
+  'barrowtakers:kennel_guardian': ['barrowtakers:hound_howl', 'barrowtakers:hound_bite'],
 };
+
+/** How near the target must be for a skill to be worth using: its range, or for a self skill its circle (none: any distance). */
+export function reach(skill: { targeting: string; range: number; shape?: { type: string; radius?: number } }): number {
+  if (skill.targeting !== 'self') return skill.range;
+  return skill.shape?.type === 'circle' ? (skill.shape.radius ?? 0) : Number.POSITIVE_INFINITY;
+}
 
 /** Uses the first of `skills` that is ready and reaches the NPC's combat target. */
 export function useReadySkill(ctx: ScriptContext, npc: EntityId, skills: readonly string[]): void {
@@ -23,8 +32,8 @@ export function useReadySkill(ctx: ScriptContext, npc: EntityId, skills: readonl
   const dist = Math.max(Math.abs(me.x - them.x), Math.abs(me.y - them.y));
   for (const id of skills) {
     const skill = api.skill(id);
-    if (skill === undefined || api.cooldown(npc, id) > 0 || dist > skill.range) continue;
-    const aim = skill.targeting === 'entity' ? { entity: target } : { x: them.x, y: them.y };
+    if (skill === undefined || api.cooldown(npc, id) > 0 || dist > reach(skill)) continue;
+    const aim = skill.targeting === 'entity' ? { entity: target } : skill.targeting === 'self' ? { x: me.x, y: me.y } : { x: them.x, y: them.y };
     if (api.use(npc, id, aim, { learned: false }).ok) return;
   }
 }
