@@ -1,0 +1,22 @@
+{
+  "name": "Lid-Crawler",
+  "sprite": "barrowtakers:bt-lid_crawler",
+  "faction": "barrow",
+  "level": 13,
+  "attributes": {
+    "might": 6,
+    "nerve": 7,
+    "wit": 0
+  },
+  "bonus": {
+    "health": -82
+  },
+  "speedMs": 350,
+  "xp": 45,
+  "loot": "barrowtakers:loot_critter",
+  "behaviour": {
+    "aggroRadius": 4,
+    "leash": 12
+  },
+  "onThink": "barrowtakers:monster_think"
+}

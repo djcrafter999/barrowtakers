@@ -1,0 +1,22 @@
+{
+  "name": "Unburied Courtier",
+  "sprite": "barrowtakers:bt-courtier",
+  "faction": "barrow",
+  "level": 15,
+  "attributes": {
+    "might": 11,
+    "nerve": 12,
+    "wit": 0
+  },
+  "speedMs": 550,
+  "xp": 90,
+  "loot": "barrowtakers:loot_dead_long",
+  "attack": {
+    "swingMs": 2000
+  },
+  "behaviour": {
+    "aggroRadius": 6,
+    "leash": 14
+  },
+  "onThink": "barrowtakers:monster_think"
+}

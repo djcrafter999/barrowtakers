@@ -864,5 +864,151 @@
       "twins"
     ],
     "value": 450
+  },
+  {
+    "id": "nail_bracelet",
+    "name": "Coffin-Nail Bracelet",
+    "description": "Iron coffin-nails bent into a bracelet, their points turned inward. From the barrow of Saelred the Unburied. Gnawing: it gnaws at your health. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "nail_bracelet",
+    "tags": [
+      "relic",
+      "cursed",
+      "gnawing",
+      "weight3",
+      "rank18",
+      "whispers:Sael"
+    ],
+    "value": 260
+  },
+  {
+    "id": "nail_bracelet_clean",
+    "name": "Coffin-Nail Bracelet (cleansed)",
+    "description": "Iron coffin-nails bent into a bracelet, their points turned inward. Cleansed at the Saltwell; it was Saelred's. It whispered the name Sael.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "nail_bracelet_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "saelred"
+    ],
+    "value": 260
+  },
+  {
+    "id": "lid_tablet",
+    "name": "Scratched Lid-Board",
+    "description": "A board from the underside of a coffin lid, scored all over by fingernails. From the barrow of Saelred the Unburied. Whispering: inside a barrow, the barrow wakes faster. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "lid_tablet",
+    "tags": [
+      "relic",
+      "cursed",
+      "whispering",
+      "weight3",
+      "rank18",
+      "whispers:Still Breathing"
+    ],
+    "value": 300
+  },
+  {
+    "id": "lid_tablet_clean",
+    "name": "Scratched Lid-Board (cleansed)",
+    "description": "A board from the underside of a coffin lid, scored all over by fingernails. Cleansed at the Saltwell; it was Saelred's. It whispered the name Still Breathing.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "lid_tablet_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "saelred"
+    ],
+    "value": 300
+  },
+  {
+    "id": "last_breath_flask",
+    "name": "Last-Breath Flask",
+    "description": "A stoppered clay flask. The steward caught his king's last breath in it, and it is not empty. From the barrow of Saelred the Unburied. Brine: your health is lower. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "last_breath_flask",
+    "tags": [
+      "relic",
+      "cursed",
+      "brine",
+      "weight3",
+      "rank18",
+      "whispers:the Steward's King"
+    ],
+    "value": 240
+  },
+  {
+    "id": "last_breath_flask_clean",
+    "name": "Last-Breath Flask (cleansed)",
+    "description": "A stoppered clay flask. The steward caught his king's last breath in it, and it is not empty. Cleansed at the Saltwell; it was Saelred's. It whispered the name the Steward's King.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "last_breath_flask_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "saelred"
+    ],
+    "value": 240
+  },
+  {
+    "id": "unrung_bell",
+    "name": "Unrung Bell",
+    "description": "A bronze bell with no clapper, tied to a finger so the buried could ring it. It was never rung. From the barrow of Saelred the Unburied. Wightsworn: the dead come for you, and you hit harder. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "unrung_bell",
+    "tags": [
+      "relic",
+      "cursed",
+      "wightsworn",
+      "weight3",
+      "rank18",
+      "whispers:Saelred Who Knocked"
+    ],
+    "value": 280
+  },
+  {
+    "id": "unrung_bell_clean",
+    "name": "Unrung Bell (cleansed)",
+    "description": "A bronze bell with no clapper, tied to a finger so the buried could ring it. It was never rung. Cleansed at the Saltwell; it was Saelred's. It whispered the name Saelred Who Knocked.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "unrung_bell_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "saelred"
+    ],
+    "value": 280
+  },
+  {
+    "id": "burial_chain",
+    "name": "Burial Chain",
+    "description": "The chain that held the lid down. Its links are worn bright on the inside. From the barrow of Saelred the Unburied. Leaden: you walk slower. Weight 3.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "burial_chain",
+    "tags": [
+      "relic",
+      "cursed",
+      "leaden",
+      "weight3",
+      "rank18",
+      "grasping",
+      "whispers:King Under the Lid"
+    ],
+    "value": 320
+  },
+  {
+    "id": "burial_chain_clean",
+    "name": "Burial Chain (cleansed)",
+    "description": "The chain that held the lid down. Its links are worn bright on the inside. Cleansed at the Saltwell; it was Saelred's. It whispered the name King Under the Lid.",
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "burial_chain_clean",
+    "tags": [
+      "relic",
+      "clean",
+      "saelred"
+    ],
+    "value": 320
   }
 ]

@@ -54,10 +54,19 @@ const TWIN = [
   { id: 'twin_circlets', family: 'whispering', weight: 3, value: 450, grasping: true, rank: 18, name: undefined },
 ].map((r) => ({ ...r, king: 'Twin Kings', kingTag: 'twins' }));
 
+// docs/content.md, Cursed relics (the Long Barrow, M5): Saelred's five names.
+const LONG = [
+  { id: 'nail_bracelet', family: 'gnawing', weight: 3, value: 260, grasping: false, rank: 18, name: 'Sael' },
+  { id: 'lid_tablet', family: 'whispering', weight: 3, value: 300, grasping: false, rank: 18, name: 'Still Breathing' },
+  { id: 'last_breath_flask', family: 'brine', weight: 3, value: 240, grasping: false, rank: 18, name: "the Steward's King" },
+  { id: 'unrung_bell', family: 'wightsworn', weight: 3, value: 280, grasping: false, rank: 18, name: 'Saelred Who Knocked' },
+  { id: 'burial_chain', family: 'leaden', weight: 3, value: 320, grasping: true, rank: 18, name: 'King Under the Lid' },
+].map((r) => ({ ...r, king: 'Saelred' }));
+
 scenario('barrow relics carry exactly R5 tags; clean twins carry R15 tags', async (t) => {
   const world = await t.startGame(game);
   const inventory = world.server.modules.use('inventory');
-  for (const r of [...RELICS, ...REED, ...HOUND, ...ASH, ...TWIN].map((r) => ({ kingTag: r.king.toLowerCase(), ...r }))) {
+  for (const r of [...RELICS, ...REED, ...HOUND, ...ASH, ...TWIN, ...LONG].map((r) => ({ kingTag: r.king.toLowerCase(), ...r }))) {
     const cursed = inventory.item(`barrowtakers:${r.id}`);
     expect(cursed, r.id).toBeDefined();
     const tags = [

@@ -17,6 +17,9 @@ const SKILLS: Record<string, readonly string[]> = {
   'barrowtakers:hearth_guardian': ['barrowtakers:ash_burst', 'barrowtakers:husk_flare'],
   'barrowtakers:mirror_wight': ['barrowtakers:wight_grasp'],
   'barrowtakers:twin_guardian': ['barrowtakers:twin_swap'],
+  'barrowtakers:lid_crawler': ['barrowtakers:hound_bite'],
+  'barrowtakers:unburied_courtier': ['barrowtakers:wight_grasp'],
+  'barrowtakers:steward_shade': ['barrowtakers:saelred_knock', 'barrowtakers:wight_grasp'],
 };
 
 /** How near the target must be for a skill to be worth using: its range, or for a self skill its circle (none: any distance). */

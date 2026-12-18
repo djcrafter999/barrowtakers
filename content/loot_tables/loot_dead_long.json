@@ -1,0 +1,33 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "barrowtakers:tonic_large",
+      "chance": 0.15
+    },
+    {
+      "item": "barrowtakers:nail_bracelet",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:lid_tablet",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:last_breath_flask",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:unrung_bell",
+      "chance": 0.008
+    },
+    {
+      "item": "barrowtakers:burial_chain",
+      "chance": 0.008
+    }
+  ],
+  "currency": {
+    "min": 15,
+    "max": 30
+  }
+}

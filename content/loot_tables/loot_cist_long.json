@@ -1,0 +1,29 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "barrowtakers:nail_bracelet",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:lid_tablet",
+      "weight": 18
+    },
+    {
+      "item": "barrowtakers:last_breath_flask",
+      "weight": 24
+    },
+    {
+      "item": "barrowtakers:unrung_bell",
+      "weight": 22
+    },
+    {
+      "item": "barrowtakers:burial_chain",
+      "weight": 14
+    }
+  ],
+  "currency": {
+    "min": 10,
+    "max": 20
+  }
+}
