@@ -447,6 +447,17 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 - **Income targets:** a tier 1 run of 6-8 relics earns about 100 groats
   fenced or 200 cleansed; a tier 3 run of 5 relics earns about 450
   fenced or 800 cleansed.
+- **Wrath income check (M5):** `tests/wrath-income.test.ts` models one
+  party run of each tier 3 barrow from the loot tables, item values and
+  the Wake and rising rules: all 12 cists and 4 seals in the first 4
+  minutes, every risen wight killed, the guardian at Risen, a 110 s king
+  fight (the Laying simulation's), 60 s walks in and out; relics at 60%
+  (cleansed), gear at 50%. A Risen run (7.8 min) earns about 3,700
+  groats, a Wrath run (12.8 min) about 6,300 in the Long Barrow and
+  5,900 in Twinbarrow: 1.00-1.02 times the Risen rate per hour, and
+  still 0.97-0.98 if the king fight takes twice as long. Wrath must stay
+  within 20% of Risen per hour, so neither run is the only one worth
+  doing.
 - **Sinks:** cleansing fees, charms (60-90), grave-salt (40), tonics,
   gear (tier 1 15-40, tier 2 120-200, tier 3 400-600), relics lost to
   Claimants and deaths.
