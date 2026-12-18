@@ -433,6 +433,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     carried,
     weight,
     evaluate: (id) => evaluate(id),
+    claimed: () => false, // the Claimant comes with #24
     rite: (id) => {
       const r = rites.get(id);
       return r === undefined ? undefined : { item: r.item, slot: r.slot, fee: r.fee, circle: r.circle };

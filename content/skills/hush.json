@@ -1,0 +1,16 @@
+{
+  "name": "Hush",
+  "description": "Ring the barrow back towards sleep: Wake -8. Only inside a barrow. 20 focus, 2 minute cooldown (kept by the hush script).",
+  "icon": {
+    "sprite": "barrowtakers:bt-icons",
+    "animation": "hush"
+  },
+  "castMs": 1500,
+  "range": 0,
+  "targeting": "self",
+  "effects": [
+    {
+      "script": "barrowtakers:hush"
+    }
+  ]
+}

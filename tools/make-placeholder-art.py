@@ -147,6 +147,12 @@ ICONS = [
     ("earthbreaker", "crack", "#a07040"),
     ("shored", "shield", "#c8b890"),
     ("buried", "mound", "#4a3a2a"),
+    # Bell skills and statuses (M2)
+    ("toll", "bell", "#80c080"),
+    ("knell", "rings", "#c9a54a"),
+    ("hush", "hush", "#5a6a8a"),
+    ("passing_bell", "bell", "#f0ece0"),
+    ("knelled", "rings", "#a0a0a0"),
 ]
 
 

@@ -115,28 +115,48 @@
       "frames": [26],
       "ms": 1000
     },
-    "brine_torc_clean": {
+    "toll": {
       "frames": [27],
       "ms": 1000
     },
-    "gull_brooch_clean": {
+    "knell": {
       "frames": [28],
       "ms": 1000
     },
-    "whalebone_comb_clean": {
+    "hush": {
       "frames": [29],
       "ms": 1000
     },
-    "drowned_cup_clean": {
+    "passing_bell": {
       "frames": [30],
       "ms": 1000
     },
-    "sea_glass_eye_clean": {
+    "knelled": {
       "frames": [31],
       "ms": 1000
     },
-    "hrothmund_helm_clean": {
+    "brine_torc_clean": {
       "frames": [32],
+      "ms": 1000
+    },
+    "gull_brooch_clean": {
+      "frames": [33],
+      "ms": 1000
+    },
+    "whalebone_comb_clean": {
+      "frames": [34],
+      "ms": 1000
+    },
+    "drowned_cup_clean": {
+      "frames": [35],
+      "ms": 1000
+    },
+    "sea_glass_eye_clean": {
+      "frames": [36],
+      "ms": 1000
+    },
+    "hrothmund_helm_clean": {
+      "frames": [37],
       "ms": 1000
     }
   }
