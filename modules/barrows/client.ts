@@ -1,4 +1,48 @@
 import { defineClient } from '@flagstone-engine/client';
-import { barrowsModule } from './shared.ts';
+import { barrowsModule, STAGES, WakeChanged } from './shared.ts';
 
-export const barrows = defineClient(barrowsModule, () => ({}));
+/** The Wake bar (design.md, UI): top centre inside barrows, the stage name in its colour. */
+export const barrows = defineClient(barrowsModule, (ctx) => {
+  let wake: { wake: number; stage: number } = { wake: 0, stage: -1 };
+  ctx.on(WakeChanged, (e) => {
+    wake = e;
+  });
+  ctx.panel({
+    id: 'barrows:wake',
+    title: 'Wake',
+    hud: true,
+    position: 'center',
+    mount(host) {
+      // The centre dock sits mid-screen; the bar belongs at the top centre, so it lives on the page itself.
+      host.hidden = true;
+      const el = document.createElement('div');
+      (host.ownerDocument.body ?? host).append(el);
+      el.style.cssText =
+        'position:fixed;top:8px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#000a;border-radius:6px;min-width:220px;font:12px sans-serif;color:#f4f1e6;text-align:center;pointer-events:none';
+      el.dataset.widget = 'wake';
+      const label = document.createElement('div');
+      const track = document.createElement('div');
+      track.style.cssText = 'height:8px;background:#333;border-radius:3px;overflow:hidden;margin-top:2px';
+      const fill = document.createElement('div');
+      fill.style.cssText = 'height:100%;width:0%';
+      track.append(fill);
+      el.append(label, track);
+      let last = '';
+      ctx.onFrame(() => {
+        const key = JSON.stringify(wake);
+        if (key === last) return;
+        last = key;
+        const stage = STAGES[wake.stage];
+        el.hidden = stage === undefined;
+        if (stage === undefined) return;
+        label.textContent = `${stage.name} · Wake ${wake.wake}`;
+        label.style.color = wake.stage >= 4 ? '#ff6a5a' : stage.color;
+        fill.style.width = `${wake.wake}%`;
+        fill.style.background = stage.color;
+        el.dataset.value = `${wake.wake}/${stage.name}`;
+      });
+      return () => el.remove();
+    },
+  });
+  return {};
+});

@@ -14,5 +14,6 @@
   "xp": 0,
   "behaviour": {
     "fightsBack": false
-  }
+  },
+  "onDeath": "barrowtakers:seal_broken"
 }

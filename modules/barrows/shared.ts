@@ -1,8 +1,13 @@
 import { z } from '@flagstone-engine/schema';
-import { defineModule } from '@flagstone-engine/sim';
+import type { MapInstance } from '@flagstone-engine/sim';
+import { defineEvent, defineModule } from '@flagstone-engine/sim';
 
 /** The module's config, given next to it in flagstone.config.ts: [barrows, {}]. */
-export const BarrowsConfigSchema = z.strictObject({});
+export const BarrowsConfigSchema = z.strictObject({
+  wakeEveryMs: z.number().int().min(100).default(9000).describe('Wake +1 this often while a player is inside (R32).'),
+  wakePerRelic: z.number().int().min(0).default(2).describe('Wake per relic first lifted from the barrow floor (R32).'),
+  wakePerSeal: z.number().int().min(0).default(4).describe('Wake per seal-stone broken (R32).'),
+});
 export type BarrowsConfig = z.output<typeof BarrowsConfigSchema>;
 
 const Spot = z.strictObject({ x: z.number().int().min(0), y: z.number().int().min(0), floor: z.number().int().default(0) });
@@ -19,20 +24,58 @@ export const BarrowPropertySchema = z.strictObject({
 });
 export type BarrowProperty = z.output<typeof BarrowPropertySchema>;
 
+/** R33: stages, lowest first, with the Wake they start at. */
+export const STAGES = [
+  { name: 'Sleeping', from: 0, color: '#8a8a8a', line: '' },
+  { name: 'Stirring', from: 25, color: '#d0a040', line: 'The barrow stirs. Something below has heard you.' },
+  { name: 'Waking', from: 50, color: '#d07030', line: 'The barrow is waking. The dead are getting up.' },
+  { name: 'Risen', from: 75, color: '#c03030', line: 'The barrow has risen. Its guardian walks.' },
+  { name: 'Wrath', from: 100, color: '#4a0a0a', line: 'Wrath! The king rises, and the earth falls behind you.' },
+] as const;
+export type StageName = (typeof STAGES)[number]['name'];
+
+/** Wake and stage of the barrow the player is in, sent to its client (the Wake bar). `stage` -1: not in a barrow. */
+export const WakeChanged = defineEvent({
+  name: 'barrows:wake',
+  schema: z.strictObject({ wake: z.number(), stage: z.number().int() }),
+  broadcast: false,
+});
+
+/** A barrow entered a new stage: the stinger (M6 sound) for everyone inside. */
+export const StageRisen = defineEvent({
+  name: 'barrows:stage',
+  schema: z.strictObject({ stage: z.number().int(), name: z.string() }),
+  broadcast: true,
+});
+
 export const barrowsModule = defineModule({
   id: 'barrows',
   version: '0.1.0',
+  dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat'],
   configSchema: BarrowsConfigSchema,
   entityTypes: {
     /** A grave: wights rise here (R34). Drawn as a grave-slab tile under it. */
     grave: z.strictObject({}),
   },
   mapProperties: { barrow: BarrowPropertySchema },
+  events: { WakeChanged, StageRisen },
 });
 
 /** What other modules and scripts get from ctx.use('barrows'). */
 export interface BarrowsApi {
   readonly config: BarrowsConfig;
+  /** The barrow property of the instance's map, if it is a barrow. */
+  barrow(instance: MapInstance): BarrowProperty | undefined;
+  /** Wake of a barrow instance (undefined outside barrows). */
+  wake(instance: MapInstance): number | undefined;
+  /** Index into STAGES of the instance's stage (it only rises). */
+  stage(instance: MapInstance): number | undefined;
+  /** Highest Wake the instance reached. */
+  highest(instance: MapInstance): number | undefined;
+  /** Changes Wake by `delta` (0..100). Raising it may raise the stage; lowering never lowers it (R33). */
+  change(instance: MapInstance, delta: number): void;
+  /** Sets Wake (0..100), as `change`. */
+  set(instance: MapInstance, value: number): void;
 }
 
 declare module '@flagstone-engine/sim' {
