@@ -1,0 +1,22 @@
+{
+  "npc": "barrowtakers:ilberd_quennell",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "Good day. Clean, catalogued and in a case: that is how a king should end. Have you brought me something laid to rest?",
+      "choices": [
+        { "text": "I have clean relics to sell.", "to": "shop" },
+        { "text": "What do you buy?", "to": "what" },
+        { "text": "Not today." }
+      ]
+    },
+    "what": {
+      "text": "Relics Mother Hessel has made clean, and only those. I pay their full worth. A piece with its strings still on belongs at the Saltwell, or with that man at the Lamb.",
+      "next": "hello"
+    },
+    "shop": {
+      "text": "Let us see it in the light.",
+      "do": [{ "openShop": "barrowtakers:shop_quennell" }]
+    }
+  }
+}
