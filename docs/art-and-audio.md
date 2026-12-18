@@ -55,16 +55,19 @@ above.
 **Art drawn in code.** New art, and art redrawn to replace pack art, is
 drawn by scripts in `art-scripts/` with `art-scripts/lib/pixelkit.mjs`
 (copied from the `pixel-art` skill of the flagstone-studio plugin, no
-dependencies, the same PNG on every run). Shapes are rows of letters on
-a 16 px grid saved at scale 2; colours sit in a palette at the top of
-the script, so a variant (the marsh-hound) is a new palette on the same
-rows. Each creature sheet keeps the old layout, 5 x 5 frames of 32 px
-(south, west, east, north of idle, step, step, attack, attack, then two
-death frames), so its `.sprite.json` and animation names are unchanged.
-Render with `node art-scripts/creatures.mjs` into `data/art-out/`, look,
-then `npx flagstone art sprite data/art-out/bt-<name>.png --name
-bt-<name> --frame 32x32 --force` and `git checkout` the `.sprite.json`.
-The LPC figures, tiles and icons are next in line if these hold up.
+dependencies, the same PNG on every run). **One grid for the whole game:
+32 px, saved at 1x** (`scaleFor(32, 32)`), so a drawn pixel is the same
+size as a pixel of the LPC tiles and figures, which stay. Shapes are
+shaded ellipses and lines lit from the top left, outlined in a darker
+shade of what they touch, as LPC art is; colours sit in a palette at the
+top of each creature, so a variant (the marsh-hound) is a new coat on
+the same shapes. Each creature sheet keeps the old layout, 5 x 5 frames
+of 32 px (south, west, east, north of idle, step, step, attack, attack,
+then two death frames), so its `.sprite.json` and animation names are
+unchanged. Render with `node art-scripts/creatures.mjs` into
+`data/art-out/`, look, then `npx flagstone art sprite
+data/art-out/bt-<name>.png --name bt-<name> --frame 32x32 --force` and
+`git checkout` the `.sprite.json`. Any future gap art uses the same grid.
 
 ## Asset list
 
