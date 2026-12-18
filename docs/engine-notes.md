@@ -52,13 +52,13 @@ together, then validate and test.
 | pvp | No | Off. | Co-op only. |
 | instances | Yes | Empty lifetime 5 minutes; max 30 instances per map. | perParty barrows (R31). |
 | building | No | Off. | Nothing is built. |
-| lighting | No (decided in M6) | Not added. | Visual only; would hide curse auras. |
+| lighting | Yes (decided in M6, #82) | `defaultMap: 'none'` (no day cycle); each barrow map sets a dark `lighting` ambient. Added after audio. | Dark barrows; every taker carries a lantern inside (the barrows module), so their curse aura stays lit. |
 | particles | Yes | Max 2,000. Added after the kit. | Curse auras, grave dust, earthfall. |
 | weather | No | Not added. | Barrows are underground; the Downs are fine without. |
 | audio | Yes | Music volume 0.4; default cross-fade. Added after the kit. | Wake ambience and stingers. |
 
 Start from **kit-rpg** with guilds, pvp and building turned off in its
-overrides, then add particles and audio after the kit, then the three
+overrides, then add particles, audio and lighting after the kit, then the three
 game-local modules. Overrides replace a module's config whole, so write
 each overridden module's full config.
 
@@ -494,3 +494,20 @@ each overridden module's full config.
   capture `c.player.hover(selector)`. Engine 1.2.0
   (`@flagstone-engine/client` `panels.ts`, `@flagstone-engine/inventory`
   `client.ts`, `@flagstone-engine/cli` `capture.ts`).
+
+### Particles under the darkness
+
+- **Needed for:** #82, curse auras (and the Claimant's smoke) that must
+  read in a dark barrow.
+- **Finding (1.2.0):** the `light` slot is a darkness overlay
+  multiplied over the whole `world` slot, particles included, so an
+  emitter outside every light is dimmed to the ambient like the floor.
+  There is no way to mark a particle definition as glowing.
+- **In the game:** each taker carries a lantern in a barrow, so a
+  carrier's aura is always inside a light; the barrow ambients are dim,
+  not black. The Claimant's smoke is dark anyway.
+- **Engine issue draft:** "particles: an `emissive` flag that draws a
+  definition above the darkness". Engine 1.2.0
+  (`@flagstone-engine/client` `effects.ts`, `@flagstone-engine/particles`
+  `client.ts`).
+

@@ -64,6 +64,9 @@ export const BarrowPropertySchema = z.strictObject({
 });
 export type BarrowProperty = z.output<typeof BarrowPropertySchema>;
 
+/** #82: the lantern every taker carries inside a barrow (the barrow's map sets a dark `lighting` ambient). */
+export const LANTERN = { radius: 5, color: '#ffd9a0', intensity: 1, flicker: 0.15 } as const;
+
 /** R33: stages, lowest first, with the Wake they start at. */
 export const STAGES = [
   { name: 'Sleeping', from: 0, color: '#8a8a8a', line: '' },
@@ -119,7 +122,7 @@ export const barrowsModule = defineModule({
   id: 'barrows',
   version: '0.1.0',
   dependsOn: ['stats', 'npc', 'combat', 'inventory', 'instances', 'chat', 'parties', 'skills', 'flags'],
-  optionalDependsOn: ['particles', 'quests', 'audio'],
+  optionalDependsOn: ['particles', 'quests', 'audio', 'lighting'],
   configSchema: BarrowsConfigSchema,
   entityTypes: {
     /** A grave: wights rise here (R34). Drawn as a grave-slab tile under it. */

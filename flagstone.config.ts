@@ -1,5 +1,6 @@
 import { audio } from '@flagstone-engine/audio';
 import { kitRpg } from '@flagstone-engine/kit-rpg';
+import { lighting } from '@flagstone-engine/lighting';
 import { particles } from '@flagstone-engine/particles';
 import { defineGame } from '@flagstone-engine/schema';
 import { curses } from '#curses';
@@ -76,6 +77,8 @@ export default defineGame({
     }),
     [particles, { maxParticles: 2000 }],
     [audio, { musicVolume: 0.4 }],
+    // #82: town and Downs stay bright (no day cycle); each barrow sets a dark ambient.
+    [lighting, { defaultMap: 'none' }],
     [curses, {}],
     [barrows, {}],
     [callings, {}],
