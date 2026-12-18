@@ -1,0 +1,53 @@
+{
+  "width": 48,
+  "height": 48,
+  "floors": [0, -1],
+  "tilesets": ["barrowtakers:bt-tiles"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "instancePolicy": "perParty",
+  "properties": {
+    "barrow": {
+      "tier": 1,
+      "king": "barrowtakers:aelfrun_risen",
+      "guardian": "barrowtakers:reed_guardian",
+      "guardianSpot": {
+        "x": 24,
+        "y": 18,
+        "floor": -1
+      },
+      "throneSpot": {
+        "x": 24,
+        "y": 38,
+        "floor": -1
+      },
+      "entry": {
+        "x": 24,
+        "y": 43,
+        "floor": 0
+      },
+      "wight": "barrowtakers:reed_drowner",
+      "earthfall": [
+        {
+          "x": 23,
+          "y": 35,
+          "floor": 0
+        },
+        {
+          "x": 24,
+          "y": 35,
+          "floor": 0
+        },
+        {
+          "x": 25,
+          "y": 35,
+          "floor": 0
+        }
+      ]
+    }
+  }
+}

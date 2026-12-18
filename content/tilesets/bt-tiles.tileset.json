@@ -1,7 +1,7 @@
 {
   "image": "bt-tiles.png",
   "columns": 8,
-  "count": 24,
+  "count": 32,
   "tiles": {
     "1": {
       "blocksMove": true,
@@ -48,6 +48,12 @@
     },
     "23": {
       "blocksMove": true
+    },
+    "24": {
+      "tags": [
+        "water"
+      ],
+      "moveCost": 2
     }
   }
 }

@@ -34,6 +34,7 @@ TILES = [
     ("stairs_down", "#3a3530", "stairs"),
     ("stairs_up", "#a8a296", "stairs"),
     ("water", "#3a5a7a", "waves"),
+    ("shallows", "#4f7a7a", "waves"),
 ]
 
 
