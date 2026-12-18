@@ -390,6 +390,13 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     const template = world.instances.get(map);
     const barrow = template === undefined ? undefined : barrowOf(template);
     if (barrow === undefined) {
+      // A barrow not built yet still has a tier, on the map the mouth is on (property `mouths`): the charter speaks first.
+      const tiers = instance.map.meta.properties?.mouths as Record<string, number> | undefined;
+      const tier = tiers?.[trigger.replace(/_mouth$/, '')] ?? 0;
+      if (flags.get(entity, 'charter_tier') < tier) {
+        chat.system(config.charterRefused, [entity]);
+        return 'refused';
+      }
       chat.system(config.notOpen, [entity]);
       return 'closed';
     }

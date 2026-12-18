@@ -8,5 +8,15 @@
       "id": "ground",
       "pass": "ground"
     }
-  ]
+  ],
+  "properties": {
+    "mouths": {
+      "brinebarrow": 1,
+      "reedbarrow": 1,
+      "houndbarrow": 2,
+      "ashbarrow": 2,
+      "twinbarrow": 3,
+      "long_barrow": 3
+    }
+  }
 }

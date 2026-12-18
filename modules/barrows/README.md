@@ -19,7 +19,8 @@ R31-R41). It grows issue by issue; what it has now:
   `enterMouth`: a taker whose flag `charter_tier` is below the barrow's
   `tier` hears "Your charter does not run that far, taker." and stays
   out; otherwise they go to the barrow map's `entry` spot (its instance
-  policy picks the copy). A mouth whose map does not exist yet says
+  policy picks the copy). A mouth whose map does not exist yet still checks the charter
+  against the tier in the Downs map's `mouths` property, then says
   "This barrow is not open."
 - **R12 Whispering:** every 15 s (on the instance's beat), +1 per stack
   of `barrowtakers:curse_whispering` on the players inside. The curses

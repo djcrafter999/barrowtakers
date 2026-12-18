@@ -267,7 +267,9 @@ Each rule is enforced by config or a script and has a scenario test (see
   run that far, taker." Each party member is checked alone. (Each mouth
   on the Downs is a trigger `<barrow>_mouth`; the barrows module checks
   the charter and sends the taker to the barrow's `entry` spot, by the
-  barrow map's instance policy.) Tier 1 comes
+  barrow map's instance policy. A barrow not built yet takes its tier
+  from the Downs map's `mouths` property, so the charter still speaks
+  before "This barrow is not open.") Tier 1 comes
   with the charter (`barrowtakers:q_charter`), tier 2 at the end of
   Act 1, tier 3 at the end of Act 2.
 - **R41** Barrow creatures are faction `barrow`, hostile to players.
