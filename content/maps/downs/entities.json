@@ -9,5 +9,9 @@
   {"id":"adders_1","type":"npc_spawner","x":58,"y":40,"props":{"npc":"barrowtakers:downs_adder","count":2,"radius":2,"respawnMs":60000}},
   {"id":"adders_2","type":"npc_spawner","x":80,"y":54,"props":{"npc":"barrowtakers:downs_adder","count":2,"radius":2,"respawnMs":60000}},
   {"id":"adders_3","type":"npc_spawner","x":104,"y":30,"props":{"npc":"barrowtakers:downs_adder","count":2,"radius":2,"respawnMs":60000}},
+  {"id":"marsh_hounds_1","type":"npc_spawner","x":12,"y":80,"props":{"npc":"barrowtakers:marsh_hound","count":2,"radius":3,"respawnMs":90000}},
+  {"id":"marsh_hounds_2","type":"npc_spawner","x":56,"y":84,"props":{"npc":"barrowtakers:marsh_hound","count":2,"radius":3,"respawnMs":90000}},
+  {"id":"marsh_hounds_3","type":"npc_spawner","x":70,"y":76,"props":{"npc":"barrowtakers:marsh_hound","count":2,"radius":3,"respawnMs":90000}},
+  {"id":"marsh_hounds_4","type":"npc_spawner","x":110,"y":82,"props":{"npc":"barrowtakers:marsh_hound","count":2,"radius":3,"respawnMs":90000}},
   {"id":"to_marrowby","type":"portal","x":0,"y":48,"props":{"to":{"map":"barrowtakers:marrowby","x":61,"y":27}}}
 ]

@@ -453,7 +453,7 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 | Map | Floors | What it is | Instance policy | Connects to |
 |-----|--------|------------|-----------------|-------------|
 | Marrowby (`barrowtakers:marrowby`) | 0 | Market town: Market Cross, Drowned Lamb, Saltwell chapel, Quennell's, Gessop's, Cray's smithy, Reeve's Hall, the Lychgate yard (Brother Amis among the graves), Old Pell on the Cross | shared | Downs (east gate) |
-| Saltmarsh Downs (`barrowtakers:downs`) | 0 | Open downland and salt marsh (`marsh`, move cost 1.5) with six barrow mouths; the chalk road forks at the Takers' Stone; adders on chalk patches off the east road. Mouths of barrows not yet built say "This barrow is not open." | shared | Marrowby, every barrow |
+| Saltmarsh Downs (`barrowtakers:downs`) | 0 | Open downland and salt marsh (`marsh`, move cost 1.5) with six barrow mouths; the chalk road forks at the Takers' Stone; adders on chalk patches off the east road; marsh-hounds in pairs in the open marsh (aggro 5, leash 12, fast). Mouths of barrows not yet built say "This barrow is not open." | shared | Marrowby, every barrow |
 | Brinebarrow (`barrowtakers:brinebarrow`) | 0, -1 | Tier 1 barrow of the Salt-King | perParty | Downs |
 | Reedbarrow (`barrowtakers:reedbarrow`) | 0, -1 | Tier 1 drowned barrow of the Reed Queen | perParty | Downs |
 | Houndbarrow (`barrowtakers:houndbarrow`) | 0, -1 | Tier 2 kennel barrow of the Hound-Lord: the Long Run across floor 0 with barred pens either side (kennel bars block walking, not sight), kennels on -1, the Kennel Throne at the deepest point | perParty | Downs |
