@@ -7,6 +7,7 @@ import { callingsModule, Title } from './shared.ts';
  * docs/engine-notes.md).
  */
 export const callings = defineClient(callingsModule, (ctx) => {
+  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/31. Remove when the engine can add a title line to a name tag.
   ctx.decorate((e) => ((e.get(Title)?.title ?? '') === '' ? undefined : { labelColor: ctx.config.titleColor }));
   return {};
 });

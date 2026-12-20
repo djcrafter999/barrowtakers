@@ -76,6 +76,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
     hovered = null;
     tip.hidden = true;
   };
+  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/34. Remove when the engine can supply an item tooltip.
   document.addEventListener('mouseover', (e) => {
     const slot = (e.target as Element | null)?.closest?.('[data-item]') as HTMLElement | null;
     if (slot === hovered) return;
@@ -92,6 +93,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
   });
 
   ctx.panel({
+    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/23. Remove when the engine can report a private resource's max to its owner.
     id: 'curses:ward',
     title: 'Ward',
     hud: true,

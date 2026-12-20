@@ -128,6 +128,7 @@ export default (b: MapBuilder): string => {
   }
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
+  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/26. Remove when the engine can make a spawner that never refills.
   const NEVER = 86_400_000;
   CISTS.forEach((c, i) => m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_twin', respawnMs: NEVER } }));
   SEALS.forEach((c, i) => m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }));
