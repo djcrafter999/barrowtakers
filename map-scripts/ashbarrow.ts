@@ -126,6 +126,7 @@ export default (b: MapBuilder): string => {
   }
 
   // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
+  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/26. Remove when the engine can make a spawner that never refills.
   const NEVER = 86_400_000;
   // The throne room's cist holds Wenna's comb for whoever seeks it, and the Hasket vault's seal the ledger (scripts/quest-drop.ts).
   CISTS.forEach((c, i) =>

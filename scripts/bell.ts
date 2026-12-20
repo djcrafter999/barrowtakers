@@ -42,6 +42,7 @@ export const hush = defineScript<SkillArgs>('barrowtakers:hush', (ctx, { caster,
   barrows.change(ctx.instance, -HUSH.wake);
   chat.system('The bell hushes the barrow. Something below settles back.', [caster]);
   // Tell the caster's hotbar about the real cooldown (the engine announced none).
+  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/28. Remove when the engine can let a skill refuse before it costs anything.
   ctx.instance.events.emit(SkillUsed, { caster, skill, x, y, floor, cooldownMs: HUSH.cooldownMs, globalMs: 0 });
 });
 

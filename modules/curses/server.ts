@@ -106,6 +106,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const instance = world.instanceOf(id);
     const mov = instance?.entities.get(id, Movement);
     if (instance === undefined || mov === undefined) return;
+    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/24. Remove when the engine can change a player's walking speed through a documented API.
     const speedMs = Math.round(world.config.player.speedMs * (1 + config.leadenPerStack * leaden));
     if (mov.speedMs !== speedMs) instance.entities.set(id, Movement, { ...mov, speedMs });
   };
@@ -203,6 +204,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   );
 
   // ---- R13: Grasping relics crawl back ----
+  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/27. Remove when the engine can refuse the drop of one item.
   // The engine cannot refuse one item's drop (engine-notes.md, Engine gaps), so a dropped grasping relic
   // is taken off the ground and given back in the same tick. Trade, cleansing and the Claim take it with
   // inventory.take and leave nothing on the ground, and R38's death drop is owned, so neither crawls back.
@@ -370,6 +372,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const ward = stats.resource(id, 'ward');
     if (ward !== undefined) wardAtDeath.set(id, ward.current);
   });
+  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/25. Remove when the engine can keep chosen resources through respawn.
   ctx.on(Respawned, (_instance, { entity }) => {
     const id = entity as EntityId;
     const ward = wardAtDeath.get(id);
@@ -411,6 +414,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   });
 
   const levelUp = (id: EntityId, level: number) => {
+    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/29. Remove when the engine can spawn an NPC at a given level.
     while (stats.level(id) < Math.min(level, stats.config.maxLevel)) stats.addXp(id, stats.xpToNext(stats.level(id)));
   };
 
@@ -732,6 +736,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const now = slots(id);
     const at = now.findIndex((s) => s?.item === twinOf(r.item));
     if (at >= 0 && at !== r.slot && now[r.slot] === null)
+      // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/30. Remove when the engine can replace an item in a given bag slot.
       world.intents.handle(r.instance, { entity: id, seq: 0, name: 'inventory:move', data: { from: { bag: at }, to: { bag: r.slot } } });
     if (ctx.has('quests')) {
       const quests = ctx.use('quests');
@@ -905,6 +910,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
       : `Market day ${market.day}: Quennell's patrons want ${familiesText(market.families)}. The day turns in ${hours(leftOfDay())}.`;
   // R26's `/commissions` (command names must start with the module's id: engine-notes.md, Engine gaps).
   ctx.command({
+    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/8. Remove when the engine can give a player command a short name (/commissions).
     name: 'curses:commissions',
     role: 'player',
     usage: '',
@@ -985,6 +991,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     return { ok: true, output: 'Hawked.' };
   };
   ctx.command({
+    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/8. Remove when the engine can give a player command a short name (/hawk).
     name: 'curses:hawk',
     role: 'player',
     usage: '<bag slot> <price>',

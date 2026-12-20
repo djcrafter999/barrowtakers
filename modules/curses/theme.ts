@@ -1,3 +1,4 @@
+// ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/16. Remove when the engine can theme windows and slots without !important.
 /**
  * The Barrowtakers look for every panel (art-and-audio.md, UI feel): dark parchment with iron
  * corners, bone text and salt-white highlights. The engine's windows and slots are plain classes and

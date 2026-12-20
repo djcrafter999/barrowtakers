@@ -127,6 +127,32 @@ each overridden module's full config.
 
 ## Engine gaps
 
+### Open engine issues
+
+One line per open engine issue and what in the game waits on it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`).
+
+- [#18](https://github.com/djcrafter999/flagstone-engine/issues/18) arrivals can land on a portal tile: nothing (arrival tiles sit two tiles from portals).
+- [#19](https://github.com/djcrafter999/flagstone-engine/issues/19) onSpawn scripts at boot cannot use the npc API: single shades in the boot templates (`scripts/twins.ts`).
+- [#20](https://github.com/djcrafter999/flagstone-engine/issues/20) audio.play at a point misses perParty instances: nothing (`modules/barrows` passes `to`).
+- [#21](https://github.com/djcrafter999/flagstone-engine/issues/21) reach objectives refuse floors below 0: nothing (triggers count custom objectives).
+- [#22](https://github.com/djcrafter999/flagstone-engine/issues/22) trade request line stays after accepting with T: nothing (cosmetic).
+- [#23](https://github.com/djcrafter999/flagstone-engine/issues/23) own() shows max = current for private resources: the engine frame's Ward line (the game draws its own bar).
+- [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
+- [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) resources kept through respawn: Ward saved and restored around death.
+- [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) spawners that never refill, corpse time per NPC: barrow spawners at `NEVER` (one day).
+- [#27](https://github.com/djcrafter999/flagstone-engine/issues/27) refusing one item's drop: Grasping relics given back after a drop.
+- [#28](https://github.com/djcrafter999/flagstone-engine/issues/28) a skill that refuses before it costs: Hush pays its own cost and cooldown.
+- [#29](https://github.com/djcrafter999/flagstone-engine/issues/29) spawning an NPC at a level: the Claimant levelled up with `addXp` ("Level N!" shows).
+- [#30](https://github.com/djcrafter999/flagstone-engine/issues/30) replacing an item in a slot: cleansing moves the twin back with `inventory:move`.
+- [#31](https://github.com/djcrafter999/flagstone-engine/issues/31) a title line on a name tag: titles show only as a gold name.
+- [#32](https://github.com/djcrafter999/flagstone-engine/issues/32) a forced quest finish for captures: late-act dialogue shots in PRs.
+- [#33](https://github.com/djcrafter999/flagstone-engine/issues/33) one-shot animations: attack, death and rise frames ([barrowtakers#181](https://github.com/djcrafter999/barrowtakers/issues/181)).
+- [#34](https://github.com/djcrafter999/flagstone-engine/issues/34) an item tooltip hook: the relic card drawn on `mouseover`.
+- [#35](https://github.com/djcrafter999/flagstone-engine/issues/35) emissive particles: nothing yet (carriers always hold a lantern).
+- [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short player commands: `/curses:hawk` and `/curses:commissions` instead of `/hawk` and `/commissions`.
+- [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) themeable windows and slots: `modules/curses/theme.ts` overrides with `!important`.
+- [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`.
+
 ### Changing a player's walking time
 
 - **Needed for:** Leaden (R7), M1.
@@ -142,7 +168,7 @@ each overridden module's full config.
 - **Fallback if that misbehaves:** Leaden applies a short
   `prevents move` pulse (0.2 s every 1 s per stack) for a similar feel,
   and the R7 test checks average tiles per second instead.
-- **Engine issue draft:** "core: let modules change an entity's walking
+- **Engine issue:** [flagstone-engine#24](https://github.com/djcrafter999/flagstone-engine/issues/24), filed 2026-12-20 from the draft "core: let modules change an entity's walking
   speed". Movement time per tile (`speedMs`) is set for NPCs in content,
   but games want slows, hastes and encumbrance for players too. A
   documented way for a module or a status modifier to change an
@@ -156,7 +182,7 @@ each overridden module's full config.
   `restore` x max, Ward included; there is no per-resource choice.
 - **Workaround in the game:** the curses module keeps each player's Ward
   on `combat:died` and sets it back on `combat:respawned`.
-- **Engine issue draft:** "combat: choose which resources respawn
+- **Engine issue:** [flagstone-engine#25](https://github.com/djcrafter999/flagstone-engine/issues/25), filed 2026-12-20 from the draft "combat: choose which resources respawn
   restores". Games keep some resources through death (sanity, corruption,
   hunger, a curse meter). A `respawn.resources` list (or a per-resource
   `restore` map) would replace the listener pair.
@@ -170,7 +196,7 @@ each overridden module's full config.
   so cists cannot have 1 s while wights have 3 s.
 - **Workaround in the game:** barrow spawners use `respawnMs` of one day,
   far longer than any instance lives. Cists keep the 3 s corpse.
-- **Engine issue draft:** "npc: spawners that do not respawn, and corpse
+- **Engine issue:** [flagstone-engine#26](https://github.com/djcrafter999/flagstone-engine/issues/26), filed 2026-12-20 from the draft "npc: spawners that do not respawn, and corpse
   time per NPC". A `respawn: false` (or `respawnMs: null`) on
   `npc_spawner` for one-shot spawns (chests, bosses, breakables), and an
   optional `corpseMs` on the NPC content.
@@ -185,7 +211,7 @@ each overridden module's full config.
 - **Workaround in the game:** the curses module sends the carrier
   `curses:ward` (current, max, thin, weight) and draws its own Ward bar.
   The frame's own Ward line stays misleading until the engine fixes it.
-- **Engine issue draft:** "stats: own() reports max = current for
+- **Engine issue:** [flagstone-engine#23](https://github.com/djcrafter999/flagstone-engine/issues/23), filed 2026-12-20 from the draft "stats: own() reports max = current for
   non-public resources". Sync the owner's resource maxima (for example on
   `stats:stats` or a small owner-only component) so the frame and
   `own()` are right for every resource.
@@ -202,7 +228,7 @@ each overridden module's full config.
   of a grasping relic belonging to that character, the curses module
   despawns the ground item and gives the relic back in the same tick.
   The player sees it leave and return, which suits "it crawls back".
-- **Engine issue draft:** "inventory: let modules refuse a drop". Games
+- **Engine issue:** [flagstone-engine#27](https://github.com/djcrafter999/flagstone-engine/issues/27), filed 2026-12-20 from the draft "inventory: let modules refuse a drop". Games
   with soulbound, quest or cursed items need some items never to reach
   the ground. A hook that may refuse `inventory:drop` per item (with a
   reason code) would do it without a give-back trick. Passing the
@@ -221,7 +247,7 @@ each overridden module's full config.
   cooldown and 20 focus, spends them only on success, and sends the
   caster a `skills:used` event with the real cooldown so the hotbar
   shows it.
-- **Engine issue draft:** "skills: let a skill refuse before it costs
+- **Engine issue:** [flagstone-engine#28](https://github.com/djcrafter999/flagstone-engine/issues/28), filed 2026-12-20 from the draft "skills: let a skill refuse before it costs
   anything". Location-bound or state-bound skills (only in a dungeon,
   only near water, only with a pet) need a check before costs. A
   `requires` script on the skill (returns a refusal code and line) run
@@ -240,7 +266,7 @@ each overridden module's full config.
   it needs (its attributes grow as a character's do), then adds a
   `health` modifier of `mul: 2`. Side effect: a "Level N!" floats over
   the Claimant as it appears.
-- **Engine issue draft:** "npc: spawn an NPC at a given level". Scaled
+- **Engine issue:** [flagstone-engine#29](https://github.com/djcrafter999/flagstone-engine/issues/29), filed 2026-12-20 from the draft "npc: spawn an NPC at a given level". Scaled
   enemies (summons, level-matched elites, party scaling) need
   `spawn(instance, npc, at, { level?, bonus? })` passed through to
   `stats.init`.
@@ -259,7 +285,7 @@ each overridden module's full config.
 - **In the game:** the triggers run `barrowtakers:reached`, which counts
   the custom objective `reach_<trigger>`. This is the design's own
   choice (story.md: "reach the trigger"), not a workaround.
-- **Engine issue draft:** "quests: allow `reach.floor` below 0". The
+- **Engine issue:** [flagstone-engine#21](https://github.com/djcrafter999/flagstone-engine/issues/21), filed 2026-12-20 from the draft "quests: allow `reach.floor` below 0". The
   quests module's reach schema uses `z.number().int().min(0)` for
   `floor`; floors are any integer elsewhere (map `floors`, stairs,
   positions). Repro: the quest above plus a two-floor map with floor -1;
@@ -303,7 +329,7 @@ each overridden module's full config.
   a party of five spills north onto (40,31) and around it, never onto
   the mouth. This is a placement choice, not a workaround: a portal's
   arrival tile should not sit next to another portal anyway.
-- **Engine issue draft:** "sim: findFreeTile can place an arrival on a
+- **Engine issue:** [flagstone-engine#18](https://github.com/djcrafter999/flagstone-engine/issues/18), filed 2026-12-20 from the draft "sim: findFreeTile can place an arrival on a
   portal tile". Repro: a map with a portal at (5,4) and an arrival
   point at (5,5); stand bot A on (5,5), bring bot B through a portal to
   (5,5). B lands on (5,4) and is not sent on. Expected: arrivals skip
@@ -317,7 +343,7 @@ each overridden module's full config.
 - **In the game:** the curses module takes the relic, gives the twin,
   and if it landed elsewhere runs the public `inventory:move` intent
   through `world.intents.handle` to put it in the old slot.
-- **Engine issue draft:** "inventory: an API to replace an item in a
+- **Engine issue:** [flagstone-engine#30](https://github.com/djcrafter999/flagstone-engine/issues/30), filed 2026-12-20 from the draft "inventory: an API to replace an item in a
   slot" (`inventory.replace(entity, slot, item)`), so swaps such as
   upgrades and cleansing keep the slot without going through an intent.
 
@@ -333,7 +359,7 @@ each overridden module's full config.
   from `asks` only on its own buttons, a cancel, or the 30 s timer, not
   when a trade opens. See `docs/shots/trade-window.png`.
 - **In the game:** nothing to do; it is cosmetic.
-- **Engine issue draft:** "trade client: the request line stays after
+- **Engine issue:** [flagstone-engine#22](https://github.com/djcrafter999/flagstone-engine/issues/22), filed 2026-12-20 from the draft "trade client: the request line stays after
   accepting with T". Repro: two players 1 tile apart; B sends
   `trade:request {entity: A}`; A presses `T`. Expected: the requests
   panel closes when the trade window opens (clear `asks` for the other
@@ -355,7 +381,7 @@ each overridden module's full config.
   `/curses:hawk <slot> <price>`. design.md's UI section says so. When
   the engine allows it, rename them to the design's `/commissions` and
   `/hawk`.
-- **Engine issue draft:** "server: let modules register player commands
+- **Engine issue:** [flagstone-engine#8](https://github.com/djcrafter999/flagstone-engine/issues/8) (an existing issue; Barrowtakers commented), filed 2026-12-20 from the draft "server: let modules register player commands
   with short names". Repro: a game-local module `curses` calls
   `ctx.command({ name: 'hawk', role: 'player', ... })`; the server
   throws "Module 'curses' registers command 'hawk'; its name must start
@@ -379,7 +405,7 @@ each overridden module's full config.
   nobody plays in (barrows are `perParty`); every copy a party enters
   pairs its shades. `tests/twinbarrow.test.ts` checks the pairs in a
   party's copy.
-- **Engine issue draft:** "npc: onSpawn runs before the npc API is
+- **Engine issue:** [flagstone-engine#19](https://github.com/djcrafter999/flagstone-engine/issues/19), filed 2026-12-20 from the draft "npc: onSpawn runs before the npc API is
   enabled for spawners filled at boot". Repro: an NPC
   `{ "onSpawn": "game:pair" }` where `game:pair` is
   `defineScript('game:pair', (ctx) => ctx.use('npc').list(ctx.instance))`,
@@ -402,7 +428,7 @@ each overridden module's full config.
   observed `callings:title` component and the client draws a titled
   character's name tag in gold (`titleColor`). The title's words show in
   the system line that grants it and in tests, not on the tag.
-- **Engine issue draft:** "client: let a decoration add a second line to
+- **Engine issue:** [flagstone-engine#31](https://github.com/djcrafter999/flagstone-engine/issues/31), filed 2026-12-20 from the draft "client: let a decoration add a second line to
   a name tag". Repro: a client module with
   `ctx.decorate(() => ({ label: 'Layer of Kings' }))` fails to type-check
   (`Decoration` has only `bars`, `labelColor`, `highlight`). Wanted: an
@@ -422,7 +448,7 @@ each overridden module's full config.
   tests reach the same point in a few lines through the quests API.
 - **In the game:** #56's PR quotes the dialogue instead of a
   screenshot; `tests/act2.test.ts` walks it.
-- **Engine issue draft:** "quests: an admin command to finish a quest
+- **Engine issue:** [flagstone-engine#32](https://github.com/djcrafter999/flagstone-engine/issues/32), filed 2026-12-20 from the draft "quests: an admin command to finish a quest
   and its prerequisites". Repro: `flagstone capture` with a script
   whose first line is `await c.admin('quests:start capture
   game:q_late')` for a quest with `requires.quests`; it fails with
@@ -443,7 +469,7 @@ each overridden module's full config.
 - **In the game:** the barrows module passes the instance's players as
   `to`, with the point as `at`, which plays positionally to the right
   people.
-- **Engine issue draft:** "audio: play at a point in a non-shared
+- **Engine issue:** [flagstone-engine#20](https://github.com/djcrafter999/flagstone-engine/issues/20), filed 2026-12-20 from the draft "audio: play at a point in a non-shared
   instance". Repro: a scenario with a perParty map, a bot inside, and
   `ctx.use('audio').play('game:x', { x, y, floor, map })`: the bot gets
   no `audio:play`. Wanted: an optional `instance` on the point, as
@@ -463,7 +489,7 @@ each overridden module's full config.
   but the change is a synced component write per swing and the timing
   would be the server's, not the client's frame clock.
 - **In the game:** nothing yet; the frames are in the sheets.
-- **Engine issue draft:** "client: play one-shot animations on combat
+- **Engine issue:** [flagstone-engine#33](https://github.com/djcrafter999/flagstone-engine/issues/33), filed 2026-12-20 from the draft "client: play one-shot animations on combat
   and npc events". Wanted: a sprite JSON field mapping events to
   one-shot animations (e.g. `"cues": { "combat:hit@attacker":
   "attack", "npc:spawned": "rise" }`) or a client API
@@ -487,7 +513,7 @@ each overridden module's full config.
   `[data-item]`, blanking the slot's `title` while it shows.
   `tools/shoot-tooltips.cjs` takes the tooltip shots with Playwright
   against `flagstone dev`.
-- **Engine issue draft:** "client: theme variables for windows and
+- **Engine issue:** [flagstone-engine#34](https://github.com/djcrafter999/flagstone-engine/issues/34) (tooltip hook), with the theming on [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) and capture hover on [#10](https://github.com/djcrafter999/flagstone-engine/issues/10), filed 2026-12-20 from the draft "client: theme variables for windows and
   slots, and an item tooltip hook". Wanted: `--tw-window-*` and
   `--tw-slot-*` variables in `panels.ts` and the slot styles, a client
   API `inventory.tooltip((item, el) => HTMLElement | undefined)`, and a
@@ -506,7 +532,7 @@ each overridden module's full config.
 - **In the game:** each taker carries a lantern in a barrow, so a
   carrier's aura is always inside a light; the barrow ambients are dim,
   not black. The Claimant's smoke is dark anyway.
-- **Engine issue draft:** "particles: an `emissive` flag that draws a
+- **Engine issue:** [flagstone-engine#35](https://github.com/djcrafter999/flagstone-engine/issues/35), filed 2026-12-20 from the draft "particles: an `emissive` flag that draws a
   definition above the darkness". Engine 1.2.0
   (`@flagstone-engine/client` `effects.ts`, `@flagstone-engine/particles`
   `client.ts`).

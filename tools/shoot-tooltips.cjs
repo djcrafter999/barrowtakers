@@ -1,3 +1,4 @@
+// ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/10. Remove when the engine can hover an element in a capture script.
 const { chromium } = require('playwright');
 const { execSync } = require('child_process');
 const path = require('path');
