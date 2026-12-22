@@ -57,16 +57,10 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   `@flagstone-engine/*` package in `package.json` (all at one version),
   then validate and test.
 
-## Project rules for Barrowtakers
+## Team rules
 
-- Every PR that changes something you can see or play (maps, art, UI,
-  creatures, a new mechanic) attaches screenshots, and where motion
-  matters a `npx flagstone capture` GIF or clip.
-- At the end of every milestone, publish a visual HTML summary of what
-  the milestone added (screens, captures, what changed, what's next) for
-  Jacob. Don't wait for him to view it before starting the next
-  milestone: it is to keep him up to date.
-- Claude merges its own PRs once checks pass, and flags anything risky
-  first.
-- Engine problems are drafted as issues for Jacob to post on
-  djcrafter999/flagstone-engine; never push there.
+- Merging and approvals follow the project instructions.
+- Every pull request that changes what players see or hear shows it in the description: screenshots taken after the work is done, or a capture where motion matters.
+- End each milestone with a visual HTML report: what was built, screenshots and captures, test results, and what is next. Don't wait for it to be viewed.
+- Keep every @flagstone-engine package at the same exact version, with no ^ range.
+- Write each known engine problem and any stand-in for it in docs/engine-notes.md, and open an issue here labelled "engine" to remove the stand-in later.
