@@ -41,26 +41,27 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
 
 ## The engine
 
-- Do not edit `node_modules/` or the engine, and do not work around an
-  engine bug in the game. Stop and report it instead.
-- Report engine problems as an issue on
-  [djcrafter999/flagstone-engine](https://github.com/djcrafter999/flagstone-engine/issues).
-  Search the open issues first. Include the engine version (from
-  `package-lock.json`), the command and its full output with the problem
-  code, and a failing scenario test that shows the problem as the
-  smallest repro. Never push to that repository.
+- Do not edit `node_modules/`.
+- Send engine problems to the flagstone-engine project as a message. Do
+  not file them on its repository. Search the
+  [open issues](https://github.com/djcrafter999/flagstone-engine/issues)
+  first. Include the engine version (from `package-lock.json`), the
+  command and its full output with the problem code, and a failing
+  scenario test that shows the problem as the smallest repro.
+- Write each known engine problem and any stand-in for it in
+  `docs/engine-notes.md`, and label the issue here that tracks removing
+  the stand-in `engine`.
 - A module only this game needs lives here (`npx flagstone module new
-  <id>`). One that any game could use is proposed as an engine issue.
-- To upgrade the engine: read the
+  <id>`). One that any game could use is a missing engine feature: send
+  it the same way.
+- Upgrade the engine only in a round the director starts, to that round's
+  exact version. Read the
   [CHANGELOG](https://github.com/djcrafter999/flagstone-engine/blob/main/CHANGELOG.md),
-  run `npm install @flagstone-engine/cli@latest` and the same for each
-  `@flagstone-engine/*` package in `package.json` (all at one version),
-  then validate and test.
+  run `npm install --save-exact @flagstone-engine/cli@<version>` and the
+  same for each `@flagstone-engine/*` package in `package.json`, then
+  validate and test.
 
 ## Team rules
 
-- Merging and approvals follow the project instructions.
 - Every pull request that changes what players see or hear shows it in the description: screenshots taken after the work is done, or a capture where motion matters.
-- End each milestone with a visual HTML report: what was built, screenshots and captures, test results, and what is next. Don't wait for it to be viewed.
-- Keep every @flagstone-engine package at the same exact version, with no ^ range.
-- Write each known engine problem and any stand-in for it in docs/engine-notes.md, and open an issue here labelled "engine" to remove the stand-in later.
+- A milestone's visual report is an HTML page: what was built, screenshots and captures, test results, and what is next.
