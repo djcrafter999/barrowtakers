@@ -3,7 +3,7 @@
 How this game sits on the engine. Config is described in words and
 tables; the game project writes it.
 
-- **Targets:** Flagstone v1.2.2 (the packet was written for v1.1.1; see
+- **Targets:** Flagstone v1.3.0 (the packet was written for v1.1.1; see
   "Engine changes since the packet" below)
 - **Packet made:** 2026-12-16, Game Studio round 2026-12-v1.1.1-r5
   (engine brief rebuilt from repository commit `03eac82`)
@@ -29,8 +29,11 @@ Checked against the engine CHANGELOG and the published 1.2.0 packages on
 - **1.2.0, `building` and `guilds`:** guild plots. Both modules stay off.
 - **1.2.2:** fixes engine issues #18 to #23, all found here. #18
   and #19 are checked in `tests/engine.test.ts`.
-- **1.2.2, regression:** one bystander can stop a long walk for good (see
-  "Long walks past a bystander" below). Do not release the game on 1.2.2.
+- **1.3.0:** walks round one bystander again. 1.2.2 stopped a long walk for
+  good there, so the game skipped it. `tests/engine.test.ts` ("one
+  bystander on the path") checks it.
+- **1.3.0, saves:** a save writes only what changed, and two ways to lose
+  saved map data are fixed. Existing saves load as before.
 
 ## Modules
 
@@ -147,25 +150,12 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) themeable windows and slots: `modules/curses/theme.ts` overrides with `!important`.
 - [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`.
 
-### Long walks past a bystander
-
-- **Found in:** the update to 1.2.2; 1.2.1 is fine.
-- **What happens:** when the next tile of a walk is taken, the engine
-  re-plans to the walk's goal. Since 1.2.2 that search stops after
-  `64 + 8 x remaining tiles` (`replanBudget`, `@flagstone-engine/sim`
-  `src/movement.ts`), so on a long or winding walk it gives up though a
-  way round exists, and the walk ends. A player clicking across the Downs
-  stops behind the first person standing in the way.
-- **In the game:** no workaround. `tests/engine.test.ts` ("one bystander
-  on the path") fails on 1.2.2 and passes on 1.2.1.
-- **Engine issue:** not filed yet.
-
 ### Sounds in one party's copy of a barrow
 
-- **Since 1.2.2:** `audio.play` at a point without `to` reaches every copy
-  of a map, so a barrow's sounds would be heard by other parties. The
-  barrows module keeps passing its own instance's players as `to`. An
-  instance option is planned for engine 1.3.
+- **Since 1.2.2 (still so in 1.3.0):** `audio.play` at a point without `to`
+  reaches every copy of a map, so a barrow's sounds would be heard by
+  other parties. The barrows module passes its own instance's players as
+  `to`, which `tests/engine.test.ts` checks.
 
 ### Changing a player's walking time
 
