@@ -93,7 +93,6 @@ export const curses = defineClient(cursesModule, (ctx) => {
   });
 
   ctx.panel({
-    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/23. Remove when the engine can report a private resource's max to its owner.
     id: 'curses:ward',
     title: 'Ward',
     hud: true,

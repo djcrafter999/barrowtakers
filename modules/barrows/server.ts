@@ -60,7 +60,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   /** M6: a sound to the takers inside this instance, at a spot (positional) or everywhere in it. */
   const sound = (instance: MapInstance, id: string, at: { x: number; y: number; floor: number } | null = null) => {
     const to = players(instance);
-    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/20. Remove when the engine can play at a point in a perParty instance without `to`.
+    // `to` keeps the sound in this party's copy: without it the engine plays to every copy of the map.
     if (to.length > 0) audio?.play(`barrowtakers:${id}`, at === null ? null : { ...at, map: instance.mapId }, to);
   };
 

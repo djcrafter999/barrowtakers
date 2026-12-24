@@ -84,10 +84,6 @@ let pairing = false;
 
 /** onSpawn of a twin shade: a second shade rises beside it, unless it is itself the second. */
 export const shadePair = defineScript<{ npc: EntityId }>('barrowtakers:shade_pair', (ctx, { npc }) => {
-  // At boot the npc module fills the map templates before its own API is enabled (docs/engine-notes.md,
-  // Engine gaps); nobody plays in a template, so its shades stay single. Every barrow copy pairs them.
-  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/19. Remove when the engine can run onSpawn scripts that use the npc API at boot.
-  if (!ctx.has('npc')) return;
   const seen = pairsOf(ctx.instance);
   if (pairing || seen.has(npc)) return;
   const at = ctx.instance.entities.get(npc, Position);

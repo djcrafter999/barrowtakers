@@ -3,7 +3,7 @@
 How this game sits on the engine. Config is described in words and
 tables; the game project writes it.
 
-- **Targets:** Flagstone v1.2.0 (the packet was written for v1.1.1; see
+- **Targets:** Flagstone v1.3.0 (the packet was written for v1.1.1; see
   "Engine changes since the packet" below)
 - **Packet made:** 2026-12-16, Game Studio round 2026-12-v1.1.1-r5
   (engine brief rebuilt from repository commit `03eac82`)
@@ -27,6 +27,13 @@ Checked against the engine CHANGELOG and the published 1.2.0 packages on
   plus bots and saves PNGs, GIFs and videos, failing on a failed check.
   Use it for playtest evidence on map, UI and M6 PRs.
 - **1.2.0, `building` and `guilds`:** guild plots. Both modules stay off.
+- **1.2.2:** fixes engine issues #18 to #23, all found here. #18
+  and #19 are checked in `tests/engine.test.ts`.
+- **1.3.0:** walks round one bystander again. 1.2.2 stopped a long walk for
+  good there, so the game skipped it. `tests/engine.test.ts` ("one
+  bystander on the path") checks it.
+- **1.3.0, saves:** a save writes only what changed, and two ways to lose
+  saved map data are fixed. Existing saves load as before.
 
 ## Modules
 
@@ -127,12 +134,6 @@ each overridden module's full config.
 
 One line per open engine issue and what in the game waits on it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`).
 
-- [#18](https://github.com/djcrafter999/flagstone-engine/issues/18) arrivals can land on a portal tile: nothing (arrival tiles sit two tiles from portals).
-- [#19](https://github.com/djcrafter999/flagstone-engine/issues/19) onSpawn scripts at boot cannot use the npc API: single shades in the boot templates (`scripts/twins.ts`).
-- [#20](https://github.com/djcrafter999/flagstone-engine/issues/20) audio.play at a point misses perParty instances: nothing (`modules/barrows` passes `to`).
-- [#21](https://github.com/djcrafter999/flagstone-engine/issues/21) reach objectives refuse floors below 0: nothing (triggers count custom objectives).
-- [#22](https://github.com/djcrafter999/flagstone-engine/issues/22) trade request line stays after accepting with T: nothing (cosmetic).
-- [#23](https://github.com/djcrafter999/flagstone-engine/issues/23) own() shows max = current for private resources: the engine frame's Ward line (the game draws its own bar).
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
 - [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) resources kept through respawn: Ward saved and restored around death.
 - [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) spawners that never refill, corpse time per NPC: barrow spawners at `NEVER` (one day).
@@ -148,6 +149,13 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
 - [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short player commands: `/curses:hawk` and `/curses:commissions` instead of `/hawk` and `/commissions`.
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) themeable windows and slots: `modules/curses/theme.ts` overrides with `!important`.
 - [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`.
+
+### Sounds in one party's copy of a barrow
+
+- **Since 1.2.2 (still so in 1.3.0):** `audio.play` at a point without `to`
+  reaches every copy of a map, so a barrow's sounds would be heard by
+  other parties. The barrows module passes its own instance's players as
+  `to`, which `tests/engine.test.ts` checks.
 
 ### Changing a player's walking time
 
@@ -196,21 +204,6 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
   time per NPC". A `respawn: false` (or `respawnMs: null`) on
   `npc_spawner` for one-shot spawns (chests, bosses, breakables), and an
   optional `corpseMs` on the NPC content.
-
-### A private resource's maximum on the client
-
-- **Needed for:** the Ward bar (design.md, UI), M1.
-- **Finding (1.2.0):** the stats client's `own()` takes a resource's max
-  from `stats:vitals`, which carries public resources only, so a private
-  one (Ward) reports max = current. The engine's character frame shows
-  "Ward 28 / 28".
-- **Workaround in the game:** the curses module sends the carrier
-  `curses:ward` (current, max, thin, weight) and draws its own Ward bar.
-  The frame's own Ward line stays misleading until the engine fixes it.
-- **Engine issue:** [flagstone-engine#23](https://github.com/djcrafter999/flagstone-engine/issues/23), filed 2026-12-20 from the draft "stats: own() reports max = current for
-  non-public resources". Sync the owner's resource maxima (for example on
-  `stats:stats` or a small owner-only component) so the frame and
-  `own()` are right for every resource.
 
 ### Refusing an item drop
 
@@ -267,26 +260,6 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
   `spawn(instance, npc, at, { level?, bonus? })` passed through to
   `stats.init`.
 
-### Reach objectives on floors below 0
-
-- **Needed for:** nothing blocking. Act 1's "reach" stages (the Reed
-  Bower's door, Pell's mark) are on Reedbarrow's floor -1; the story
-  already names triggers for them (`throne_reedbarrow`, `pell_mark`).
-- **Finding (1.2.0):** a quest `reach` objective's `floor` must be
-  `>= 0`, though maps may have negative floors (barrows go down to -1
-  and -2). `npx flagstone validate` with
-  `{ "reach": { "map": "barrowtakers:reedbarrow", "x": 24, "y": 30, "floor": -1 } }`
-  in a quest stage gives:
-  `TW1001 error at content/quests/q_reed_queen.json:18 /stages/0/objectives/0/reach/floor: Too small: expected number to be >=0`.
-- **In the game:** the triggers run `barrowtakers:reached`, which counts
-  the custom objective `reach_<trigger>`. This is the design's own
-  choice (story.md: "reach the trigger"), not a workaround.
-- **Engine issue:** [flagstone-engine#21](https://github.com/djcrafter999/flagstone-engine/issues/21), filed 2026-12-20 from the draft "quests: allow `reach.floor` below 0". The
-  quests module's reach schema uses `z.number().int().min(0)` for
-  `floor`; floors are any integer elsewhere (map `floors`, stairs,
-  positions). Repro: the quest above plus a two-floor map with floor -1;
-  `validate` rejects it.
-
 ### No per-item data
 
 - **Needed for:** nothing blocking. The design keeps every copy of a
@@ -312,27 +285,6 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
   nearby entity regardless of darkness does not matter.
 - **Engine issue draft:** none.
 
-### Arriving onto a portal tile
-
-- **Found in:** M1 end-to-end test (#17), engine 1.2.0.
-- **What happens:** a transfer or teleport whose tile is taken lands on
-  the nearest free tile (`MapInstance.findFreeTile`, breadth-first,
-  north first). A portal tile counts as free, so a second party member
-  leaving Brinebarrow landed on the Downs' mouth tile (40,30) without
-  going through it. Standing there, they block the mouth for everyone,
-  and walking to it does nothing because they are already on it.
-- **In the game:** the mouth's arrival tile is two tiles out (40,32), so
-  a party of five spills north onto (40,31) and around it, never onto
-  the mouth. This is a placement choice, not a workaround: a portal's
-  arrival tile should not sit next to another portal anyway.
-- **Engine issue:** [flagstone-engine#18](https://github.com/djcrafter999/flagstone-engine/issues/18), filed 2026-12-20 from the draft "sim: findFreeTile can place an arrival on a
-  portal tile". Repro: a map with a portal at (5,4) and an arrival
-  point at (5,5); stand bot A on (5,5), bring bot B through a portal to
-  (5,5). B lands on (5,4) and is not sent on. Expected: arrivals skip
-  portal and trigger tiles (or fire them), like they skip blocked ones.
-  Engine 1.2.0 (`@flagstone-engine/sim`), `src/instance.ts`
-  `findFreeTile`.
-
 ### Putting an item in a given bag slot
 
 - **Needed for:** R27, the clean twin in the same bag slot.
@@ -342,26 +294,6 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
 - **Engine issue:** [flagstone-engine#30](https://github.com/djcrafter999/flagstone-engine/issues/30), filed 2026-12-20 from the draft "inventory: an API to replace an item in a
   slot" (`inventory.replace(entity, slot, item)`), so swaps such as
   upgrades and cleansing keep the slot without going through an intent.
-
-### A trade request that stays up after T accepts it
-
-- **Found in:** M3, the trade capture (#36), engine 1.2.0.
-- **What happens:** when bob asks to trade and the player accepts by
-  pressing `T` next to him (the README: "asking someone who already
-  asked you counts as accepting"), the trade window opens, but the
-  "Trade requests" panel keeps "bob wants to trade. Accept / Decline"
-  for up to 30 s. Its Accept then sends `trade:answer` for a request
-  that no longer exists (`no_request`). The client deletes a request
-  from `asks` only on its own buttons, a cancel, or the 30 s timer, not
-  when a trade opens. See `docs/shots/trade-window.png`.
-- **In the game:** nothing to do; it is cosmetic.
-- **Engine issue:** [flagstone-engine#22](https://github.com/djcrafter999/flagstone-engine/issues/22), filed 2026-12-20 from the draft "trade client: the request line stays after
-  accepting with T". Repro: two players 1 tile apart; B sends
-  `trade:request {entity: A}`; A presses `T`. Expected: the requests
-  panel closes when the trade window opens (clear `asks` for the other
-  player whenever `trade:window` appears). Engine 1.2.0
-  (`@flagstone-engine/trade`, `src/client.ts`, the `trade:requests`
-  panel).
 
 ### Player commands without the module's prefix
 
@@ -386,31 +318,6 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
   clashes at boot), or allowing unprefixed names for `role: 'player'`
   commands with a clash check, would do it. Engine 1.2.0
   (`@flagstone-engine/server`, `src/module-host.ts`).
-
-### onSpawn scripts at boot cannot use the npc module
-
-- **Found in:** M5, Twinbarrow's twin shades (#61), engine 1.2.0.
-- **What happens:** the npc module fills every map's spawners in its own
-  `setup`, before the module host has enabled its API. An NPC whose
-  `onSpawn` script calls `ctx.use('npc')` (to spawn a companion, or list
-  who is near) throws `Module 'npc' is not enabled.` and the server does
-  not start. The same script works for NPCs spawned later (a party's
-  copy of a barrow opening, a spawner refilling, `npc.spawn`).
-- **In the game:** `shade_pair` returns early while `ctx.has('npc')` is
-  false. That only happens for the map templates filled at boot, which
-  nobody plays in (barrows are `perParty`); every copy a party enters
-  pairs its shades. `tests/twinbarrow.test.ts` checks the pairs in a
-  party's copy.
-- **Engine issue:** [flagstone-engine#19](https://github.com/djcrafter999/flagstone-engine/issues/19), filed 2026-12-20 from the draft "npc: onSpawn runs before the npc API is
-  enabled for spawners filled at boot". Repro: an NPC
-  `{ "onSpawn": "game:pair" }` where `game:pair` is
-  `defineScript('game:pair', (ctx) => ctx.use('npc').list(ctx.instance))`,
-  placed by an `npc_spawner` on the start map; `t.startGame(game)` in a
-  scenario throws `Module 'npc' is not enabled.` from
-  `npc/src/server.ts` `setup` -> `fill` -> `spawn` -> `runScript`.
-  Expected: spawners are filled after every module's API is enabled (or
-  the npc API is enabled before `fill`). Engine 1.2.0
-  (`@flagstone-engine/npc`, `@flagstone-engine/server` `module-host.ts`).
 
 ### A title on a name tag
 
@@ -452,25 +359,6 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
   --force` (or `quests:grant`) that marks the quest and its
   prerequisites done without rewards, for captures and moderators.
   Engine 1.2.0 (`@flagstone-engine/quests`, admin commands).
-
-### A sound at a point in a party instance
-
-- **Needed for:** M6 sounds heard where they happen inside a barrow:
-  grave rises, earthfall, the king's horn, a cist breaking (#79).
-- **Finding (1.2.0):** `audio.play(id, { x, y, floor, map })` without
-  `to` looks up `world.instances.get(map, 'shared')`, so for a perParty
-  barrow it plays to the players of the shared instance (there are none)
-  instead of the party inside. `particles.burst` takes an `instance` key
-  for the same reason; `audio.play` has none.
-- **In the game:** the barrows module passes the instance's players as
-  `to`, with the point as `at`, which plays positionally to the right
-  people.
-- **Engine issue:** [flagstone-engine#20](https://github.com/djcrafter999/flagstone-engine/issues/20), filed 2026-12-20 from the draft "audio: play at a point in a non-shared
-  instance". Repro: a scenario with a perParty map, a bot inside, and
-  `ctx.use('audio').play('game:x', { x, y, floor, map })`: the bot gets
-  no `audio:play`. Wanted: an optional `instance` on the point, as
-  `particles.burst` has. Engine 1.2.0 (`@flagstone-engine/audio`
-  `server.ts`).
 
 ### Playing attack, death and rise animations
 
