@@ -32,10 +32,6 @@ Checked against the engine CHANGELOG and the published 1.2.0 packages on
 - **1.2.2, regression:** one bystander can stop a long walk for good (see
   "Long walks past a bystander" below). Do not release the game on 1.2.2.
 
-Upgrade at the start of each milestone: read the CHANGELOG since the
-version in `package-lock.json`, bump every `@flagstone-engine/*` package
-together, then validate and test.
-
 ## Modules
 
 | Module | On? | Config that matters (in words) | Why |
@@ -180,7 +176,7 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
   so the curses module sets it from that base and the Leaden stacks, and
   sets it again in `onPlayerArrive` (each map change spawns the
   character anew). This is writing a core component rather than a
-  documented API, so the engine issue below is still worth filing.
+  documented API; the engine issue below asks for one.
 - **M1 result:** works. The R7 scenario measures a 20% longer walk per
   stack and checks it again after a map change and a sale.
 - **Fallback if that misbehaves:** Leaden applies a short
