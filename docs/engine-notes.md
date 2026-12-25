@@ -169,6 +169,10 @@ each overridden module's full config.
 One line per open engine issue and what in the game waits on it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`).
 
 - [barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218) map look-ups (`world.instanceOf`) get slower with every open map: nothing stands in for it; slow ticks at 60 players wait on it (reported from the load test, no engine issue yet).
+- [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) a status chip without a countdown: the curses client takes the seconds off curse chips.
+- [barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225) the game's name on the login page and tab: nothing stands in, both say "Flagstone".
+- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in, answers need a click.
+- [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other.
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
 - [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) resources kept through respawn: Ward saved and restored around death.
 - [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) spawners that never refill, corpse time per NPC: barrow spawners at `NEVER` (one day).

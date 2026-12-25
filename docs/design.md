@@ -635,7 +635,8 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
 - Game widgets: **Ward bar** under the health bar (pulses at 30 or
   less); **Wake bar** at the top centre inside barrows, with the stage
   name and its colour; **curse icons** come from the engine's status
-  icons, one per family with its stack count; **the hunt**: while a
+  icons, one per family with its stack count and no countdown (a curse
+  lasts as long as its relic is carried); **the hunt**: while a
   Claimant is after you, the screen's edges pulse dark red (the Ward
   event carries `claimed`), the Claimant trails violet-grey smoke and
   its arrival plays a stinger to its carrier.
