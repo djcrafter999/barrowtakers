@@ -72,6 +72,7 @@ each overridden module's full config.
 | `callings` | Calling choice (dialogue action `choose_calling`, condition `has_calling`), the `calling` flag, starting kits, stat bonuses re-applied on entry, Sling range, skills learned at levels 1, 3, 6, 10; titles ("Layer of Kings", "Keeper of the Catalogue") from flags onto the observed `callings:title` component, which colours the name tag. | stats, flags, inventory, combat, skills, dialogue | M2 |
 | `curses` | Curse evaluation and statuses; Leaden walking time; Wightsworn retargeting; Ward drain, regen and warning; the Claimant (spawn, combat rule, fade, outcomes, logout); grave-salt; Grasping return; cleansing panel and rite; names and name-rank; market days, commissions and the sale bonus; `/hawk` and `/commissions`; custom quest objectives (`sold_to_fence`, `cleansed`, `cleansed_item`, `cleansed_commissioned`, `sold_family_clean`, `claim_survived`, `claimant_helped`); the Ward HUD widget and the cleansing panel; key-value store for commissions. | stats, flags, inventory, combat, npc, skills, shops, trade, dialogue, quests, chat, particles | M1 (core), M2, M3 |
 | `barrows` | Wake per instance and its sources; stages; rising from graves; guardians; Wrath with king and earthfall (tile override layer); king death; party scaling; death drops; run summary and the `carried_out` event; charter check at mouths; Hush; the Laying window for Saelred (with `lay_saelred`); custom objectives `carry_out`, `carry_out_risen`, `laid_saelred`; the Wake HUD widget; key-value store keyed by instance. | stats, npc, combat, inventory, instances, parties, flags, quests, chat, audio, particles | M1 (core), M2, M3, M5 |
+| `tips` | First-run tips until First Lift is done; saves nothing. | inventory, quests, callings, curses, barrows | M7 |
 
 ## Hooks and scripts
 
@@ -172,9 +173,9 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
 - [#33](https://github.com/djcrafter999/flagstone-engine/issues/33) one-shot animations: attack, death and rise frames ([barrowtakers#181](https://github.com/djcrafter999/barrowtakers/issues/181)).
 - [#34](https://github.com/djcrafter999/flagstone-engine/issues/34) an item tooltip hook: the relic card drawn on `mouseover`.
 - [#35](https://github.com/djcrafter999/flagstone-engine/issues/35) emissive particles: nothing yet (carriers always hold a lantern).
-- [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short player commands: `/curses:hawk` and `/curses:commissions` instead of `/hawk` and `/commissions`.
+- [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short player commands: `/curses:hawk` and `/curses:commissions` instead of `/hawk` and `/commissions`, and `/curses:help` for the market page (`/help` prints one line per command).
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) themeable windows and slots: `modules/curses/theme.ts` overrides with `!important`.
-- [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`.
+- [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`, first-run tips with `tools/shoot-onboarding.cjs`.
 
 ### Known engine bugs
 

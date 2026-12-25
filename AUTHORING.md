@@ -416,7 +416,8 @@ module with an example intent, event and test.
 ## Captures
 
 `captures/*.ts` are `flagstone capture` scripts for PR evidence; their
-GIFs and stills are copied to `docs/shots/`. In the cloud sandbox pass
+GIFs and stills are copied to `docs/shots/`. Start a capture with
+`await c.admin('tips:off capture')` to keep first-run tips out of it. In the cloud sandbox pass
 `--browser /opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 
 ## When something fails

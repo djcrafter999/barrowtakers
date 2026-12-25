@@ -20,7 +20,73 @@
       "choices": [
         {
           "text": "Where do I start?",
+          "if": [
+            {
+              "check": "has_calling",
+              "not": true
+            }
+          ],
           "to": "start"
+        },
+        {
+          "text": "Where to now?",
+          "if": [
+            {
+              "check": "has_calling"
+            },
+            {
+              "quest": "barrowtakers:q_two_ways",
+              "is": "done",
+              "not": true
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "canStart": "barrowtakers:q_charter"
+                }
+              ],
+              "to": "go_charter"
+            },
+            {
+              "if": [
+                {
+                  "quest": "barrowtakers:q_charter",
+                  "is": "active"
+                }
+              ],
+              "to": "go_trade"
+            },
+            {
+              "if": [
+                {
+                  "canStart": "barrowtakers:q_first_lift"
+                }
+              ],
+              "to": "go_barrow"
+            },
+            {
+              "if": [
+                {
+                  "quest": "barrowtakers:q_first_lift",
+                  "is": "active"
+                }
+              ],
+              "to": "go_brinebarrow"
+            },
+            {
+              "if": [
+                {
+                  "canStart": "barrowtakers:q_two_ways"
+                }
+              ],
+              "to": "go_hessel"
+            },
+            {
+              "to": "go_two_ways"
+            }
+          ]
         },
         {
           "text": "What bar?",
@@ -29,6 +95,16 @@
         {
           "text": "You were a taker?",
           "to": "past"
+        },
+        {
+          "text": "How do I sell to other takers?",
+          "if": [
+            {
+              "flag": "charter_tier",
+              "min": 1
+            }
+          ],
+          "to": "hawking"
         },
         {
           "text": "Is your mark still down there?",
@@ -58,12 +134,40 @@
       "text": "The Reeve's Hall, south-east of the Cross, with the big door. Hasket'll ask what you dig with and sell you a charter. Then he'll send you round the trade. Do as he says; he's the one with the ink.",
       "next": "hello"
     },
+    "go_charter": {
+      "text": "You've a tool in your hand and no paper to go with it. Back to the Reeve, south-east, and ask him for a charter.",
+      "next": "hello"
+    },
+    "go_trade": {
+      "text": "Three doors. Hessel's chapel, south-west of here. The Drowned Lamb, just north, for Tallow. Quennell's shop, north-east. Say hello to each. Once all three know your face, back to the Reeve.",
+      "next": "hello"
+    },
+    "go_barrow": {
+      "text": "You've your charter. Ask the Reeve for a barrow and he'll give you Brinebarrow. He gives everyone Brinebarrow.",
+      "next": "hello"
+    },
+    "go_brinebarrow": {
+      "text": "Out by the east gate, along the chalk, and bear left where the road splits. Brinebarrow's the first mound you come to. Click a cist till it cracks, click what falls out to lift it. Three pieces, then walk out the way you came. Got your three? Then it's the Reeve you want.",
+      "next": "hello"
+    },
+    "go_hessel": {
+      "text": "First lift done. Now go and ask Mother Hessel what she needs. South-west, the chapel. She'll show you how to be rid of what you carry.",
+      "next": "hello"
+    },
+    "go_two_ways": {
+      "text": "One piece to Tallow, for quick money. One to Hessel's salt, for good money and a wait. Do both once and you'll know the trade. Then tell Hessel.",
+      "next": "hello"
+    },
     "wake": {
       "text": "Wake. Every barrow sleeps till you walk in. Every step you take, every piece you lift, every seal you crack, it wakes a little more. Grey's fine. Amber, the dead start getting up. Red, the guardian walks. And when it's all the way up, the king comes out and the roof comes down behind you.",
       "next": "hello"
     },
     "past": {
       "text": "Thirty years. Brinebarrow, Reedbarrow, the little mounds. Lost my partner in the Reed Queen's water and never went back down. Carved my mark where I turned round. Still there, I expect.",
+      "next": "hello"
+    },
+    "hawking": {
+      "text": "Stand on the Cross and say what you've got and what you want for it. (Type /curses:help in the chat to see how.) Somebody always thinks they can bear it better than you.",
       "next": "hello"
     },
     "run_offer": {

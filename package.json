@@ -56,6 +56,10 @@
     "#callings": {
       "browser": "./modules/callings/client.ts",
       "default": "./modules/callings/server.ts"
+    },
+    "#tips": {
+      "browser": "./modules/tips/client.ts",
+      "default": "./modules/tips/server.ts"
     }
   }
 }

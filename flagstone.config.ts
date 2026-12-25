@@ -6,6 +6,7 @@ import { defineGame } from '@flagstone-engine/schema';
 import { curses } from '#curses';
 import { barrows } from '#barrows';
 import { callings } from '#callings';
+import { tips } from '#tips';
 
 /**
  * XP from each level to the next, level 1 first (issue #85; docs/design.md, Stats). Against the engine's default
@@ -90,5 +91,6 @@ export default defineGame({
     [curses, {}],
     [barrows, {}],
     [callings, {}],
+    [tips, {}],
   ],
 });

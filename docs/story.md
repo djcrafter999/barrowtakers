@@ -427,7 +427,7 @@ dead stay down when they are named.
   all five names sees "Speak the five names" which runs `lay_saelred`;
   a player without them sees only "You don't know enough of him."
 - **Old Pell, Brother Amis, Tobin Cray.** Short and warm; tutorial hints
-  (Pell on Wake, Amis on death and Ward, Cray on gear tiers).
+  (Pell on Wake, the next step of Act 1 and hawking, Amis on death and Ward, Cray on gear tiers).
 - **After the Laying (`laid_saelred`).** Old Pell ("Saelred's laid. What
   now?") sends the taker back down for Wrath runs and to carry newer
   takers to a laying; Quennell ("What is left for a taker now?") names
