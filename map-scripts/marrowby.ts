@@ -35,7 +35,7 @@ export const REEVE = { x: 47, y: 40 };
 export const CRAY = { x: 55, y: 7 };
 export const GESSOP = { x: 37, y: 22 };
 export const AMIS = { x: 7, y: 23 };
-export const PELL = { x: 26, y: 31 };
+export const PELL = { x: 27, y: 30 };
 /** The east gate: its portal leads to the Downs. */
 export const EAST_GATE = { x: 63, y: 27 };
 /** The four cleansing circles (R27). */
