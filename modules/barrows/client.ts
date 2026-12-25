@@ -35,7 +35,7 @@ export const barrows = defineClient(barrowsModule, (ctx) => {
       const el = document.createElement('div');
       (host.ownerDocument.body ?? host).append(el);
       el.style.cssText =
-        'position:fixed;top:8px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#000a;border-radius:6px;min-width:220px;font:12px sans-serif;color:#f4f1e6;text-align:center;pointer-events:none';
+        'position:fixed;top:8px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#000c;border-radius:6px;min-width:220px;font:12px sans-serif;color:#f4f1e6;text-align:center;pointer-events:none';
       el.dataset.widget = 'wake';
       el.hidden = true; // until the server says which barrow this is: not over the character screen
       const label = document.createElement('div');
@@ -54,9 +54,10 @@ export const barrows = defineClient(barrowsModule, (ctx) => {
         el.hidden = stage === undefined;
         if (stage === undefined) return;
         label.textContent = `${stage.name} · Wake ${wake.wake}`;
-        label.style.color = wake.stage >= 4 ? '#ff6a5a' : stage.color;
+        label.style.color = stage.text;
         fill.style.width = `${wake.wake}%`;
         fill.style.background = stage.color;
+        fill.style.boxShadow = `inset 0 0 0 1px ${stage.text}`; // Wrath's black-red is as dark as the empty track
         el.dataset.value = `${wake.wake}/${stage.name}`;
       });
       return () => el.remove();

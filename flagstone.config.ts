@@ -34,7 +34,7 @@ export default defineGame({
         attributePerLevel: 1,
         resources: {
           health: { base: 60, perLevel: 10, from: { might: 4 }, regenPerSecond: 1, public: true, color: '#c0392b' },
-          focus: { base: 40, perLevel: 3, from: { wit: 3 }, regenPerSecond: 3, color: '#3d7cc9' },
+          focus: { base: 40, perLevel: 3, from: { wit: 3 }, regenPerSecond: 3, color: '#336fb8' },
           // The curses module drains and restores Ward (R16, R17); no engine regen.
           ward: { base: 100, perLevel: 0, from: { nerve: 2 }, regenPerSecond: 0, color: '#d8d2b0' },
         },

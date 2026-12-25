@@ -68,13 +68,13 @@ export type BarrowProperty = z.output<typeof BarrowPropertySchema>;
 /** #82: the lantern every taker carries inside a barrow (the barrow's map sets a dark `lighting` ambient). */
 export const LANTERN = { radius: 5, color: '#ffd9a0', intensity: 1, flicker: 0.15 } as const;
 
-/** R33: stages, lowest first, with the Wake they start at. */
+/** R33: stages, lowest first, with the Wake they start at. `text`: the stage's colour made light enough to read, for its name and the bar's edge. */
 export const STAGES = [
-  { name: 'Sleeping', from: 0, color: '#8a8a8a', line: '' },
-  { name: 'Stirring', from: 25, color: '#d0a040', line: 'The barrow stirs. Something below has heard you.' },
-  { name: 'Waking', from: 50, color: '#d07030', line: 'The barrow is waking. The dead are getting up.' },
-  { name: 'Risen', from: 75, color: '#c03030', line: 'The barrow has risen. Its guardian walks.' },
-  { name: 'Wrath', from: 100, color: '#4a0a0a', line: 'Wrath! The king rises, and the earth falls behind you.' },
+  { name: 'Sleeping', from: 0, color: '#8a8a8a', text: '#c8c8c8', line: '' },
+  { name: 'Stirring', from: 25, color: '#d0a040', text: '#e8b850', line: 'The barrow stirs. Something below has heard you.' },
+  { name: 'Waking', from: 50, color: '#d07030', text: '#f59a5c', line: 'The barrow is waking. The dead are getting up.' },
+  { name: 'Risen', from: 75, color: '#c03030', text: '#ff8a7a', line: 'The barrow has risen. Its guardian walks.' },
+  { name: 'Wrath', from: 100, color: '#4a0a0a', text: '#ff8a7a', line: 'Wrath! The king rises, and the earth falls behind you.' },
 ] as const;
 export type StageName = (typeof STAGES)[number]['name'];
 

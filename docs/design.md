@@ -633,8 +633,9 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   chat, quest log and tracker, shop window, trade window (T), party
   frames.
 - Game widgets: **Ward bar** under the health bar (pulses at 30 or
-  less); **Wake bar** at the top centre inside barrows, with the stage
-  name and its colour; **curse icons** come from the engine's status
+  less, and says "hunted" while a Claimant is after you); **Wake bar** at
+  the top centre inside barrows, with the stage name and its colour
+  (lightened to read, also as the bar's edge); **curse icons** come from the engine's status
   icons, one per family with its stack count and no countdown (a curse
   lasts as long as its relic is carried); **the hunt**: while a
   Claimant is after you, the screen's edges pulse dark red (the Ward
@@ -643,7 +644,8 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
 - **Cleansing panel**, opened from Hessel's dialogue: each cursed relic
   in the bag with its family icon, fee, time and rank needed (chosen by
   clicking the row); then a
-  countdown while the rite runs.
+  countdown while the rite runs. Opening it puts the keyboard there: Tab
+  to a relic, Space to choose it, Escape to close.
 - **Item tooltips** for relics show family icon, one-line effect (in
   the family colour), the relic's own lines, king, weight, cleanse rank
   and value; a cleansed relic shows the name it whispered instead of an
@@ -661,6 +663,13 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   at the corners, a small-caps iron title bar, bone text, salt-white
   highlights and gold for prices; slots are iron-rimmed. The theme is
   one stylesheet in `modules/curses/theme.ts`.
+- **Comfort:** text in bars and windows is at least 12 px with a contrast
+  of about 4.5 or more; a taker's own signals never rest on colour alone
+  (other takers' curse auras still do, #237); what has the
+  keyboard gets a salt-white ring; nothing flashes faster than once a
+  second or shakes the screen, and the two pulses hold still for players
+  whose system asks for reduced motion. Names and health bars in the dark
+  parts of a barrow still fall short (engine-notes.md, Engine gaps).
 - Commands: `/hawk <slot> <price>`, `/commissions` (prints today's two
   families and time left). Until the engine lets a module register a
   short command name, players type `/curses:hawk` and

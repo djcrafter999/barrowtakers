@@ -4,11 +4,11 @@ import { type Family, relicCard } from './relics.ts';
 import { CleanseIntent, CleansingOffer, cursesModule, RiteChanged, WardChanged } from './shared.ts';
 import { THEME_CSS } from './theme.ts';
 
-/** Each family's colour: the only saturated colours in the game (art-and-audio.md). */
+/** Each family's colour: the only saturated colours in the game (art-and-audio.md). Gnawing's is lighter than its icon, to read on parchment. */
 export const FAMILY_COLOUR: Record<Family, string> = {
   leaden: '#b8bcc4',
   brine: '#6ab0f0',
-  gnawing: '#f06050',
+  gnawing: '#ff8474',
   feeble: '#e09050',
   wightsworn: '#c8f8c8',
   whispering: '#c89af8',
@@ -107,11 +107,12 @@ export const curses = defineClient(cursesModule, (ctx) => {
     hud: true,
     position: 'top-left',
     mount(el) {
-      el.style.cssText = 'padding:4px 6px;background:#0006;border-radius:6px;min-width:150px;font:12px sans-serif;color:#f4f1e6';
+      el.style.cssText = 'padding:4px 6px;background:#000a;border-radius:6px;min-width:150px;font:12px sans-serif;color:#f4f1e6';
       const style = document.createElement('style');
       style.textContent =
         '@keyframes bt-ward-pulse{0%,100%{box-shadow:0 0 0 0 #f4f1e600}50%{box-shadow:0 0 6px 2px #f4f1e6cc}}' +
-        '.bt-ward-thin{animation:bt-ward-pulse 1s ease-in-out infinite}';
+        '.bt-ward-thin{animation:bt-ward-pulse 1s ease-in-out infinite}' +
+        '@media (prefers-reduced-motion:reduce){.bt-ward-thin{animation:none;box-shadow:0 0 6px 2px #f4f1e6cc}}';
       const label = document.createElement('div');
       const track = document.createElement('div');
       track.style.cssText = 'height:8px;background:#333;border-radius:3px;overflow:hidden;margin-top:2px';
@@ -130,22 +131,23 @@ export const curses = defineClient(cursesModule, (ctx) => {
         if (ward === null) return;
         const pct = ward.max > 0 ? (100 * ward.current) / ward.max : 0;
         fill.style.width = `${pct}%`;
-        label.textContent = `Ward ${ward.current} / ${ward.max}${ward.weight > 0 ? `  (cursed weight ${ward.weight})` : ''}`;
+        label.textContent = `Ward ${ward.current} / ${ward.max}${ward.claimed ? ' · hunted' : ''}${ward.weight > 0 ? `  (cursed weight ${ward.weight})` : ''}`;
         track.classList.toggle('bt-ward-thin', ward.thin);
         el.dataset.value = `${ward.current}/${ward.max}`;
       });
       return undefined;
     },
   });
-  // ---- #83: while a Claimant is after you, the screen's edges pulse dark red ----
+  // ---- #83: while a Claimant is after you, the screen's edges pulse dark red (steady when the player asks for less motion) ----
   const hunted = document.createElement('div');
   hunted.dataset.widget = 'claimed';
   hunted.className = 'bt-claimed';
   hunted.hidden = true;
-  document.body.append(hunted);
   ctx.onFrame(() => {
     const on = ward?.claimed === true;
     if (hunted.hidden === !on) return;
+    // First among the panels: over the map, but under the bars and windows, so they stay readable.
+    if (!hunted.isConnected) (document.querySelector('.tw-panels') ?? document.body).prepend(hunted);
     hunted.hidden = !on;
   });
   // ---- R27: Hessel's cleansing panel, and the rite's progress under the Ward bar ----
@@ -160,6 +162,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
     mount(el) {
       el.style.cssText = 'min-width:320px;font:13px sans-serif';
       el.dataset.widget = 'cleansing';
+      el.tabIndex = -1;
       let last = '';
       ctx.onFrame(() => {
         const key = JSON.stringify(offers);
@@ -187,11 +190,10 @@ export const curses = defineClient(cursesModule, (ctx) => {
           price.style.color = o.needs > 0 ? 'var(--bt-faded)' : 'var(--bt-gold)';
           price.textContent = o.needs > 0 ? `Needs ${o.needs} names` : `Fee ${o.fee} groats`;
           row.append(icon, label, price);
-          // R28: a relic above the player's name-rank is shown greyed and cannot be chosen.
+          // R28: a relic above the player's name-rank is shown greyed (its words stay readable) and cannot be chosen.
           if (o.needs > 0) {
             row.disabled = true;
-            row.style.cursor = 'default';
-            row.style.opacity = '0.45';
+            icon.style.opacity = '0.45';
           }
           row.onclick = () => {
             void ctx.send(CleanseIntent, { slot: o.slot });
@@ -206,7 +208,9 @@ export const curses = defineClient(cursesModule, (ctx) => {
   ctx.on(CleansingOffer, (e) => {
     offers = e.relics;
     panel.open();
+    panel.element.focus(); // the panel, not its first row: a stray key must not pay for a rite
   });
+  ctx.bind('Escape', 'Close the cleansing panel', () => panel.close());
   ctx.on(RiteChanged, (e) => {
     rite = e.state === 'done' || e.state === 'cancelled' ? null : { ...e, at: performance.now() };
   });
@@ -217,7 +221,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
     hud: true,
     position: 'top-left',
     mount(el) {
-      el.style.cssText = 'padding:4px 6px;background:#0006;border-radius:6px;min-width:150px;font:12px sans-serif;color:#f4f1e6';
+      el.style.cssText = 'padding:4px 6px;background:#000a;border-radius:6px;min-width:150px;font:12px sans-serif;color:#f4f1e6';
       el.dataset.widget = 'rite';
       el.hidden = true;
       ctx.onFrame(() => {

@@ -81,6 +81,10 @@ export const tips = defineClient(tipsModule, (ctx) => {
     ok.blur(); // the keys go back to the game
   };
 
+  ctx.bind('Escape', 'Close the tip', () => {
+    if (now?.seen === true) next();
+  });
+
   ctx.on(TipShown, (e) => {
     const relic = e.item === undefined ? undefined : relicCard(ctx.use('inventory').item(e.item));
     queue.push({ tip: e.tip, text: relic === undefined ? TEXT[e.tip].text : `${TEXT[e.tip].text} The ${relic.name} is ${relic.effect}.` });

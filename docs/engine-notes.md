@@ -173,6 +173,8 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
 - [barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225) the game's name on the login page and tab: nothing stands in, both say "Flagstone".
 - [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in, answers need a click.
 - [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other.
+- [barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234) names, health bars and numbers above the darkness: nothing stands in, they can't be read outside the lantern.
+- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself.
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
 - [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) resources kept through respawn: Ward saved and restored around death.
 - [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) spawners that never refill, corpse time per NPC: barrow spawners at `NEVER` (one day).
@@ -200,6 +202,9 @@ Bugs get no workaround in the game. Each line stays until the fix ships.
   reading the confirmation, and taking the purse for the Reeve's secret,
   neither of which can be undone. The full list and the failing test are
   in [barrowtakers#215](https://github.com/djcrafter999/barrowtakers/issues/215).
+- **Enter on a focused button opens the chat** (`client`, confirmed on
+  1.3.0). Space presses the button. Every window has it, the cleansing
+  panel included ([barrowtakers#235](https://github.com/djcrafter999/barrowtakers/issues/235)).
 - **Logging in cuts health down to the maximum without gear or calling**
   (`stats`, confirmed on 1.3.0; reported). `stats` cuts the saved health,
   focus and Ward to their maximum before the modifiers from gear and from
