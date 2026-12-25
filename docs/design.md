@@ -347,8 +347,12 @@ Each rule is enforced by config or a script and has a scenario test (see
 Attributes might, nerve, wit. Resources health (public bar, regen 1/s
 out of combat), focus (regen 3/s) and ward (no engine regen; the curses
 module drains and restores it). Derived attack and defense. Formulas in
-R3. Max level 15; default XP curve (`100 x level^1.5` to next) unless the
-M7 balance pass changes it.
+R3. Max level 15. XP from each level to the next (`XP_TO_NEXT` in
+`flagstone.config.ts`, set by the M7 balance pass):
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|-------|---|---|---|---|---|---|---|---|---|----|----|----|----|----|
+| XP to next | 100 | 300 | 600 | 1,000 | 1,150 | 1,250 | 1,350 | 1,500 | 1,650 | 2,100 | 2,900 | 4,000 | 5,300 | 6,600 |
 
 ### Callings (game-local `callings`)
 
@@ -437,6 +441,20 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 - **Acts:** Act 1 in about 2 hours (Brinebarrow, Reedbarrow), Act 2 by
   about 6 hours (Houndbarrow, Ashbarrow), Act 3 by about
   10-12 hours (Twinbarrow, the Long Barrow and the Laying).
+- **Pacing check (M7):** `tests/pacing.test.ts` and
+  `tests/pacing-level5.test.ts` play a solo taker from the Lychgate on,
+  through the main quests and barrow runs, with nothing given and nothing
+  teleported (`tests/pacing.ts`). The bot is far quicker than a person,
+  so it is held to the session above: a run starts 25 minutes after the
+  last one, and it stops 25 s at each cist and seal-stone.
+  Over four runs of each calling, level 5 came at 61-107 minutes (10 of
+  12 runs inside the 80-110 the test asks for, two at 61) and level 10 at
+  4.2-5.1 hours, without a death. On the engine's default curve the same
+  bot took 6.3-7.1 hours to level 10. Without the pauses it needs 26
+  minutes and 1.7 hours, so the targets hold only if people really play
+  at about the session's pace: time them in the open playtest (#92).
+  **These numbers come from bots and no players have tested them.** Level
+  15 is not measured: the bot stops at Act 2.
 - **Relic tiers and values:**
 
 | Tier | Weight | Value | Cleanse rank | Fence pays | Cleanse fee | Net after cleansing |

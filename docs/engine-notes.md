@@ -39,7 +39,7 @@ Checked against the engine CHANGELOG and the published 1.2.0 packages on
 
 | Module | On? | Config that matters (in words) | Why |
 |--------|-----|--------------------------------|-----|
-| stats | Yes | Attributes might, nerve, wit (start 5, +1 per level). Resources: health (base 60, +10 per level, +4 per might, regen 1/s, public), focus (base 40, +3 per level, +3 per wit, regen 3/s), ward (base 100, +0 per level, +2 per nerve, regen 0, not public). Derived attack (base 4, +1.5 per level, +1 per might, +0.5 per wit) and defense (base 2, +1 per level, +0.5 per nerve). Max level 15. Default XP curve until M7. | R3; Ward is a resource so `stats:depleted` and the HUD bar come free. |
+| stats | Yes | Attributes might, nerve, wit (start 5, +1 per level). Resources: health (base 60, +10 per level, +4 per might, regen 1/s, public), focus (base 40, +3 per level, +3 per wit, regen 3/s), ward (base 100, +0 per level, +2 per nerve, regen 0, not public). Derived attack (base 4, +1.5 per level, +1 per might, +0.5 per wit) and defense (base 2, +1 per level, +0.5 per nerve). Max level 15. `xpCurve` is the game's own table (design.md, Stats). | R3; Ward is a resource so `stats:depleted` and the HUD bar come free. |
 | flags | Yes | Defaults. | calling, charter_tier, name flags and name_rank, cat_ flags, ending flags, laid_saelred. |
 | inventory | Yes | Currency named groats. Bag 20. Equip slots head, chest, feet, main_hand, off_hand, neck. Ownership 30 s; decay 10 minutes (so relics dropped on death last, R38). Pickup range 1. | Relics, charms, gear. |
 | combat | Yes | Swing 1.5 s; range 1 (Sling players re-armed at 5 by the callings module); no regen in combat; respawn at the Lychgate (Marrowby) after 5 s, full restore. | R4; the curses module adds the Claimant's combat rule. |
@@ -75,8 +75,8 @@ each overridden module's full config.
 
 ## Hooks and scripts
 
-- **Formula hooks:** none replaced at launch. The XP curve may be
-  replaced in M7 if pacing misses its targets.
+- **Formula hooks:** the stats module's `xpCurve` is the game's own
+  table since the M7 pacing pass (#85, `flagstone.config.ts`).
 - **Combat rules:** the curses module adds one rule: a Claimant may
   attack only its own carrier. Players still cannot attack players.
 - **Skill script effects:** `hush`, `passing_bell`, `claim_touch`,
