@@ -539,6 +539,13 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   7 of 10 runs must get both out alive. In M2 every pair gets out of
   every run, usually with 40-80% health left at its lowest, so the
   rising caps and creature counts stay as they are.
+- **First fight (issue 231):** Brinebarrow's great hall holds one wight,
+  not a pair, because a newcomer's first fight happens there beside the
+  first cist; the other wight guards the stairs down. In 60 simulated
+  first visits per calling (level 1, starting kit, walk to the first
+  cist, lift, leave by a wing), 50 Slings, 56 Spades and 57 Bells got
+  through with the pair, and all 60 of each do now. The barrow has as
+  many creatures as before.
 - **Act 2 balance check (M4):** the same harness sends a level 8
   spade, bell and sling, three Strong Tonics each, through Houndbarrow
   and Ashbarrow ten times each, lifting a relic about every 15 s and
