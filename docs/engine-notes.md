@@ -109,14 +109,16 @@ each overridden module's full config.
 
 ## Performance budget
 
-- **Players:** 20-60 online. Measured engine budget: 100 players and
-  1,000 NPCs on 2 cores (tick p99 26-44 ms against 50 ms).
-- **NPCs:** a barrow instance at Sleeping holds 15-25 NPCs (critters,
-  wights, cists, seal-stones); at Risen up to 24 risen wights more, plus
-  guardian and king: about 50 at worst. With 60 players in 15-20
-  parties, if a third of instances are at Risen at once, that is about
-  15 x 25 + 6 x 25 = 525, plus about 30 in town and on the Downs:
-  under the measured 1,000. Rising caps (R34) are the lever if not.
+- **Players:** 20-60 online. The engine's own budget (100 players and
+  1,000 NPCs on 2 cores, tick p99 26-44 ms against 50 ms) was measured on
+  one shared map without parties. Barrowtakers opens a map per party, which
+  costs more: use the load test's numbers below.
+- **NPCs:** the load test had at most 957 alive (900-957 over three runs),
+  usually 700-850. That is close to the 1,000 it may reach, and more than
+  the 525 estimated before it: a barrow's copy keeps its NPCs for 5 minutes
+  after the party leaves, so 23-31 maps are open at once, and the eight that
+  are always open (the town, the Downs and one unvisited copy of each barrow)
+  hold about 200. The levers are `emptyLifetimeMs` and the rising caps (R34).
 - **Instances:** at most 30 per barrow map; released 5 minutes after
   empty.
 - **Per-second work:** Ward drain for each online player and Wake for
@@ -125,8 +127,31 @@ each overridden module's full config.
   carrier.
 - **Particles:** curse auras are 2-4 motes per family per carrier; under
   2,000 in a five-player Wrath fight (checked in M6).
-- **Check:** the M7 load test (60 bots, 15 parties, 30 simulated
-  minutes).
+- **Load test (M7, #88):** 60 bots in 15 parties of four, level 14 in tier
+  3 gear, walk from Marrowby to all six barrows, break, fight, lift, turn at
+  Waking, Risen or Wrath, then sell and cleanse in town. They see and send
+  only what a client does (`tests/load.ts`). **They are bots, not players.**
+  - *Simulated, 30 minutes* (`LOAD_MINUTES=30 npx flagstone test load.test`,
+    run alone): the worst minute's tick p99 was 34 ms, at most 957 NPCs, no
+    errors. The suite plays the first 10 minutes and checks NPCs and errors
+    only, because tick times depend on what else the machine does.
+  - *A real server, 30 minutes* (`npx flagstone build`, then `node
+    tests/load-server.ts`; local only): `flagstone start` on 2 CPUs, the bots
+    on 2 others over WebSockets. Tick p50 about 10 ms; p99 30-46 ms in every
+    minute from the seventh on but one, **which had 55.9 ms, over the 50 ms
+    budget**. No errors and no lost connections.
+  - *What 60 players used there:* 26% of one core on average, 32% in the
+    busiest minute; 300 MB of memory at most, level after the first minutes;
+    0.83 Mbit/s sent to all players together (about 14 kbit/s each), 1.8 in
+    the busiest minute, without TCP, TLS or the first download of the game.
+  - *Machine:* a cloud container with 4 virtual CPUs (Intel Xeon, 2.1 GHz),
+    16 GB, Node 26.14. A rented server will differ: run it there again.
+    The tick loop runs on one core, so a fast core matters more than many.
+  - *Where slow ticks come from:* twice a second the engine's party frames
+    look up every party member once per open map, and each look-up sorts the
+    list of maps. With the other look-ups that is more than half of those
+    ticks ([#218](https://github.com/djcrafter999/barrowtakers/issues/218)).
+    The game's own share is [#219](https://github.com/djcrafter999/barrowtakers/issues/219).
 
 ## Engine gaps
 
@@ -134,6 +159,7 @@ each overridden module's full config.
 
 One line per open engine issue and what in the game waits on it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`).
 
+- [barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218) map look-ups (`world.instanceOf`) get slower with every open map: nothing stands in for it; slow ticks at 60 players wait on it (reported from the load test, no engine issue yet).
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
 - [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) resources kept through respawn: Ward saved and restored around death.
 - [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) spawners that never refill, corpse time per NPC: barrow spawners at `NEVER` (one day).
