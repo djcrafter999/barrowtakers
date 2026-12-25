@@ -388,7 +388,7 @@ Ids and summaries; stages, rewards and flags in full are in
 | `barrowtakers:dlg_gessop` | Nan Gessop | Charms and salt, what each charm wards | opens shop_gessop; q_gessops_salt | M2 |
 | `barrowtakers:dlg_cray` | Tobin Cray | Gear | opens shop_cray; q_crays_iron | M2 |
 | `barrowtakers:dlg_amis` | Brother Amis | The Lychgate, the dead, a gentle tutorial on dying | q_amis_rest | M2 |
-| `barrowtakers:dlg_pell` | Old Pell | New-player pointers; his last run | q_pells_last_run | M2 |
+| `barrowtakers:dlg_pell` | Old Pell | New-player pointers by quest state, hawking; his last run | q_pells_last_run | M2 |
 | `barrowtakers:dlg_wenna` | Wenna | At the shrine: the barrow-wives' bindings and the comb. At the Lid (condition `at_the_lid`): why Saelred cannot be killed, how to lay him, where his names are, her unfinished knot; these branches open only with q_long_barrow active or done, and to anyone else she says nothing | q_wennas_comb, q_long_barrow (completes), q_names_of_saelred, q_the_laying | M4-M5 |
 | `barrowtakers:dlg_lid` | The Lid | Speaking the five names (R46); otherwise only scratches and knocking | none (action `lay_saelred`) | M5 |
 
