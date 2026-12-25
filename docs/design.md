@@ -129,8 +129,8 @@ Each rule is enforced by config or a script and has a scenario test (see
   nearest). The carrier's attack is 10% higher per stack. It is the one
   curse some players want.
 - **R12** **Whispering** (open mouth): while the carrier is inside a
-  barrow, the barrow's Wake rises by 1 every 15 s per stack (counted
-  on the barrow's own 15 s beat, over everyone inside). Outside
+  barrow, the barrow's Wake rises by 1 every 30 s per stack (counted
+  on the barrow's own 30 s beat, over everyone inside). Outside
   barrows it does nothing but weigh.
 - **R13** **Grasping** (a hand, drawn on top of the family icon): the
   relic cannot be sold to the fence or dropped. If it leaves the bag in
@@ -231,7 +231,7 @@ Each rule is enforced by config or a script and has a scenario test (see
   instance; a disconnected character does not count as inside (no
   Wake, rising or scaling for it). Instances are
   released 5 minutes after they empty, and their Wake with them.
-- **R32** Wake rises by 1 every 9 s while at least one player is inside;
+- **R32** Wake rises by 1 every 24 s while at least one player is inside;
   by 2 for each relic picked up from the ground in the barrow (each
   ground item counts once, however many times it changes hands); by 4
   for each seal-stone broken; and by Whispering (R12). It never passes
@@ -446,13 +446,16 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   through the main quests and barrow runs, with nothing given and nothing
   teleported (`tests/pacing.ts`). The bot is far quicker than a person,
   so it is held to the session above: a run starts 25 minutes after the
-  last one, and it stops 25 s at each cist and seal-stone.
-  Over four runs of each calling, level 5 came at 61-107 minutes (10 of
-  12 runs inside the 80-110 the test asks for, two at 61) and level 10 at
-  4.2-5.1 hours, without a death. On the engine's default curve the same
-  bot took 6.3-7.1 hours to level 10. Without the pauses it needs 26
-  minutes and 1.7 hours, so the targets hold only if people really play
-  at about the session's pace: time them in the open playtest (#92).
+  last one, and it stops 45 s at each cist and seal-stone (25 s until
+  #87, see the Ward and Wake check).
+  Over four runs of each calling, level 5 came at 65-116 minutes with a
+  median of 89 (8 of 12 inside 80-110; one quest hand-in or one death
+  moves a run by a whole 25-minute cycle, so the test asks it of the
+  median), and over two runs of each, level 10 at 4.2-4.8 hours. Before
+  #87 the bot did not die; with the slower Wake it carries bigger hauls,
+  and new takers sometimes bleed out under two or three Gnawing relics.
+  With no pauses, before #87, it needed 26 minutes and 1.7 hours, so the
+  targets hold only if people really play at about the session's pace: time them in the open playtest (#92).
   **These numbers come from bots and no players have tested them.** Level
   15 is not measured: the bot stops at Act 2.
 - **Relic tiers and values:**
@@ -511,10 +514,12 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   the Wake and rising rules: all 12 cists and 4 seals in the first 4
   minutes, every risen wight killed, the guardian at Risen, a 110 s king
   fight (the Laying simulation's), 60 s walks in and out; relics at 60%
-  (cleansed), gear at 50%. A Risen run (7.8 min) earns about 3,700
-  groats, a Wrath run (12.8 min) about 6,300 in the Long Barrow and
-  5,900 in Twinbarrow: 1.00-1.02 times the Risen rate per hour, and
-  still 0.97-0.98 if the king fight takes twice as long. Wrath must stay
+  (cleansed), gear at 50%. Since #87 slowed the Wake, a Risen run (16.5
+  min) earns about 5,000 groats, a Wrath run (27.8 min) about 9,900 in
+  the Long Barrow and 9,500 in Twinbarrow: 1.13-1.14 times the Risen
+  rate per hour, also if the king fight takes twice as long. (Before: 7.8
+  and 12.8 min, 1.00-1.02 times. The model's groats an hour fell by about
+  a third, because it waits longer once every cist is open.) Wrath must stay
   within 20% of Risen per hour, so neither run is the only one worth
   doing.
 - **Sinks:** cleansing fees, charms (60-90), grave-salt (40), tonics (12
@@ -523,6 +528,25 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
 - **Ward pacing:** a tier 1 haul (weight 6) drains 110 Ward in about 37
   minutes; a tier 2 haul (weight 10) in about 22; a tier 3 haul (weight
   15) in about 15. Heavy hauls must be sold, traded or cleansed fast.
+- **Ward and Wake check (M7, #87):** `tests/ward-wake.test.ts` sends
+  parties of one to five through all six barrows (`tests/ward-wake.ts`).
+  They stop 45 s at each cist and seal-stone, turn for the mouth at
+  Waking (three or more in tier 2 and 3: at Risen), when full or when
+  everything is open, then cleanse what they may and hawk the rest for 10
+  minutes. The targets are a median run of 10-15 minutes and a median
+  under one Claimant an hour. With Wake +1 every 9 s and Whispering every
+  15 s the median run was 5-6 minutes at any pace from 25 to 60 s a stop:
+  the Wake ended the run, not the taker. **Wake now rises every 24 s and
+  Whispering every 30 s**; lifting (+2) and seal-stones (+4) are
+  unchanged. Over 18 runs the median is 11 minutes (7-16), with no
+  Claimants. Holding relics for a buyer 20 or 30 minutes brought 4 of 34
+  takers one Claimant each in about two hours, so Ward stays as it is.
+  **These numbers come from bots and no players have tested them.** The
+  pace decides them: at 25 s a stop the median is 8.5 minutes, because
+  takers run out of cists or room. Solo takers on the main quests, who
+  stop at five relics in tier 2, take about 8. A playtest should first
+  time runs from mouth to mouth, then ask whether the first ten minutes
+  inside still feel tense, then watch new takers with Gnawing relics.
 - **Act 1 balance check (M2):** `tests/balance.test.ts` sends level 3
   pairs of every calling pairing (spade, bell, sling: six pairs) through
   Brinebarrow and Reedbarrow ten times each. Each pair moves room to room

@@ -6,8 +6,8 @@ import { defineEvent, defineModule } from '@flagstone-engine/sim';
 export const BarrowsConfigSchema = z.strictObject({
   healthPerExtraPlayer: z.number().min(0).default(0.25).describe('Barrow creatures spawned with more than one player inside get this much more maximum health per extra player (R37).'),
   unscaled: z.array(z.string()).default(['barrowtakers:claimant']).describe('NPCs R37 does not scale (the Claimant has its own health rule, R19).'),
-  wakeEveryMs: z.number().int().min(100).default(9000).describe('Wake +1 this often while a player is inside (R32).'),
-  whisperEveryMs: z.number().int().min(100).default(15000).describe('Wake +1 per Whispering stack carried inside, this often (R12).'),
+  wakeEveryMs: z.number().int().min(100).default(24_000).describe('Wake +1 this often while a player is inside (R32).'),
+  whisperEveryMs: z.number().int().min(100).default(30_000).describe('Wake +1 per Whispering stack carried inside, this often (R12).'),
   charterRefused: z.string().default('Your charter does not run that far, taker.').describe('The R40 line.'),
   notOpen: z.string().default('This barrow is not open.').describe('Said by the mouth of a barrow not built yet.'),
   wakePerRelic: z.number().int().min(0).default(2).describe('Wake per relic first lifted from the barrow floor (R32).'),

@@ -389,7 +389,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
   ctx.on(InstanceClosed, (instance) => ctx.store.delete(key(instance)));
   ctx.onInstanceReleased((instance) => ctx.store.delete(key(instance)));
 
-  // R32: +1 every 9 s while anyone is inside.
+  // R32: +1 every 24 s while anyone is inside.
   ctx.system(
     defineSystem({
       id: 'barrows:wake',
@@ -401,7 +401,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     }),
   );
 
-  // R12: Whispering carriers inside add 1 per stack every 15 s. The curses module keeps the
+  // R12: Whispering carriers inside add 1 per stack every 30 s. The curses module keeps the
   // stacks (a Wax Plug leaves none), so the barrow reads them off each player's status.
   ctx.system(
     defineSystem({

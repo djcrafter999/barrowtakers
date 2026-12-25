@@ -10,7 +10,7 @@ R31-R41). It grows issue by issue; what it has now:
 - **R31 Wake:** per barrow instance, in the module's store under
   `wake:<instance key>`, from `instances:opened` until the instance is
   closed or released (a new copy starts at 0).
-- **R32:** +1 every 9 s while a player is inside; +2 per relic picked up
+- **R32:** +1 every 24 s while a player is inside; +2 per relic picked up
   (relics a player dropped in the instance count once: the module keeps
   a per-item tally of relics that left a bag there); +4 per seal-stone
   (`barrowtakers:seal_broken`, the seal's onDeath). Capped at 100.
@@ -22,7 +22,7 @@ R31-R41). It grows issue by issue; what it has now:
   policy picks the copy). A mouth whose map does not exist yet still checks the charter
   against the tier in the Downs map's `mouths` property, then says
   "This barrow is not open."
-- **R12 Whispering:** every 15 s (on the instance's beat), +1 per stack
+- **R12 Whispering:** every 30 s (on the instance's beat), +1 per stack
   of `barrowtakers:curse_whispering` on the players inside. The curses
   module keeps those stacks (none under a Wax Plug).
 - **R33 stages:** Sleeping 0, Stirring 25, Waking 50, Risen 75, Wrath 100.
@@ -89,8 +89,8 @@ R31-R41). It grows issue by issue; what it has now:
 
 | Field | Default | Meaning |
 |-------|---------|---------|
-| `wakeEveryMs` | 9000 | Time per +1 Wake while occupied. |
-| `whisperEveryMs` | 15000 | Time per +1 Wake per Whispering stack inside (R12). |
+| `wakeEveryMs` | 24000 | Time per +1 Wake while occupied. |
+| `whisperEveryMs` | 30000 | Time per +1 Wake per Whispering stack inside (R12). |
 | `wakePerRelic` | 2 | Wake per relic first lifted. |
 | `wakePerSeal` | 4 | Wake per seal-stone broken. |
 | `earthfallMs` | 90000 | How long earthfall seals the way out. |
