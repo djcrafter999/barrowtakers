@@ -133,17 +133,19 @@ each overridden module's full config.
   Waking, Risen or Wrath, then sell and cleanse in town. They see and send
   only what a client does (`tests/load.ts`). **They are bots, not players.**
   - *Simulated, 30 minutes* (`LOAD_MINUTES=30 npx flagstone test load.test`,
-    run alone): the worst minute's tick p99 was 34 ms, at most 957 NPCs, no
+    run alone): the worst minute's tick p99 was 31 ms, at most 957 NPCs, no
     errors. The suite plays the first 10 minutes and checks NPCs and errors
     only, because tick times depend on what else the machine does.
   - *A real server, 30 minutes* (`npx flagstone build`, then `node
     tests/load-server.ts`; local only): `flagstone start` on 2 CPUs, the bots
-    on 2 others over WebSockets. Tick p50 about 10 ms; p99 30-46 ms in every
-    minute from the seventh on but one, **which had 55.9 ms, over the 50 ms
-    budget**. No errors and no lost connections.
-  - *What 60 players used there:* 26% of one core on average, 32% in the
-    busiest minute; 300 MB of memory at most, level after the first minutes;
-    0.83 Mbit/s sent to all players together (about 14 kbit/s each), 1.8 in
+    on 2 others over WebSockets. From the seventh minute on, tick p50 about
+    9 ms and p99 26-38 ms, inside the 50 ms budget. No errors and no lost
+    connections. Runs differ: the first one, before #219, had **one minute at
+    55.9 ms, over the budget**, and a later run of that same code had none
+    (42 ms at worst). So a minute over the budget can still happen.
+  - *What 60 players used there:* 24% of one core on average, 30% in the
+    busiest minute; 290 MB of memory at most, level after the first minutes;
+    0.84 Mbit/s sent to all players together (about 14 kbit/s each), 1.8 in
     the busiest minute, without TCP, TLS or the first download of the game.
   - *Machine:* a cloud container with 4 virtual CPUs (Intel Xeon, 2.1 GHz),
     16 GB, Node 26.14. A rented server will differ: run it there again.
@@ -152,7 +154,13 @@ each overridden module's full config.
     look up every party member once per open map, and each look-up sorts the
     list of maps. With the other look-ups that is more than half of those
     ticks ([#218](https://github.com/djcrafter999/barrowtakers/issues/218)).
-    The game's own share is [#219](https://github.com/djcrafter999/barrowtakers/issues/219).
+  - *The game's own share* ([#219](https://github.com/djcrafter999/barrowtakers/issues/219)):
+    the barrows module now parses a map's `barrow` property once, not several
+    times a tick. The same simulated 30 minutes, before and after on one
+    machine: mean tick p50 6.3 to 5.5 ms, mean p99 25.5 to 24.4 ms, and every
+    taker did the same. `curses:ward` still does its second's work on one
+    tick (about 3.7 ms for 60 takers, measured in #88), partly the engine's
+    look-ups: measure it again when #218 is fixed.
 
 ## Engine gaps
 
