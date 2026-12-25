@@ -354,11 +354,13 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
         const online = new Set(ctx.players().filter((p) => p.online).map((p) => p.entity));
         for (const p of ctx.players()) if (!p.online) present.delete(p.characterId);
         for (const id of instance.entities.with(PlayerControlled)) {
-          if (!online.has(id) || combat.isDead(id)) continue;
-          wardSecond(instance, id);
-          checkThin(id);
-          checkClaim(instance, id);
-          sendWard(id);
+          if (!online.has(id)) continue;
+          if (!combat.isDead(id)) {
+            wardSecond(instance, id);
+            checkThin(id);
+            checkClaim(instance, id);
+          }
+          sendWard(id); // the dead too: their relics and Claimant are gone, and the bar should say so
         }
       },
     }),
