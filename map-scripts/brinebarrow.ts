@@ -120,7 +120,9 @@ export default (b: MapBuilder): string => {
     ['crabs_entry', 'shore_crab', at(24, 33), 2],
     ['crabs_hall', 'shore_crab', at(20, 18), 2],
     ['crabs_gallery', 'shore_crab', at(8, 8, -1), 2],
-    ['wights_hall', 'brine_wight', at(28, 18), 2],
+    // One wight in the great hall, not a pair: this is a newcomer's first fight, beside the first cist (issue 231).
+    ['wight_hall', 'brine_wight', at(28, 18), 1],
+    ['wight_stairs', 'brine_wight', at(24, 7), 1],
     ['wight_west', 'brine_wight', at(6, 19), 1],
     ['wight_east', 'brine_wight', at(42, 19), 1],
     ['wights_guardian_hall', 'brine_wight', at(20, 21, -1), 2],
