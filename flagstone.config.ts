@@ -7,6 +7,13 @@ import { curses } from '#curses';
 import { barrows } from '#barrows';
 import { callings } from '#callings';
 
+/**
+ * XP from each level to the next, level 1 first (issue #85; docs/design.md, Stats). Against the engine's default
+ * curve (100 x level^1.5) levels 2-4 cost a little more, 6-9 much less, because Act 2's quests run out before
+ * level 10, and 10-14 the same in total, rising more steeply towards the end.
+ */
+const XP_TO_NEXT = [100, 300, 600, 1000, 1150, 1250, 1350, 1500, 1650, 2100, 2900, 4000, 5300, 6600];
+
 // Module config as docs/engine-notes.md (Modules) describes it. An override
 // replaces a module's whole config, so each one here is complete.
 export default defineGame({
@@ -35,6 +42,7 @@ export default defineGame({
           defense: { base: 2, perLevel: 1, from: { nerve: 0.5 } },
         },
         maxLevel: 15,
+        xpCurve: (level) => XP_TO_NEXT[level - 1] ?? 6600,
       },
       flags: {},
       inventory: {
