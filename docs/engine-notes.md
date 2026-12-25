@@ -150,6 +150,18 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) themeable windows and slots: `modules/curses/theme.ts` overrides with `!important`.
 - [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`.
 
+### Known engine bugs
+
+Bugs get no workaround in the game. Each line stays until the fix ships.
+
+- **A double click in a conversation also answers the next page**
+  (`dialogue`, confirmed on 1.3.0; fix planned after 1.4.0, no date).
+  `dialogue:choose` sends the answer's number but not the page it was
+  shown on. Worst cases here: choosing a calling at the Reeve without
+  reading the confirmation, and taking the purse for the Reeve's secret,
+  neither of which can be undone. The full list and the failing test are
+  in [barrowtakers#215](https://github.com/djcrafter999/barrowtakers/issues/215).
+
 ### Sounds in one party's copy of a barrow
 
 - **Since 1.2.2 (still so in 1.3.0):** `audio.play` at a point without `to`
