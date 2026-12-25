@@ -19,12 +19,12 @@ async function inBarrow(t: Parameters<Parameters<typeof scenario>[1]>[0], seed =
   return { world, barrows, ann, instance };
 }
 
-scenario('Wake rises 1 per 9 s, 2 per relic lifted, 4 per seal-stone, and stops at 100 (R32)', async (t) => {
+scenario('Wake rises 1 per 24 s, 2 per relic lifted, 4 per seal-stone, and stops at 100 (R32)', async (t) => {
   const { world, barrows, ann, instance } = await inBarrow(t);
   const npc = world.server.modules.use('npc');
   const start = barrows.wake(instance) ?? 0;
   expect(start).toBeLessThanOrEqual(1);
-  await world.advance({ seconds: 90 });
+  await world.advance({ seconds: 240 });
   expect((barrows.wake(instance) ?? 0) - start).toBeGreaterThanOrEqual(10);
   expect((barrows.wake(instance) ?? 0) - start).toBeLessThanOrEqual(11);
   barrows.set(instance, 10);

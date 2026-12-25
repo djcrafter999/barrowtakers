@@ -159,7 +159,7 @@ scenario('M1 end to end: charter, a run left at Waking, fence, rite and antiquar
 
   // Hold the entry hall and fight the risen until the barrow is Waking.
   for (const b of takers) world.command(`teleport ${b.self().name} ${ENTRY.x + (b === ann ? -1 : 1)} ${ENTRY.y - 3} 0`);
-  await fightFor(run1, () => (barrows.stage(run1) ?? 0) >= 2, 900);
+  await fightFor(run1, () => (barrows.stage(run1) ?? 0) >= 2, 2400);
   expect(barrows.risen(run1).length).toBeGreaterThan(0);
   for (const b of takers) expect(stats.resource(idOf(b), 'health')?.current ?? 0).toBeGreaterThan(0);
 
@@ -208,7 +208,7 @@ scenario('M1 end to end: charter, a run left at Waking, fence, rite and antiquar
   for (const b of [...takers].sort((x) => (x.mapId() === R('downs') ? -1 : 1))) await enterBrinebarrow(world, b);
   const run2 = world.server.world.instanceOf(idOf(ann)) as MapInstance;
   for (const b of takers) world.command(`teleport ${b.self().name} ${ENTRY.x + (b === ann ? -1 : 1)} ${ENTRY.y - 3} 0`);
-  await fightFor(run2, () => (barrows.stage(run2) ?? 0) >= 4, 1500);
+  await fightFor(run2, () => (barrows.stage(run2) ?? 0) >= 4, 4000);
   expect(barrows.king(run2)).toBe('risen');
   expect(barrows.sealed(run2)).toBe(true);
   for (const e of EARTHFALL) expect(run2.isFree(e.x, e.y, e.floor)).toBe(false);
@@ -217,4 +217,4 @@ scenario('M1 end to end: charter, a run left at Waking, fence, rite and antiquar
   expect((run2.tick - sealedAt) / run2.ticksFor(1000)).toBeGreaterThanOrEqual(89); // sealed in for 90 s
   for (const e of EARTHFALL) expect(run2.isFree(e.x, e.y, e.floor)).toBe(true);
   for (const b of takers) await walkThrough(b, MOUTH_TILE, 0, R('downs'));
-});
+}, 180_000); // Wake +1 every 24 s (R32): the two waits are 40 simulated minutes and more

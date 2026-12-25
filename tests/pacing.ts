@@ -80,9 +80,10 @@ export type Pacing = {
 /**
  * How fast a person plays. An assumption, untested with players: design.md (Players and sessions) puts two or three
  * runs in 45-90 minutes, so a run starts 25 minutes after the last one; and a taker stops a while at each cist or
- * seal-stone to find the way, read and decide. The bot with neither pause needs about a third of the time.
+ * seal-stone to find the way, read and decide. #85 guessed 25 s for that; at 25 s a taker is through a tier 1 barrow
+ * in 8 minutes however slow its Wake, so #87 made it 45 s to match the session's runs of 10-15 minutes.
  */
-export const PLAYER_PACE = { cycle: 25 * 60, look: 25 } as const;
+export const PLAYER_PACE = { cycle: 25 * 60, look: 45 } as const;
 
 /**
  * One solo taker played from the Lychgate on (issue #85): the main quests in
@@ -351,6 +352,13 @@ export async function play(t: ScenarioContext, game: string, seed: number, calli
     for (const [slot, s] of slots().entries()) if (s !== null && match(s.item)) await bot.intent('shops:sell', { slot, count: 1 });
     await tick(1);
   };
+  /** Sells cursed relics to Tallow; a taker who falls on the way goes again from the Lychgate. */
+  const fence = async (match: (item: string) => boolean) => {
+    for (let tries = 0; tries < 3 && relics().some(match); tries++) {
+      while (dead()) await tick();
+      if (await shop('corvin_tallow', TALLOW, 'Show me')) await sellAll(match);
+    }
+  };
   const fee = (item: string) => Math.floor((inventory.item(item)?.value ?? 0) * 0.4);
   const mayCleanse = (item: string) => (relicInfo(inventory.item(item)?.tags)?.rank ?? 0) <= flags.get(me(), 'name_rank');
   const isNew = (item: string) => flags.get(me(), `name_${item.split(':')[1]}`) < 1;
@@ -382,9 +390,12 @@ export async function play(t: ScenarioContext, game: string, seed: number, calli
 
   const inTown = async () => {
     const from = began;
+    const cursed = (i: string) => relicInfo(inventory.item(i)?.tags)?.cursed === true;
+    // Hurt and bitten by Gnawing with nothing to drink: those relics go to Tallow before anything else.
+    const bites = (i: string) => cursed(i) && relicInfo(inventory.item(i)?.tags)?.family === 'gnawing';
+    if (health() < 0.6 && tonics() === 0 && relics().some(bites)) await fence(bites);
     await visit('mother_hessel', HESSEL);
     const greedy = done('q_two_ways') && !done('q_the_claim');
-    const cursed = (i: string) => relicInfo(inventory.item(i)?.tags)?.cursed === true;
     // Rites: Gnawing first (it drains more than rest gives back), then new names, then the dearest, as far as the purse goes. One relic is kept for the fence
     // while Hessel wants to see both ways, and one for her test of the greedy.
     const keep = active('q_two_ways') || greedy ? 1 : 0;
@@ -395,7 +406,7 @@ export async function play(t: ScenarioContext, game: string, seed: number, calli
     const tested = greedy && relics().length > 0 && !relics().some(gnaws);
     while (tested && health() < 0.9) await tick(5);
     if (tested) await visit('mother_hessel', HESSEL, GREEDY);
-    if (relics().length > 0 && (await shop('corvin_tallow', TALLOW, 'Show me'))) await sellAll(cursed);
+    if (relics().length > 0) await fence(cursed);
     if (greedy) await tick(5);
     if (slots().some((s) => s !== null && s.item.endsWith('_clean')) && (await shop('ilberd_quennell', QUENNELL, 'I have clean relics'))) await sellAll((i) => i.endsWith('_clean'));
     await visit('ilberd_quennell', QUENNELL);
