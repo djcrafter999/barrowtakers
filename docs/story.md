@@ -102,7 +102,7 @@ sentences. System lines are dry.
 | Nan Gessop | Charm-wife | Market Cross | To sell a charm to everyone for everything | "A lead pin for the heavy ones, dear. Heavier than you think." |
 | Tobin Cray | Smith | Smithy | Good iron from bad places | "Hound teeth temper well. Don't ask how I know." |
 | Brother Amis | Keeper of the Lychgate | Lychgate | Fewer takers waking up on his slab | "Back again? Sit. You're paler than last time." |
-| Old Pell | A retired taker; first voice a new player hears | Market Cross | One last look inside Reedbarrow | "The bar at the top's the one to watch. When it goes red, you go home." |
+| Old Pell | A retired taker; first voice a new player hears | Market Cross | One last look inside Reedbarrow | "Down a barrow, the bar at the top's the one to watch. When it goes red, you go home." |
 | Wenna | The last barrow-wife, a shade | Ashbarrow shrine; the Lid | To finish the binding she could not finish | "We hid their names so no one could call them. Someone is calling." |
 | Saelred the Unburied | The king under the Lid | The Long Barrow | Out | (through the Lid) "*Knock. Knock. Knock.*" / "Say my name." |
 | Aldo Hasket (the Steward's Shade) | The steward who buried him, now the Long Barrow's guardian | The Long Barrow | To keep the lid shut forever | "He was dying. He was. He would have been." |

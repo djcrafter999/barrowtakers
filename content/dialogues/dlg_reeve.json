@@ -136,7 +136,7 @@
       "text": "A charter, a tithe, and don't bring anything back that bites. Mostly. What can the Hall do for you, {player}?",
       "choices": [
         {
-          "text": "I want to be a taker.",
+          "text": "I want to be a taker. Write me a charter.",
           "if": [
             {
               "check": "has_calling"
@@ -343,7 +343,7 @@
       ]
     },
     "charter_offer": {
-      "text": "Everyone does, the first week. Before I put your name on a charter, go and meet the three people you'll need: Mother Hessel at the Saltwell, Tallow at the Lamb, and Quennell up the street. Then come back.",
+      "text": "Everyone does, the first week. Before I put your name on a charter, go and meet the three people you'll need: Mother Hessel in the Saltwell chapel, south-west of the Cross; Tallow in the Drowned Lamb, north of it; and Quennell in his shop, north-east. Then come back.",
       "do": [
         {
           "startQuest": "barrowtakers:q_charter"
@@ -351,7 +351,7 @@
       ]
     },
     "charter_wait": {
-      "text": "Hessel, Tallow, Quennell. All three, then me. They don't bite either. Mostly."
+      "text": "Hessel in the chapel, south-west. Tallow in the Lamb, north of the Cross. Quennell's shop, north-east. All three, then me. They don't bite either. Mostly."
     },
     "charter_done": {
       "text": "Good. Your name, your charter: tier one, Brinebarrow and the little mounds. The tithe comes out of what you sell. Don't make me regret the ink.",
@@ -363,7 +363,7 @@
       "next": "hello"
     },
     "lift_offer": {
-      "text": "Brinebarrow, out past the east gate on the chalk road. Hrothmund the Salt-King's mound. Bring three pieces out by the mouth, on your own legs, and the Hall will call you a taker.",
+      "text": "Brinebarrow, Hrothmund the Salt-King's mound. Out by the east gate, along the chalk road, and bear left where it splits. Bring three pieces out by the mouth, on your own legs, and the Hall will call you a taker.",
       "do": [
         {
           "startQuest": "barrowtakers:q_first_lift"
@@ -374,7 +374,7 @@
       "text": "Three pieces, out by the mouth. Dying in there doesn't count, whatever the wights tell you."
     },
     "lift_done": {
-      "text": "Three out and you're still pink. The Hall thanks you, and takes its share.",
+      "text": "Three out and you're still pink. The Hall thanks you, and takes its share. Now get those off you: ask Mother Hessel, in the chapel, what she needs.",
       "do": [
         {
           "completeQuest": "barrowtakers:q_first_lift"
@@ -663,7 +663,7 @@
       "text": "Not the Reeve any more, {player}, not in name: I said it myself at the Cross. Mother Hessel keeps the charter now, and I keep the Hall's books, since I'm good at books. What can the Hall do for you?",
       "choices": [
         {
-          "text": "I want to be a taker.",
+          "text": "I want to be a taker. Write me a charter.",
           "if": [
             {
               "check": "has_calling"
@@ -873,7 +873,7 @@
       "text": "Our practical taker. A charter, a tithe, and nothing said at the Cross that didn't need saying. What can the Hall do for you, {player}?",
       "choices": [
         {
-          "text": "I want to be a taker.",
+          "text": "I want to be a taker. Write me a charter.",
           "if": [
             {
               "check": "has_calling"

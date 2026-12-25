@@ -83,7 +83,7 @@ export const callings = defineServer(callingsModule, (ctx): CallingsApi => {
     apply(id);
     dress(id);
     stats.restore(id);
-    chat.system(`You are a taker of the ${c.name}.`, [id]);
+    chat.system(`You are a taker of the ${c.name}. Your kit is on you: C shows it, I opens your bag, K your skills.`, [id]);
     const instance = world.instanceOf(id);
     instance?.events.emit(CallingChosen, { entity: id, calling: which });
     return true;

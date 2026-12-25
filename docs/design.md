@@ -56,8 +56,8 @@ players are the best way out of a bad bargain.
   Old Pell's "Where to now?" names the next step until both ways to be
   rid of a relic are learned (Two Ways to Be Rid). Target: Brinebarrow
   within 10 minutes. `tests/onboarding.test.ts` models a slow player
-  (130 words a minute, every walk taking three times as long) at 9.4
-  minutes, or 11.1 if every page is read again each time it comes back;
+  (130 words a minute, every walk taking three times as long) at 9.6
+  minutes, or 11.3 if every page is read again each time it comes back;
   no real player has been timed yet (#92).
 - **A typical session (45-90 minutes):** buy salt and a charm in town;
   form or join a party; do two or three barrow runs of 10-15 minutes
@@ -652,8 +652,8 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   form "From the barrow of <king>. <Family>: <effect>. Weight <n>."
 - **First-run tips** (`tips` module, #90): until a taker has done First
   Lift, a small card explains each new thing once a visit: the keys and
-  the way to Old Pell on arriving with no calling; the Wake bar on
-  entering a barrow; the curse icon (with that relic's effect) and then
+  the way to Old Pell on arriving with no calling; the Wake bar, and how
+  to fight and lift, on entering a barrow; the curse icon (with that relic's effect) and then
   the Ward bar on the first cursed relic. The card sits under what it
   explains, which gets a gold ring, and goes at "Got it" or after 30 s
   (the welcome at the first talk). Nothing is saved.

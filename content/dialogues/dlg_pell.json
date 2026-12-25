@@ -16,7 +16,7 @@
   ],
   "nodes": {
     "hello": {
-      "text": "The bar at the top's the one to watch. When it goes red, you go home. New, are you?",
+      "text": "Down a barrow, the bar at the top's the one to watch. When it goes red, you go home. New, are you?",
       "choices": [
         {
           "text": "Where do I start?",
