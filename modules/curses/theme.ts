@@ -9,7 +9,7 @@ export const THEME_CSS = `
   --bt-parchment: #2e2619;
   --bt-parchment-light: #3d3322;
   --bt-ink: #e8dcc0;
-  --bt-faded: #a8987a;
+  --bt-faded: #b5a688;
   --bt-salt: #f4f1e6;
   --bt-iron: #5c6168;
   --bt-iron-dark: #2a2d31;
@@ -57,6 +57,19 @@ export const THEME_CSS = `
   border: 1px solid var(--bt-iron) !important;
   border-radius: 2px !important;
 }
+/* Readable text: nothing under 12 px (the engine writes 9-11 px inline), and greys that hold on parchment. */
+.tw-panels [style*="font-size: 9px"], .tw-panels [style*="font-size: 10px"], .tw-panels [style*="font-size: 11px"] { font-size: 12px !important; }
+.tw-window [style*="color: rgb(102, 102, 119)"], .tw-window [style*="color: rgb(136, 136, 153)"] { color: var(--bt-faded) !important; }
+[data-panel="inventory:equipment"] [data-slot] { line-height: 1; text-align: center; }
+[data-panel="skills:hotbar"] [data-slot] > span:first-child, [data-panel="skills:hotbar"] [data-slot] > span:nth-child(2) { color: var(--bt-salt) !important; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+[data-panel="stats:frame"] [data-stat]:not([data-stat="level"], [data-stat="xp"]) { height: 15px !important; }
+[data-panel="stats:frame"] [data-stat] > div:last-child { line-height: 15px !important; text-shadow: 0 0 2px #000, 0 0 2px #000 !important; }
+[data-panel="stats:frame"], [data-panel="combat:target"] { background: #000a !important; }
+.tw-chat-log { background: #14161ed9 !important; }
+.tw-window button:disabled { background: #1d1810 !important; color: var(--bt-faded) !important; border: 1px solid var(--bt-iron-dark) !important; cursor: default !important; font-family: inherit; }
+.tw-ui-panel button.tw-ui-link { color: var(--bt-gold); }
+/* Where the keyboard is. */
+.tw-panels :focus-visible, .tw-ui-panel :focus-visible, .bt-hint :focus-visible { outline: 2px solid var(--bt-salt) !important; outline-offset: 1px; }
 [data-slot]:hover { border-color: var(--bt-salt) !important; box-shadow: 0 0 4px #f4f1e680; }
 /* The Ward has its own labelled bar (the curses module): not a second, nameless one among health and focus. */
 [data-panel="stats:frame"] [data-stat="ward"] { display: none; }
@@ -88,9 +101,11 @@ export const THEME_CSS = `
 .bt-claimed {
   position: fixed;
   inset: 0;
-  z-index: 900;
   pointer-events: none;
   animation: bt-claimed-pulse 1.4s ease-in-out infinite;
 }
 .bt-claimed[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .bt-claimed { animation: none; box-shadow: inset 0 0 90px 24px #7a0e0ecc; }
+}
 `;
