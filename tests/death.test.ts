@@ -64,3 +64,18 @@ scenario('dying with several relics says where they are, and no curse "settles" 
   expect(settled()).toBe(3);
   expect(ann.heard().filter((l) => l.text.includes('your relics lie where you fell'))).toHaveLength(1);
 });
+
+scenario('the Ward bar drops its cursed weight while the taker lies dead, not only at the Lychgate (R38)', async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  await enterBrinebarrow(world, ann);
+  const id = ann.self().id as EntityId;
+  const shown = () => ann.events().filter((e) => e.name === 'curses:ward').at(-1)?.data;
+  world.server.modules.use('inventory').give(id, R('drowned_cup'), 1);
+  await world.advance({ seconds: 1 });
+  expect(shown()).toMatchObject({ weight: 1 });
+  world.command('stats:set ann health 0');
+  await world.advance({ seconds: 2 }); // still dead in the barrow: the Lychgate takes 5 s
+  expect(ann.mapId()).toBe('barrowtakers:brinebarrow');
+  expect(shown()).toMatchObject({ weight: 0 });
+});
