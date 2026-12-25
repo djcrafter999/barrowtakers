@@ -200,6 +200,13 @@ Bugs get no workaround in the game. Each line stays until the fix ships.
   reading the confirmation, and taking the purse for the Reeve's secret,
   neither of which can be undone. The full list and the failing test are
   in [barrowtakers#215](https://github.com/djcrafter999/barrowtakers/issues/215).
+- **Logging in cuts health down to the maximum without gear or calling**
+  (`stats`, confirmed on 1.3.0; reported). `stats` cuts the saved health,
+  focus and Ward to their maximum before the modifiers from gear and from
+  `modules/callings` are back. A Spade at 98 of 98 health returns at 80, a
+  Bell loses 10 health, 10 focus and 4 Ward, a Sling 10 health and 6
+  focus. The failing test is in
+  [barrowtakers#229](https://github.com/djcrafter999/barrowtakers/issues/229).
 
 ### Sounds in one party's copy of a barrow
 
