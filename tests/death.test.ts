@@ -49,3 +49,18 @@ scenario("a taker who dies in a barrow drops every relic on the death tile, owne
   for (const { e } of ground) expect((await bob.intent('inventory:pickUp', { entity: e })).ok).toBe(true);
   expect(inventory.count(bob.self().id as EntityId, R('gull_brooch'))).toBe(1);
 });
+
+scenario('dying with several relics says where they are, and no curse "settles" on the dead (R38, R44)', async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  await enterBrinebarrow(world, ann);
+  const id = ann.self().id as EntityId;
+  for (const r of ['whalebone_comb', 'brine_torc', 'gull_brooch']) world.server.modules.use('inventory').give(id, R(r), 1);
+  await world.advance({ ticks: 2 });
+  const settled = () => ann.heard().filter((l) => l.text.includes('settles on you')).length;
+  expect(settled()).toBe(3);
+  world.command('stats:set ann health 0');
+  await ann.waitFor(() => ann.mapId() === 'barrowtakers:marrowby', { what: 'the Lychgate', timeoutTicks: 200 });
+  expect(settled()).toBe(3);
+  expect(ann.heard().filter((l) => l.text.includes('your relics lie where you fell'))).toHaveLength(1);
+});

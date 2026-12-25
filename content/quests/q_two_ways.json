@@ -6,8 +6,8 @@
     {
       "text": "Sell a cursed relic to Corvin Tallow, and have one cleansed at the Saltwell.",
       "objectives": [
-        { "custom": "sold_to_fence", "text": "Sell a cursed relic to the fence" },
-        { "custom": "cleansed", "text": "Cleanse a relic at the Saltwell" }
+        { "custom": "sold_to_fence", "text": "Sell a cursed relic to Corvin Tallow" },
+        { "custom": "cleansed", "text": "Cleanse a relic with Mother Hessel" }
       ]
     },
     {

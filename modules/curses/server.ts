@@ -127,6 +127,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
    */
   const evaluate = (id: EntityId, refresh = false, announce = false) => {
     if (!isPlayer(id)) return;
+    // A death strips the statuses, then the relics fall one by one (R38): that is no curse settling.
+    if (world.instanceOf(id)?.entities.get(id, CombatState)?.dead === true) announce = false;
     const counts = carried(id);
     const ward = warded(id);
     for (const family of FAMILIES) {

@@ -9,6 +9,7 @@ export const BarrowsConfigSchema = z.strictObject({
   wakeEveryMs: z.number().int().min(100).default(9000).describe('Wake +1 this often while a player is inside (R32).'),
   whisperEveryMs: z.number().int().min(100).default(15000).describe('Wake +1 per Whispering stack carried inside, this often (R12).'),
   charterRefused: z.string().default('Your charter does not run that far, taker.').describe('The R40 line.'),
+  relicsDropped: z.string().default('You fall, and your relics lie where you fell. Go back for them within five minutes, before the barrow closes over them.').describe('Said to a taker who dies in a barrow with relics (R38).'),
   notOpen: z.string().default('This barrow is not open.').describe('Said by the mouth of a barrow not built yet.'),
   wakePerRelic: z.number().int().min(0).default(2).describe('Wake per relic first lifted from the barrow floor (R32).'),
   wakePerSeal: z.number().int().min(0).default(4).describe('Wake per seal-stone broken (R32).'),

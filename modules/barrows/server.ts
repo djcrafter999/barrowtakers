@@ -458,6 +458,7 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
       if (!inventory.take(id, item, count)) continue;
       for (let i = 0; i < count; i++) inventory.spawnGround(instance, { x, y, floor }, item, 1, owners);
     }
+    if (relics.size > 0) chat.system(config.relicsDropped, [id]);
   });
 
   // ---- R37: party scaling ----

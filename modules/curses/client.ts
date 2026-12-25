@@ -87,6 +87,15 @@ export const curses = defineClient(cursesModule, (ctx) => {
     slot.title = '';
   });
   document.addEventListener('dragstart', leave);
+  // A curse lasts as long as its relic is carried: its chip must not count down as if it would wear off.
+  // ENGINE-GAP: https://github.com/djcrafter999/barrowtakers/issues/224. Remove when the engine can show a status without its seconds.
+  ctx.onFrame(() => {
+    for (const label of document.querySelectorAll('[data-status^="barrowtakers:curse_"] > span:last-child')) {
+      const text = label.textContent ?? '';
+      const plain = text.replace(/ \d+s$/, '');
+      if (plain !== text) label.textContent = plain;
+    }
+  });
   let ward: { current: number; max: number; thin: boolean; weight: number; claimed: boolean } | null = null;
   ctx.on(WardChanged, (e) => {
     ward = e;
@@ -111,6 +120,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
       track.append(fill);
       el.append(style, label, track);
       el.dataset.widget = 'ward';
+      el.hidden = true; // until the first Ward arrives: not over the character screen
       let last = '';
       ctx.onFrame(() => {
         const key = JSON.stringify(ward);
@@ -175,7 +185,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
           label.textContent = `${o.name} (weight ${o.weight}, ${o.weight * 10} s)`;
           const price = document.createElement('span');
           price.style.color = o.needs > 0 ? 'var(--bt-faded)' : 'var(--bt-gold)';
-          price.textContent = o.needs > 0 ? `Needs ${o.needs} names` : `${o.fee} groats`;
+          price.textContent = o.needs > 0 ? `Needs ${o.needs} names` : `Fee ${o.fee} groats`;
           row.append(icon, label, price);
           // R28: a relic above the player's name-rank is shown greyed and cannot be chosen.
           if (o.needs > 0) {
@@ -209,6 +219,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
     mount(el) {
       el.style.cssText = 'padding:4px 6px;background:#0006;border-radius:6px;min-width:150px;font:12px sans-serif;color:#f4f1e6';
       el.dataset.widget = 'rite';
+      el.hidden = true;
       ctx.onFrame(() => {
         el.hidden = rite === null;
         if (rite === null) return;

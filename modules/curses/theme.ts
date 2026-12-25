@@ -58,6 +58,8 @@ export const THEME_CSS = `
   border-radius: 2px !important;
 }
 [data-slot]:hover { border-color: var(--bt-salt) !important; box-shadow: 0 0 4px #f4f1e680; }
+/* The Ward has its own labelled bar (the curses module): not a second, nameless one among health and focus. */
+[data-panel="stats:frame"] [data-stat="ward"] { display: none; }
 .bt-tip {
   position: fixed;
   z-index: 1000;

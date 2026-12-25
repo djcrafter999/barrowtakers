@@ -18,7 +18,7 @@ const TEXT: Record<TipId, Tip> = {
   },
   wake: {
     title: 'The Wake',
-    text: 'The barrow wakes while you are inside, and faster when you lift a relic or crack a seal-stone. The higher the bar, the more dead get up. When it turns red, go home.',
+    text: 'The barrow wakes while you are inside, and faster when you lift a relic or crack a seal-stone. The higher the bar, the more dead get up. When it turns red, go home. Click a creature to fight it, a cist to crack it, and what falls out to lift it.',
     anchor: '[data-widget="wake"]',
   },
   curse: {

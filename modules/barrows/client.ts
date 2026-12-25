@@ -37,6 +37,7 @@ export const barrows = defineClient(barrowsModule, (ctx) => {
       el.style.cssText =
         'position:fixed;top:8px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#000a;border-radius:6px;min-width:220px;font:12px sans-serif;color:#f4f1e6;text-align:center;pointer-events:none';
       el.dataset.widget = 'wake';
+      el.hidden = true; // until the server says which barrow this is: not over the character screen
       const label = document.createElement('div');
       const track = document.createElement('div');
       track.style.cssText = 'height:8px;background:#333;border-radius:3px;overflow:hidden;margin-top:2px';
