@@ -64,11 +64,20 @@ export const barrows = defineServer(barrowsModule, (ctx): BarrowsApi => {
     if (to.length > 0) audio?.play(`barrowtakers:${id}`, at === null ? null : { ...at, map: instance.mapId }, to);
   };
 
+  /**
+   * The barrow property as parsed, by the property itself: several systems ask for it every tick on every
+   * open map (#219). All copies of a map share it, and a live edit of the map brings a new one.
+   */
+  const parsedBarrows = new WeakMap<object, { barrow: BarrowProperty | undefined }>();
   const barrowOf = (instance: MapInstance): BarrowProperty | undefined => {
     const raw = instance.map.meta.properties?.barrow;
-    if (raw === undefined) return undefined;
-    const parsed = BarrowPropertySchema.safeParse(raw);
-    return parsed.success ? parsed.data : undefined;
+    if (typeof raw !== 'object' || raw === null) return undefined;
+    let known = parsedBarrows.get(raw);
+    if (known === undefined) {
+      known = { barrow: BarrowPropertySchema.safeParse(raw).data };
+      parsedBarrows.set(raw, known);
+    }
+    return known.barrow;
   };
 
   // R31: Wake belongs to the instance, from its opening to its release, in the module's store.

@@ -98,3 +98,14 @@ scenario('a released instance takes its Wake with it; a fresh one starts at 0 (R
   expect(barrows.wake(again)).toBeLessThanOrEqual(1);
   expect(barrows.stage(again)).toBe(0);
 });
+
+scenario('a live edit of a barrow\'s property reaches the copies already open (#219)', async (t) => {
+  const { barrows, instance } = await inBarrow(t);
+  const before = barrows.barrow(instance);
+  expect(before?.tier).toBe(1);
+  expect(barrows.barrow(instance)).toBe(before); // parsed once
+  // As the engine's hot reload does: the map gets new settings, and its open copies keep running.
+  const meta = instance.map.meta;
+  instance.map.meta = { ...meta, properties: { ...meta.properties, barrow: { ...(meta.properties.barrow as object), tier: 2 } } };
+  expect(barrows.barrow(instance)?.tier).toBe(2);
+});
