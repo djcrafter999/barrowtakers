@@ -33,6 +33,8 @@ R42-R44). It grows issue by issue; what it does now:
   slots, non-relics and a missing price are refused without spending
   the minute. The place is the first area of the map property `place`
   the player stands in, else its `name`, else the map id in words.
+- **Market help:** `curses:help` (role player) prints `MARKET_HELP`, the
+  page on hawking, commissions and trading; `/help` lists it.
 - **Contracts:** the repeatable quests wait an hour of server time or a
   market day between hand-ins. The module counts server time across
   restarts (`clockMs`, kept with the market day). Dialogue condition

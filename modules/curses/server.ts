@@ -22,6 +22,14 @@ const tierOf = (rank: number) => (rank >= 18 ? 3 : rank >= 8 ? 2 : 1);
 
 const none = (): Record<Family, number> => Object.fromEntries(FAMILIES.map((f) => [f, 0])) as Record<Family, number>;
 
+/** The market's help page, short enough for the chat window to show whole. */
+export const MARKET_HELP = [
+  'Selling to other takers:',
+  '/curses:hawk 1 30 offers the relic in bag slot 1 for 30 groats, to everyone. Slots count from 1, along each row. Once a minute.',
+  '/curses:commissions shows which two curses Quennell pays half again for today, once cleansed.',
+  'To trade, stand beside a taker and press T.',
+].join('\n');
+
 export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const { config, world } = ctx;
   const stats = ctx.use('stats');
@@ -914,7 +922,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     name: 'curses:commissions',
     role: 'player',
     usage: '',
-    description: "Prints today's two commissioned curse families and the time left in the market day.",
+    description: "What Quennell's patrons pay extra for today, and how long the market day has left.",
     run: () => ({ ok: true, output: commissionsLine() }),
   });
   ctx.command({
@@ -995,8 +1003,16 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     name: 'curses:hawk',
     role: 'player',
     usage: '<bag slot> <price>',
-    description: 'Calls a relic in your bag for sale to every taker, once a minute (R43).',
+    description: 'Offers a relic in your bag to every taker, once a minute.',
     run: ([slot = '', price = ''], actor) => hawk(actor.name, slot, price),
+  });
+  ctx.command({
+    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/8. Remove when /help can show a game's own page.
+    name: 'curses:help',
+    role: 'player',
+    usage: '',
+    description: 'How to sell relics to other takers.',
+    run: () => ({ ok: true, output: MARKET_HELP }),
   });
 
   return {
