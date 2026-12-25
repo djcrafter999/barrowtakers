@@ -271,6 +271,8 @@ Each rule is enforced by config or a script and has a scenario test (see
 - **R38** When a player dies inside a barrow, every relic in their bag
   drops on their death tile, owned by their party (or by them alone)
   for the ownership window, and stays 10 minutes. Nothing else drops.
+  A system line tells them so, and to come back within five minutes: an
+  empty barrow is released then (R31).
 - **R39** A run ends when the last taker leaves the barrow instance.
   If anyone carried relics out by the mouth, everyone who took part in
   the run gets one run summary as system lines: relics carried out by
