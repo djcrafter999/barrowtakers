@@ -457,13 +457,17 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   15 is not measured: the bot stops at Act 2.
 - **Relic tiers and values:**
 
-| Tier | Weight | Value | Cleanse rank | Fence pays | Cleanse fee | Net after cleansing |
-|------|--------|-------|--------------|------------|-------------|---------------------|
-| 1 | 1 | 30-50 | 0 | 35% | 40% | 60% (+50% if commissioned) |
-| 2 | 2 | 100-140 | 8 | 35% | 40% | 60% |
-| 3 | 3 | 220-320 | 18 | 35% | 40% | 60% |
-| Regalia | 3 | 400-450 | 18 | never (grasping) | 40% | 60% |
-| Crown half | 4 | 600 | 28 | never (grasping) | 40% | 60% |
+| Tier | Weight | Value | Cleanse rank | Fence pays | Cleanse fee | Net after cleansing | Net if commissioned |
+|------|--------|-------|--------------|------------|-------------|---------------------|---------------------|
+| 1 | 1 | 30-50 | 0 | 35% | 40% | 60% | 110% |
+| 2 | 2 | 100-140 | 8 | 35% | 40% | 60% | 110% |
+| 3 | 3 | 220-320 | 18 | 35% | 40% | 60% | 110% |
+| Regalia | 3 | 400-450 | 18 | never (grasping) | 40% | 60% | 110% |
+| Crown half | 4 | 600 | 28 | never (grasping) | 40% | 60% | 110% |
+
+  Tallow also refuses the two grasping tier 3 relics (R13, R24).
+  `tests/economy.test.ts` holds this table and the sinks below to the
+  game's own numbers.
 
   This spread is the market: a taker who cannot cleanse a tier 2 relic
   gets 35% from the fence, a taker who can cleanse it makes 60%, so
@@ -477,12 +481,31 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   that gap by a seeded haggle. Over 30 trades the average price is 55%
   of value (43-85%): 47% for relics not commissioned that day and 72%
   for commissioned ones. The plain spread lands where it should; the
-  commission premium is the number for the M7 economy pass (#86) to
-  watch, since it pulls the average up on days when tier 2 families are
-  wanted.
+  commission premium pulls the average up on days when tier 2 families
+  are wanted.
+- **Economy check (M7, #86):** `tests/market20.test.ts` runs the market
+  with 20 takers for six market days. Five parties lift tier 2 relics
+  from the cists of Houndbarrow and Ashbarrow; twelve takers below rank
+  8 sell theirs to eight at rank 8 or more, who pay the rite, stand it
+  out and sell to Quennell. Four runs of 138 trades, each with its own
+  commissions, averaged 57%, 56%, 60.1% and 57% of value: 47-48% for
+  relics not commissioned, 72-75% for commissioned ones. The target is
+  40-60%, so **the fence rate (35%) and the fee (40%) stay**. The run at
+  60.1% drew commissions on 43% of its relics, where a third is usual.
+  **These numbers come from bots and no players have tested them.** The
+  haggling is assumed: seller and buyer split the gap between Tallow's
+  price and the clean net about evenly. The average leaves the target
+  once sellers get more than 54-61% of that gap (64-69% of value
+  if they get 70%), or if buyers take only the better-paying half of the
+  relics (62-69%). A playtest should check first what share of value
+  people really pay for commissioned relics, then whether buyers pass
+  over the others. If prices run high, the commission bonus (50%) is
+  what drives them, more than the fence rate or the fee.
 - **Income targets:** a tier 1 run of 6-8 relics earns about 100 groats
   fenced or 200 cleansed; a tier 3 run of 5 relics earns about 450
-  fenced or 800 cleansed.
+  fenced or 800 cleansed. From the cists' loot odds and the rates above,
+  7 tier 1 relics come to 96 fenced and 164 cleansed (210 with the usual
+  third commissioned), and 5 tier 3 relics to 466 and 798 (1,020).
 - **Wrath income check (M5):** `tests/wrath-income.test.ts` models one
   party run of each tier 3 barrow from the loot tables, item values and
   the Wake and rising rules: all 12 cists and 4 seals in the first 4
@@ -494,9 +517,9 @@ Currency: groats. Shops: Tallow (fence), Quennell (antiquarian), Gessop
   still 0.97-0.98 if the king fight takes twice as long. Wrath must stay
   within 20% of Risen per hour, so neither run is the only one worth
   doing.
-- **Sinks:** cleansing fees, charms (60-90), grave-salt (40), tonics,
-  gear (tier 1 15-40, tier 2 120-200, tier 3 400-600), relics lost to
-  Claimants and deaths.
+- **Sinks:** cleansing fees, charms (60-90), grave-salt (40), tonics (12
+  and 35), focus draughts (15), gear (caps and boots 15, the coat and
+  tier 2 120-150, tier 3 400-520), relics lost to Claimants and deaths.
 - **Ward pacing:** a tier 1 haul (weight 6) drains 110 Ward in about 37
   minutes; a tier 2 haul (weight 10) in about 22; a tier 3 haul (weight
   15) in about 15. Heavy hauls must be sold, traded or cleansed fast.
@@ -640,6 +663,7 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
 ## Open questions
 
 - Is 35% / 40% the right fence-to-cleansing spread once real players
-  trade? The M7 balance pass checks average trade prices against it.
+  trade? With 20 bots it is (Economy check, #86); the open playtest (#92)
+  should compare the prices people agree on.
 - Does Wightsworn make Spade players hoard Wightsworn relics so much
   that the curse stops feeling like a curse? Watch in M3 playtests.
