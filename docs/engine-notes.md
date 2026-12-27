@@ -200,13 +200,13 @@ each overridden module's full config.
 
 One line per open engine issue and what in the game waits on it. All checked on 1.4.0: none is fixed by it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`).
 
-- [barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218) map look-ups (`world.instanceOf`) get slower with every open map: nothing stands in for it; slow ticks at 60 players wait on it (reported from the load test). Engine bug 275.
-- [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) a status chip without a countdown: the curses client takes the seconds off curse chips. Engine feature 282.
-- [barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225) the game's name on the login page and tab: nothing stands in, both say "Flagstone". Fixed in the engine after 1.4.0 (223), not released yet.
-- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in, answers need a click. Escape is fixed in the engine after 1.4.0 (225), not released yet; the number keys are engine feature 283.
-- [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other. Engine feature 284.
-- [barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234) names, health bars and numbers above the darkness: nothing stands in, they can't be read outside the lantern. Engine feature 276; the text size is known there as 236.
-- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself. Escape (225) and the login page's contrast (235) are fixed in the engine after 1.4.0, not released yet; the rest is engine features 280 and 281.
+- [barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218) map look-ups (`world.instanceOf`) get slower with every open map: nothing stands in for it; slow ticks at 60 players wait on it (reported from the load test). The engine's private development repository, issue 275.
+- [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) a status chip without a countdown: the curses client takes the seconds off curse chips. The engine's private development repository, issue 282.
+- [barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225) the game's name on the login page and tab: nothing stands in, both say "Flagstone". Fixed after 1.4.0, not released yet (engine's private development repository, issue 223).
+- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in, answers need a click. Escape is fixed after 1.4.0, not released yet (engine's private development repository, issue 225); the number keys are issue 283 there.
+- [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other. The engine's private development repository, issue 284.
+- [barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234) names, health bars and numbers above the darkness: nothing stands in, they can't be read outside the lantern. The engine's private development repository, issue 276; the text size is issue 236 there.
+- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself. Escape and the login page's contrast are fixed after 1.4.0, not released yet (engine's private development repository, issues 225 and 235); the rest is issues 280 and 281 there.
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
 - [#31](https://github.com/djcrafter999/flagstone-engine/issues/31) a title line on a name tag: titles show only as a gold name.
 - [#32](https://github.com/djcrafter999/flagstone-engine/issues/32) a forced quest finish for captures: late-act dialogue shots in PRs.
@@ -224,7 +224,7 @@ Bugs get no workaround in the game. Each line stays until the fix ships.
 - **Enter on a focused button opens the chat** (`client`, 1.3.0, and
   1.4.0 has the same code). Space presses the button. Every window has it, the cleansing
   panel included ([barrowtakers#235](https://github.com/djcrafter999/barrowtakers/issues/235)).
-  Engine bug 259.
+  The engine's private development repository, issue 259.
 - **Logging in cuts health down to the maximum without gear or calling**
   (`stats`, confirmed on 1.3.0 and 1.4.0; reported). `stats` cuts the saved health,
   focus and Ward to their maximum before the modifiers from gear and from
@@ -232,7 +232,7 @@ Bugs get no workaround in the game. Each line stays until the fix ships.
   Bell loses 10 health, 10 focus and 4 Ward, a Sling 10 health and 6
   focus. The failing test is in
   [barrowtakers#229](https://github.com/djcrafter999/barrowtakers/issues/229).
-  Engine bug 262.
+  The engine's private development repository, issue 262.
 
 ### Sounds in one party's copy of a barrow
 
