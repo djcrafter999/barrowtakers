@@ -53,7 +53,7 @@ packages. No database migration; a save made on 1.3.0 loads as it did on
 | Engine issue | What the game uses now |
 |---|---|
 | [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) | `respawn.resources: { ward: 'keep' }` (R4). The curses module still sets Ward 50 after the Claimant's kill (R20). |
-| [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) | `respawn: false` on every barrow spawner. `corpseMs` per NPC exists now too, but cists still keep the 3 s of all corpses. |
+| [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) | `respawn: false` on every barrow spawner. `corpseMs` in the `cist_*` NPCs' content: a broken cist is gone after 1 s. |
 | [#27](https://github.com/djcrafter999/flagstone-engine/issues/27) | `ctx.guard(DropIntent, ...)` refuses to drop a Grasping relic (R13). It never leaves the bag. |
 | [#28](https://github.com/djcrafter999/flagstone-engine/issues/28) | Hush has its cost and cooldown in content; `requires` refuses it outside a barrow before the cast, and `refusals` holds the lines (R36). They float over the taker, not in the chat. |
 | [#29](https://github.com/djcrafter999/flagstone-engine/issues/29) | `npc.spawn(..., { level })` for the Claimant (R19); no "Level N!" floats over it. |
@@ -75,7 +75,7 @@ packages. No database migration; a save made on 1.3.0 loads as it did on
 | flags | Yes | Defaults. | calling, charter_tier, name flags and name_rank, cat_ flags, ending flags, laid_saelred. |
 | inventory | Yes | Currency named groats. Bag 20. Equip slots head, chest, feet, main_hand, off_hand, neck. Ownership 30 s; decay 10 minutes (so relics dropped on death last, R38). Pickup range 1. | Relics, charms, gear. |
 | combat | Yes | Swing 1.5 s; range 1 (Sling players re-armed at 5 by the callings module); no regen in combat; respawn at the Lychgate (Marrowby) after 5 s, full restore but Ward, which is kept. | R4; the curses module adds the Claimant's combat rule. |
-| npc | Yes | Factions: `barrow` and `wild` hostile to players; `town` and `objects` hostile to nobody (objects attackable). Think every 500 ms. Corpses 3 s. | Creatures, cists, seal-stones, town. |
+| npc | Yes | Factions: `barrow` and `wild` hostile to players; `town` and `objects` hostile to nobody (objects attackable). Think every 500 ms. Corpses 3 s, cists 1 s (their content's `corpseMs`). | Creatures, cists, seal-stones, town. |
 | chat | Yes | Defaults (local 12, global on, whisper on). | Market talk, `/hawk`, system lines. |
 | quests | Yes | Defaults. | Three acts, side quests, contracts. |
 | shops | Yes | Range 2, buy-back 6; per-shop sell rates in content (Tallow 0.35, Quennell 1.0, Cray 0.5). | Fence, antiquarian, charms, tonics, smith. |
