@@ -2,11 +2,7 @@
   "rate": 3,
   "lifetimeMs": 2000,
   "lifetimeSpread": 0.4,
-  "speed": 0.25,
-  "speedSpread": 0.6,
-  "direction": 0,
-  "spread": 360,
-  "gravity": -0.08,
+  "speed": 0,
   "size": [
     0.2,
     0.05

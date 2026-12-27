@@ -1,7 +1,9 @@
 import type {} from '@flagstone-engine/inventory/client';
-import { defineClient } from '@flagstone-engine/client';
+import { defineClient, type EffectItem } from '@flagstone-engine/client';
+import { Emitters } from '@flagstone-engine/particles/shared';
 import { type Family, relicCard } from './relics.ts';
 import { CleanseIntent, CleansingOffer, cursesModule, RiteChanged, WardChanged } from './shared.ts';
+import { curseSigns } from './signs.ts';
 import { THEME_CSS } from './theme.ts';
 
 /** Each family's colour: the only saturated colours in the game (art-and-audio.md). Gnawing's is lighter than its icon, to read on parchment. */
@@ -149,6 +151,21 @@ export const curses = defineClient(cursesModule, (ctx) => {
     // First among the panels: over the map, but under the bars and windows, so they stay readable.
     if (!hunted.isConnected) (document.querySelector('.tw-panels') ?? document.body).prepend(hunted);
     hunted.hidden = !on;
+  });
+  // ---- #237: another taker's curses by picture, not only by the colour of the motes (your own are the chips) ----
+  ctx.effect({
+    id: 'curses:signs',
+    slot: 'screen',
+    draw: (frame) => {
+      const out: EffectItem[] = [];
+      for (const e of ctx.entities()) {
+        const ids = e.id === ctx.self() ? undefined : e.get(Emitters)?.ids;
+        if (ids === undefined || ids.length === 0) continue;
+        const at = ctx.where(e.id);
+        if (at !== undefined && at.floor === frame.floor) out.push(...curseSigns(ids, at, frame));
+      }
+      return out;
+    },
   });
   // ---- R27: Hessel's cleansing panel, and the rite's progress under the Ward bar ----
   type Offer = { slot: number; item: string; name: string; weight: number; fee: number; needs: number };

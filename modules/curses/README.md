@@ -71,6 +71,9 @@ R42-R44). It grows issue by issue; what it does now:
 - **Ward bar:** `curses:ward` `{ current, max, thin, weight }` goes to the
   carrier's client when it changes; the client draws the bar under the
   character frame and pulses it while thin.
+- **Signs (#237):** the client draws each family another taker carries as
+  its icon over the name, read from the `fx_curse_*` emitters everyone
+  sees (`signs.ts`), with a pale bar under it from 2 stacks.
 - **R4:** death does not change Ward (`respawn.resources` in the game's combat
   config keeps it).
 - **R28, R29 names:** a relic's `rank<N>` tag is the name-rank its rite
