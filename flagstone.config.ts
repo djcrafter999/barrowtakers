@@ -55,12 +55,12 @@ export default defineGame({
         currency: { name: 'groats', sprite: 'barrowtakers:items' },
         groundSprite: 'barrowtakers:items',
       },
-      // R4: back at the Lychgate after 5 s, health and focus full (Ward is kept by the curses module).
+      // R4: back at the Lychgate after 5 s, health and focus full, Ward as it was.
       combat: {
         swingMs: 1500,
         range: 1,
         regenInCombat: false,
-        respawn: { delayMs: 5000, map: 'barrowtakers:marrowby', x: 7, y: 27, floor: 0, restore: 1 },
+        respawn: { delayMs: 5000, map: 'barrowtakers:marrowby', x: 7, y: 27, floor: 0, restore: 1, resources: { ward: 'keep' } },
       },
       npc: {
         factions: {

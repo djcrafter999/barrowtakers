@@ -2,7 +2,7 @@ import type {} from '@flagstone-engine/quests/shared';
 import { ItemSold } from '@flagstone-engine/shops/shared';
 import { TradeCompleted } from '@flagstone-engine/trade/shared';
 import { CombatState, Died, Respawned } from '@flagstone-engine/combat/shared';
-import { Bag, EquipmentChanged, GroundItem, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
+import { Bag, DropIntent, EquipmentChanged, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import { type EntityId, tileProperties } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
@@ -25,8 +25,8 @@ const none = (): Record<Family, number> => Object.fromEntries(FAMILIES.map((f) =
 /** The market's help page, short enough for the chat window to show whole. */
 export const MARKET_HELP = [
   'Selling to other takers:',
-  '/curses:hawk 1 30 offers the relic in bag slot 1 for 30 groats, to everyone. Slots count from 1, along each row. Once a minute.',
-  '/curses:commissions shows which two curses Quennell pays half again for today, once cleansed.',
+  '/hawk 1 30 offers the relic in bag slot 1 for 30 groats, to everyone. Slots count from 1, along each row. Once a minute.',
+  '/commissions shows which two curses Quennell pays half again for today, once cleansed.',
   'To trade, stand beside a taker and press T.',
 ].join('\n');
 
@@ -213,42 +213,14 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     }),
   );
 
-  // ---- R13: Grasping relics crawl back ----
-  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/27. Remove when the engine can refuse the drop of one item.
-  // The engine cannot refuse one item's drop (engine-notes.md, Engine gaps), so a dropped grasping relic
-  // is taken off the ground and given back in the same tick. Trade, cleansing and the Claim take it with
-  // inventory.take and leave nothing on the ground, and R38's death drop is owned, so neither crawls back.
-  const grasped: { instance: MapInstance; entity: EntityId; item: string; count: number }[] = [];
-  ctx.on(ItemRemoved, (instance, { entity, item, count }) => {
-    const id = entity as EntityId;
-    if (relicInfo(inventory.item(item)?.tags)?.grasping !== true || !isPlayer(id) || combat.isDead(id)) return;
-    grasped.push({ instance, entity: id, item, count });
+  // ---- R13: Grasping relics cannot be dropped ----
+  // Trade, cleansing, the Claim and R38's death drop do not go through the drop intent, so those still take it.
+  ctx.guard(DropIntent, (_instance, id, { bag }) => {
+    const item = inventory.slots(id)[bag]?.item;
+    if (item === undefined || combat.isDead(id) || relicInfo(inventory.item(item)?.tags)?.grasping !== true) return undefined;
+    chat.system(`The ${nameOfItem(item)} crawls back into your pack.`, [id]);
+    return 'grasping';
   });
-  ctx.system(
-    defineSystem({
-      id: 'curses:grasping',
-      run: (instance: MapInstance) => {
-        if (grasped.length === 0) return;
-        for (const g of grasped.filter((x) => x.instance === instance)) {
-          grasped.splice(grasped.indexOf(g), 1);
-          const at = instance.entities.get(g.entity, Position);
-          if (at === undefined) continue;
-          let back = 0;
-          for (const e of instance.entities.with(GroundItem)) {
-            const ground = instance.entities.get(e, GroundItem);
-            const p = instance.entities.get(e, Position);
-            if (ground?.item !== g.item || ground.owners.length > 0 || p === undefined) continue;
-            if (p.x !== at.x || p.y !== at.y || p.floor !== at.floor || back >= g.count) continue;
-            back += ground.count;
-            instance.entities.destroy(e);
-          }
-          if (back === 0) continue;
-          inventory.give(g.entity, g.item, back);
-          chat.system(`The ${nameOfItem(g.item)} crawls back into your pack.`, [g.entity]);
-        }
-      },
-    }),
-  );
 
   // ---- R11: Wightsworn draws barrow creatures ----
 
@@ -375,24 +347,13 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     warned.delete(id);
   });
 
-  // ---- R4: death does not change Ward ----
-  // Combat's respawn refills every resource, so keep Ward at death and put it back on respawn.
-  const wardAtDeath = new Map<EntityId, number>();
-  ctx.on(Died, (instance, { entity }) => {
-    const id = entity as EntityId;
-    if (!instance.entities.has(id, PlayerControlled)) return;
-    const ward = stats.resource(id, 'ward');
-    if (ward !== undefined) wardAtDeath.set(id, ward.current);
-  });
-  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/25. Remove when the engine can keep chosen resources through respawn.
+  // ---- R20: Ward after the Claim ----
+  // Ward is kept through death (R4: `respawn.resources` in flagstone.config.ts); only the Claimant's kill sets it.
+  const claimedDead = new Set<EntityId>();
   ctx.on(Respawned, (_instance, { entity }) => {
-    const id = entity as EntityId;
-    const ward = wardAtDeath.get(id);
-    if (ward === undefined) return;
-    wardAtDeath.delete(id);
-    stats.set(id, 'ward', ward);
+    if (claimedDead.delete(entity as EntityId)) stats.set(entity as EntityId, 'ward', config.wardAfterClaimed);
   });
-  ctx.onPlayerLeave((_instance, entity) => wardAtDeath.delete(entity));
+  ctx.onPlayerLeave((_instance, entity) => claimedDead.delete(entity));
 
   // ---- R19-R22: the Claim ----
 
@@ -425,11 +386,6 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     return carrierOf(attacker) === target;
   });
 
-  const levelUp = (id: EntityId, level: number) => {
-    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/29. Remove when the engine can spawn an NPC at a given level.
-    while (stats.level(id) < Math.min(level, stats.config.maxLevel)) stats.addXp(id, stats.xpToNext(stats.level(id)));
-  };
-
   /** R19: the Claimant on the nearest free tile within 4 of the carrier, level +2, health x3, after its carrier. */
   const spawnClaimant = (instance: MapInstance, id: EntityId): boolean => {
     const char = charOf(id);
@@ -437,9 +393,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     if (char === undefined || at === undefined || claims.has(char)) return false;
     const tile = instance.findFreeTile(at);
     if (tile === null || Math.max(Math.abs(tile.x - at.x), Math.abs(tile.y - at.y)) > config.claimRadius) return false;
-    const claimant = npc.spawn(instance, config.claimant, { x: tile.x, y: tile.y, floor: at.floor });
+    const claimant = npc.spawn(instance, config.claimant, { x: tile.x, y: tile.y, floor: at.floor }, { level: stats.level(id) + config.claimantLevels });
     if (claimant === null) return false;
-    levelUp(claimant, stats.level(id) + config.claimantLevels);
     stats.addModifier(claimant, { source: 'curses:claim', target: 'health', mul: config.claimantHealth - 1 });
     stats.restore(claimant);
     claims.set(char, { claimant, instance, emptySince: null });
@@ -552,7 +507,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
       }
       if (worst !== undefined && inventory.take(dead, worst.item, 1))
         chat.system(`The Claimant takes the ${nameOfItem(worst.item)} back to the barrow.`, [dead]);
-      wardAtDeath.set(dead, config.wardAfterClaimed);
+      claimedDead.add(dead);
     }
     endClaim(char, 'claimed');
   });
@@ -740,16 +695,10 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     return OK;
   });
 
-  /** Swaps the cursed relic for its clean twin, in the same bag slot when it can (R27), and pays the XP (R30). */
+  /** Swaps the cursed relic for its clean twin, in the same bag slot (R27), and pays the XP (R30). */
   const finish = (id: EntityId, r: Rite) => {
     rites.delete(id);
-    if (!inventory.take(id, r.item, 1)) return;
-    inventory.give(id, twinOf(r.item), 1);
-    const now = slots(id);
-    const at = now.findIndex((s) => s?.item === twinOf(r.item));
-    if (at >= 0 && at !== r.slot && now[r.slot] === null)
-      // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/30. Remove when the engine can replace an item in a given bag slot.
-      world.intents.handle(r.instance, { entity: id, seq: 0, name: 'inventory:move', data: { from: { bag: at }, to: { bag: r.slot } } });
+    if (!inventory.replace(id, r.slot, twinOf(r.item), 1)) return;
     if (ctx.has('quests')) {
       const quests = ctx.use('quests');
       quests.progress(id, 'custom', 'cleansed');
@@ -920,10 +869,10 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     market === undefined
       ? 'No market day has begun yet.'
       : `Market day ${market.day}: Quennell's patrons want ${familiesText(market.families)}. The day turns in ${hours(leftOfDay())}.`;
-  // R26's `/commissions` (command names must start with the module's id: engine-notes.md, Engine gaps).
+  // R26's `/commissions`.
   ctx.command({
-    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/8. Remove when the engine can give a player command a short name (/commissions).
     name: 'curses:commissions',
+    aliases: ['commissions'],
     role: 'player',
     usage: '',
     description: "What Quennell's patrons pay extra for today, and how long the market day has left.",
@@ -985,7 +934,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     const slot = Number(slotText);
     const price = Number(priceText);
     if (slotText === '' || priceText === '' || !Number.isInteger(slot) || slot < 1 || !Number.isInteger(price) || price < 0)
-      return { ok: false, output: 'Usage: /curses:hawk <bag slot, from 1> <price in groats>' };
+      return { ok: false, output: 'Usage: /hawk <bag slot, from 1> <price in groats>' };
     const stack = slots(p.entity)[slot - 1];
     if (stack === null || stack === undefined) return { ok: false, output: `Bag slot ${slot} is empty.` };
     const def = inventory.item(stack.item);
@@ -1003,8 +952,8 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     return { ok: true, output: 'Hawked.' };
   };
   ctx.command({
-    // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/8. Remove when the engine can give a player command a short name (/hawk).
     name: 'curses:hawk',
+    aliases: ['hawk'],
     role: 'player',
     usage: '<bag slot> <price>',
     description: 'Offers a relic in your bag to every taker, once a minute.',

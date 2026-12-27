@@ -110,7 +110,8 @@ scenario('/curses:help explains the market commands, and /help lists it without 
   const ann = await world.bot('ann');
   const page = await ann.command('curses:help');
   expect(page.ok).toBe(true);
-  for (const word of ['/curses:hawk 1 30', '/curses:commissions', 'press T']) expect(page.output).toContain(word);
+  expect((await ann.command('/commissions')).output).toMatch(/^Market day 1: /);
+  for (const word of ['/hawk 1 30', '/commissions', 'press T']) expect(page.output).toContain(word);
   const list = await ann.command('help');
   expect(list.output).toContain('curses:help');
   expect(list.output).not.toMatch(/\bR\d+\b/);

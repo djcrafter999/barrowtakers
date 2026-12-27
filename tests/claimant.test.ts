@@ -56,6 +56,8 @@ scenario('at Ward 0 a Claimant comes within 4 tiles, level +2 and health x3, hit
   const me = instance.entities.get(a, Position);
   expect(Math.max(Math.abs((at?.x ?? 99) - (me?.x ?? 0)), Math.abs((at?.y ?? 99) - (me?.y ?? 0)))).toBeLessThanOrEqual(4);
   expect(stats.level(c)).toBe(stats.level(a) + 2);
+  // It appears at that level: no "Level N!" floats over it (flagstone-engine#29).
+  expect(bob.events().filter((e) => e.name === 'stats:leveledUp')).toEqual([]);
   // A normal level-3 NPC: 60 + 20 + 4 x 7 = 108 health; the Claimant has three times that.
   expect(stats.resource(c, 'health')?.max).toBe(3 * 108);
 

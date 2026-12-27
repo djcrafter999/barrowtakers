@@ -27,7 +27,7 @@ scenario('/hawk posts the R43 line to everyone, refuses an empty slot and a toni
   await world.advance({ ticks: 2 });
   expect(hawks()).toHaveLength(0);
 
-  const first = await ann.command('/curses:hawk 1 20');
+  const first = await ann.command('/hawk 1 20');
   expect(first.ok).toBe(true);
   await world.advance({ ticks: 2 });
   expect(hawks().map((l) => l.text)).toEqual(['ann hawks Gull Brooch (Leaden, weight 1, rank 0) for 20 groats at Market Cross.']);

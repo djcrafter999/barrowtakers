@@ -671,9 +671,7 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   whose system asks for reduced motion. Names and health bars in the dark
   parts of a barrow still fall short (engine-notes.md, Engine gaps).
 - Commands: `/hawk <slot> <price>`, `/commissions` (prints today's two
-  families and time left). Until the engine lets a module register a
-  short command name, players type `/curses:hawk` and
-  `/curses:commissions` (engine-notes.md, Engine gaps).
+  families and time left), `/curses:help` (how to sell to other takers).
 
 ## Out of scope
 

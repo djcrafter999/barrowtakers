@@ -11,11 +11,10 @@ R42-R44). It grows issue by issue; what it does now:
   stack, the carrier hears "The <relic>'s curse settles on you:
   <Family>."; when it takes the last, "<Family> lifts.". Map changes and
   respawns re-make the statuses silently.
-- **R13 Grasping:** a relic tagged `grasping` that leaves a living
-  player's bag and lands unowned on their tile (a drop) is taken off the
-  ground and given back in the same tick, with "The <relic> crawls back
-  into your pack." Trade, cleansing and the Claim take it without a
-  ground item, and R38's death drop is owned, so those keep it gone.
+- **R13 Grasping:** a guard on `inventory:drop` refuses (`grasping`) to
+  drop a relic tagged `grasping`, with "The <relic> crawls back into your
+  pack." Trade, cleansing, the Claim and R38's death drop do not go
+  through that intent, so those still take it.
   Tallow's shop lists every non-grasping cursed relic by id.
 - **R26 market days:** the store's `market` key holds the day number,
   its two families and the server time spent in it (counted each second,
@@ -26,8 +25,8 @@ R42-R44). It grows issue by issue; what it does now:
   clean relic to Quennell whose cursed twin's family is commissioned
   adds half its value. Dialogue condition `commissioned {family}`
   (Quennell's and Tallow's lines). Commands: `curses:commissions`
-  (player) and `curses:market roll` (admin).
-- **R43 hawk:** `curses:hawk <slot> <price>` (role player; slots from 1)
+  (player, `/commissions` for short) and `curses:market roll` (admin).
+- **R43 hawk:** `curses:hawk <slot> <price>` (role player, `/hawk` for short; slots from 1)
   posts "<player> hawks <relic> (<Family>, weight w, rank r) for <price>
   groats at <place>." to everyone, once per 60 s per character. Empty
   slots, non-relics and a missing price are refused without spending
@@ -72,8 +71,8 @@ R42-R44). It grows issue by issue; what it does now:
 - **Ward bar:** `curses:ward` `{ current, max, thin, weight }` goes to the
   carrier's client when it changes; the client draws the bar under the
   character frame and pulses it while thin.
-- **R4:** death does not change Ward (combat's respawn refills every
-  resource, so the module puts Ward back).
+- **R4:** death does not change Ward (`respawn.resources` in the game's combat
+  config keeps it).
 - **R28, R29 names:** a relic's `rank<N>` tag is the name-rank its rite
   needs; the panel lists relics above the player's rank greyed with
   "Needs N names" and `curses:cleanse` refuses them (`needs_names`). The
