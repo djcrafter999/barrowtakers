@@ -106,14 +106,12 @@ export default (b: MapBuilder): string => {
     m.place({ id: `grave_${g.floor === 0 ? '' : 'b'}${g.x}_${g.y}`, type: 'grave', x: g.x, y: g.y, floor: g.floor });
   }
 
-  // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
-  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/26. Remove when the engine can make a spawner that never refills.
-  const NEVER = 86_400_000;
+  // `respawn: false`: what is broken stays broken for the life of this copy of the barrow.
   CISTS.forEach((c, i) =>
-    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_brine', respawnMs: NEVER } }),
+    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_brine', respawn: false } }),
   );
   SEALS.forEach((c, i) =>
-    m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }),
+    m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawn: false } }),
   );
   // The barrow at Sleeping: crabs in the halls, a few wights already about.
   const SLEEPING: [string, string, Spot, number][] = [
@@ -127,7 +125,7 @@ export default (b: MapBuilder): string => {
     ['wight_throne', 'brine_wight', at(28, 34, -1), 1],
   ];
   for (const [id, npc, c, count] of SLEEPING)
-    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawn: false } });
 
   m.place({
     id: 'mouth',

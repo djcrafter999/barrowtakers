@@ -31,10 +31,10 @@ scenario('a grasping relic will not go to Tallow, crawls back when dropped, but 
   await openShopOf(world, ann, R('corvin_tallow'), TALLOW);
   expect(await sell(world, ann, HELM)).toEqual({ refused: true, kept: 1 });
 
-  // Dropped, it is back in the bag next tick, and nothing lies on the ground.
+  // Dropping it is refused: it stays in the bag, and nothing lies on the ground.
   const instance = world.server.world.instanceOf(a);
   const slot = instance?.entities.get(a, Bag)?.slots.findIndex((s) => s?.item === HELM) ?? -1;
-  expect((await ann.intent('inventory:drop', { bag: slot })).ok).toBe(true);
+  expect(await ann.intent('inventory:drop', { bag: slot })).toEqual({ ok: false, code: 'grasping' });
   await world.advance({ ticks: 1 });
   expect(inventory.count(a, HELM)).toBe(1);
   const ground = instance?.entities.with(GroundItem).filter((e) => instance.entities.get(e, GroundItem)?.item === HELM) ?? [];

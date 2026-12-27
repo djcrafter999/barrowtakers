@@ -1,9 +1,19 @@
 {
   "name": "Hush",
-  "description": "Ring the barrow back towards sleep: Wake -8. Only inside a barrow. 20 focus, 2 minute cooldown (kept by the hush script).",
+  "description": "Ring the barrow back towards sleep: Wake -8. Only inside a barrow.",
   "icon": {
     "sprite": "barrowtakers:bt-icons",
     "animation": "hush"
+  },
+  "cost": {
+    "focus": 20
+  },
+  "cooldownMs": 120000,
+  "requires": "barrowtakers:can_hush",
+  "refusals": {
+    "nothing_to_hush": "There is nothing here to hush.",
+    "cooldown": "Your bell is still ringing from the last Hush.",
+    "cost": "You have not the focus to Hush."
   },
   "castMs": 1500,
   "range": 0,

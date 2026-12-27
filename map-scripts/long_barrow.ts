@@ -131,11 +131,9 @@ export default (b: MapBuilder): string => {
     m.place({ id: `grave_${g.floor === 0 ? '' : g.floor === -1 ? 'b' : 'c'}${g.x}_${g.y}`, type: 'grave', x: g.x, y: g.y, floor: g.floor });
   }
 
-  // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
-  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/26. Remove when the engine can make a spawner that never refills.
-  const NEVER = 86_400_000;
-  CISTS.forEach((c, i) => m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_long', respawnMs: NEVER } }));
-  SEALS.forEach((c, i) => m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawnMs: NEVER } }));
+  // `respawn: false`: what is broken stays broken for the life of this copy of the barrow.
+  CISTS.forEach((c, i) => m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:cist_long', respawn: false } }));
+  SEALS.forEach((c, i) => m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: 'barrowtakers:seal_stone', respawn: false } }));
 
   // The barrow at Sleeping: lid-crawlers scuttling along the processional way, courtiers still
   // standing at their places in the court and on the road north, crawlers under the Lid.
@@ -151,12 +149,12 @@ export default (b: MapBuilder): string => {
     ['crawlers_lid', 'lid_crawler', at(8, 32, -2), 2],
   ];
   for (const [id, npc, c, count] of SLEEPING)
-    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawn: false } });
 
   // The Lid: a dialogue object at the coffin's head (the Laying, R46).
-  m.place({ id: 'the_lid', type: 'npc_spawner', x: LID_SPOT.x, y: LID_SPOT.y, floor: LID_SPOT.floor, props: { npc: 'barrowtakers:the_lid', respawnMs: NEVER } });
+  m.place({ id: 'the_lid', type: 'npc_spawner', x: LID_SPOT.x, y: LID_SPOT.y, floor: LID_SPOT.floor, props: { npc: 'barrowtakers:the_lid', respawn: false } });
   // Wenna waits beside the coffin in every copy of the barrow (her Lid branches, dlg_wenna).
-  m.place({ id: 'wenna_lid', type: 'npc_spawner', x: WENNA_SPOT.x, y: WENNA_SPOT.y, floor: WENNA_SPOT.floor, props: { npc: 'barrowtakers:wenna', respawnMs: NEVER } });
+  m.place({ id: 'wenna_lid', type: 'npc_spawner', x: WENNA_SPOT.x, y: WENNA_SPOT.y, floor: WENNA_SPOT.floor, props: { npc: 'barrowtakers:wenna', respawn: false } });
   m.place({ id: 'lid_reached', type: 'trigger', x: LID_DOOR.x, y: LID_DOOR.y, floor: LID_DOOR.floor, props: { onEnter: 'barrowtakers:reached' } });
   m.place({
     id: 'mouth',

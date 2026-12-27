@@ -125,15 +125,13 @@ export default (b: MapBuilder): string => {
     m.place({ id: `grave_${g.floor === 0 ? '' : 'b'}${g.x}_${g.y}`, type: 'grave', x: g.x, y: g.y, floor: g.floor });
   }
 
-  // Spawners never refill inside one instance (a run is far shorter than a day): what is broken stays broken.
-  // ENGINE-GAP: https://github.com/djcrafter999/flagstone-engine/issues/26. Remove when the engine can make a spawner that never refills.
-  const NEVER = 86_400_000;
+  // `respawn: false`: what is broken stays broken for the life of this copy of the barrow.
   // The throne room's cist holds Wenna's comb for whoever seeks it, and the Hasket vault's seal the ledger (scripts/quest-drop.ts).
   CISTS.forEach((c, i) =>
-    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: c === HEARTH_CIST ? 'barrowtakers:cist_hearth' : 'barrowtakers:cist_ash', respawnMs: NEVER } }),
+    m.place({ id: `cist_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: c === HEARTH_CIST ? 'barrowtakers:cist_hearth' : 'barrowtakers:cist_ash', respawn: false } }),
   );
   SEALS.forEach((c, i) =>
-    m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: c === HASKET_SEAL ? 'barrowtakers:hasket_seal' : 'barrowtakers:seal_stone', respawnMs: NEVER } }),
+    m.place({ id: `seal_${i + 1}`, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: c === HASKET_SEAL ? 'barrowtakers:hasket_seal' : 'barrowtakers:seal_stone', respawn: false } }),
   );
 
   // The barrow at Sleeping: moths in the ash of the Burned Hall, husks standing where they burned.
@@ -149,7 +147,7 @@ export default (b: MapBuilder): string => {
     ['husks_throne', 'ash_husk', at(20, 42, -1), 2],
   ];
   for (const [id, npc, c, count] of SLEEPING)
-    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawnMs: NEVER } });
+    m.place({ id, type: 'npc_spawner', x: c.x, y: c.y, floor: c.floor, props: { npc: `barrowtakers:${npc}`, count, radius: 2, respawn: false } });
 
   // Wenna appears on her altar when a taker first steps before it (scripts/wenna.ts).
   m.place({ id: 'wenna_shrine', type: 'trigger', x: SHRINE.x, y: SHRINE.y, floor: SHRINE.floor, props: { onEnter: 'barrowtakers:wenna_shrine' } });

@@ -3,7 +3,7 @@
 How this game sits on the engine. Config is described in words and
 tables; the game project writes it.
 
-- **Targets:** Flagstone v1.3.0 (the packet was written for v1.1.1; see
+- **Targets:** Flagstone v1.4.0, checked 2026-12-27 (the packet was written for v1.1.1; see
   "Engine changes since the packet" below)
 - **Packet made:** 2026-12-16, Game Studio round 2026-12-v1.1.1-r5
   (engine brief rebuilt from repository commit `03eac82`)
@@ -35,6 +35,38 @@ Checked against the engine CHANGELOG and the published 1.2.0 packages on
 - **1.3.0, saves:** a save writes only what changed, and two ways to lose
   saved map data are fixed. Existing saves load as before.
 
+### 1.4.0
+
+Read in full on 2026-12-27, against the changelog and the installed
+packages. No database migration; a save made on 1.3.0 loads as it did on
+1.3.0.
+
+- **A double click in a conversation answers once** (`dialogue`,
+  [barrowtakers#215](https://github.com/djcrafter999/barrowtakers/issues/215)).
+  The server refuses an answer to a page no longer shown (`not_shown`) when
+  the click carries the page's `turn`, as the engine's window does; a bot
+  that sends no `turn` still answers whatever is open. The window also
+  ignores the second click of a double click for 500 ms after a page
+  appears. Checked with real clicks in Chromium and in `tests/engine.test.ts`.
+- **Stand-ins that ended:**
+
+| Engine issue | What the game uses now |
+|---|---|
+| [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) | `respawn.resources: { ward: 'keep' }` (R4). The curses module still sets Ward 50 after the Claimant's kill (R20). |
+| [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) | `respawn: false` on every barrow spawner. `corpseMs` per NPC exists now too, but cists still keep the 3 s of all corpses. |
+| [#27](https://github.com/djcrafter999/flagstone-engine/issues/27) | `ctx.guard(DropIntent, ...)` refuses to drop a Grasping relic (R13). It never leaves the bag. |
+| [#28](https://github.com/djcrafter999/flagstone-engine/issues/28) | Hush has its cost and cooldown in content; `requires` refuses it outside a barrow before the cast, and `refusals` holds the lines (R36). They float over the taker, not in the chat. |
+| [#29](https://github.com/djcrafter999/flagstone-engine/issues/29) | `npc.spawn(..., { level })` for the Claimant (R19); no "Level N!" floats over it. |
+| [#30](https://github.com/djcrafter999/flagstone-engine/issues/30) | `inventory.replace` puts the clean twin in the relic's slot (R27). |
+| [#8](https://github.com/djcrafter999/flagstone-engine/issues/8), in part | `aliases` give `/hawk` and `/commissions`; the long names still work. |
+
+- **Login memory:** `Dockerfile` and `deploy/barrowtakers.service` set
+  `MALLOC_MMAP_THRESHOLD_=1048576`, as the changelog asks of existing games.
+- **Walkers in a crowd** no longer wait for each other for good. The game had
+  no stand-in for it.
+- **Not used:** containers, plots, `ctx.savedStore`, `ctx.character`, and
+  `audio.play`'s `instance` (see "Sounds in one party's copy of a barrow").
+
 ## Modules
 
 | Module | On? | Config that matters (in words) | Why |
@@ -42,8 +74,8 @@ Checked against the engine CHANGELOG and the published 1.2.0 packages on
 | stats | Yes | Attributes might, nerve, wit (start 5, +1 per level). Resources: health (base 60, +10 per level, +4 per might, regen 1/s, public), focus (base 40, +3 per level, +3 per wit, regen 3/s), ward (base 100, +0 per level, +2 per nerve, regen 0, not public). Derived attack (base 4, +1.5 per level, +1 per might, +0.5 per wit) and defense (base 2, +1 per level, +0.5 per nerve). Max level 15. `xpCurve` is the game's own table (design.md, Stats). | R3; Ward is a resource so `stats:depleted` and the HUD bar come free. |
 | flags | Yes | Defaults. | calling, charter_tier, name flags and name_rank, cat_ flags, ending flags, laid_saelred. |
 | inventory | Yes | Currency named groats. Bag 20. Equip slots head, chest, feet, main_hand, off_hand, neck. Ownership 30 s; decay 10 minutes (so relics dropped on death last, R38). Pickup range 1. | Relics, charms, gear. |
-| combat | Yes | Swing 1.5 s; range 1 (Sling players re-armed at 5 by the callings module); no regen in combat; respawn at the Lychgate (Marrowby) after 5 s, full restore. | R4; the curses module adds the Claimant's combat rule. |
-| npc | Yes | Factions: `barrow` and `wild` hostile to players; `town` and `objects` hostile to nobody (objects attackable). Think every 500 ms. Corpses 3 s (cists 1 s). | Creatures, cists, seal-stones, town. |
+| combat | Yes | Swing 1.5 s; range 1 (Sling players re-armed at 5 by the callings module); no regen in combat; respawn at the Lychgate (Marrowby) after 5 s, full restore but Ward, which is kept. | R4; the curses module adds the Claimant's combat rule. |
+| npc | Yes | Factions: `barrow` and `wild` hostile to players; `town` and `objects` hostile to nobody (objects attackable). Think every 500 ms. Corpses 3 s. | Creatures, cists, seal-stones, town. |
 | chat | Yes | Defaults (local 12, global on, whisper on). | Market talk, `/hawk`, system lines. |
 | quests | Yes | Defaults. | Three acts, side quests, contracts. |
 | shops | Yes | Range 2, buy-back 6; per-shop sell rates in content (Tallow 0.35, Quennell 1.0, Cray 0.5). | Fence, antiquarian, charms, tonics, smith. |
@@ -81,7 +113,7 @@ each overridden module's full config.
 - **Combat rules:** the curses module adds one rule: a Claimant may
   attack only its own carrier. Players still cannot attack players.
 - **Skill script effects:** `hush`, `passing_bell`, `claim_touch`,
-  `twin_swap`.
+  `twin_swap`. `can_hush` is Hush's `requires`.
 - **NPC scripts:** `king_think`, `twins_think`, `saelred_think`,
   `claimant_think`, `shade_pair` (on spawn), `seal_broken` (on death).
 - **Item scripts:** `use_grave_salt`.
@@ -166,28 +198,22 @@ each overridden module's full config.
 
 ### Open engine issues
 
-One line per open engine issue and what in the game waits on it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`).
+One line per open engine issue and what in the game waits on it. All checked on 1.4.0: none is fixed by it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`).
 
-- [barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218) map look-ups (`world.instanceOf`) get slower with every open map: nothing stands in for it; slow ticks at 60 players wait on it (reported from the load test, no engine issue yet).
-- [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) a status chip without a countdown: the curses client takes the seconds off curse chips.
-- [barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225) the game's name on the login page and tab: nothing stands in, both say "Flagstone".
-- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in, answers need a click.
-- [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other.
-- [barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234) names, health bars and numbers above the darkness: nothing stands in, they can't be read outside the lantern.
-- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself.
+- [barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218) map look-ups (`world.instanceOf`) get slower with every open map: nothing stands in for it; slow ticks at 60 players wait on it (reported from the load test). Engine bug 275.
+- [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) a status chip without a countdown: the curses client takes the seconds off curse chips. Engine feature 282.
+- [barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225) the game's name on the login page and tab: nothing stands in, both say "Flagstone". Fixed in the engine after 1.4.0 (223), not released yet.
+- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in, answers need a click. Escape is fixed in the engine after 1.4.0 (225), not released yet; the number keys are engine feature 283.
+- [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other. Engine feature 284.
+- [barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234) names, health bars and numbers above the darkness: nothing stands in, they can't be read outside the lantern. Engine feature 276; the text size is known there as 236.
+- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself. Escape (225) and the login page's contrast (235) are fixed in the engine after 1.4.0, not released yet; the rest is engine features 280 and 281.
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
-- [#25](https://github.com/djcrafter999/flagstone-engine/issues/25) resources kept through respawn: Ward saved and restored around death.
-- [#26](https://github.com/djcrafter999/flagstone-engine/issues/26) spawners that never refill, corpse time per NPC: barrow spawners at `NEVER` (one day).
-- [#27](https://github.com/djcrafter999/flagstone-engine/issues/27) refusing one item's drop: Grasping relics given back after a drop.
-- [#28](https://github.com/djcrafter999/flagstone-engine/issues/28) a skill that refuses before it costs: Hush pays its own cost and cooldown.
-- [#29](https://github.com/djcrafter999/flagstone-engine/issues/29) spawning an NPC at a level: the Claimant levelled up with `addXp` ("Level N!" shows).
-- [#30](https://github.com/djcrafter999/flagstone-engine/issues/30) replacing an item in a slot: cleansing moves the twin back with `inventory:move`.
 - [#31](https://github.com/djcrafter999/flagstone-engine/issues/31) a title line on a name tag: titles show only as a gold name.
 - [#32](https://github.com/djcrafter999/flagstone-engine/issues/32) a forced quest finish for captures: late-act dialogue shots in PRs.
 - [#33](https://github.com/djcrafter999/flagstone-engine/issues/33) one-shot animations: attack, death and rise frames ([barrowtakers#181](https://github.com/djcrafter999/barrowtakers/issues/181)).
 - [#34](https://github.com/djcrafter999/flagstone-engine/issues/34) an item tooltip hook: the relic card drawn on `mouseover`.
 - [#35](https://github.com/djcrafter999/flagstone-engine/issues/35) emissive particles: nothing yet (carriers always hold a lantern).
-- [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) short player commands: `/curses:hawk` and `/curses:commissions` instead of `/hawk` and `/commissions`, and `/curses:help` for the market page (`/help` prints one line per command).
+- [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) a game's own help page: `/curses:help` shows the market page, because `help` cannot be an alias and `/help` prints one line per command.
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) themeable windows and slots: `modules/curses/theme.ts` overrides with `!important`.
 - [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`, first-run tips with `tools/shoot-onboarding.cjs`.
 
@@ -195,27 +221,22 @@ One line per open engine issue and what in the game waits on it. Each stand-in i
 
 Bugs get no workaround in the game. Each line stays until the fix ships.
 
-- **A double click in a conversation also answers the next page**
-  (`dialogue`, confirmed on 1.3.0; fix planned after 1.4.0, no date).
-  `dialogue:choose` sends the answer's number but not the page it was
-  shown on. Worst cases here: choosing a calling at the Reeve without
-  reading the confirmation, and taking the purse for the Reeve's secret,
-  neither of which can be undone. The full list and the failing test are
-  in [barrowtakers#215](https://github.com/djcrafter999/barrowtakers/issues/215).
-- **Enter on a focused button opens the chat** (`client`, confirmed on
-  1.3.0). Space presses the button. Every window has it, the cleansing
+- **Enter on a focused button opens the chat** (`client`, 1.3.0, and
+  1.4.0 has the same code). Space presses the button. Every window has it, the cleansing
   panel included ([barrowtakers#235](https://github.com/djcrafter999/barrowtakers/issues/235)).
+  Engine bug 259.
 - **Logging in cuts health down to the maximum without gear or calling**
-  (`stats`, confirmed on 1.3.0; reported). `stats` cuts the saved health,
+  (`stats`, confirmed on 1.3.0 and 1.4.0; reported). `stats` cuts the saved health,
   focus and Ward to their maximum before the modifiers from gear and from
   `modules/callings` are back. A Spade at 98 of 98 health returns at 80, a
   Bell loses 10 health, 10 focus and 4 Ward, a Sling 10 health and 6
   focus. The failing test is in
   [barrowtakers#229](https://github.com/djcrafter999/barrowtakers/issues/229).
+  Engine bug 262.
 
 ### Sounds in one party's copy of a barrow
 
-- **Since 1.2.2 (still so in 1.3.0):** `audio.play` at a point without `to`
+- **Since 1.2.2 (still so in 1.4.0 without the new `instance`):** `audio.play` at a point without `to`
   reaches every copy of a map, so a barrow's sounds would be heard by
   other parties. The barrows module passes its own instance's players as
   `to`, which `tests/engine.test.ts` checks.
@@ -242,87 +263,6 @@ Bugs get no workaround in the game. Each line stays until the fix ships.
   entity's walking time (for example a `moveSpeed` stat that movement
   reads) would cover snares, curses and mounts.
 
-### Keeping a resource through respawn
-
-- **Needed for:** R4 (Ward is not changed by death), M1.
-- **Finding (1.2.0):** combat's respawn sets every stats resource to
-  `restore` x max, Ward included; there is no per-resource choice.
-- **Workaround in the game:** the curses module keeps each player's Ward
-  on `combat:died` and sets it back on `combat:respawned`.
-- **Engine issue:** [flagstone-engine#25](https://github.com/djcrafter999/flagstone-engine/issues/25), filed 2026-12-20 from the draft "combat: choose which resources respawn
-  restores". Games keep some resources through death (sanity, corruption,
-  hunger, a curse meter). A `respawn.resources` list (or a per-resource
-  `restore` map) would replace the listener pair.
-
-### Spawners that never refill
-
-- **Needed for:** cists, seal-stones and the Sleeping creatures of a
-  barrow, which stay dead for the instance's life (M1).
-- **Finding (1.2.0):** `npc_spawner` always replaces a dead NPC after
-  `respawnMs`; 0 means at once. Corpse time is one config for all NPCs,
-  so cists cannot have 1 s while wights have 3 s.
-- **Workaround in the game:** barrow spawners use `respawnMs` of one day,
-  far longer than any instance lives. Cists keep the 3 s corpse.
-- **Engine issue:** [flagstone-engine#26](https://github.com/djcrafter999/flagstone-engine/issues/26), filed 2026-12-20 from the draft "npc: spawners that do not respawn, and corpse
-  time per NPC". A `respawn: false` (or `respawnMs: null`) on
-  `npc_spawner` for one-shot spawns (chests, bosses, breakables), and an
-  optional `corpseMs` on the NPC content.
-
-### Refusing an item drop
-
-- **Needed for:** Grasping relics (R13), M3.
-- **Finding (1.2.0):** `ServerContext.guard(check)` can refuse any
-  intent, but the check gets only the instance, the entity and the
-  intent's name, not its data, so it cannot tell which item is being
-  dropped. Refusing every drop while a grasping relic is carried would
-  be wrong. The give-back workaround stays.
-- **Workaround in the game:** on `itemRemoved` followed by a ground item
-  of a grasping relic belonging to that character, the curses module
-  despawns the ground item and gives the relic back in the same tick.
-  The player sees it leave and return, which suits "it crawls back".
-- **Engine issue:** [flagstone-engine#27](https://github.com/djcrafter999/flagstone-engine/issues/27), filed 2026-12-20 from the draft "inventory: let modules refuse a drop". Games
-  with soulbound, quest or cursed items need some items never to reach
-  the ground. A hook that may refuse `inventory:drop` per item (with a
-  reason code) would do it without a give-back trick. Passing the
-  intent's data to module guards would do it too.
-
-### A skill that may fail before it costs anything
-
-- **Needed for:** Hush (R36), M2: outside a barrow it fails with "There
-  is nothing here to hush." and its cooldown is not spent.
-- **Finding (1.2.0):** the skills module pays a skill's cost and starts
-  its cooldown before its effects (and so its `script`) run, and a
-  module guard (`ctx.guard`) sees only the intent's name, not which
-  skill is used. Nothing can refuse one skill early.
-- **Workaround in the game:** `barrowtakers:hush` has no cost or
-  cooldown in content; its script checks the barrow, its own 120 s
-  cooldown and 20 focus, spends them only on success, and sends the
-  caster a `skills:used` event with the real cooldown so the hotbar
-  shows it.
-- **Engine issue:** [flagstone-engine#28](https://github.com/djcrafter999/flagstone-engine/issues/28), filed 2026-12-20 from the draft "skills: let a skill refuse before it costs
-  anything". Location-bound or state-bound skills (only in a dungeon,
-  only near water, only with a pet) need a check before costs. A
-  `requires` script on the skill (returns a refusal code and line) run
-  in `use` before `affordable`, or the intent's data passed to module
-  guards, would do it.
-
-### Spawning an NPC at a level
-
-- **Needed for:** the Claimant (R19), M2: its level is its carrier's
-  level + 2 and its health three times a normal NPC of that level.
-- **Finding (1.2.0):** `npc.spawn(instance, npc, at)` takes no level or
-  bonus; the NPC gets its content's level, and `stats.init` does nothing
-  to an entity that already has stats.
-- **Workaround in the game:** the curses module spawns the level-1
-  `barrowtakers:claimant` and raises it with `stats.addXp` to the level
-  it needs (its attributes grow as a character's do), then adds a
-  `health` modifier of `mul: 2`. Side effect: a "Level N!" floats over
-  the Claimant as it appears.
-- **Engine issue:** [flagstone-engine#29](https://github.com/djcrafter999/flagstone-engine/issues/29), filed 2026-12-20 from the draft "npc: spawn an NPC at a given level". Scaled
-  enemies (summons, level-matched elites, party scaling) need
-  `spawn(instance, npc, at, { level?, bonus? })` passed through to
-  `stats.init`.
-
 ### No per-item data
 
 - **Needed for:** nothing blocking. The design keeps every copy of a
@@ -347,40 +287,6 @@ Bugs get no workaround in the game. Each line stays until the fix ships.
   the Claimant), not hidden information, so the engine sending every
   nearby entity regardless of darkness does not matter.
 - **Engine issue draft:** none.
-
-### Putting an item in a given bag slot
-
-- **Needed for:** R27, the clean twin in the same bag slot.
-- **In the game:** the curses module takes the relic, gives the twin,
-  and if it landed elsewhere runs the public `inventory:move` intent
-  through `world.intents.handle` to put it in the old slot.
-- **Engine issue:** [flagstone-engine#30](https://github.com/djcrafter999/flagstone-engine/issues/30), filed 2026-12-20 from the draft "inventory: an API to replace an item in a
-  slot" (`inventory.replace(entity, slot, item)`), so swaps such as
-  upgrades and cleansing keep the slot without going through an intent.
-
-### Player commands without the module's prefix
-
-- **Needed for:** `/commissions` (R26) and `/hawk` (R43), M3.
-- **Finding (1.2.0):** a module's `ctx.command` name must start with
-  `<module id>:` or `<module id>-` (`module-host.js`, `own()`), and
-  `AdminCommands.run` looks a typed name up exactly. A game-local
-  module therefore cannot give players `/hawk`; the nearest is
-  `/curses:hawk`. Nothing else (game config, scripts, the chat module)
-  registers commands.
-- **In the game:** the commands are `curses:commissions` and
-  `curses:hawk`, role `player`; players type `/curses:commissions` and
-  `/curses:hawk <slot> <price>`. design.md's UI section says so. When
-  the engine allows it, rename them to the design's `/commissions` and
-  `/hawk`.
-- **Engine issue:** [flagstone-engine#8](https://github.com/djcrafter999/flagstone-engine/issues/8) (an existing issue; Barrowtakers commented), filed 2026-12-20 from the draft "server: let modules register player commands
-  with short names". Repro: a game-local module `curses` calls
-  `ctx.command({ name: 'hawk', role: 'player', ... })`; the server
-  throws "Module 'curses' registers command 'hawk'; its name must start
-  with 'curses:'." Player-facing commands want short names (`/hawk`,
-  `/roll`, `/who`). Either an `aliases` list on the command (checked for
-  clashes at boot), or allowing unprefixed names for `role: 'player'`
-  commands with a clash check, would do it. Engine 1.2.0
-  (`@flagstone-engine/server`, `src/module-host.ts`).
 
 ### A title on a name tag
 

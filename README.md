@@ -94,9 +94,9 @@ names: 8, then 18, then 28.
 
 - Stand beside a taker and press `T` to trade. Both of you must be ready
   and confirm before anything changes hands.
-- `/curses:hawk 1 30` offers the relic in bag slot 1 to everyone for 30
+- `/hawk 1 30` offers the relic in bag slot 1 to everyone for 30
   groats. You can do it once a minute.
-- `/curses:commissions` shows the two curses Quennell wants today.
+- `/commissions` shows the two curses Quennell wants today.
 - `/curses:help` repeats this in the game.
 - Press `P` to invite takers to your party by name, up to five in all. A
   party shares one copy of a barrow.
