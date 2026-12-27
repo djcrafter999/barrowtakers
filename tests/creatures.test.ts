@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Target } from '@flagstone-engine/combat/shared';
 import { GroundItem } from '@flagstone-engine/inventory/shared';
@@ -5,6 +6,7 @@ import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import type {} from '@flagstone-engine/skills/shared';
 import type {} from '@flagstone-engine/stats/shared';
+import { Position } from '@flagstone-engine/sim';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import { enterBrinebarrow, party } from './helpers.ts';
@@ -65,4 +67,36 @@ scenario("breaking a cist drops one Brinebarrow relic owned by the breaker's par
   expect(relics).toHaveLength(1);
   expect(relics[0]?.owners.length).toBeGreaterThan(0);
   for (const owner of relics[0]?.owners ?? []) expect(['ann', 'bob']).toContain(owner);
+});
+
+scenario('every kind of cist is gone 1 s after it breaks; other corpses stay 3 s', async (t) => {
+  const world = await t.startGame(game, { seed: 3 });
+  const npc = world.server.modules.use('npc');
+  const combat = world.server.modules.use('combat');
+  const ann = await world.bot('ann');
+  await enterBrinebarrow(world, ann);
+  const instance = world.server.world.instanceOf(ann.self().id as EntityId);
+  if (instance === undefined) throw new Error('no instance');
+  const kinds = readdirSync(new URL('../content/npcs', import.meta.url))
+    .filter((f) => f.startsWith('cist_'))
+    .map((f) => `barrowtakers:${f.replace('.json', '')}`);
+  expect(kinds).toHaveLength(7);
+  const kill = (id: string): EntityId => {
+    const e = npc.spawn(instance, id, { x: 21, y: 35, floor: 0 });
+    if (e === null) throw new Error(`no room for ${id}`);
+    combat.damage(null, e, 10_000);
+    return e;
+  };
+  const cists = kinds.map(kill);
+  const wight = kill('barrowtakers:brine_wight');
+  const left = () => cists.filter((e) => npc.state(e) === 'dead').length;
+  await world.advance({ ms: 900 });
+  expect(left()).toBe(kinds.length);
+  await world.advance({ ms: 200 });
+  expect(left()).toBe(0);
+  expect(cists.filter((e) => instance.entities.has(e, Position))).toHaveLength(0);
+  await world.advance({ ms: 1700 });
+  expect(npc.state(wight)).toBe('dead');
+  await world.advance({ ms: 400 });
+  expect(npc.state(wight)).toBeUndefined();
 });

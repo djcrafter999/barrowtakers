@@ -13,6 +13,7 @@
   },
   "xp": 0,
   "loot": "barrowtakers:loot_cist_long",
+  "corpseMs": 1000,
   "behaviour": {
     "fightsBack": false
   }
