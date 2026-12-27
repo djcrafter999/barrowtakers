@@ -419,7 +419,7 @@ Ids and summaries; stages, rewards and flags in full are in
 
 | Id | Use |
 |----|-----|
-| `barrowtakers:fx_curse_<family>` (six: leaden grey, brine blue, gnawing red, feeble rust, wightsworn pale green, whispering violet) | A faint aura on carriers, one per family carried |
+| `barrowtakers:fx_curse_<family>` (six: leaden grey, brine blue, gnawing red, feeble rust, wightsworn pale green, whispering violet) | A faint aura on carriers, one per family carried; other takers also see the family icon over the name |
 | `barrowtakers:fx_grave_rise` | Grave dust when a wight rises |
 | `barrowtakers:fx_earthfall` | Dust curtain when earthfall seals and clears |
 | `barrowtakers:fx_cleanse` | Salt sparkle on completion of a rite |

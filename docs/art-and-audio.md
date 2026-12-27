@@ -99,7 +99,7 @@ decided in M6). Particles:
 
 | Effect | Look |
 |--------|------|
-| `fx_curse_<family>` | 2-4 slow motes around the carrier in the family colour; more motes per stack |
+| `fx_curse_<family>` | 2-4 motes that glow and fade in place around the carrier in the family colour; more motes per stack. Other takers also see the family's icon over the name |
 | `fx_grave_rise` | brown dust puff from the grave tile, 0.8 s |
 | `fx_earthfall` | falling dust curtain across the earthfall band, at sealing and clearing |
 | `fx_cleanse` | white salt sparkle rising from the circle, 1.2 s |

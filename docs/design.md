@@ -409,8 +409,12 @@ market days in its key-value store; adds the `/hawk` command; pays the
 commission bonus on `shops:sold`.
 
 It also shows the curses: each carried family puts a steady emitter of
-slow motes in its colour on the carrier (`fx_curse_<family>`), with a
-second one (`fx_curse_<family>_more`) from 2 stacks; a Claimant trails
+motes in its colour on the carrier (`fx_curse_<family>`), with a
+second one (`fx_curse_<family>_more`) from 2 stacks. The motes glow and
+fade where they appear and do not drift. Over another taker's name
+stand the same families' icons, as on that taker's own chips, with a
+pale bar under an icon from 2 stacks (`modules/curses/signs.ts`); they
+hold still and stay clear of a barrow's darkness. A Claimant trails
 `fx_claimant` smoke; a finished rite bursts `fx_cleanse` salt. Five
 takers carrying all six families at 3 stacks through a Wrath fight show
 at most about 600 particles at once (`tests/particles.test.ts`), well
@@ -664,8 +668,8 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   highlights and gold for prices; slots are iron-rimmed. The theme is
   one stylesheet in `modules/curses/theme.ts`.
 - **Comfort:** text in bars and windows is at least 12 px with a contrast
-  of about 4.5 or more; a taker's own signals never rest on colour alone
-  (other takers' curse auras still do, #237); what has the
+  of about 4.5 or more; no signal rests on colour alone, a taker's own
+  or another taker's curses included (their icons, #237); what has the
   keyboard gets a salt-white ring; nothing flashes faster than once a
   second or shakes the screen, and the two pulses hold still for players
   whose system asks for reduced motion. Names and health bars in the dark
