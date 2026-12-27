@@ -1,10 +1,13 @@
 import { fileURLToPath } from 'node:url';
 import type { EntityId, MapId } from '@flagstone-engine/schema';
+import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { enterBrinebarrow, instanceKey } from './helpers.ts';
+import { REEVE } from '../map-scripts/marrowby.ts';
+import type {} from '../modules/callings/shared.ts';
+import { enterBrinebarrow, instanceKey, talkTo } from './helpers.ts';
 
 /** What the game relies on the engine for, from engine issues it has hit (docs/engine-notes.md). */
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -66,4 +69,38 @@ scenario('one bystander on the path does not stop a long walk across the Downs',
   await ann.intent('core:moveTo', { x: 41, y: 63, floor: 0 });
   await world.advance({ seconds: 60 });
   expect({ x: ann.self().x, y: ann.self().y }).toEqual({ x: 41, y: 63 });
+});
+
+scenario('a double click on "The Spade" still asks before the calling is written (barrowtakers#215)', async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  await talkTo(world, ann, 'barrowtakers:reeve_hasket', REEVE);
+  const open = () => world.server.world.instanceOf(id)?.entities.get(id, OpenDialogue);
+  const turn = open()?.turn;
+  expect(turn).toBeDefined();
+  // Both clicks answer the page they were made on, as the dialogue window sends them.
+  const clicks = await Promise.all([ann.intent('dialogue:choose', { choice: 0, turn }), ann.intent('dialogue:choose', { choice: 0, turn })]);
+  await world.advance({ ticks: 1 });
+  expect(clicks).toEqual([{ ok: true }, { ok: false, code: 'not_shown' }]);
+  expect(open()?.choices[0]).toBe('Yes. The Spade.');
+  expect(world.server.modules.use('callings').calling(id)).toBeUndefined();
+});
+
+scenario('what is broken in a barrow stays broken, and the barrow is never refilled (flagstone-engine#26)', async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  await enterBrinebarrow(world, ann);
+  const instance = world.server.world.instanceOf(ann.self().id as EntityId);
+  if (instance === undefined) throw new Error('ann is nowhere');
+  const stats = world.server.modules.use('stats');
+  const npc = world.server.modules.use('npc');
+  const id = ann.self().id as EntityId;
+  stats.addModifier(id, { source: 'test', target: 'health', add: 1_000_000 });
+  stats.restore(id);
+  const cists = () => npc.list(instance).filter((e) => npc.npcOf(e) === 'barrowtakers:cist_brine' && npc.state(e) !== 'dead');
+  const before = cists().length;
+  world.server.modules.use('combat').damage(null, cists()[0] as EntityId, 10_000);
+  await world.advance({ seconds: 120 });
+  expect(cists()).toHaveLength(before - 1);
 });
