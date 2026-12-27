@@ -50,17 +50,9 @@ screens or gamepads.
 
 ### Known issues
 
-- **Double clicks in conversations count twice.** The second click can
-  answer the next page before you have read it. Two choices cannot be
-  undone: your calling, and what you do about the Reeve's secret. Click
-  once and wait for the page to change.
-  ([#215](https://github.com/djcrafter999/barrowtakers/issues/215))
 - **The game may stutter when it is very busy.** In a 30-minute test with
   60 bots, one minute went slightly over our limit for a smooth game.
   ([#218](https://github.com/djcrafter999/barrowtakers/issues/218))
-- **Two commands have long names:** `/curses:hawk` offers a relic to
-  everyone and `/curses:commissions` shows today's two curse families.
-  `/curses:help` explains selling to other takers.
 - **Titles show only as a gold name,** without the title's words.
 - **Attacks, deaths and the rising dead are not animated yet.**
   ([#181](https://github.com/djcrafter999/barrowtakers/issues/181))
@@ -91,6 +83,6 @@ For the team, not for players. Remove this section when releasing.
       player guide give no Wake speeds, so neither needs a change to stay
       true. If it merges, "Balance is a first guess" should name barrow
       run length and the Wake too.
-- [ ] Known issues still match the open issues: #181, #182, #215, #218,
+- [ ] Known issues still match the open issues: #181, #182, #218,
       and the command names and titles in `docs/engine-notes.md`.
 - [ ] Every number above still matches `docs/design.md` and `content/`.
