@@ -1,10 +1,10 @@
 import { fileURLToPath } from 'node:url';
 import type { EntityId } from '@flagstone-engine/schema';
 import type { MapInstance } from '@flagstone-engine/sim';
+import type {} from '@flagstone-engine/skills/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import type {} from '../modules/callings/shared.ts';
-import { HUSH_REFUSED } from '../scripts/bell.ts';
 import { enterBrinebarrow, party } from './helpers.ts';
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -25,11 +25,12 @@ scenario('Hush lowers Wake by 8 in a barrow, not below 0, and in town fails with
   const id = ann.self().id as EntityId;
   const focus = () => stats.resource(id, 'focus')?.current ?? 0;
 
-  // In town: the line, no focus, no cooldown.
+  // In town: refused at once with the line, no focus, no cooldown.
   const full = focus();
-  expect(await ann.intent('skills:use', { skill: R('hush') })).toEqual({ ok: true });
+  const refusals = world.server.modules.use('skills').skill(R('hush'))?.refusals;
+  expect(await ann.intent('skills:use', { skill: R('hush') })).toEqual({ ok: false, code: 'nothing_to_hush' });
+  expect(refusals?.['nothing_to_hush']).toBe('There is nothing here to hush.'); // what the client shows for that code
   await world.advance({ seconds: 1.6 });
-  expect(ann.heard().filter((l) => l.text === HUSH_REFUSED)).toHaveLength(1);
   expect(focus()).toBe(full);
 
   // In Brinebarrow: Wake 20 becomes 12 (or 13 if the 9 s rise came during the cast).
@@ -48,10 +49,10 @@ scenario('Hush lowers Wake by 8 in a barrow, not below 0, and in town fails with
   // Straight away again: the bell is still ringing; nothing happens.
   const wake = barrows.wake(instance);
   await world.advance({ seconds: 1 });
-  expect(await ann.intent('skills:use', { skill: R('hush') })).toEqual({ ok: true });
+  expect(await ann.intent('skills:use', { skill: R('hush') })).toEqual({ ok: false, code: 'cooldown' });
+  expect(refusals?.['cooldown']).toMatch(/^Your bell is still ringing/);
   await world.advance({ seconds: 1.6 });
   expect(barrows.wake(instance)).toBe(wake);
-  expect(ann.heard().some((l) => l.text.startsWith('Your bell is still ringing'))).toBe(true);
 
   // Bob's Hush at Wake 5 stops at 0.
   barrows.set(instance, 5);

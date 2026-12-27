@@ -291,7 +291,7 @@ formula.
 | `barrowtakers:earthbreaker` | Earthbreaker | 25 focus / 12 s | direction, cone length 3 | 12 + 0.9 x attack | Spade, level 10 | M2 |
 | `barrowtakers:toll` | Toll | 12 focus / 6 s | self, circle radius 2, allies | heal 10 + 0.6 x attack | Bell, level 1 | M2 |
 | `barrowtakers:knell` | Knell | 14 focus / 14 s | entity, range 5, circle radius 1 | 6 + 0.5 x attack, `knelled` 1.5 s | Bell, level 3 | M2 |
-| `barrowtakers:hush` | Hush | 20 focus / 120 s, cast 1.5 s | self | script `hush`: Wake -8 (R36) | Bell, level 6 | M2 |
+| `barrowtakers:hush` | Hush | 20 focus / 120 s, cast 1.5 s | self | `requires` `can_hush`; script `hush`: Wake -8 (R36) | Bell, level 6 | M2 |
 | `barrowtakers:passing_bell` | Passing Bell | 30 focus / 90 s, cast 2 s | self, circle radius 3, allies | script `passing_bell`: Ward +10 to each ally hit | Bell, level 10 | M2 |
 | `barrowtakers:sling_stone` | Sling Stone | 6 focus / 3 s | entity, range 6, projectile 70 ms per tile | 6 + 0.6 x attack | Sling, level 1 | M2 |
 | `barrowtakers:pepper_shot` | Pepper Shot | 12 focus / 10 s | direction, cone length 3 | 4 + 0.3 x attack, `peppered` 6 s | Sling, level 3 | M2 |
@@ -452,7 +452,7 @@ Listed in `docs/art-and-audio.md`, Audio, with their events.
 | `barrows` module: Wake | instance open, every second, `pickedUp`, `seal_broken`, Whispering carriers | Wake per instance, cap 100, stages rise only, stage lines and stingers | R31-R33, R12 |
 | `barrows` module: rising | every second in Stirring and later | Picks nearest graves, spawns the map's wight, caps, guardian at 75 | R34 |
 | `barrows` module: Wrath | Wake 100; king death | Spawns the king, earthfall walls for 90 s via the tile override layer, Wake 60 on king death, no second rising | R35 |
-| `hush` | hush skill | Wake -8 or refuse outside barrows | R36 |
+| `hush` | hush skill | Wake -8 (`can_hush` refuses it outside barrows) | R36 |
 | `passing_bell` | passing_bell skill | Ward +10 to allies hit (not above max, never while a Claimant lives) | design, Callings |
 | `barrows` module: scaling | `npc:spawned` in a barrow | +25% health per extra player | R37 |
 | `barrows` module: death drops | `combat:died` of a player in a barrow | Drops all relics on the death tile owned by the party, 10 min | R38 |
