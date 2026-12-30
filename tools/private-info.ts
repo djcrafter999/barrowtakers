@@ -1,15 +1,13 @@
 /**
- * Two checks that the shared privacy check (.github/privacy-check.mjs) doesn't make, over what a pull request adds:
- * email addresses in text, and links to GitHub repositories of any owner that aren't public.
+ * The one check that the shared privacy check (.github/privacy-check.mjs) doesn't make: whether the GitHub
+ * repositories of any owner that a pull request links to are public.
  * It never prints what it found: workflow logs are public.
  *
- *   node tools/private-info.ts [--text <file>]    HEAD against origin/main, and a file holding the pull request's
- *                                                 title and description. In the workflow both come from the event.
+ *   node tools/private-info.ts    in the workflow, from the event
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { parseArgs } from 'node:util';
 
 export interface Piece {
   /** Where the text is, for the report. Never the text itself. */
@@ -20,12 +18,6 @@ export interface Piece {
   removed?: boolean;
 }
 export interface Finding { rule: string; place: string }
-
-const EMAIL = /[\w.+-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi;
-const PUBLIC_EMAIL = /^(?:.+@users\.noreply\.github\.com|noreply@(?:github|anthropic)\.com|git@github\.com|.+@example\.(?:com|org|net)|.+\.(?:png|jpe?g|gif|webp|ogg|svg|json|[mc]?[jt]s))$/i;
-
-/** The addresses that the private list allows, on its `allow-email: <address>` lines. */
-export const allowedAddresses = (list: string) => [...list.matchAll(/^\s*allow-email:\s*(\S+)/gim)].map((m) => m[1]!.toLowerCase());
 
 /** Matches that `pieces` add, after taking off the ones they remove. */
 function added(pieces: Piece[], find: (text: string) => string[]): Piece[] {
@@ -41,11 +33,6 @@ function added(pieces: Piece[], find: (text: string) => string[]): Piece[] {
     }
   }
   return out;
-}
-
-export function checkEmails(pieces: Piece[], addresses: string[] = []): Finding[] {
-  const find = (text: string) => [...text.matchAll(EMAIL)].map((m) => m[0]).filter((e) => !PUBLIC_EMAIL.test(e) && !addresses.includes(e.toLowerCase()));
-  return added(pieces, find).map((p) => ({ rule: 'an email address', place: p.place }));
 }
 
 /** GitHub repositories named in what is added, with where: `owner/name` of links, and bare names under `owner`. */
@@ -111,7 +98,7 @@ export function readCommits(base: string, head: string): Piece[][] {
 /** 'unknown' when GitHub gave no clear answer. */
 async function isPublic(repository: string, token: string): Promise<boolean | 'unknown'> {
   try {
-    const r = await fetch(`https://api.github.com/repos/${repository}`, { headers: { authorization: `Bearer ${token}`, 'user-agent': 'private-info-check' } });
+    const r = await fetch(`${process.env.GITHUB_API_URL ?? 'https://api.github.com'}/repos/${repository}`, { headers: { authorization: `Bearer ${token}`, 'user-agent': 'private-info-check' } });
     if (r.status === 404) return false;
     return r.ok ? ((await r.json()) as { private: boolean }).private === false : 'unknown';
   } catch {
@@ -120,40 +107,29 @@ async function isPublic(repository: string, token: string): Promise<boolean | 'u
 }
 
 async function main(): Promise<number> {
-  const { values } = parseArgs({ options: { text: { type: 'string' } } });
-  const eventPath = process.env.GITHUB_EVENT_PATH;
-  const pr = eventPath ? JSON.parse(readFileSync(eventPath, 'utf8')).pull_request : undefined;
+  const { GITHUB_EVENT_PATH: event, GITHUB_TOKEN: token, GITHUB_REPOSITORY: slug } = process.env;
+  // Only the workflow's token can tell: it sees no private repository but this one.
+  if (!event || !token || !slug) throw new Error('needs a workflow');
+  const pr = JSON.parse(readFileSync(event, 'utf8')).pull_request;
+  const groups = readCommits(`origin/${pr.base.ref}`, pr.head.sha);
+  groups.push([{ place: "the pull request's title", text: pr.title }], [{ place: "the pull request's description", text: pr.body ?? '' }]);
 
-  const groups = readCommits(pr ? `origin/${pr.base.ref}` : 'origin/main', pr ? pr.head.sha : 'HEAD');
-  const say = (place: string, text: string) => groups.push([{ place, text }]);
-  if (values.text !== undefined) say('the title or description', readFileSync(values.text, 'utf8'));
-  if (pr) {
-    say('the branch name', pr.head.ref);
-    say("the pull request's title", pr.title);
-    say("the pull request's description", pr.body ?? '');
-  }
-
-  const addresses = allowedAddresses(process.env.PRIVATE_WORDS ?? '');
-  const found = groups.flatMap((g) => checkEmails(g, addresses));
-  const slug = process.env.GITHUB_REPOSITORY ?? 'djcrafter999/barrowtakers';
   const named = new Map(groups.flatMap((g) => [...repositories(g, slug.split('/')[0]!)]));
   named.delete(slug.toLowerCase());
-  // Only the workflow's token can tell: it sees no private repository but this one.
-  const token = pr ? process.env.GITHUB_TOKEN : undefined;
-  if (!token) console.log(`NOT CHECKED here: whether ${named.size} linked repositories are public. The workflow checks it.`);
-  else for (const [repository, place] of named) {
+  const found: Finding[] = [];
+  for (const [repository, place] of named) {
     const answer = await isPublic(repository, token);
     if (answer !== true) found.push({ rule: answer === false ? 'a repository that is not public' : 'a repository GitHub did not answer for (run the check again)', place });
   }
   for (const line of new Set(found.map((f) => `Private information: ${f.rule}, in ${f.place}.`))) console.log(`::error::${line.replace(/[\r\n%]/g, ' ')}`);
-  console.log(found.length === 0 ? 'Email addresses and linked repositories: nothing private found.' : 'What matched is not shown, because this log is public. See "Public repository" in CLAUDE.md.');
+  console.log(found.length === 0 ? `Asked GitHub about ${named.size} linked repositories: all are public.` : 'What matched is not shown, because this log is public. See "Public repository" in CLAUDE.md.');
   return found.length === 0 ? 0 : 1;
 }
 
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
   // An error's own message can quote its input, so it isn't printed.
   process.exitCode = await main().catch((e: unknown) => {
-    console.log(`::error::The private information check could not run (${e instanceof Error ? e.name : 'unknown error'}).`);
+    console.log(`::error::The linked repositories check could not run (${e instanceof Error ? e.name : 'unknown error'}).`);
     return 2;
   });
 }

@@ -46,21 +46,23 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   anything personal about the owner (write "the owner", not a name),
   links to claude.ai pages, and names, links or code of private
   repositories.
-- Two checks run on every pull request, over each commit's changes and
-  message, the branch name, the title and the description:
-  - **privacy** (`.github/privacy-check.mjs`, settings beside it) is the
-    one every Flagstone repository runs: keys, claude.ai links and ids,
-    the owner's other repositories, author addresses, and the owner's
-    private word list, kept in the `PRIVATE_WORDS` secret. It fails when
-    the list is missing, except on a fork's pull request, which can't
-    read it. Don't edit the script here: a fix goes to the director, and
-    the new version is copied in.
-  - **private info** (`tools/private-info.ts`) adds email addresses in
-    text and links to anyone's repositories that aren't public.
-- Before every push: `node .github/privacy-check.mjs` and
-  `node tools/private-info.ts`. Before posting a pull request, issue or
-  comment, run both with `--text <file>`: GitHub checks a pull request
-  only when its text is already public.
+- Every pull request is checked, over each commit's changes and message,
+  the branch name, the title and the description. A match fails `check`,
+  the job that `main` requires:
+  - `.github/privacy-check.mjs` (settings beside it) is the check every
+    Flagstone repository runs: keys, claude.ai links and ids, email
+    addresses, home folder paths, private kinds of files, private
+    repositories, commit addresses, and the owner's private word list,
+    kept in the `PRIVATE_WORDS` secret. It fails when the list is missing,
+    except on a fork's pull request, which can't read it. It also reads
+    every file on each push to `main`. Don't edit the script here: a fix
+    goes to the director, and the new version is copied in.
+  - `tools/private-info.ts` asks GitHub whether anyone's repositories that
+    are linked to are public. It works only in the workflow.
+- Before every push: `node .github/privacy-check.mjs`. Before posting a
+  pull request, issue or comment: `node .github/privacy-check.mjs --text
+  <file>`. GitHub checks a pull request only when its text is already
+  public.
 - A match is fixed, not skipped, in the commit that holds it. Logs say
   where a match is but never what it is, and neither should a file, a
   test or a comment. Loosening a check needs the owner's yes.

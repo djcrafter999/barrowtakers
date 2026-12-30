@@ -4,17 +4,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, expect, test } from 'vitest';
-import { allowedAddresses, checkEmails, parsePatch, repositories, type Piece } from '../tools/private-info.ts';
+import { parsePatch, repositories, type Piece } from '../tools/private-info.ts';
 
 // Samples are put together here so that this file doesn't hold anything the check looks for.
 const at = '@';
 const page = `https://claude${'.ai'}/code/session${'_'}01${'a1B2'.repeat(6)}`;
 const key = `gh${'p_'}${'a1B2'.repeat(9)}`;
-const mail = `someone${at}mail.test`;
+const mail = `someone${at}mail.dev`;
 const noreply = `1+x${at}users.noreply.github.com`;
 
 const piece = (text: string, more: Partial<Piece> = {}): Piece => ({ place: 'f:1', text, ...more });
-const emails = (text: string) => checkEmails([piece(text)]).map((f) => f.rule);
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SHARED = join(root, '.github/privacy-check.mjs');
@@ -48,7 +47,7 @@ test('links, ids, keys, passwords and addresses are found', () => {
   expect(shared(`pass${'word'}: "hunter2hunter2"`)).toEqual(['key']);
   expect(shared(`https://me:${'secretpw'}${at}host/x`)).toEqual(['key']);
   expect(shared('see own/hidden#3')).toEqual(['private-repo']);
-  expect(emails(mail)).toEqual(['an email address']);
+  expect(shared(mail)).toEqual(['email']);
 });
 
 test('ordinary text passes', () => {
@@ -59,18 +58,18 @@ test('ordinary text passes', () => {
     `a${at}example.com, icon${at}2x.png, @flagstone-engine/cli@1.4.0, actions/checkout@v7`,
     "const token = ctx.flags.get('quest'); PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}",
   ];
-  for (const text of ok) expect(emails(text), text).toEqual([]);
   expect(shared(ok.join('\n'))).toEqual([]);
 });
 
 test('only what is new counts: a line moved or edited keeps what it had', () => {
-  const old = piece(mail, { removed: true });
-  expect(checkEmails([old, piece(`moved ${mail}`)])).toEqual([]);
-  expect(checkEmails([old, piece(mail), piece(mail)])).toHaveLength(1);
+  const link = 'own/hidden';
+  const old = piece(link, { removed: true });
+  expect(repositories([old, piece(`moved ${link}`)], 'own').size).toBe(0);
+  expect(repositories([old, piece(link), piece(link)], 'own').size).toBe(1);
 });
 
 test('the private list can allow an address', () => {
-  expect(checkEmails([piece(mail)], allowedAddresses(`Zorbel\nallow-email: ${mail}\n`))).toEqual([]);
+  expect(shared(mail, `Zorbel\nallow-email: ${mail}\n`)).toEqual([]);
 });
 
 test('private words match in any case, and the report never holds the word', () => {
@@ -114,7 +113,7 @@ test('a whole pull request: finds a line a later commit removed, never prints it
     const repo = { full_name: 'own/game' };
     const pr = { title: 't', body, base: { ref: 'main', sha: start, repo }, head: { ref: 'work', sha: git('rev-parse', 'HEAD'), repo } };
     writeFileSync(join(dir, 'event.json'), JSON.stringify({ pull_request: pr }));
-    return run(script, [], { GITHUB_ACTIONS: 'true', GITHUB_EVENT_PATH: join(dir, 'event.json'), PRIVATE_WORDS: list });
+    return run(script, [], { GITHUB_ACTIONS: 'true', GITHUB_EVENT_PATH: join(dir, 'event.json'), PRIVATE_WORDS: list, GITHUB_TOKEN: 'none', GITHUB_API_URL: 'http://127.0.0.1:9' });
   };
 
   commit(`${page} ${mail}\nfine\n`, 'add a line');
@@ -122,17 +121,20 @@ test('a whole pull request: finds a line a later commit removed, never prints it
   expect(check(SHARED, 'ok', 'Zorbel')).toMatchObject({ code: 0, out: expect.stringContaining('read 1 word(s)') });
   expect(check(SHARED, page).out).toContain('the description, line 1: a private claude.ai link or id');
   expect(check(OWN, 'ok').code).toBe(0);
-  expect(check(OWN, mail).out).toContain("an email address, in the pull request's description");
+  expect(check(SHARED, mail).out).toContain('the description, line 1: an email address');
+  // Nobody answers at that address, and no answer is not a pass.
+  expect(check(OWN, 'see own/hidden')).toMatchObject({ code: 1, out: expect.stringContaining("did not answer for (run the check again), in the pull request's description") });
 
-  commit(`${page} ${mail}\n${key} next${mail}\nZorbel\n`, 'slip');
+  commit(`${page} ${mail}\n${key} next${mail}\nZorbel own/hidden\n`, 'slip');
   commit(`${page} ${mail}\n`, 'take it out');
   const found = check(SHARED, 'ok', 'Zorbel');
-  expect(found).toMatchObject({ code: 1, out: expect.stringMatching(/a\.md, line 2: a key[^]*a\.md, line 3: private word, entry 1/) });
+  expect(found).toMatchObject({ code: 1, out: expect.stringMatching(/a\.md, line 2: a key[^]*a\.md, line 2: an email address[^]*a\.md, line 3: private word, entry 1/) });
   expect(found.out).not.toContain(key);
   expect(found.out).not.toMatch(/zorbel/i);
   const own = check(OWN, 'ok');
-  expect(own).toMatchObject({ code: 1, out: expect.stringContaining('an email address, in a.md:2 in commit') });
-  expect(own.out).not.toContain(mail);
+  expect(own).toMatchObject({ code: 1, out: expect.stringContaining('in a.md:3 in commit') });
+  expect(own.out).not.toContain('hidden');
+  expect(found.out).not.toContain(mail);
 
   // Commits may use only a no-reply address or one the list allows.
   git('reset', '-q', '--hard', start);
