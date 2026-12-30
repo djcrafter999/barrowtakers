@@ -649,7 +649,7 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   in the bag with its family icon, fee, time and rank needed (chosen by
   clicking the row); then a
   countdown while the rite runs. Opening it puts the keyboard there: Tab
-  to a relic, Space to choose it, Escape to close.
+  to a relic, Space or Enter to choose it, Escape to close.
 - **Item tooltips** for relics show family icon, one-line effect (in
   the family colour), the relic's own lines, king, weight, cleanse rank
   and value; a cleansed relic shows the name it whispered instead of an

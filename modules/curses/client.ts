@@ -227,7 +227,6 @@ export const curses = defineClient(cursesModule, (ctx) => {
     panel.open();
     panel.element.focus(); // the panel, not its first row: a stray key must not pay for a rite
   });
-  ctx.bind('Escape', 'Close the cleansing panel', () => panel.close());
   ctx.on(RiteChanged, (e) => {
     rite = e.state === 'done' || e.state === 'cancelled' ? null : { ...e, at: performance.now() };
   });

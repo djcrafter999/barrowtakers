@@ -115,6 +115,7 @@ names: 8, then 18, then 28.
 | `O` | Sound settings |
 
 Click a creature, cist or seal-stone to attack it, and `Escape` to stop.
+`Escape` closes an open window first, the newest one before the others.
 
 ## For developers
 
