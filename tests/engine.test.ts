@@ -104,3 +104,16 @@ scenario('what is broken in a barrow stays broken, and the barrow is never refil
   await world.advance({ seconds: 120 });
   expect(cists()).toHaveLength(before - 1);
 });
+
+scenario('a Spade who logs out at full health comes back at full health (barrowtakers#229)', async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  expect(world.server.modules.use('callings').choose(id, 'spade')).toBe(true);
+  const before = world.server.modules.use('stats').resource(id, 'health');
+  expect(before?.current).toBe(before?.max);
+  ann.close();
+  await world.restart(); // the calling's bonus is not saved: it comes back after the saved health
+  const again = await world.bot('ann');
+  expect(world.server.modules.use('stats').resource(again.self().id as EntityId, 'health')).toEqual(before);
+});
