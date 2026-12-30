@@ -51,9 +51,10 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   - **privacy** (`.github/privacy-check.mjs`, settings beside it) is the
     one every Flagstone repository runs: keys, claude.ai links and ids,
     the owner's other repositories, author addresses, and the owner's
-    private word list, kept in the `PRIVATE_WORDS` secret. Don't edit the
-    script here: a fix goes to the director, and the new version is
-    copied in.
+    private word list, kept in the `PRIVATE_WORDS` secret. It fails when
+    the list is missing, except on a fork's pull request, which can't
+    read it. Don't edit the script here: a fix goes to the director, and
+    the new version is copied in.
   - **private info** (`tools/private-info.ts`) adds email addresses in
     text and links to anyone's repositories that aren't public.
 - Before every push: `node .github/privacy-check.mjs` and
