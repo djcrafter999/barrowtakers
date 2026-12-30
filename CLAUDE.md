@@ -58,11 +58,12 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
     every file on each push to `main`. Don't edit the script here: a fix
     goes to the director, and the new version is copied in.
   - `tools/private-info.ts` asks GitHub whether anyone's repositories that
-    are linked to are public. It works only in the workflow.
-- Before every push: `node .github/privacy-check.mjs`. Before posting a
-  pull request, issue or comment: `node .github/privacy-check.mjs --text
-  <file>`. GitHub checks a pull request only when its text is already
-  public.
+    are linked to are public, in the workflow only, and keeps what newer
+    versions of the shared check no longer find.
+- Before every push: `node .github/privacy-check.mjs` and
+  `node tools/private-info.ts`. Before posting a pull request, issue or
+  comment, run both with `--text <file>`. GitHub checks a pull request
+  only when its text is already public.
 - A match is fixed, not skipped, in the commit that holds it. Logs say
   where a match is but never what it is, and neither should a file, a
   test or a comment. Loosening a check needs the owner's yes.

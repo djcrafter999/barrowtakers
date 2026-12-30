@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, expect, test } from 'vitest';
-import { parsePatch, repositories, type Piece } from '../tools/private-info.ts';
+import { keptRules, parsePatch, repositories, type Piece } from '../tools/private-info.ts';
 
 // Samples are put together here so that this file doesn't hold anything the check looks for.
 const at = '@';
@@ -66,6 +66,23 @@ test('only what is new counts: a line moved or edited keeps what it had', () => 
   const old = piece(link, { removed: true });
   expect(repositories([old, piece(`moved ${link}`)], 'own').size).toBe(0);
   expect(repositories([old, piece(link), piece(link)], 'own').size).toBe(1);
+});
+
+test('an address is found whatever stands around it', () => {
+  for (const [before, after] of [['_', '_'], ['*', '*'], ['__', '__'], ['**', '**'], ['`', '`'], ['<', '>'], ['', '.'], ['', '-x']]) {
+    expect(shared(`${before}${mail}${after}`), `${before} ${after}`).toEqual(['email']);
+  }
+});
+
+test('what the shared check stopped finding is still found', () => {
+  const kept = (text: string) => keptRules([piece(text)]).length;
+  const repository = `private ${'repository'}`;
+  const number = `${'issue'} 12`;
+  expect(kept(`It is in a ${repository}. See ${number}`)).toBe(1);
+  expect(kept(`Fixed in ${number}. It is in a ${repository}`)).toBe(1);
+  expect(kept(`x ? '${'pass'}word' : 'hunter22'`)).toBe(1);
+  expect(kept(`me${at}v2.mail.dev`)).toBe(1);
+  expect(kept('actions/checkout@v7, see issue 12. The port stays private.')).toBe(0);
 });
 
 test('the private list can allow an address', () => {
