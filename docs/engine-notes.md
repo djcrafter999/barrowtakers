@@ -27,8 +27,9 @@ Checked against the engine CHANGELOG and the published 1.2.0 packages on
   plus bots and saves PNGs, GIFs and videos, failing on a failed check.
   Use it for playtest evidence on map, UI and M6 PRs.
 - **1.2.0, `building` and `guilds`:** guild plots. Both modules stay off.
-- **1.2.2:** fixes engine issues #18 to #23, all found here. #18
-  and #19 are checked in `tests/engine.test.ts`.
+- **1.2.2:** fixes flagstone-engine#18 to flagstone-engine#23, all
+  found here. flagstone-engine#18 and flagstone-engine#19 are checked in
+  `tests/engine.test.ts`.
 - **1.3.0:** walks round one bystander again. 1.2.2 stopped a long walk for
   good there, so the game skipped it. `tests/engine.test.ts` ("one
   bystander on the path") checks it.
