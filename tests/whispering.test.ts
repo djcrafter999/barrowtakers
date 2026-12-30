@@ -18,7 +18,7 @@ async function gained(world: Awaited<ReturnType<Parameters<Parameters<typeof sce
   return (barrows.wake(instance) ?? 0) - 10;
 }
 
-scenario('two Whispering relics carried in a barrow add 2 Wake every 15 s beyond the base; carried in town, nothing (R12)', async (t) => {
+scenario('two Whispering relics carried in a barrow add 2 Wake every 30 s beyond the base; carried in town, nothing (R12)', async (t) => {
   const world = await t.startGame(game, { seed: 1 });
   const inventory = world.server.modules.use('inventory');
   const npc = world.server.modules.use('npc');
@@ -28,22 +28,22 @@ scenario('two Whispering relics carried in a barrow add 2 Wake every 15 s beyond
   const instance = world.server.world.instanceOf(ann.self().id as EntityId) as MapInstance;
   for (const e of npc.list(instance)) if (npc.npcOf(e) === R('shore_crab')) npc.despawn(e);
 
-  // Bob carries two circlets in Marrowby: the barrow Ann is in gets only its base 1 per 9 s.
+  // Bob carries two circlets in Marrowby: the barrow Ann is in gets only its base 1 per 24 s.
   inventory.give(bob.self().id as EntityId, R('reed_circlet'), 2);
   await world.advance({ ticks: 1 });
   expect(stacks(world, bob, R('curse_whispering'))).toBe(2);
-  const base = await gained(world, instance, 45);
-  expect(base).toBeGreaterThanOrEqual(4);
-  expect(base).toBeLessThanOrEqual(6);
+  const base = await gained(world, instance, 90);
+  expect(base).toBeGreaterThanOrEqual(3);
+  expect(base).toBeLessThanOrEqual(5);
 
-  // Ann carries them inside: 3 beats of 15 s add 6 more.
+  // Ann carries them inside: 3 beats of 30 s add 6 more.
   inventory.give(ann.self().id as EntityId, R('reed_circlet'), 2);
   await world.advance({ ticks: 1 });
   expect(stacks(world, ann, R('curse_whispering'))).toBe(2);
-  const whispered = await gained(world, instance, 45);
+  const whispered = await gained(world, instance, 90);
   expect(whispered - base).toBeGreaterThanOrEqual(5);
   expect(whispered - base).toBeLessThanOrEqual(7);
-  expect(whispered).toBeGreaterThanOrEqual(4 + 6);
+  expect(whispered).toBeGreaterThanOrEqual(3 + 6);
 });
 
 scenario('a Wax Plug at the neck stops the Whispering Wake (R12, R14)', async (t) => {
@@ -62,8 +62,8 @@ scenario('a Wax Plug at the neck stops the Whispering Wake (R12, R14)', async (t
   inventory.give(ann.self().id as EntityId, R('reed_circlet'), 2);
   await world.advance({ ticks: 1 });
   expect(stacks(world, ann, R('curse_whispering'))).toBe(0);
-  const wake = await gained(world, instance, 45);
-  expect(wake).toBeLessThanOrEqual(6);
+  const wake = await gained(world, instance, 90);
+  expect(wake).toBeLessThanOrEqual(5);
 });
 
 scenario("the first relic of a family brings the curse's line; losing the last, '<Family> lifts.' (R44)", async (t) => {

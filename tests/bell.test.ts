@@ -33,7 +33,7 @@ scenario('Hush lowers Wake by 8 in a barrow, not below 0, and in town fails with
   await world.advance({ seconds: 1.6 });
   expect(focus()).toBe(full);
 
-  // In Brinebarrow: Wake 20 becomes 12 (or 13 if the 9 s rise came during the cast).
+  // In Brinebarrow: Wake 20 becomes 12 (or 13 if the 24 s rise came during the cast).
   await party(world, ann, bob);
   await enterBrinebarrow(world, ann);
   await enterBrinebarrow(world, bob);
