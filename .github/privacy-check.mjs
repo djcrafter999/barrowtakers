@@ -44,7 +44,7 @@ const KEYS = [
   /gh[pousr]_[A-Za-z0-9]{30,}/,
   /github_pat_[A-Za-z0-9_]{30,}/,
   /\bglpat-[A-Za-z0-9_-]{18,}/,
-  /(?<![A-Za-z0-9-])sk-[A-Za-z0-9_-]{20,}|sk-(?:ant|proj|svcacct|admin)-[A-Za-z0-9_-]{16,}/, // Anthropic, OpenAI
+  /(?<![A-Za-z0-9-])sk-[A-Za-z0-9_-]{20,}|sk-(?:(?:ant|proj|svcacct|admin)-[A-Za-z0-9_-]{16,}|[A-Za-z0-9]{32,})/, // Anthropic, OpenAI
   /[rs]k_(?:live|test)_[A-Za-z0-9]{16,}/, // Stripe
   /(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])/,
   /AIza[A-Za-z0-9_-]{35}/,
@@ -55,21 +55,28 @@ const KEYS = [
   /dop_v1_[a-f0-9]{40,}/,
   /\bFlyV1 fm\d_/,
   /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY/,
-  /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, // JWT
-  /\b[a-z][a-z0-9+.-]*:\/\/[^\s/:@"'`<>${}]+:[^\s/@"'`<>${}]+@/i, // a name and password in a URL
+  /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, // JWT, also with a second part that isn't JSON
+  // A name and password in a URL, but not a placeholder such as <password>, {password} or ${PASSWORD}.
+  /\b[a-z][a-z0-9+.-]{0,30}:\/\/[^\s/:@"'`<>${}]+:(?![${]|[^\s/@"'`]*(?:<|\$\{|\{\{))[^\s/@"'`]+@/i,
 ];
 // password = "...": a quoted or bare value of 12 or more characters with both
 // letters and digits. References such as ${{ secrets.X }} or process.env.X don't match.
-const ASSIGNED = /(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)["']?\s*[:=]\s*(["']?)([A-Za-z0-9+/_=!@#%^&*-]{12,})\1(?=[\s,;"']|$)/gi;
-// A short one counts only in quotes, right after a name that can mean nothing else.
-const SHORT = /(["']?)(?<![\w-])\w*(?:password|passwd|api[_-]?key|access[_-]?(?:key|token)|auth[_-]?token|client[_-]?secret)\1\s*[:=]\s*(["'])(?![$<{%])[^"'\s]{6,}\2/i;
+const ASSIGNED = /(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)["'`]?\s*[:=]\s*(["'`]?)([A-Za-z0-9+/_=!@#%^&*-]{12,})\1(?=[\s,;"'`]|$)/gi;
+// A short one counts only in quotes, right after a name that can mean nothing else, and
+// not in a choice between two names (a ? 'current-password' : 'new-password').
+const SHORT = /(["'`]?)(?<![\w-])[\w-]*(?:password|passwd|api[_-]?key|access[_-]?(?:key|token)|auth[_-]?token|client[_-]?secret)\1\s*[:=]\s*(["'`])(?![<{])([^"'`\s]{6,})\2/gi;
+// After a plain "secret", which game content uses too, it must look like a password.
+const SHORT_SECRET = /(["'`]?)(?<![\w-])[\w-]*secret\1\s*[:=]\s*(["'`])(?![<{])([^"'`\s]{8,})\2/gi;
+// $NAME, $name, ${name}, $(command), %NAME%, %s: the value is somewhere else.
+const REFERENCE = /^(?:\$[{(]|\$(?:[A-Z_][A-Z0-9_]*|[a-z_]+)$|%\w+%$|%[a-z]$)|\$\{/;
 const hasKey = (text) =>
   KEYS.some((key) => key.test(text)) ||
-  SHORT.test(text) ||
+  [...text.matchAll(SHORT)].some(({ index, 3: value }) => !REFERENCE.test(value) && !/\?\s*$/.test(text.slice(Math.max(0, index - 9), index))) ||
+  [...text.matchAll(SHORT_SECRET)].some(([, , , value]) => !REFERENCE.test(value) && /\d/.test(value) && /[a-z]/.test(value) && /[A-Z!@#$%^&*]/.test(value)) ||
   [...text.matchAll(ASSIGNED)].some(([, , value]) => /\d/.test(value) && /[a-z]/i.test(value));
 
 // Any claude.ai page but these general ones, and the ids of sessions, chats and projects.
-const CLAUDE_LINK = /\bclaude\.ai\/([^\s)>\]"'`]*)/gi;
+const CLAUDE_LINK = /claude\.ai\/([^\s)>\]"'`]*)/gi;
 const CLAUDE_PUBLIC = /^(?:$|(?:code|download|login|install|connect-github|customize(?:\/[\w/-]*)?)[/]?[.,;:]?$)/i;
 const CLAUDE_ID = /\b(?:session|cse|cmsg|chan)_0[A-Za-z0-9]{15,}/;
 const CLAUDE_OTHER = /\.claude\.site\b|\bclaude-session\s*:/i; // a published page, a commit's credit line
@@ -84,12 +91,19 @@ const HOME_WINDOWS = /\b[a-z]:[\\/]+Users[\\/]+(?!(?:Public|Default|All Users)\b
 /** The email addresses in a text. Looks around each "@", so a long line stays fast. */
 export function emailsIn(text, binary = false) {
   const found = [];
-  for (const match of text.matchAll(/@((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?![\p{L}\p{N}_-])/gu)) {
+  for (const match of text.matchAll(/@((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})/gu)) {
     const [local] = /[\p{L}\p{N}._%+-]*$/u.exec(text.slice(Math.max(0, match.index - 64), match.index));
     const domain = match[1].toLowerCase();
-    if (!local || /^\d+\.\d/.test(domain) || /^\d+x\.\w+$/.test(domain)) continue; // zod@4.1.0-beta.rc, art@2x.png
-    // In a picture's bytes, only what is very unlikely to be there by chance.
-    if (binary && !(/^[\w.%+-]{3,}$/.test(local) && /^[a-z0-9.-]{3,}\.(?:com|org|net|edu|gov|io|dev|co|me|app|ai)$/.test(domain))) continue;
+    if (!local || /^\d+\.\d|^v\d+\./.test(domain) || /^\d+x\.\w+$/.test(domain)) continue; // a package's version, a picture's size
+    // In a picture's bytes, only what is very unlikely to be there by chance: a common ending,
+    // or any ending in small letters with readable text on both sides.
+    if (binary) {
+      const start = match.index - local.length;
+      const end = match.index + match[0].length;
+      const readable = match[1] === domain && /^[\0\t\n\r -~]*$/.test(text.slice(Math.max(0, start - 5), start) + text.slice(end, end + 5));
+      if (!/^[\w.%+-]{3,}$/.test(local) || !/^[a-z0-9.-]{3,}\.[a-z]{2,}$/.test(domain)) continue;
+      if (!readable && !/\.(?:com|org|net|edu|gov|io|dev|co|me|app|ai)$/.test(domain)) continue;
+    }
     found.push(`${local.toLowerCase()}@${domain}`);
   }
   return found;
@@ -100,7 +114,7 @@ const EMAIL_PUBLIC = /^(?:.+@users\.noreply\.github\.com|noreply@github\.com|nor
 // The line that says who asked for a change: with the name in bold, in a link, after an @ or after a colon.
 const REQUESTER = /(?<![a-z])requested by:?\s*(?:\*\*|__|@\w|\[)|^\W*requested[- ]by:\s*\S/i;
 // An issue or pull request <n> of a private repository, said in plain words.
-const PRIVATE_ISSUE = /\b(?:issue|pull request|PR)s?\s+#?\d+\b[^\n]{0,60}\bprivate\s+(?:[\w-]+\s+){0,2}repo(?:sitory|sitories|s)?\b|\bprivate\s+(?:[\w-]+\s+){0,2}repo(?:sitory)?(?:'s)?\b[^\n]{0,40}(?:\s#\d+|\b(?:issue|pull request|PR)s?\s+#?\d+)\b/i;
+const PRIVATE_ISSUE = /\b(?:issue|pull request|PR)s?\s+#?\d+\b(?:(?!\.\s)[^\n]){0,160}\bprivate\s+(?:[\w-]+\s+){0,2}repo(?:sitory|sitories|s)?\b|\bprivate\s+(?:[\w-]+\s+){0,2}repo(?:sitory)?(?:'s)?\b(?:(?!\.\s)[^\n]){0,160}(?:\s#\d+|\b(?:issue|pull request|PR)s?\s+#?\d+)\b/i;
 // An engine issue <n>: the number may be the engine team's private one, and a reader can't
 // tell. A link, or flagstone-engine#<n>, says that it is the public one.
 const ENGINE_ISSUE = /(?<![\w/-])engine(?:[ -]team)?(?:['’]s)?[ -]*(?:(?:issues?|pull requests?|PRs?)\s+(?:numbers?\s+)?#?|#)\d/i;

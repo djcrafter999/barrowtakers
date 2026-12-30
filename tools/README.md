@@ -83,5 +83,6 @@
   ```
 
 - `private-info.ts` asks GitHub, in the workflow, whether the
-  repositories a pull request links to are public. It runs beside the
-  shared privacy check (`CLAUDE.md`, Public repository).
+  repositories a pull request links to are public, and keeps what newer
+  versions of the shared privacy check no longer find (`CLAUDE.md`,
+  Public repository).

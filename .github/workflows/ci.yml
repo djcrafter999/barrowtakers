@@ -25,7 +25,7 @@ jobs:
         run: node .github/privacy-check.mjs
         env:
           PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
-      - name: Linked repositories are public
+      - name: Linked repositories and kept privacy rules
         if: github.event_name == 'pull_request'
         run: node tools/private-info.ts
         env:
