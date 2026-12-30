@@ -53,11 +53,10 @@ bone with a salt-white rim. Everything is recoloured to the palette
 above.
 
 **Art drawn in code.** New art, and art redrawn to replace pack art, is
-drawn by scripts in `art-scripts/` with `art-scripts/lib/pixelkit.mjs`
-(copied from the `pixel-art` skill of the flagstone-studio plugin, no
-dependencies, the same PNG on every run). **One grid for the whole game:
-32 px, saved at 1x** (`scaleFor(32, 32)`), so a drawn pixel is the same
-size as a pixel of the LPC tiles and figures, which stay. Shapes are
+drawn by scripts in `art-scripts/` with `art-scripts/lib/canvas.mjs`
+(written for this game, no dependencies, the same PNG on every run).
+**One grid for the whole game: 32 px, saved at 1x**, so a drawn pixel is
+the same size as a pixel of the LPC tiles and figures, which stay. Shapes are
 shaded ellipses and lines lit from the top left, outlined in a darker
 shade of what they touch, as LPC art is; colours sit in a palette at the
 top of each creature, so a variant (the marsh-hound) is a new coat on

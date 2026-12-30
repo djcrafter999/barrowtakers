@@ -14,12 +14,10 @@
  * north of [idle, step, step, attack, attack], then [death, death].
  */
 import { join } from 'node:path';
-import { Canvas, scaleFor } from './lib/pixelkit.mjs';
+import { Canvas } from './lib/canvas.mjs';
 
 const out = process.argv[2] ?? 'data/art-out';
-const TILE = 32; // flagstone.config.ts tileSize
-const S = 32; // the grid we draw on: the tile itself
-const SCALE = scaleFor(TILE, S); // 1
+const S = 32; // the grid we draw on: the tile itself (flagstone.config.ts tileSize)
 
 // ---- colour ----------------------------------------------------------------
 
@@ -128,7 +126,7 @@ function sheet(name, draw) {
   const dead = onBack(one('west', 0, false, true));
   sheet.blit(ashen(dead, 0.85), 0, 0, S, S, 0, 4 * S);
   sheet.blit(ashen(moved(onBack(one('west', 0, false, true)), 0, 2), 0.4), 0, 0, S, S, S, 4 * S);
-  sheet.save(join(out, `bt-${name}.png`), SCALE);
+  sheet.save(join(out, `bt-${name}.png`));
 }
 
 /** A leg's swing for a step: legs of set 0 go one way, set 1 the other. */
