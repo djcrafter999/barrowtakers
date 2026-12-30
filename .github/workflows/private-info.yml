@@ -1,0 +1,56 @@
+# Checks that a pull request adds nothing private: see "Public repository" in CLAUDE.md.
+# Logs are public, so the script never prints what it found.
+name: Private information
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  patterns:
+    name: private info
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.present }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node tools/private-info.ts patterns
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+      - id: list
+        if: always()
+        env:
+          PRESENT: ${{ secrets.PRIVATE_WORDS != '' }}
+        run: |
+          echo "present=$PRESENT" >> "$GITHUB_OUTPUT"
+          if [ "$PRESENT" != true ]; then
+            echo "::warning title=Private words NOT CHECKED::The PRIVATE_WORDS secret is missing, or this pull request comes from a fork. Nothing was compared with the private word list."
+          fi
+
+  # Shows as skipped, not passed, when there is no list to compare with.
+  words:
+    name: private words
+    needs: patterns
+    if: always() && needs.patterns.outputs.list == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node tools/private-info.ts words
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
