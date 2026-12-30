@@ -74,7 +74,7 @@ The sources and licenses of all art, sound and music are in
 
 For the team, not for players. Remove this section when releasing.
 
-- [ ] Jacob says yes to the release, its version and its date (#93).
+- [ ] The owner says yes to the release, its version and its date (#93).
 - [ ] The server is up, and its address is in these notes and in the
       README (#89).
 - [ ] The open playtest has been held (#92). Rewrite "Balance is a first

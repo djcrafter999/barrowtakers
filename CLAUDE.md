@@ -46,29 +46,26 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   anything personal about the owner (write "the owner", not a name),
   links to claude.ai pages, and names, links or code of private
   repositories.
-- Every pull request is checked for this by
-  `.github/workflows/private-info.yml`, which runs
-  `tools/private-info.ts` over what it adds: each commit's changes,
-  message, author and committer, the branch name, the title and the
-  description. Lines that were already there don't count.
-  - **private info** looks for claude.ai links and ids, keys,
-    passwords, email addresses, commits not made with GitHub's no-reply
-    address, and links to repositories that aren't public.
-  - **private words** compares with the owner's private word list, the
-    `PRIVATE_WORDS` secret. When the list is missing, the check shows as
-    skipped with a warning: nothing was compared, so it has not passed.
-- The logs are public, so the check says where a match is but never what
-  it is. Never put a private word in a file, a test or a log to explain
-  a failure.
-- The check runs after the push, when the text is already public. So
-  look first: `node tools/private-info.ts --words <list> --text <file>`,
-  with the list kept outside the repository and the pull request's title
-  and description in the file. Without a list, run
-  `node tools/private-info.ts patterns --text <file>`.
-- It can't read pictures, sounds, issues, comments or the message typed
-  at a squash merge, and it can't tell what is personal. Read those
-  yourself.
-- Loosening or skipping the check waits for the owner's yes.
+- Two checks run on every pull request, over each commit's changes and
+  message, the branch name, the title and the description:
+  - **privacy** (`.github/privacy-check.mjs`, settings beside it) is the
+    one every Flagstone repository runs: keys, claude.ai links and ids,
+    the owner's other repositories, author addresses, and the owner's
+    private word list, kept in the `PRIVATE_WORDS` secret. It fails when
+    the list is missing, except on a fork's pull request, which can't
+    read it. Don't edit the script here: a fix goes to the director, and
+    the new version is copied in.
+  - **private info** (`tools/private-info.ts`) adds email addresses in
+    text and links to anyone's repositories that aren't public.
+- Before every push: `node .github/privacy-check.mjs` and
+  `node tools/private-info.ts`. Before posting a pull request, issue or
+  comment, run both with `--text <file>`: GitHub checks a pull request
+  only when its text is already public.
+- A match is fixed, not skipped, in the commit that holds it. Logs say
+  where a match is but never what it is, and neither should a file, a
+  test or a comment. Loosening a check needs the owner's yes.
+- They can't read pictures, sounds, issues, comments or the message typed
+  at a squash merge, and can't tell what is personal. Read those yourself.
 
 ## The engine
 
