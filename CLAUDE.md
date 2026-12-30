@@ -39,6 +39,37 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   art, sound and music source with its license in `CREDITS.md`. A
   repository holding paid art stays private.
 
+## Public repository
+
+- Everything here is public: files, pictures, commits, branches, pull
+  requests, issues, comments and logs. Keep out keys and passwords,
+  anything personal about the owner (write "the owner", not a name),
+  links to claude.ai pages, and names, links or code of private
+  repositories.
+- Every pull request is checked for this by
+  `.github/workflows/private-info.yml`, which runs
+  `tools/private-info.ts` over what it adds: each commit's changes,
+  message, author and committer, the branch name, the title and the
+  description. Lines that were already there don't count.
+  - **private info** looks for claude.ai links and ids, keys,
+    passwords, email addresses, commits not made with GitHub's no-reply
+    address, and links to repositories that aren't public.
+  - **private words** compares with the owner's private word list, the
+    `PRIVATE_WORDS` secret. When the list is missing, the check shows as
+    skipped with a warning: nothing was compared, so it has not passed.
+- The logs are public, so the check says where a match is but never what
+  it is. Never put a private word in a file, a test or a log to explain
+  a failure.
+- The check runs after the push, when the text is already public. So
+  look first: `node tools/private-info.ts --words <list> --text <file>`,
+  with the list kept outside the repository and the pull request's title
+  and description in the file. Without a list, run
+  `node tools/private-info.ts patterns --text <file>`.
+- It can't read pictures, sounds, issues, comments or the message typed
+  at a squash merge, and it can't tell what is personal. Read those
+  yourself.
+- Loosening or skipping the check waits for the owner's yes.
+
 ## The engine
 
 - Do not edit `node_modules/`.
