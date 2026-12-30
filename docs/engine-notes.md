@@ -3,7 +3,7 @@
 How this game sits on the engine. Config is described in words and
 tables; the game project writes it.
 
-- **Targets:** Flagstone v1.4.0, checked 2026-12-27 (the packet was written for v1.1.1; see
+- **Targets:** Flagstone v1.5.0, checked 2026-12-30 (the packet was written for v1.1.1; see
   "Engine changes since the packet" below)
 - **Packet made:** 2026-12-16, Game Studio round 2026-12-v1.1.1-r5
   (engine brief rebuilt from repository commit `03eac82`)
@@ -67,6 +67,47 @@ packages. No database migration; a save made on 1.3.0 loads as it did on
   no stand-in for it.
 - **Not used:** containers, plots, `ctx.savedStore`, `ctx.character`, and
   `audio.play`'s `instance` (see "Sounds in one party's copy of a barrow").
+
+### 1.5.0
+
+Read in full on 2026-12-30, against the changelog and the installed
+packages.
+
+- **The database is migrated when the server starts** (schema 2 to 3:
+  character IDs are never used again). 1.4.0 can't use it afterwards, so back
+  it up first (`npx flagstone db backup`). A save made on 1.4.0 (three
+  takers, relics, quests, name flags, a market day) loads with nothing lost.
+- **Health, focus and Ward come back as they were** (`stats`,
+  [barrowtakers#229](https://github.com/djcrafter999/barrowtakers/issues/229)),
+  because `modules/callings` adds its bonus in `onPlayerEnter`. Checked in
+  `tests/engine.test.ts`.
+- **A sound at an entity the client doesn't have is silent** (`audio`). The
+  Claimant's arrival was one: a sound sent to named players leaves before the
+  tick's changes, so the client did not have the Claimant yet. It is played at
+  the Claimant's tile now (`tests/engine.test.ts`). The game's other sounds are
+  at tiles, at the taker's own character or not positional.
+- **Escape closes the newest open window** (`client`), so the cleansing panel
+  no longer binds it. A tip and the combat target get Escape once no window
+  is open.
+- **Enter presses a focused button**
+  ([barrowtakers#235](https://github.com/djcrafter999/barrowtakers/issues/235)),
+  a relic's row in the cleansing panel included. Checked in Chromium.
+- **The page's title and login heading are the game's name**
+  ([barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225)).
+- **Map look-ups no longer slow down with every open map**
+  ([barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218)):
+  the issue's repro takes 2.5 µs a look-up with 28 maps on 1.4.0 and under
+  0.1 µs on 1.5.0. The 30-minute load test on a real server is still to be
+  run again.
+- **Phones use their real width.** At 390 px the Wake bar covered the health
+  bar, and the tips covered it too. The Wake bar now sits beside it
+  (`modules/barrows/client.ts`) and tips go under the bars
+  (`modules/tips/client.ts`). The bag and equipment windows still lie partly
+  under the engine's chat there.
+- **No change here:** the default `mana` (the game has its own `resources`),
+  the order of effect layers (only `curses:signs` draws in the `screen` slot,
+  and its parts don't overlap), the restore steps (the repository has no copy
+  of them), `minTiles` (the default keeps the zoom).
 
 ## Modules
 
@@ -187,27 +228,26 @@ each overridden module's full config.
     look up every party member once per open map, and each look-up sorts the
     list of maps. With the other look-ups that is more than half of those
     ticks ([#218](https://github.com/djcrafter999/barrowtakers/issues/218)).
+    1.5.0 fixes that; the numbers here are from before it.
   - *The game's own share* ([#219](https://github.com/djcrafter999/barrowtakers/issues/219)):
     the barrows module now parses a map's `barrow` property once, not several
     times a tick. The same simulated 30 minutes, before and after on one
     machine: mean tick p50 6.3 to 5.5 ms, mean p99 25.5 to 24.4 ms, and every
     taker did the same. `curses:ward` still does its second's work on one
     tick (about 3.7 ms for 60 takers, measured in #88), partly the engine's
-    look-ups: measure it again when #218 is fixed.
+    look-ups: measure it again on 1.5.0 (#218).
 
 ## Engine gaps
 
 ### Open engine issues
 
-One line per open engine issue and what in the game waits on it. All checked on 1.4.0: none is fixed by it. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`). An entry with only an issue of this repository has been reported to the engine: ask the flagstone-engine project where it stands.
+One line per open engine issue and what in the game waits on it. All checked on 1.5.0: it fixes only the parts named here. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`). An entry with only an issue of this repository has been reported to the engine: ask the flagstone-engine project where it stands.
 
-- [barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218) map look-ups (`world.instanceOf`) get slower with every open map: nothing stands in for it; slow ticks at 60 players wait on it (reported from the load test).
 - [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) a status chip without a countdown: the curses client takes the seconds off curse chips.
-- [barrowtakers#225](https://github.com/djcrafter999/barrowtakers/issues/225) the game's name on the login page and tab: nothing stands in, both say "Flagstone". Fixed after 1.4.0, not released yet.
-- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in, answers need a click. Escape is fixed after 1.4.0, not released yet; the number keys are still open.
+- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in for the number keys: answers need a click, or Tab and Enter. Escape works since 1.5.0.
 - [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other.
 - [barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234) names, health bars and numbers above the darkness: nothing stands in, they can't be read outside the lantern. The size of that text is reported too.
-- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself. Escape and the login page's contrast are fixed after 1.4.0, not released yet; the rest is still open.
+- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself. Escape, Enter and the login page's contrast are fixed in 1.5.0; focus on opening, slots and targets are still open.
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
 - [#31](https://github.com/djcrafter999/flagstone-engine/issues/31) a title line on a name tag: titles show only as a gold name.
 - [#32](https://github.com/djcrafter999/flagstone-engine/issues/32) a forced quest finish for captures: late-act dialogue shots in PRs.
@@ -221,21 +261,11 @@ One line per open engine issue and what in the game waits on it. All checked on 
 ### Known engine bugs
 
 Bugs get no workaround in the game. Each line stays until the fix ships.
-
-- **Enter on a focused button opens the chat** (`client`, 1.3.0, and
-  1.4.0 has the same code). Space presses the button. Every window has it, the cleansing
-  panel included ([barrowtakers#235](https://github.com/djcrafter999/barrowtakers/issues/235)).
-- **Logging in cuts health down to the maximum without gear or calling**
-  (`stats`, confirmed on 1.3.0 and 1.4.0; reported). `stats` cuts the saved health,
-  focus and Ward to their maximum before the modifiers from gear and from
-  `modules/callings` are back. A Spade at 98 of 98 health returns at 80, a
-  Bell loses 10 health, 10 focus and 4 Ward, a Sling 10 health and 6
-  focus. The failing test is in
-  [barrowtakers#229](https://github.com/djcrafter999/barrowtakers/issues/229).
+None is known in 1.5.0 that touches the game.
 
 ### Sounds in one party's copy of a barrow
 
-- **Since 1.2.2 (still so in 1.4.0 without the new `instance`):** `audio.play` at a point without `to`
+- **Since 1.2.2 (still so in 1.5.0 without `instance`):** `audio.play` at a point without `to`
   reaches every copy of a map, so a barrow's sounds would be heard by
   other parties. The barrows module passes its own instance's players as
   `to`, which `tests/engine.test.ts` checks.
