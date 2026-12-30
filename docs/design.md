@@ -638,7 +638,8 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   frames.
 - Game widgets: **Ward bar** under the health bar (pulses at 30 or
   less, and says "hunted" while a Claimant is after you); **Wake bar** at
-  the top centre inside barrows, with the stage name and its colour
+  the top centre inside barrows (on a page as narrow as a phone, beside
+  the health bar), with the stage name and its colour
   (lightened to read, also as the bar's edge); **curse icons** come from the engine's status
   icons, one per family with its stack count and no countdown (a curse
   lasts as long as its relic is carried); **the hunt**: while a

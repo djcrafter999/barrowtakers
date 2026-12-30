@@ -36,6 +36,9 @@ const TEXT: Record<TipId, Tip> = {
 /** How long a tip waits for its widget to appear before it is dropped (a charm can ward the curse away: no icon). */
 const ANCHOR_WAIT_MS = 3000;
 
+/** A page this narrow (CSS pixels) has no room for a tip beside the bars. */
+const NARROW = 640;
+
 const STYLE = `
 .bt-hint { position: fixed; z-index: 890; width: 270px; padding: 8px 10px; pointer-events: none;
   background: radial-gradient(ellipse at 30% 20%, var(--bt-parchment-light), var(--bt-parchment) 70%);
@@ -127,7 +130,10 @@ export const tips = defineClient(tipsModule, (ctx) => {
       ring.style.height = `${box.height + 4}px`;
     }
     const left = (box === undefined ? window.innerWidth / 2 : box.left + box.width / 2) - card.offsetWidth / 2;
-    const top = box === undefined ? 12 : box.bottom + 10;
+    let top = box === undefined ? 12 : box.bottom + 10;
+    // On a phone a tip is as wide as the page: under the bars, so health stays in sight, if that keeps it off the taker.
+    const bars = window.innerWidth <= NARROW ? document.querySelector('.tw-dock-top-left')?.getBoundingClientRect() : undefined;
+    if (bars !== undefined) top = Math.max(top, Math.min(bars.bottom + 10, window.innerHeight / 2 - 48 - card.offsetHeight));
     card.style.left = `${Math.max(4, Math.min(left, window.innerWidth - card.offsetWidth - 4))}px`;
     card.style.top = `${Math.max(4, Math.min(top, window.innerHeight - card.offsetHeight - 4))}px`;
   });
