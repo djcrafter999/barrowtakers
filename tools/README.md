@@ -82,6 +82,6 @@
   python3 tools/make-sounds.py && python3 tools/make-music.py
   ```
 
-- `private-info.ts` looks for email addresses and links to repositories
-  that aren't public in what a pull request adds, beside the shared
-  privacy check (`CLAUDE.md`, Public repository).
+- `private-info.ts` asks GitHub, in the workflow, whether the
+  repositories a pull request links to are public. It runs beside the
+  shared privacy check (`CLAUDE.md`, Public repository).
