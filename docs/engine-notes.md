@@ -97,8 +97,8 @@ full on 2026-12-30, against the changelog and the installed packages.
 - **Map look-ups no longer slow down with every open map**
   ([barrowtakers#218](https://github.com/djcrafter999/barrowtakers/issues/218)):
   the issue's repro takes 2.5 µs a look-up with 28 maps on 1.4.0 and under
-  0.1 µs on 1.5.0. The 30-minute load test on a real server is still to be
-  run again.
+  0.1 µs on 1.5.0. The load test ran again on 1.6.0 (Performance budget,
+  below).
 - **Phones use their real width.** At 390 px the Wake bar covered the health
   bar, and the tips covered it too. The Wake bar now sits beside it
   (`modules/barrows/client.ts`) and tips go under the bars
@@ -246,30 +246,41 @@ each overridden module's full config.
     only, because tick times depend on what else the machine does.
   - *A real server, 30 minutes* (`npx flagstone build`, then `node
     tests/load-server.ts`; local only): `flagstone start` on 2 CPUs, the bots
-    on 2 others over WebSockets. From the seventh minute on, tick p50 about
-    9 ms and p99 26-38 ms, inside the 50 ms budget. No errors and no lost
-    connections. Runs differ: the first one, before #219, had **one minute at
-    55.9 ms, over the budget**, and a later run of that same code had none
-    (42 ms at worst). So a minute over the budget can still happen.
-  - *What 60 players used there:* 24% of one core on average, 30% in the
-    busiest minute; 290 MB of memory at most, level after the first minutes;
-    0.84 Mbit/s sent to all players together (about 14 kbit/s each), 1.8 in
-    the busiest minute, without TCP, TLS or the first download of the game.
-  - *Machine:* a cloud container with 4 virtual CPUs (Intel Xeon, 2.1 GHz),
-    16 GB, Node 26.14. A rented server will differ: run it there again.
-    The tick loop runs on one core, so a fast core matters more than many.
-  - *Where slow ticks come from:* twice a second the engine's party frames
-    look up every party member once per open map, and each look-up sorts the
-    list of maps. With the other look-ups that is more than half of those
-    ticks ([#218](https://github.com/djcrafter999/barrowtakers/issues/218)).
-    1.5.0 fixes that; the numbers here are from before it.
+    on 2 others over WebSockets. The budget is 50 ms a tick.
+
+    | | 1.3.0 (#88, #219; 3 runs) | 1.6.0 (2027-01-02, 1 run) |
+    |---|---|---|
+    | Worst minute's tick p99 | 55.9, 41.7 and 37.7 ms | 20.2 ms |
+    | Minutes over the budget | 1, 0 and 0 | 0 |
+    | Tick p50 from minute 7 on | about 9 ms | 4.5-7.9 ms |
+    | Slowest single tick | not noted | 43.7 ms |
+    | CPU, mean and busiest minute | 24% and 30% of one core | 15% and 21% |
+    | Memory at most | 290 MB | 302 MB |
+    | Sent to all 60, mean and busiest minute | 0.84 and 1.8 Mbit/s | 0.84 and 1.8 Mbit/s |
+    | Errors, lost connections | 0 | 0 |
+
+    Bandwidth is without TCP, TLS or the first download of the game.
+  - *Machine:* a cloud container with 4 virtual CPUs (Intel Xeon, 2.1 GHz for
+    1.3.0, 2.3 GHz for 1.6.0), 16 GB, Node 26.14. A rented server will
+    differ: run it there again. The tick loop runs on one core, so a fast
+    core matters more than many.
+  - *How much of that is the engine:* 1.4.0 and 1.6.0 on the same machine, 12
+    simulated minutes each: worst minute's p99 20.6 to 12.7 ms, p50 in the
+    last minute 5.0 to 3.7 ms. So the upgrade took about 40% off the worst
+    minute there. What is left of the gap in the table is the machine, #219
+    in the older runs, or differences between runs.
+  - *Where the slow ticks came from:* up to 1.4.0 the engine's party frames
+    looked up every party member once per open map twice a second, and each
+    look-up sorted the list of maps: more than half of those ticks
+    ([#218](https://github.com/djcrafter999/barrowtakers/issues/218)). Fixed
+    in 1.5.0.
   - *The game's own share* ([#219](https://github.com/djcrafter999/barrowtakers/issues/219)):
     the barrows module now parses a map's `barrow` property once, not several
     times a tick. The same simulated 30 minutes, before and after on one
     machine: mean tick p50 6.3 to 5.5 ms, mean p99 25.5 to 24.4 ms, and every
     taker did the same. `curses:ward` still does its second's work on one
-    tick (about 3.7 ms for 60 takers, measured in #88), partly the engine's
-    look-ups: measure it again on 1.5.0 (#218).
+    tick: 1.4 ms for 60 takers on 1.6.0 against 2.5 ms on 1.4.0, in the same
+    two simulated runs (3.7 ms in #88, on the older machine).
 
 ## Engine gaps
 

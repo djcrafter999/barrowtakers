@@ -50,9 +50,9 @@ screens or gamepads.
 
 ### Known issues
 
-- **The game may stutter when it is very busy.** In a 30-minute test with
-  60 bots, one minute went slightly over our limit for a smooth game.
-  ([#218](https://github.com/djcrafter999/barrowtakers/issues/218))
+- **We have not tested with a full server of real players.** In a
+  30-minute test with 60 bots the game stayed smooth, and even its slowest
+  minute was well within our limit.
 - **Attacks, deaths and the rising dead are not animated yet.**
   ([#181](https://github.com/djcrafter999/barrowtakers/issues/181))
 - **The music and some sounds are stand-ins** made for this version.
@@ -82,6 +82,6 @@ For the team, not for players. Remove this section when releasing.
       player guide give no Wake speeds, so neither needs a change to stay
       true. If it merges, "Balance is a first guess" should name barrow
       run length and the Wake too.
-- [ ] Known issues still match the open issues: #181, #182, #218,
+- [ ] Known issues still match the open issues: #181, #182,
       and the command names in `docs/engine-notes.md`.
 - [ ] Every number above still matches `docs/design.md` and `content/`.
