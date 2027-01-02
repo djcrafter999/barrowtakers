@@ -290,7 +290,8 @@ One line per open engine issue and what in the game waits on it. All checked on 
 ### Known engine bugs
 
 Bugs get no workaround in the game. Each line stays until the fix ships.
-None is known in 1.6.0 that touches the game.
+
+- **1.6.0, `ui` and `chat`: a new player on a phone can't create a character.** On the character page after login, the chat lies over the name field and the Create button, so taps don't reach them. It depends on the screen's height: covered up to 660 px, free from 720 px, at 320, 360 and 390 px wide. Fails at 320x568, 360x640 and 390x664, works at 360x740 and 390x844 (checked 2027-01-02 on `flagstone start`). Reported to the engine. To check a new version: make an account and a character at those sizes, by tapping only.
 
 ### Sounds in one party's copy of a barrow
 
