@@ -390,8 +390,8 @@ Titles: the flag `title_layer_of_kings` (a reward of q_the_laying) gives
 "Layer of Kings"; `title_keeper` (set by the curses module when the
 37th clean relic is catalogued, with the line "...You are a Keeper of
 the Catalogue.") gives "Keeper of the Catalogue". The first earned in
-that order is shown: the name tag turns gold (the engine draws no title
-text yet, docs/engine-notes.md).
+that order is shown: the name tag turns gold and says the title after
+the name.
 
 Endings: with `ending_exposed` or `ending_silent` the Reeve, Tallow and
 Hessel greet the taker with that ending's line (`hello_exposed`,
@@ -673,8 +673,9 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   or another taker's curses included (their icons, #237); what has the
   keyboard gets a salt-white ring; nothing flashes faster than once a
   second or shakes the screen, and the two pulses hold still for players
-  whose system asks for reduced motion. Names and health bars in the dark
-  parts of a barrow still fall short (engine-notes.md, Engine gaps).
+  whose system asks for reduced motion. In the dark parts of a barrow the
+  taker's own name, the target's name and health bar, and damage numbers
+  are drawn above the darkness; other names there stay dim until targeted.
 - Commands: `/hawk <slot> <price>`, `/commissions` (prints today's two
   families and time left), `/curses:help` (how to sell to other takers).
 

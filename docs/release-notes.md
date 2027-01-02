@@ -53,7 +53,6 @@ screens or gamepads.
 - **The game may stutter when it is very busy.** In a 30-minute test with
   60 bots, one minute went slightly over our limit for a smooth game.
   ([#218](https://github.com/djcrafter999/barrowtakers/issues/218))
-- **Titles show only as a gold name,** without the title's words.
 - **Attacks, deaths and the rising dead are not animated yet.**
   ([#181](https://github.com/djcrafter999/barrowtakers/issues/181))
 - **The music and some sounds are stand-ins** made for this version.
@@ -84,5 +83,5 @@ For the team, not for players. Remove this section when releasing.
       true. If it merges, "Balance is a first guess" should name barrow
       run length and the Wake too.
 - [ ] Known issues still match the open issues: #181, #182, #218,
-      and the command names and titles in `docs/engine-notes.md`.
+      and the command names in `docs/engine-notes.md`.
 - [ ] Every number above still matches `docs/design.md` and `content/`.

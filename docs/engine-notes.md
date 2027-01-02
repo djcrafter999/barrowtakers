@@ -3,7 +3,7 @@
 How this game sits on the engine. Config is described in words and
 tables; the game project writes it.
 
-- **Targets:** Flagstone v1.5.0, checked 2026-12-30 (the packet was written for v1.1.1; see
+- **Targets:** Flagstone v1.6.0, checked 2027-01-02 (the packet was written for v1.1.1; see
   "Engine changes since the packet" below)
 - **Packet made:** 2026-12-16, Game Studio round 2026-12-v1.1.1-r5
   (engine brief rebuilt from repository commit `03eac82`)
@@ -70,8 +70,8 @@ packages. No database migration; a save made on 1.3.0 loads as it did on
 
 ### 1.5.0
 
-Read in full on 2026-12-30, against the changelog and the installed
-packages.
+Never shipped in this game on its own: it went from 1.4.0 to 1.6.0. Read in
+full on 2026-12-30, against the changelog and the installed packages.
 
 - **The database is migrated when the server starts** (schema 2 to 3:
   character IDs are never used again). 1.4.0 can't use it afterwards, so back
@@ -102,12 +102,46 @@ packages.
 - **Phones use their real width.** At 390 px the Wake bar covered the health
   bar, and the tips covered it too. The Wake bar now sits beside it
   (`modules/barrows/client.ts`) and tips go under the bars
-  (`modules/tips/client.ts`). The bag and equipment windows still lie partly
-  under the engine's chat there.
+  (`modules/tips/client.ts`).
 - **No change here:** the default `mana` (the game has its own `resources`),
   the order of effect layers (only `curses:signs` draws in the `screen` slot,
   and its parts don't overlap), the restore steps (the repository has no copy
   of them), `minTiles` (the default keeps the zoom).
+
+### 1.6.0
+
+Read in full on 2027-01-02, against the changelog and the installed packages.
+No migration of its own. Checked in Chromium at 1280 and 390 px.
+
+- **Stand-ins that ended:**
+
+| Issue | What the game uses now |
+|---|---|
+| [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) | `showTime: false` in each `curse_*` status. |
+| [flagstone-engine#31](https://github.com/djcrafter999/flagstone-engine/issues/31) | `Decoration.label`: a titled taker's tag says "ann, Layer of Kings". |
+| none | The cleansing panel no longer asks for the keyboard focus: every window takes it when it opens, and not its first button. |
+
+- **Names of things on one tile stack**
+  ([barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228)),
+  and **1 to 9 answer in a conversation** without firing the hotbar
+  ([barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226)).
+- **Text above the darkness**
+  ([barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234)):
+  `mapText` is names 12, floating text 13 and `aboveDark: 'own'`, so the
+  target's name, bar and ring can be read outside the lantern. `'all'` would
+  also name everything that stands in the dark, so it is not used. The curse
+  signs take the size of names from `ctx.mapText`.
+- **Less motion:** for players who ask for it the engine draws only `essential`
+  particles. The curse motes and the Claimant's smoke are (`tests/signs.test.ts`);
+  the bursts only go with something that is also shown or said.
+- **Window buttons on touch screens** stay on (`windowButtons` is the default).
+  The Wake bar is now in the engine's top right dock there, below the buttons
+  and above the quest tracker. The chat no longer covers open windows.
+- **No change here:** `validate` has no TW1080 warning, no script relied on
+  `teleport` saying "ok" wrongly, and none of the HUD panels had a class of
+  its own.
+- **Not used:** `uiTextScale`, `showLevel`, `respawnAt`, `holdWalking`, quest
+  `tracker`, bots with delay.
 
 ## Modules
 
@@ -241,31 +275,26 @@ each overridden module's full config.
 
 ### Open engine issues
 
-One line per open engine issue and what in the game waits on it. All checked on 1.5.0: it fixes only the parts named here. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`). An entry with only an issue of this repository has been reported to the engine: ask the flagstone-engine project where it stands.
+One line per open engine issue and what in the game waits on it. All checked on 1.6.0: it fixes only the parts named here. Each stand-in is marked `// ENGINE-GAP: <link>` (`grep -rn "ENGINE-GAP" scripts modules map-scripts tools`). An entry with only an issue of this repository has been reported to the engine: ask the flagstone-engine project where it stands.
 
-- [barrowtakers#224](https://github.com/djcrafter999/barrowtakers/issues/224) a status chip without a countdown: the curses client takes the seconds off curse chips.
-- [barrowtakers#226](https://github.com/djcrafter999/barrowtakers/issues/226) number keys and Escape in a conversation: nothing stands in for the number keys: answers need a click, or Tab and Enter. Escape works since 1.5.0.
-- [barrowtakers#228](https://github.com/djcrafter999/barrowtakers/issues/228) names of things on one tile: nothing stands in, they print over each other.
-- [barrowtakers#234](https://github.com/djcrafter999/barrowtakers/issues/234) names, health bars and numbers above the darkness: nothing stands in, they can't be read outside the lantern. The size of that text is reported too.
-- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in for the engine's windows; the cleansing panel does it itself. Escape, Enter and the login page's contrast are fixed in 1.5.0; focus on opening, slots and targets are still open.
+- [barrowtakers#236](https://github.com/djcrafter999/barrowtakers/issues/236) windows used from the keyboard: nothing stands in. Open: bag, equipment and hotbar slots can't be focused, and no key picks a target or lifts an item. The rest is fixed in 1.5.0 and 1.6.0.
 - [#24](https://github.com/djcrafter999/flagstone-engine/issues/24) walking speed: Leaden writes `Movement.speedMs`.
-- [#31](https://github.com/djcrafter999/flagstone-engine/issues/31) a title line on a name tag: titles show only as a gold name.
 - [#32](https://github.com/djcrafter999/flagstone-engine/issues/32) a forced quest finish for captures: late-act dialogue shots in PRs.
 - [#33](https://github.com/djcrafter999/flagstone-engine/issues/33) one-shot animations: attack, death and rise frames ([barrowtakers#181](https://github.com/djcrafter999/barrowtakers/issues/181)).
 - [#34](https://github.com/djcrafter999/flagstone-engine/issues/34) an item tooltip hook: the relic card drawn on `mouseover`.
 - [#35](https://github.com/djcrafter999/flagstone-engine/issues/35) emissive particles: nothing yet (carriers always hold a lantern).
 - [#8](https://github.com/djcrafter999/flagstone-engine/issues/8) a game's own help page: `/curses:help` shows the market page, because `help` cannot be an alias and `/help` prints one line per command.
 - [#16](https://github.com/djcrafter999/flagstone-engine/issues/16) themeable windows and slots: `modules/curses/theme.ts` overrides with `!important`.
-- [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture clicks and hovers: tooltip shots taken with `tools/shoot-tooltips.cjs`, first-run tips with `tools/shoot-onboarding.cjs`.
+- [#10](https://github.com/djcrafter999/flagstone-engine/issues/10) capture hovers, and clicks on something that is not in a window (1.6.0 has `c.player.button` for windows): tooltip shots taken with `tools/shoot-tooltips.cjs`, first-run tips with `tools/shoot-onboarding.cjs`.
 
 ### Known engine bugs
 
 Bugs get no workaround in the game. Each line stays until the fix ships.
-None is known in 1.5.0 that touches the game.
+None is known in 1.6.0 that touches the game.
 
 ### Sounds in one party's copy of a barrow
 
-- **Since 1.2.2 (still so in 1.5.0 without `instance`):** `audio.play` at a point without `to`
+- **Since 1.2.2 (still so in 1.6.0 without `instance`):** `audio.play` at a point without `to`
   reaches every copy of a map, so a barrow's sounds would be heard by
   other parties. The barrows module passes its own instance's players as
   `to`, which `tests/engine.test.ts` checks.
@@ -316,26 +345,6 @@ None is known in 1.5.0 that touches the game.
   the Claimant), not hidden information, so the engine sending every
   nearby entity regardless of darkness does not matter.
 - **Engine issue draft:** none.
-
-### A title on a name tag
-
-- **Needed for:** the titles "Layer of Kings" and "Keeper of the
-  Catalogue" (#69, story.md: "a flag the name tag reads").
-- **Finding (1.2.0):** the name tag is the `core:name` component's
-  text. A client module's `decorate` can add bars, a highlight and a
-  label colour, but not text. Changing `core:name` itself would rename
-  the character everywhere (chat, `findPlayer`, trade requests, saves).
-- **In the game:** the `callings` module keeps the earned title on an
-  observed `callings:title` component and the client draws a titled
-  character's name tag in gold (`titleColor`). The title's words show in
-  the system line that grants it and in tests, not on the tag.
-- **Engine issue:** [flagstone-engine#31](https://github.com/djcrafter999/flagstone-engine/issues/31), filed 2026-12-20 from the draft "client: let a decoration add a second line to
-  a name tag". Repro: a client module with
-  `ctx.decorate(() => ({ label: 'Layer of Kings' }))` fails to type-check
-  (`Decoration` has only `bars`, `labelColor`, `highlight`). Wanted: an
-  optional `subtitle` (or `labelSuffix`) on `Decoration`, drawn under or
-  after the name. Engine 1.2.0 (`@flagstone-engine/client`
-  `modules.ts`, `renderer.ts`).
 
 ### Captures cannot reach late-act dialogue
 
