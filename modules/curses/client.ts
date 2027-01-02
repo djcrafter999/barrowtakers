@@ -89,15 +89,6 @@ export const curses = defineClient(cursesModule, (ctx) => {
     slot.title = '';
   });
   document.addEventListener('dragstart', leave);
-  // A curse lasts as long as its relic is carried: its chip must not count down as if it would wear off.
-  // ENGINE-GAP: https://github.com/djcrafter999/barrowtakers/issues/224. Remove when the engine can show a status without its seconds.
-  ctx.onFrame(() => {
-    for (const label of document.querySelectorAll('[data-status^="barrowtakers:curse_"] > span:last-child')) {
-      const text = label.textContent ?? '';
-      const plain = text.replace(/ \d+s$/, '');
-      if (plain !== text) label.textContent = plain;
-    }
-  });
   let ward: { current: number; max: number; thin: boolean; weight: number; claimed: boolean } | null = null;
   ctx.on(WardChanged, (e) => {
     ward = e;
@@ -162,7 +153,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
         const ids = e.id === ctx.self() ? undefined : e.get(Emitters)?.ids;
         if (ids === undefined || ids.length === 0) continue;
         const at = ctx.where(e.id);
-        if (at !== undefined && at.floor === frame.floor) out.push(...curseSigns(ids, at, frame));
+        if (at !== undefined && at.floor === frame.floor) out.push(...curseSigns(ids, at, frame, ctx.mapText.names));
       }
       return out;
     },
@@ -179,7 +170,6 @@ export const curses = defineClient(cursesModule, (ctx) => {
     mount(el) {
       el.style.cssText = 'min-width:320px;font:13px sans-serif';
       el.dataset.widget = 'cleansing';
-      el.tabIndex = -1;
       let last = '';
       ctx.onFrame(() => {
         const key = JSON.stringify(offers);
@@ -224,8 +214,7 @@ export const curses = defineClient(cursesModule, (ctx) => {
   });
   ctx.on(CleansingOffer, (e) => {
     offers = e.relics;
-    panel.open();
-    panel.element.focus(); // the panel, not its first row: a stray key must not pay for a rite
+    panel.open(); // takes the keyboard itself, not its first row: a stray key must not pay for a rite
   });
   ctx.on(RiteChanged, (e) => {
     rite = e.state === 'done' || e.state === 'cancelled' ? null : { ...e, at: performance.now() };

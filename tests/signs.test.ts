@@ -27,7 +27,7 @@ test("each family has a sign of its own, the picture on the taker's own chip (#2
 test('all six signs at 2 stacks show at once, none over another, whatever the zoom (#237)', () => {
   const ids = FAMILIES.flatMap((f) => [aura(f), `${aura(f)}_more`]);
   for (const zoom of [0.5, 1, 2, 3]) {
-    const items = curseSigns(ids, AT, { ...FRAME, zoom });
+    const items = curseSigns(ids, AT, { ...FRAME, zoom }, 12);
     const signs = items.flatMap((i) => (i.kind === 'sprite' ? [i] : []));
     expect(signs.map((s) => s.frame).sort()).toEqual(Object.values(SIGN_FRAME).sort());
     expect(items.filter((i) => i.kind === 'rect')).toHaveLength(FAMILIES.length);
@@ -40,12 +40,20 @@ test('all six signs at 2 stacks show at once, none over another, whatever the zo
 
 test('nothing about a curse on another taker needs movement or flashes: the signs are steady and the motes stay where they appear (#237)', () => {
   // The same emitters at the same place give the same signs: no clock goes in, and they are fully opaque.
-  for (const item of curseSigns([aura('brine')], AT, FRAME)) expect(item.alpha ?? 1).toBe(1);
+  for (const item of curseSigns([aura('brine')], AT, FRAME, 12)) expect(item.alpha ?? 1).toBe(1);
   for (const family of FAMILIES)
     for (const suffix of ['', '_more']) {
       const def = read(`particles/fx_curse_${family}${suffix}.json`);
       expect([def.speed, def.gravity ?? 0], family + suffix).toEqual([0, 0]);
     }
+});
+
+test("curses and the Claimant show their particles to players who ask for less motion, and a curse's chip counts no seconds (barrowtakers#224)", () => {
+  for (const family of FAMILIES) {
+    for (const suffix of ['', '_more']) expect(read(`particles/fx_curse_${family}${suffix}.json`).essential, family + suffix).toBe(true);
+    expect(read(`statuses/curse_${family}.json`).showTime, family).toBe(false);
+  }
+  expect(read('particles/fx_claimant.json').essential).toBe(true);
 });
 
 scenario("another taker's screen is told each curse and which are 2 stacks or more (#237)", async (t) => {

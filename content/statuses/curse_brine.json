@@ -5,6 +5,7 @@
     "animation": "brine"
   },
   "durationMs": 600000,
+  "showTime": false,
   "stacking": "stack",
   "maxStacks": 3,
   "persist": false,

@@ -24,6 +24,8 @@ export default defineGame({
   tileSize: 32,
   startMap: 'barrowtakers:marrowby',
   startPosition: { x: 7, y: 27 }, // the Lychgate (map-scripts/marrowby.ts)
+  // Names and numbers a little larger; the taker's own, the target's and damage are drawn above a barrow's darkness.
+  mapText: { names: 12, floating: 13, aboveDark: 'own' },
   player: { sprite: 'barrowtakers:character', speedMs: 200 },
   modules: [
     ...kitRpg({
