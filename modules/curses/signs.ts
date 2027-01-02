@@ -16,7 +16,7 @@ const SIZE = 16; // CSS pixels: half a frame, as large as the picture on a chip
 const GAP = 2;
 const PER_ROW = 3; // a row is no wider than about two tiles, so neighbours stay apart
 const LIFT = 1.3; // tiles from the middle of the taker's tile to the top of the name
-const NAME = 14; // CSS pixels from there to the lowest sign: names keep their size at every zoom
+const NAME = 4; // CSS pixels between a name and the lowest sign: names keep their size at every zoom
 
 /** The families an entity's emitters show, in the usual order; `more` from 2 stacks. */
 export function carried(emitters: readonly string[]): { family: Family; more: boolean }[] {
@@ -35,11 +35,12 @@ export function curseSigns(
   emitters: readonly string[],
   at: { readonly x: number; readonly y: number },
   frame: Pick<EffectFrame, 'tileSize' | 'zoom' | 'originX' | 'originY'>,
+  nameSize: number,
 ): EffectItem[] {
   const signs = carried(emitters);
   const step = SIZE + GAP;
   const middle = Math.round(((at.x + 0.5) * frame.tileSize - frame.originX) * frame.zoom);
-  const bottom = Math.round(((at.y + 0.5 - LIFT) * frame.tileSize - frame.originY) * frame.zoom) - NAME;
+  const bottom = Math.round(((at.y + 0.5 - LIFT) * frame.tileSize - frame.originY) * frame.zoom) - nameSize - NAME;
   const out: EffectItem[] = [];
   signs.forEach(({ family, more }, i) => {
     const row = Math.floor(i / PER_ROW);

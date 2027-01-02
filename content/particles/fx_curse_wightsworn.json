@@ -1,4 +1,5 @@
 {
+  "essential": true,
   "rate": 3,
   "lifetimeMs": 2000,
   "lifetimeSpread": 0.4,

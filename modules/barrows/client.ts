@@ -2,6 +2,19 @@ import type {} from '@flagstone-engine/audio/client';
 import { defineClient } from '@flagstone-engine/client';
 import { ambienceFor, barrowsModule, Kneeling, STAGES, WakeChanged } from './shared.ts';
 
+/**
+ * Top centre. On a page as narrow as a phone that would be over the health bar, and on a touch screen under the engine's
+ * window buttons: there it is the first thing in its dock at the top right, above the quest tracker.
+ */
+const WAKE_CSS = `
+.bt-wake { order: -1; box-sizing: border-box; width: 236px; max-width: 100%; padding: 4px 8px; background: #000c; border-radius: 6px;
+  font: 12px sans-serif; color: #f4f1e6; text-align: center; }
+.tw-hud.bt-wake { pointer-events: none; }
+@media (min-width: 641px) and (not (pointer: coarse)) {
+  .bt-wake { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); }
+}
+`;
+
 /** The Wake bar (design.md, UI): top centre inside barrows, the stage name in its colour. */
 export const barrows = defineClient(barrowsModule, (ctx) => {
   let wake: { wake: number; stage: number } = { wake: 0, stage: -1 };
@@ -28,14 +41,12 @@ export const barrows = defineClient(barrowsModule, (ctx) => {
     id: 'barrows:wake',
     title: 'Wake',
     hud: true,
-    position: 'center',
-    mount(host) {
-      // The centre dock sits mid-screen; the bar belongs at the top centre, so it lives on the page itself.
-      host.hidden = true;
-      const el = document.createElement('div');
-      (host.ownerDocument.body ?? host).append(el);
-      el.style.cssText =
-        'position:fixed;top:8px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#000c;border-radius:6px;min-width:220px;font:12px sans-serif;color:#f4f1e6;text-align:center;pointer-events:none';
+    position: 'top-right',
+    mount(el) {
+      el.classList.add('bt-wake');
+      const style = document.createElement('style');
+      style.textContent = WAKE_CSS;
+      document.head.append(style);
       el.dataset.widget = 'wake';
       el.hidden = true; // until the server says which barrow this is: not over the character screen
       const label = document.createElement('div');
@@ -60,7 +71,7 @@ export const barrows = defineClient(barrowsModule, (ctx) => {
         fill.style.boxShadow = `inset 0 0 0 1px ${stage.text}`; // Wrath's black-red is as dark as the empty track
         el.dataset.value = `${wake.wake}/${stage.name}`;
       });
-      return () => el.remove();
+      return () => style.remove();
     },
   });
   return {};

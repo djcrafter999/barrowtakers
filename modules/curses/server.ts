@@ -4,7 +4,7 @@ import { TradeCompleted } from '@flagstone-engine/trade/shared';
 import { CombatState, Died, Respawned } from '@flagstone-engine/combat/shared';
 import { Bag, DropIntent, EquipmentChanged, ItemAdded, ItemRemoved } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
-import { type EntityId, tileProperties } from '@flagstone-engine/schema';
+import { type EntityId, type MapId, tileProperties } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { defineSystem, type MapInstance, Movement, OK, PlayerControlled, Position, Rng, reject } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/dialogue/shared';
@@ -40,8 +40,11 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
   const chat = ctx.use('chat');
   const particles = ctx.has('particles') ? ctx.use('particles') : undefined;
   const audio = ctx.has('audio') ? ctx.use('audio') : undefined;
-  /** M6: a sound for one taker (`at` their entity: heard where they stand) or, with `to` 'all', everyone. */
-  const sound = (id: string, who: EntityId | 'all', at: EntityId | null = null) => {
+  /**
+   * M6: a sound for one taker (`at` their entity: heard where they stand) or, with `who` 'all', everyone.
+   * Anything that has only just appeared needs its tile: a client that has not been sent an entity yet stays silent.
+   */
+  const sound = (id: string, who: EntityId | 'all', at: EntityId | { x: number; y: number; floor: number; map: MapId } | null = null) => {
     if (who === 'all') audio?.play(`barrowtakers:${id}`, null);
     else audio?.play(`barrowtakers:${id}`, at, [who]);
   };
@@ -401,7 +404,7 @@ export const curses = defineServer(cursesModule, (ctx): CursesApi => {
     particles?.attach(claimant, 'barrowtakers:fx_claimant');
     combat.setTarget(claimant, id);
     chat.system('Your Ward breaks. Something has come to claim what you carry.', [id]);
-    sound('claimant_arrives', id, claimant);
+    sound('claimant_arrives', id, { x: tile.x, y: tile.y, floor: at.floor, map: instance.mapId });
     return true;
   };
 

@@ -390,8 +390,8 @@ Titles: the flag `title_layer_of_kings` (a reward of q_the_laying) gives
 "Layer of Kings"; `title_keeper` (set by the curses module when the
 37th clean relic is catalogued, with the line "...You are a Keeper of
 the Catalogue.") gives "Keeper of the Catalogue". The first earned in
-that order is shown: the name tag turns gold (the engine draws no title
-text yet, docs/engine-notes.md).
+that order is shown: the name tag turns gold and says the title after
+the name.
 
 Endings: with `ending_exposed` or `ending_silent` the Reeve, Tallow and
 Hessel greet the taker with that ending's line (`hello_exposed`,
@@ -638,7 +638,8 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   frames.
 - Game widgets: **Ward bar** under the health bar (pulses at 30 or
   less, and says "hunted" while a Claimant is after you); **Wake bar** at
-  the top centre inside barrows, with the stage name and its colour
+  the top centre inside barrows (on a page as narrow as a phone, beside
+  the health bar), with the stage name and its colour
   (lightened to read, also as the bar's edge); **curse icons** come from the engine's status
   icons, one per family with its stack count and no countdown (a curse
   lasts as long as its relic is carried); **the hunt**: while a
@@ -649,7 +650,7 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   in the bag with its family icon, fee, time and rank needed (chosen by
   clicking the row); then a
   countdown while the rite runs. Opening it puts the keyboard there: Tab
-  to a relic, Space to choose it, Escape to close.
+  to a relic, Space or Enter to choose it, Escape to close.
 - **Item tooltips** for relics show family icon, one-line effect (in
   the family colour), the relic's own lines, king, weight, cleanse rank
   and value; a cleansed relic shows the name it whispered instead of an
@@ -672,8 +673,9 @@ their own light (`docs/shots/m6-lighting.png`). Game-local modules:
   or another taker's curses included (their icons, #237); what has the
   keyboard gets a salt-white ring; nothing flashes faster than once a
   second or shakes the screen, and the two pulses hold still for players
-  whose system asks for reduced motion. Names and health bars in the dark
-  parts of a barrow still fall short (engine-notes.md, Engine gaps).
+  whose system asks for reduced motion. In the dark parts of a barrow the
+  taker's own name, the target's name and health bar, and damage numbers
+  are drawn above the darkness; other names there stay dim until targeted.
 - Commands: `/hawk <slot> <price>`, `/commissions` (prints today's two
   families and time left), `/curses:help` (how to sell to other takers).
 

@@ -6,6 +6,7 @@ import type {} from '@flagstone-engine/stats/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
 import { REEVE } from '../map-scripts/marrowby.ts';
+import type {} from '@flagstone-engine/inventory/shared';
 import type {} from '../modules/callings/shared.ts';
 import { enterBrinebarrow, instanceKey, talkTo } from './helpers.ts';
 
@@ -103,4 +104,36 @@ scenario('what is broken in a barrow stays broken, and the barrow is never refil
   world.server.modules.use('combat').damage(null, cists()[0] as EntityId, 10_000);
   await world.advance({ seconds: 120 });
   expect(cists()).toHaveLength(before - 1);
+});
+
+scenario('a Spade who logs out at full health comes back at full health (barrowtakers#229)', async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  expect(world.server.modules.use('callings').choose(id, 'spade')).toBe(true);
+  const before = world.server.modules.use('stats').resource(id, 'health');
+  expect(before?.current).toBe(before?.max);
+  ann.close();
+  await world.restart(); // the calling's bonus is not saved: it comes back after the saved health
+  const again = await world.bot('ann');
+  expect(world.server.modules.use('stats').resource(again.self().id as EntityId, 'health')).toEqual(before);
+});
+
+scenario("the Claimant's arrival is played at its tile: the carrier's client does not have the Claimant yet, and would stay silent", async (t) => {
+  const world = await t.startGame(game);
+  const ann = await world.bot('ann');
+  const id = ann.self().id as EntityId;
+  world.command('teleport ann 30 30');
+  await world.advance({ ticks: 2 });
+  world.server.modules.use('inventory').give(id, 'barrowtakers:brine_torc', 1);
+  await world.advance({ seconds: 1.1 });
+  world.command('stats:set ann ward 0');
+  await world.advance({ seconds: 1.1 });
+  const heard = ann
+    .events()
+    .filter((e) => e.name === 'audio:play')
+    .map((e) => e.data as { id: string; at: unknown })
+    .find((s) => s.id === 'barrowtakers:claimant_arrives');
+  const near = { x: expect.any(Number), y: expect.any(Number), floor: 0 };
+  expect(heard?.at).toEqual(near);
 });
